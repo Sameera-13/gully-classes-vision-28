@@ -1,0 +1,137 @@
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Layout } from "@/components/layout/Layout";
+import { PageHero } from "@/components/ui/PageHero";
+import { X } from "lucide-react";
+
+import gallery1 from "@/assets/gallery-1.jpg";
+import gallery2 from "@/assets/gallery-2.jpg";
+import gallery3 from "@/assets/gallery-3.jpg";
+import gallery4 from "@/assets/gallery-4.jpg";
+import gallery5 from "@/assets/gallery-5.jpg";
+import gallery6 from "@/assets/gallery-6.jpg";
+import educationProgram from "@/assets/education-program.jpg";
+import communityProgram from "@/assets/community-program.jpg";
+import childDevelopment from "@/assets/child-development.jpg";
+
+const categories = ["All", "Education", "Events", "Awareness", "Community"];
+
+const galleryItems = [
+  { src: gallery1, category: "Events", title: "Annual Day Celebration" },
+  { src: gallery2, category: "Education", title: "Book Distribution Drive" },
+  { src: gallery3, category: "Events", title: "Cultural Performance" },
+  { src: gallery4, category: "Awareness", title: "Health Camp" },
+  { src: gallery5, category: "Community", title: "Tree Plantation Drive" },
+  { src: gallery6, category: "Community", title: "Women Empowerment" },
+  { src: educationProgram, category: "Education", title: "Classroom Learning" },
+  { src: communityProgram, category: "Community", title: "Community Outreach" },
+  { src: childDevelopment, category: "Education", title: "Child Activities" },
+];
+
+export default function Gallery() {
+  const [activeCategory, setActiveCategory] = useState("All");
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
+
+  const filteredItems =
+    activeCategory === "All"
+      ? galleryItems
+      : galleryItems.filter((item) => item.category === activeCategory);
+
+  return (
+    <Layout>
+      <PageHero
+        title="Gallery"
+        subtitle="Moments of Impact"
+        description="Glimpses of our journey, our children, and the transformations we witness every day."
+        backgroundImage={gallery1}
+      />
+
+      {/* Filters */}
+      <section className="py-8 bg-background sticky top-16 z-30 border-b">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-wrap justify-center gap-3">
+            {categories.map((category) => (
+              <button
+                key={category}
+                onClick={() => setActiveCategory(category)}
+                className={`px-6 py-2 rounded-full font-medium transition-all ${
+                  activeCategory === category
+                    ? "bg-primary text-primary-foreground shadow-primary"
+                    : "bg-muted text-muted-foreground hover:bg-primary/10 hover:text-primary"
+                }`}
+              >
+                {category}
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Gallery Grid */}
+      <section className="py-16 bg-background">
+        <div className="container mx-auto px-4">
+          <motion.div
+            layout
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          >
+            <AnimatePresence mode="popLayout">
+              {filteredItems.map((item, index) => (
+                <motion.div
+                  key={`${item.src}-${index}`}
+                  layout
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.9 }}
+                  transition={{ duration: 0.3 }}
+                  className="gallery-item aspect-[4/3]"
+                  onClick={() => setSelectedImage(item.src)}
+                >
+                  <img
+                    src={item.src}
+                    alt={item.title}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute bottom-0 left-0 right-0 p-4 z-20 opacity-0 translate-y-4 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
+                    <span className="inline-block px-2 py-1 bg-secondary text-secondary-foreground text-xs font-semibold rounded mb-2">
+                      {item.category}
+                    </span>
+                    <h3 className="text-white font-semibold">{item.title}</h3>
+                  </div>
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Lightbox */}
+      <AnimatePresence>
+        {selectedImage && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4"
+            onClick={() => setSelectedImage(null)}
+          >
+            <button
+              onClick={() => setSelectedImage(null)}
+              className="absolute top-6 right-6 w-12 h-12 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-white transition-colors"
+            >
+              <X className="w-6 h-6" />
+            </button>
+            <motion.img
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              src={selectedImage}
+              alt="Gallery"
+              className="max-w-full max-h-[85vh] object-contain rounded-lg"
+              onClick={(e) => e.stopPropagation()}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </Layout>
+  );
+}
