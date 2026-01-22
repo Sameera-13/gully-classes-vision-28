@@ -21,7 +21,7 @@ import {
   Lightbulb,
 } from "lucide-react";
 
-import heroBanner from "@/assets/hero-group-photo.jpg";
+import heroBanner from "@/assets/hero-river-cleanup.jpg";
 import educationProgram from "@/assets/education-program.jpg";
 import communityProgram from "@/assets/community-program.jpg";
 import childDevelopment from "@/assets/child-development.jpg";
