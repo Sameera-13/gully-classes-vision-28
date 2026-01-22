@@ -22,7 +22,7 @@ import {
 } from "lucide-react";
 
 import heroBanner from "@/assets/hero-river-cleanup.jpg";
-import aboutStudent from "@/assets/about-student.jpg";
+import aboutStudent from "@/assets/education-class.jpg";
 import communityProgram from "@/assets/community-program.jpg";
 import childDevelopment from "@/assets/child-development.jpg";
 
