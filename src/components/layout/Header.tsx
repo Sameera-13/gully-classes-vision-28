@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Heart, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
+import logo from "@/assets/logo-new.jpg";
 
 const navigation = [
   { name: "Home", href: "/" },
@@ -34,28 +35,26 @@ export function Header() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
           ? "bg-white/95 backdrop-blur-md shadow-md py-2"
           : "bg-transparent py-4"
-      }`}
+        }`}
     >
       <div className="container mx-auto px-4">
         <nav className="flex items-center justify-between">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-3 group">
-            <div className="w-12 h-12 bg-gradient-primary rounded-xl flex items-center justify-center shadow-primary transition-transform group-hover:scale-105">
-              <span className="text-xl font-bold text-primary-foreground font-display">
-                GC
-              </span>
+            <div className="w-12 h-12 rounded-full overflow-hidden shadow-primary transition-transform group-hover:scale-105 border-2 border-white/20">
+              <img
+                src={logo}
+                alt="Gully Classes Foundation"
+                className="w-full h-full object-cover transform scale-110"
+              />
             </div>
             <div className="hidden sm:block">
-              <h1 className={`text-lg font-bold font-display transition-colors ${scrolled ? 'text-primary' : 'text-white'}`}>
-                Gully Classes
+              <h1 className={`text-lg font-bold font-display transition-colors whitespace-nowrap ${scrolled ? 'text-primary' : 'text-white'}`}>
+                Gully Classes Foundation
               </h1>
-              <p className={`text-xs font-medium transition-colors ${scrolled ? 'text-secondary-dark' : 'text-secondary'}`}>
-                Foundation
-              </p>
             </div>
           </Link>
 
@@ -65,15 +64,14 @@ export function Header() {
               <Link
                 key={item.name}
                 to={item.href}
-                className={`px-3 py-2 text-sm font-medium rounded-lg transition-all duration-200 link-underline ${
-                  location.pathname === item.href
+                className={`px-3 py-2 text-sm font-medium rounded-lg transition-all duration-200 link-underline ${location.pathname === item.href
                     ? scrolled
                       ? "text-primary bg-primary/5"
                       : "text-secondary bg-white/10"
                     : scrolled
-                    ? "text-foreground/80 hover:text-primary hover:bg-primary/5"
-                    : "text-white/90 hover:text-white hover:bg-white/10"
-                }`}
+                      ? "text-foreground/80 hover:text-primary hover:bg-primary/5"
+                      : "text-white/90 hover:text-white hover:bg-white/10"
+                  }`}
               >
                 {item.name}
               </Link>
@@ -93,9 +91,8 @@ export function Header() {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className={`lg:hidden p-2 rounded-lg transition-colors ${
-              scrolled ? "text-foreground" : "text-white"
-            }`}
+            className={`lg:hidden p-2 rounded-lg transition-colors ${scrolled ? "text-foreground" : "text-white"
+              }`}
           >
             {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -115,13 +112,12 @@ export function Header() {
                   <Link
                     key={item.name}
                     to={item.href}
-                    className={`block px-4 py-3 rounded-lg font-medium transition-colors ${
-                      location.pathname === item.href
+                    className={`block px-4 py-3 rounded-lg font-medium transition-colors ${location.pathname === item.href
                         ? "bg-primary text-primary-foreground"
                         : scrolled
-                        ? "text-foreground hover:bg-muted"
-                        : "text-white hover:bg-white/10"
-                    }`}
+                          ? "text-foreground hover:bg-muted"
+                          : "text-white hover:bg-white/10"
+                      }`}
                   >
                     {item.name}
                   </Link>
