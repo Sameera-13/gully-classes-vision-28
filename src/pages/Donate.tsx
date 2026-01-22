@@ -16,7 +16,7 @@ import {
 import { useState } from "react";
 import { toast } from "sonner";
 
-import educationProgram from "@/assets/education-program.jpg";
+import educationProgram from "@/assets/education-class.jpg";
 
 const donationAmounts = [
   { amount: 100, impact: "Contributes to daily school supplies" },
@@ -95,46 +95,84 @@ export default function Donate() {
     }
 
     try {
-      // 1. Create Order
-      const response = await fetch("http://localhost:5000/api/payment/order", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ amount }),
-      });
+      if (paymentFrequency === "Monthly") {
+        // Handle Subscription Flow
+        const response = await fetch("http://localhost:5000/api/payment/subscription", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ amount }),
+        });
 
-      if (!response.ok) {
-        throw new Error("Failed to create order");
+        if (!response.ok) {
+          throw new Error("Failed to create subscription");
+        }
+
+        const data = await response.json();
+
+        const options = {
+          key: data.key_id,
+          subscription_id: data.subscription_id,
+          name: "Gully Classes Foundation",
+          description: "Monthly Donation",
+          image: "https://gullyclasses.org/logo.png",
+          handler: function (response: any) {
+            toast.success(`Subscription Successful! Payment ID: ${response.razorpay_payment_id}`);
+          },
+          prefill: {
+            name: "Donor Name",
+            email: "donor@example.com",
+            contact: "9999999999",
+          },
+          theme: {
+            color: "#3399cc",
+          },
+        };
+
+        const paymentObject = new (window as any).Razorpay(options);
+        paymentObject.open();
+
+      } else {
+        // Handle One-time Payment Flow
+        const response = await fetch("http://localhost:5000/api/payment/order", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ amount }),
+        });
+
+        if (!response.ok) {
+          throw new Error("Failed to create order");
+        }
+
+        const order = await response.json();
+
+        const options = {
+          key: import.meta.env.VITE_RAZORPAY_KEY_ID,
+          amount: order.amount,
+          currency: order.currency,
+          name: "Gully Classes Foundation",
+          description: "Donation for Education",
+          image: "https://gullyclasses.org/logo.png",
+          order_id: order.id,
+          handler: function (response: any) {
+            toast.success(`Payment Successful! Payment ID: ${response.razorpay_payment_id}`);
+          },
+          prefill: {
+            name: "Donor Name",
+            email: "donor@example.com",
+            contact: "9999999999",
+          },
+          theme: {
+            color: "#3399cc",
+          },
+        };
+
+        const paymentObject = new (window as any).Razorpay(options);
+        paymentObject.open();
       }
-
-      const order = await response.json();
-
-      // 2. Open Razorpay Checkout
-      const options = {
-        key: import.meta.env.VITE_RAZORPAY_KEY_ID, // Enter the Key ID generated from the Dashboard
-        amount: order.amount,
-        currency: order.currency,
-        name: "Gully Classes Foundation",
-        description: "Donation for Education",
-        image: "https://gullyclasses.org/logo.png", // Replace with actual logo URL if available
-        order_id: order.id,
-        handler: function (response: any) {
-          toast.success(`Payment Successful! Payment ID: ${response.razorpay_payment_id}`);
-          // You can verify payment on backend here if needed
-        },
-        prefill: {
-          name: "Donor Name",
-          email: "donor@example.com",
-          contact: "9999999999",
-        },
-        theme: {
-          color: "#3399cc",
-        },
-      };
-
-      const paymentObject = new (window as any).Razorpay(options);
-      paymentObject.open();
     } catch (error) {
       console.error("Payment Error:", error);
       toast.error("Something went wrong with the payment request.");

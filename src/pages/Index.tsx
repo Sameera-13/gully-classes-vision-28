@@ -22,7 +22,7 @@ import {
 } from "lucide-react";
 
 import heroBanner from "@/assets/hero-river-cleanup.jpg";
-import educationProgram from "@/assets/education-program.jpg";
+import aboutStudent from "@/assets/about-student.jpg";
 import communityProgram from "@/assets/community-program.jpg";
 import childDevelopment from "@/assets/child-development.jpg";
 
@@ -31,7 +31,7 @@ const initiatives = [
     title: "Quality Education",
     description:
       "Providing free quality education to underprivileged children in urban slums, empowering them with knowledge and skills for a better future.",
-    image: educationProgram,
+    image: aboutStudent,
     icon: <BookOpen className="w-6 h-6" />,
   },
   {
@@ -230,7 +230,7 @@ export default function Index() {
             >
               <div className="relative z-10">
                 <img
-                  src={educationProgram}
+                  src={aboutStudent}
                   alt="Children learning"
                   className="rounded-2xl shadow-xl w-full"
                 />
