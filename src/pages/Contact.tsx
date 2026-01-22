@@ -12,9 +12,9 @@ import {
   Clock,
   MessageCircle,
   Facebook,
-  Twitter,
   Instagram,
   Linkedin,
+  Youtube,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -24,17 +24,21 @@ const contactInfo = [
   {
     icon: MapPin,
     title: "Visit Us",
-    details: ["123 Education Street", "Community Center", "Mumbai - 400001, India"],
+    details: [
+      "Gully Classes Foundation, Akbarlala Compound,",
+      "Azad Nagar, Ghatkopar west,",
+      "Mumbai 400086",
+    ],
   },
   {
     icon: Phone,
     title: "Call Us",
-    details: ["+91 12345 67890", "+91 98765 43210"],
+    details: ["+91 9323263322", "+91 9950993330"],
   },
   {
     icon: Mail,
     title: "Email Us",
-    details: ["info@gullyclasses.org", "donate@gullyclasses.org"],
+    details: ["info@gcfindia.in", "gullyclasses@gmail.com"],
   },
   {
     icon: Clock,
@@ -43,11 +47,23 @@ const contactInfo = [
   },
 ];
 
+const XIcon = ({ className }: { className?: string }) => (
+  <svg
+    viewBox="0 0 24 24"
+    aria-hidden="true"
+    className={className}
+    fill="currentColor"
+  >
+    <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" />
+  </svg>
+);
+
 const socialLinks = [
-  { icon: Facebook, href: "#", label: "Facebook" },
-  { icon: Twitter, href: "#", label: "Twitter" },
-  { icon: Instagram, href: "#", label: "Instagram" },
-  { icon: Linkedin, href: "#", label: "LinkedIn" },
+  { icon: Facebook, href: "https://www.facebook.com/gullyclasses", label: "Facebook" },
+  { icon: Linkedin, href: "https://www.linkedin.com/company/gullyclassesfoundation/?originalSubdomain=in", label: "LinkedIn" },
+  { icon: XIcon, href: "https://x.com/gullyclasses", label: "X" },
+  { icon: Instagram, href: "https://www.instagram.com/gullyclasses", label: "Instagram" },
+  { icon: Youtube, href: "https://www.youtube.com/channel/UCTUvuCQdVQfLzUG6FgIHPVg", label: "YouTube" },
 ];
 
 export default function Contact() {
@@ -59,7 +75,7 @@ export default function Contact() {
   };
 
   const handleWhatsApp = () => {
-    window.open("https://wa.me/911234567890", "_blank");
+    window.open("https://wa.me/919323263322", "_blank");
   };
 
   return (
@@ -182,7 +198,7 @@ export default function Contact() {
                       <Input
                         id="phone"
                         type="tel"
-                        placeholder="+91 98765 43210"
+                        placeholder="+91 9323263322"
                       />
                     </div>
                     <div className="space-y-2">
@@ -219,7 +235,7 @@ export default function Contact() {
             className="rounded-2xl overflow-hidden shadow-xl"
           >
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d241317.11609823277!2d72.74109995709657!3d19.08219783958221!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c6306644edc1%3A0x5da4ed8f8d648c69!2sMumbai%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1699876543210!5m2!1sen!2sin"
+              src="https://maps.google.com/maps?q=Gully%20Classes%20Foundation%2C%20Akbarlala%20Compound%2C%20Azad%20Nagar%2C%20Ghatkopar%20west%2C%20Mumbai%20400086&t=&z=15&ie=UTF8&iwloc=&output=embed"
               width="100%"
               height="450"
               style={{ border: 0 }}

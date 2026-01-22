@@ -1,11 +1,11 @@
 import { Link } from "react-router-dom";
-import { 
-  Facebook, 
-  Twitter, 
-  Instagram, 
-  Youtube, 
-  Mail, 
-  Phone, 
+import {
+  Facebook,
+  Linkedin,
+  Instagram,
+  Youtube,
+  Mail,
+  Phone,
   MapPin,
   Heart,
   ArrowRight
@@ -13,6 +13,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
+import logo from "@/assets/logo.jpg";
 const quickLinks = [
   { name: "About Us", href: "/about" },
   { name: "Our Work", href: "/our-work" },
@@ -27,11 +28,23 @@ const getInvolved = [
   { name: "Contact Us", href: "/contact" },
 ];
 
+const XIcon = ({ className }: { className?: string }) => (
+  <svg
+    viewBox="0 0 24 24"
+    aria-hidden="true"
+    className={className}
+    fill="currentColor"
+  >
+    <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" />
+  </svg>
+);
+
 const socialLinks = [
-  { icon: Facebook, href: "#", label: "Facebook" },
-  { icon: Twitter, href: "#", label: "Twitter" },
-  { icon: Instagram, href: "#", label: "Instagram" },
-  { icon: Youtube, href: "#", label: "YouTube" },
+  { icon: Facebook, href: "https://www.facebook.com/gullyclasses", label: "Facebook" },
+  { icon: XIcon, href: "https://x.com/gullyclasses", label: "X" },
+  { icon: Linkedin, href: "https://www.linkedin.com/company/gullyclassesfoundation", label: "LinkedIn" },
+  { icon: Instagram, href: "https://www.instagram.com/gullyclasses", label: "Instagram" },
+  { icon: Youtube, href: "https://www.youtube.com/@gullyclasses", label: "YouTube" },
 ];
 
 export function Footer() {
@@ -68,13 +81,12 @@ export function Footer() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
             {/* About */}
             <div className="lg:col-span-1">
-              <Link to="/" className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center">
-                  <span className="text-xl font-bold text-primary font-display">GC</span>
+              <Link to="/" className="flex flex-col items-start gap-3 mb-6">
+                <div className="w-16 h-16 rounded-full overflow-hidden flex items-center justify-center bg-white">
+                  <img src={logo} alt="Gully Classes Foundation" className="w-full h-full object-cover" />
                 </div>
                 <div>
-                  <h2 className="text-lg font-bold font-display">Gully Classes</h2>
-                  <p className="text-xs text-primary-foreground/80">Foundation</p>
+                  <h2 className="text-xl font-bold font-display leading-tight">Gully Classes Foundation</h2>
                 </div>
               </Link>
               <p className="text-primary-foreground/80 mb-6 leading-relaxed">
@@ -137,26 +149,44 @@ export function Footer() {
                 <li className="flex items-start gap-3">
                   <MapPin className="w-5 h-5 text-secondary mt-0.5 flex-shrink-0" />
                   <span className="text-primary-foreground/80">
-                    123 Education Street, Community Center, Mumbai - 400001, India
+                    Gully Classes Foundation, Akbarlala Compound, Azad Nagar, Ghatkopar west, Mumbai 400086
                   </span>
                 </li>
                 <li className="flex items-center gap-3">
                   <Phone className="w-5 h-5 text-secondary flex-shrink-0" />
-                  <a
-                    href="tel:+911234567890"
-                    className="text-primary-foreground/80 hover:text-secondary transition-colors"
-                  >
-                    +91 12345 67890
-                  </a>
+                  <div className="flex flex-wrap gap-1 text-primary-foreground/80">
+                    <a
+                      href="tel:+919323263322"
+                      className="hover:text-secondary transition-colors"
+                    >
+                      +91 9323263322
+                    </a>
+                    <span>/</span>
+                    <a
+                      href="tel:+919950993330"
+                      className="hover:text-secondary transition-colors"
+                    >
+                      +91 9950993330
+                    </a>
+                  </div>
                 </li>
                 <li className="flex items-center gap-3">
                   <Mail className="w-5 h-5 text-secondary flex-shrink-0" />
-                  <a
-                    href="mailto:info@gullyclasses.org"
-                    className="text-primary-foreground/80 hover:text-secondary transition-colors"
-                  >
-                    info@gullyclasses.org
-                  </a>
+                  <div className="flex flex-wrap gap-1 text-primary-foreground/80">
+                    <a
+                      href="mailto:info@gcfindia.in"
+                      className="hover:text-secondary transition-colors"
+                    >
+                      info@gcfindia.in
+                    </a>
+                    <span>/</span>
+                    <a
+                      href="mailto:gullyclasses@gmail.com"
+                      className="hover:text-secondary transition-colors"
+                    >
+                      gullyclasses@gmail.com
+                    </a>
+                  </div>
                 </li>
               </ul>
             </div>
