@@ -19,10 +19,10 @@ import { toast } from "sonner";
 import educationProgram from "@/assets/education-program.jpg";
 
 const donationAmounts = [
+  { amount: 100, impact: "Contributes to daily school supplies" },
   { amount: 500, impact: "Provides books for 1 child for a year" },
   { amount: 1000, impact: "Sponsors education for 1 child for a month" },
-  { amount: 5000, impact: "Funds a child's complete annual supplies" },
-  { amount: 10000, impact: "Sponsors 2 children for 6 months" },
+  { amount: 2000, impact: "Supports nutrition and healthcare for a child" },
 ];
 
 const impactBreakdown = [
@@ -53,8 +53,7 @@ const impactBreakdown = [
 ];
 
 const trustBadges = [
-  "100% Tax Exempt (80G)",
-  "FCRA Registered",
+  "50% Tax Exempt (80G)",
   "Audited Annually",
   "CSR Compliant",
 ];
@@ -62,12 +61,84 @@ const trustBadges = [
 export default function Donate() {
   const [selectedAmount, setSelectedAmount] = useState<number | null>(1000);
   const [customAmount, setCustomAmount] = useState("");
+  const [paymentFrequency, setPaymentFrequency] = useState("Monthly");
+  const [paymentMethod, setPaymentMethod] = useState("Card");
 
-  const handleDonate = () => {
-    const amount = customAmount || selectedAmount;
-    toast.success(`Thank you for your donation of ₹${amount}!`, {
-      description: "You'll receive a confirmation email shortly.",
+  // Dynamic script loader for Razorpay
+  const loadRazorpayScript = () => {
+    return new Promise((resolve) => {
+      const script = document.createElement("script");
+      script.src = "https://checkout.razorpay.com/v1/checkout.js";
+      script.onload = () => {
+        resolve(true);
+      };
+      script.onerror = () => {
+        resolve(false);
+      };
+      document.body.appendChild(script);
     });
+  };
+
+  const handleDonate = async () => {
+    const amount = customAmount || selectedAmount;
+
+    if (!amount) {
+      toast.error("Please enter a valid amount");
+      return;
+    }
+
+    const res = await loadRazorpayScript();
+
+    if (!res) {
+      toast.error("Razorpay SDK failed to load. Are you online?");
+      return;
+    }
+
+    try {
+      // 1. Create Order
+      const response = await fetch("http://localhost:5000/api/payment/order", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ amount }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to create order");
+      }
+
+      const order = await response.json();
+
+      // 2. Open Razorpay Checkout
+      const options = {
+        key: import.meta.env.VITE_RAZORPAY_KEY_ID, // Enter the Key ID generated from the Dashboard
+        amount: order.amount,
+        currency: order.currency,
+        name: "Gully Classes Foundation",
+        description: "Donation for Education",
+        image: "https://gullyclasses.org/logo.png", // Replace with actual logo URL if available
+        order_id: order.id,
+        handler: function (response: any) {
+          toast.success(`Payment Successful! Payment ID: ${response.razorpay_payment_id}`);
+          // You can verify payment on backend here if needed
+        },
+        prefill: {
+          name: "Donor Name",
+          email: "donor@example.com",
+          contact: "9999999999",
+        },
+        theme: {
+          color: "#3399cc",
+        },
+      };
+
+      const paymentObject = new (window as any).Razorpay(options);
+      paymentObject.open();
+    } catch (error) {
+      console.error("Payment Error:", error);
+      toast.error("Something went wrong with the payment request.");
+    }
   };
 
   return (
@@ -94,6 +165,22 @@ export default function Donate() {
                 Choose Your Impact
               </h2>
 
+              {/* Payment Frequency */}
+              <div className="flex p-1 bg-secondary/10 rounded-xl mb-6">
+                {["Monthly", "One-time"].map((frequency) => (
+                  <button
+                    key={frequency}
+                    onClick={() => setPaymentFrequency(frequency as any)}
+                    className={`flex-1 py-2 text-sm font-medium rounded-lg transition-all ${paymentFrequency === frequency
+                      ? "bg-primary text-white shadow-sm"
+                      : "text-muted-foreground hover:text-foreground"
+                      }`}
+                  >
+                    {frequency}
+                  </button>
+                ))}
+              </div>
+
               {/* Amount Selection */}
               <div className="grid grid-cols-2 gap-4 mb-6">
                 {donationAmounts.map((item) => (
@@ -103,16 +190,18 @@ export default function Donate() {
                       setSelectedAmount(item.amount);
                       setCustomAmount("");
                     }}
-                    className={`p-4 rounded-xl border-2 text-left transition-all ${
-                      selectedAmount === item.amount
-                        ? "border-primary bg-primary/5"
-                        : "border-border hover:border-primary/50"
-                    }`}
+                    className={`p-4 rounded-xl border-2 text-left transition-all ${selectedAmount === item.amount
+                      ? "border-primary bg-primary/5"
+                      : "border-border hover:border-primary/50"
+                      }`}
                   >
                     <span className="text-2xl font-bold text-primary font-display">
                       ₹{item.amount.toLocaleString()}
                     </span>
-                    <p className="text-sm text-muted-foreground mt-1">
+                    <p className="text-xs font-medium text-secondary-dark uppercase tracking-wider mb-1">
+                      {paymentFrequency === "Monthly" ? "Starting at" : ""}{" "}
+                    </p>
+                    <p className="text-sm text-muted-foreground">
                       {item.impact}
                     </p>
                   </button>
@@ -122,7 +211,7 @@ export default function Donate() {
               {/* Custom Amount */}
               <div className="mb-6">
                 <label className="block text-sm font-medium text-foreground mb-2">
-                  Or enter custom amount
+                  Or enter custom amount {paymentFrequency === "Monthly" ? "(Monthly)" : ""}
                 </label>
                 <div className="relative">
                   <span className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground">
@@ -147,18 +236,31 @@ export default function Donate() {
                   Payment Method
                 </label>
                 <div className="flex gap-3">
-                  <button className="flex-1 py-3 px-4 rounded-xl border-2 border-primary bg-primary/5 flex items-center justify-center gap-2">
-                    <CreditCard className="w-5 h-5 text-primary" />
-                    <span className="font-medium">Card</span>
-                  </button>
-                  <button className="flex-1 py-3 px-4 rounded-xl border-2 border-border hover:border-primary/50 flex items-center justify-center gap-2 transition-colors">
-                    <Smartphone className="w-5 h-5 text-muted-foreground" />
-                    <span className="font-medium">UPI</span>
-                  </button>
-                  <button className="flex-1 py-3 px-4 rounded-xl border-2 border-border hover:border-primary/50 flex items-center justify-center gap-2 transition-colors">
-                    <Banknote className="w-5 h-5 text-muted-foreground" />
-                    <span className="font-medium">Bank</span>
-                  </button>
+                  {[
+                    { id: "Card", icon: CreditCard },
+                    { id: "UPI", icon: Smartphone },
+                    { id: "Bank", icon: Banknote },
+                  ].map((method) => (
+                    <button
+                      key={method.id}
+                      onClick={() => setPaymentMethod(method.id)}
+                      className={`flex-1 py-3 px-4 rounded-xl border-2 flex items-center justify-center gap-2 transition-colors ${paymentMethod === method.id
+                          ? "border-primary bg-primary/5"
+                          : "border-border hover:border-primary/50"
+                        }`}
+                    >
+                      <method.icon
+                        className={`w-5 h-5 ${paymentMethod === method.id ? "text-primary" : "text-muted-foreground"
+                          }`}
+                      />
+                      <span
+                        className={`font-medium ${paymentMethod === method.id ? "text-foreground" : "text-muted-foreground"
+                          }`}
+                      >
+                        {method.id}
+                      </span>
+                    </button>
+                  ))}
                 </div>
               </div>
 
@@ -171,7 +273,7 @@ export default function Donate() {
               </Button>
 
               {/* Trust Badges */}
-              <div className="flex flex-wrap justify-center gap-3 mt-6">
+              <div className="flex flex-wrap justify-center gap-2 mt-6">
                 {trustBadges.map((badge) => (
                   <span
                     key={badge}
@@ -307,8 +409,7 @@ export default function Donate() {
             <div className="flex flex-wrap justify-center gap-4">
               <Button className="btn-secondary btn-hero">Volunteer Instead</Button>
               <Button
-                variant="outline"
-                className="btn-hero border-2 border-white text-white hover:bg-white hover:text-primary"
+                className="btn-hero bg-primary text-white hover:bg-primary/90 border-2 border-primary"
               >
                 Share Our Story
               </Button>

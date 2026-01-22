@@ -199,7 +199,7 @@ export function Footer() {
         <div className="container mx-auto px-4">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-primary-foreground/70">
             <p className="flex items-center gap-1">
-              © 2024 Gully Classes Foundation. Made with <Heart className="w-4 h-4 text-secondary" /> for education.
+              © 2024 Gully Classes Foundation. Made with <Heart className="w-4 h-4 text-yellow-400 fill-yellow-400" /> for education.
             </p>
             <div className="flex gap-6">
               <Link to="#" className="hover:text-secondary transition-colors">Privacy Policy</Link>

@@ -154,8 +154,7 @@ export default function Index() {
               </Link>
               <Link to="/get-involved">
                 <Button
-                  variant="outline"
-                  className="btn-hero border-2 border-white text-white hover:bg-white hover:text-primary"
+                  className="btn-hero bg-primary text-white hover:bg-primary/90 border-2 border-primary"
                 >
                   Become a Partner
                   <ArrowRight className="w-5 h-5 ml-2" />
@@ -193,7 +192,7 @@ export default function Index() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mt-12">
             <AnimatedCounter
-              end={15000}
+              end={100000}
               suffix="+"
               label="Children Educated"
               icon={<BookOpen className="w-7 h-7" />}
@@ -205,7 +204,7 @@ export default function Index() {
               icon={<Users className="w-7 h-7" />}
             />
             <AnimatedCounter
-              end={25}
+              end={5}
               suffix="+"
               label="Learning Centers"
               icon={<GraduationCap className="w-7 h-7" />}
@@ -359,8 +358,7 @@ export default function Index() {
                 </Link>
                 <Link to="/get-involved">
                   <Button
-                    variant="outline"
-                    className="btn-hero border-2 border-white text-white hover:bg-white hover:text-primary"
+                    className="btn-hero bg-primary text-white hover:bg-primary/90 border-2 border-primary"
                   >
                     Get Involved
                     <ArrowRight className="w-5 h-5 ml-2" />

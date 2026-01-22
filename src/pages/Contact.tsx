@@ -1,252 +1,241 @@
-import { motion } from "framer-motion";
 import { Layout } from "@/components/layout/Layout";
 import { PageHero } from "@/components/ui/PageHero";
+import { SectionTitle } from "@/components/ui/SectionTitle";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
+import { Card, CardContent } from "@/components/ui/card";
+import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
 import {
-  MapPin,
-  Phone,
-  Mail,
-  Clock,
-  MessageCircle,
-  Facebook,
-  Instagram,
-  Linkedin,
-  Youtube,
+    MapPin,
+    Phone,
+    Mail,
+    Clock,
+    Heart,
+    ArrowRight,
+    Users,
+    Map
 } from "lucide-react";
-import { toast } from "sonner";
-
-import aboutTeam from "@/assets/about-team.jpg";
-
-const contactInfo = [
-  {
-    icon: MapPin,
-    title: "Visit Us",
-    details: [
-      "Gully Classes Foundation, Akbarlala Compound,",
-      "Azad Nagar, Ghatkopar west,",
-      "Mumbai 400086",
-    ],
-  },
-  {
-    icon: Phone,
-    title: "Call Us",
-    details: ["+91 9323263322", "+91 9950993330"],
-  },
-  {
-    icon: Mail,
-    title: "Email Us",
-    details: ["info@gcfindia.in", "gullyclasses@gmail.com"],
-  },
-  {
-    icon: Clock,
-    title: "Office Hours",
-    details: ["Mon - Sat: 9:00 AM - 6:00 PM", "Sunday: Closed"],
-  },
-];
-
-const XIcon = ({ className }: { className?: string }) => (
-  <svg
-    viewBox="0 0 24 24"
-    aria-hidden="true"
-    className={className}
-    fill="currentColor"
-  >
-    <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" />
-  </svg>
-);
-
-const socialLinks = [
-  { icon: Facebook, href: "https://www.facebook.com/gullyclasses", label: "Facebook" },
-  { icon: Linkedin, href: "https://www.linkedin.com/company/gullyclassesfoundation/?originalSubdomain=in", label: "LinkedIn" },
-  { icon: XIcon, href: "https://x.com/gullyclasses", label: "X" },
-  { icon: Instagram, href: "https://www.instagram.com/gullyclasses", label: "Instagram" },
-  { icon: Youtube, href: "https://www.youtube.com/channel/UCTUvuCQdVQfLzUG6FgIHPVg", label: "YouTube" },
-];
+import { Link } from "react-router-dom";
 
 export default function Contact() {
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    toast.success("Message sent successfully!", {
-      description: "We'll get back to you within 24 hours.",
-    });
-  };
-
-  const handleWhatsApp = () => {
-    window.open("https://wa.me/919323263322", "_blank");
-  };
-
-  return (
-    <Layout>
-      <PageHero
-        title="Contact Us"
-        subtitle="Get In Touch"
-        description="Have questions? Want to volunteer or partner with us? We'd love to hear from you."
-        backgroundImage={aboutTeam}
-      />
-
-      {/* Contact Info + Form */}
-      <section className="py-20 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="grid lg:grid-cols-3 gap-12">
-            {/* Contact Info */}
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="lg:col-span-1 space-y-6"
-            >
-              <div>
-                <h2 className="text-2xl font-bold font-display text-foreground mb-4">
-                  Contact Information
-                </h2>
-                <p className="text-muted-foreground mb-8">
-                  Reach out to us through any of the following channels. We
-                  typically respond within 24 hours.
-                </p>
-              </div>
-
-              {contactInfo.map((info, index) => (
-                <motion.div
-                  key={info.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className="flex items-start gap-4"
-                >
-                  <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                    <info.icon className="w-6 h-6 text-primary" />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-foreground mb-1">
-                      {info.title}
-                    </h4>
-                    {info.details.map((detail) => (
-                      <p key={detail} className="text-muted-foreground text-sm">
-                        {detail}
-                      </p>
-                    ))}
-                  </div>
-                </motion.div>
-              ))}
-
-              {/* WhatsApp Button */}
-              <motion.button
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                onClick={handleWhatsApp}
-                className="w-full flex items-center justify-center gap-3 py-4 px-6 bg-secondary hover:bg-secondary-dark text-secondary-foreground rounded-xl font-semibold transition-colors"
-              >
-                <MessageCircle className="w-6 h-6" />
-                Chat on WhatsApp
-              </motion.button>
-
-              {/* Social Links */}
-              <div>
-                <h4 className="font-semibold text-foreground mb-4">
-                  Follow Us
-                </h4>
-                <div className="flex gap-3">
-                  {socialLinks.map((social) => (
-                    <a
-                      key={social.label}
-                      href={social.href}
-                      aria-label={social.label}
-                      className="w-10 h-10 bg-primary/10 hover:bg-primary hover:text-primary-foreground text-primary rounded-lg flex items-center justify-center transition-all"
-                    >
-                      <social.icon className="w-5 h-5" />
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Contact Form */}
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="lg:col-span-2"
-            >
-              <div className="card-elevated p-8">
-                <h3 className="text-2xl font-bold font-display text-foreground mb-6">
-                  Send Us a Message
-                </h3>
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <Label htmlFor="name">Full Name</Label>
-                      <Input id="name" placeholder="John Doe" required />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="email">Email Address</Label>
-                      <Input
-                        id="email"
-                        type="email"
-                        placeholder="john@example.com"
-                        required
-                      />
-                    </div>
-                  </div>
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <Label htmlFor="phone">Phone Number</Label>
-                      <Input
-                        id="phone"
-                        type="tel"
-                        placeholder="+91 9323263322"
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="subject">Subject</Label>
-                      <Input id="subject" placeholder="How can we help?" required />
-                    </div>
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="message">Message</Label>
-                    <Textarea
-                      id="message"
-                      placeholder="Tell us more about your inquiry..."
-                      rows={6}
-                      required
-                    />
-                  </div>
-                  <Button type="submit" className="btn-primary w-full md:w-auto">
-                    Send Message
-                  </Button>
-                </form>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Map Section */}
-      <section className="py-16 section-gradient">
-        <div className="container mx-auto px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="rounded-2xl overflow-hidden shadow-xl"
-          >
-            <iframe
-              src="https://maps.google.com/maps?q=Gully%20Classes%20Foundation%2C%20Akbarlala%20Compound%2C%20Azad%20Nagar%2C%20Ghatkopar%20west%2C%20Mumbai%20400086&t=&z=15&ie=UTF8&iwloc=&output=embed"
-              width="100%"
-              height="450"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title="Gully Classes Foundation Location"
+    return (
+        <Layout>
+            <PageHero
+                title="Get in Touch"
+                subtitle="We'd love to hear from you. Contact us for any queries, support, or partnership opportunities."
+                backgroundImage="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&q=80"
             />
-          </motion.div>
-        </div>
-      </section>
-    </Layout>
-  );
+
+            <section className="py-20 bg-background">
+                <div className="container mx-auto px-4">
+                    <SectionTitle
+                        subtitle="Contact Us"
+                        title="We're Here to Help"
+                        description="Have a question or want to get involved? Reach out to us through any of the following channels."
+                    />
+
+                    <div className="grid lg:grid-cols-3 gap-12 mt-12">
+                        {/* Contact Information */}
+                        <div className="space-y-8">
+                            <Card className="border-none shadow-lg transform hover:-translate-y-1 transition-transform duration-300">
+                                <CardContent className="p-6 flex items-start gap-4">
+                                    <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                        <MapPin className="w-6 h-6 text-primary" />
+                                    </div>
+                                    <div>
+                                        <h3 className="font-semibold text-lg mb-2">Our Location</h3>
+                                        <p className="text-muted-foreground">
+                                            Behind Nagori Madina Sweets, Azad Nagar,
+                                            <br />
+                                            Ghatkopar West, Mumbai 400086
+                                        </p>
+                                    </div>
+                                </CardContent>
+                            </Card>
+
+                            <Card className="border-none shadow-lg transform hover:-translate-y-1 transition-transform duration-300">
+                                <CardContent className="p-6 flex items-start gap-4">
+                                    <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                        <Phone className="w-6 h-6 text-primary" />
+                                    </div>
+                                    <div>
+                                        <h3 className="font-semibold text-lg mb-2">Phone Number</h3>
+                                        <p className="text-muted-foreground">
+                                            +91 9323263322
+                                            <br />
+                                            +91 9950993330
+                                        </p>
+                                    </div>
+                                </CardContent>
+                            </Card>
+
+                            <Card className="border-none shadow-lg transform hover:-translate-y-1 transition-transform duration-300">
+                                <CardContent className="p-6 flex items-start gap-4">
+                                    <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                        <Mail className="w-6 h-6 text-primary" />
+                                    </div>
+                                    <div>
+                                        <h3 className="font-semibold text-lg mb-2">Email Address</h3>
+                                        <p className="text-muted-foreground">
+                                            info@gcfindia.in
+                                            <br />
+                                            gullyclasses@gmail.com
+                                        </p>
+                                    </div>
+                                </CardContent>
+                            </Card>
+
+                            <Card className="border-none shadow-lg transform hover:-translate-y-1 transition-transform duration-300">
+                                <CardContent className="p-6 flex items-start gap-4">
+                                    <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                        <Clock className="w-6 h-6 text-primary" />
+                                    </div>
+                                    <div>
+                                        <h3 className="font-semibold text-lg mb-2">Working Hours</h3>
+                                        <p className="text-muted-foreground">
+                                            Monday - Saturday: 9:00 AM - 9:00 PM
+                                            <br />
+                                            Sunday: Closed
+                                        </p>
+                                    </div>
+                                </CardContent>
+                            </Card>
+                        </div>
+
+                        {/* Contact Form */}
+                        <div className="lg:col-span-2">
+                            <Card className="h-full border-none shadow-lg">
+                                <CardContent className="p-8">
+                                    <h3 className="text-2xl font-bold mb-6">Send us a Message</h3>
+                                    <form className="space-y-6">
+                                        <div className="grid md:grid-cols-2 gap-6">
+                                            <div className="space-y-2">
+                                                <label className="text-sm font-medium">First Name</label>
+                                                <Input placeholder="John" />
+                                            </div>
+                                            <div className="space-y-2">
+                                                <label className="text-sm font-medium">Last Name</label>
+                                                <Input placeholder="Doe" />
+                                            </div>
+                                        </div>
+
+                                        <div className="grid md:grid-cols-2 gap-6">
+                                            <div className="space-y-2">
+                                                <label className="text-sm font-medium">Email</label>
+                                                <Input type="email" placeholder="john@example.com" />
+                                            </div>
+                                            <div className="space-y-2">
+                                                <label className="text-sm font-medium">Phone</label>
+                                                <Input placeholder="+91 98765 43210" />
+                                            </div>
+                                        </div>
+
+                                        <div className="space-y-2">
+                                            <label className="text-sm font-medium">Subject</label>
+                                            <Input placeholder="How can we help?" />
+                                        </div>
+
+                                        <div className="space-y-2">
+                                            <label className="text-sm font-medium">Message</label>
+                                            <Textarea
+                                                placeholder="Type your message here..."
+                                                className="min-h-[150px]"
+                                            />
+                                        </div>
+
+                                        <Button className="w-full md:w-auto btn-primary">
+                                            Send Message
+                                        </Button>
+                                    </form>
+                                </CardContent>
+                            </Card>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* New Contact Location Section */}
+            <section className="py-20 bg-muted/30">
+                <div className="container mx-auto px-4">
+                    <div className="grid lg:grid-cols-2 gap-12 items-center">
+                        {/* Left Column - Impact */}
+                        <div className="space-y-8">
+                            <div>
+                                <span className="inline-block px-4 py-1.5 bg-secondary/20 text-secondary-dark rounded-full text-sm font-semibold mb-4">
+                                    Visit Us
+                                </span>
+                                <h2 className="text-3xl md:text-4xl font-bold font-display text-foreground mb-6">
+                                    Experience Our Impact <span className="text-primary">Firsthand</span>
+                                </h2>
+                                <p className="text-muted-foreground text-lg leading-relaxed">
+                                    Come see the smiles we're creating every day. Visit our center to witness the transformative power of education and community support in action. We welcome volunteers, partners, and well-wishers to join our journey.
+                                </p>
+                            </div>
+
+                            <div className="grid sm:grid-cols-2 gap-6">
+                                <AnimatedCounter
+                                    end={100000}
+                                    suffix="+"
+                                    label="Lives Touched"
+                                    icon={<Heart className="w-6 h-6" />}
+                                />
+                                <AnimatedCounter
+                                    end={5}
+                                    suffix="+"
+                                    label="Centers Active"
+                                    icon={<Map className="w-6 h-6" />}
+                                />
+                            </div>
+
+                            <div className="flex flex-wrap gap-4 pt-4">
+                                <Link to="/donate">
+                                    <Button className="btn-primary gap-2">
+                                        <Heart className="w-4 h-4" />
+                                        Support Our Cause
+                                    </Button>
+                                </Link>
+                                <Link to="/get-involved">
+                                    <Button variant="outline" className="btn-outline gap-2">
+                                        <Users className="w-4 h-4" />
+                                        Join as Volunteer
+                                    </Button>
+                                </Link>
+                            </div>
+                        </div>
+
+                        {/* Right Column - Map */}
+                        <div className="relative h-[500px] w-full rounded-2xl overflow-hidden shadow-xl border border-white/20">
+                            <iframe
+                                src="https://maps.google.com/maps?q=Gully%20Classes%20Foundation%2C%20Behind%20Nagori%20Madina%20Sweets%2C%20Azad%20Nagar%2C%20Ghatkopar%20west%2C%20Mumbai%20400086&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                                width="100%"
+                                height="100%"
+                                style={{ border: 0, filter: 'grayscale(0.2) contrast(1.1)' }}
+                                allowFullScreen
+                                loading="lazy"
+                                referrerPolicy="no-referrer-when-downgrade"
+                                className="w-full h-full"
+                            ></iframe>
+
+                            {/* Custom Location Card Overlay */}
+                            <div className="absolute bottom-6 left-6 right-6 bg-white/90 backdrop-blur-md p-4 rounded-xl shadow-lg border border-white/50 flex items-center justify-between gap-4">
+                                <div className="flex items-center gap-3">
+                                    <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary">
+                                        <MapPin className="w-5 h-5" />
+                                    </div>
+                                    <div>
+                                        <h4 className="font-semibold text-sm">Gully Classes Foundation</h4>
+                                        <p className="text-xs text-muted-foreground">Behind Nagori Madina Sweets, Azad Nagar, Ghatkopar west, Mumbai 400086</p>
+                                    </div>
+                                </div>
+                                <Button size="sm" className="btn-secondary text-xs" onClick={() => window.open('https://www.google.com/maps/dir//Gully+Classes+Foundation+(Mumbai),+MADINA+MASJID,+Behind+Nagori+Madina+Sweets+NG+51-9%2F10+(B)+AKBARLALA+COMPOUND,+B%2FH,+DVS+Rd,+Azad+Nagar,+Ghatkopar+West,+Mumbai,+Maharashtra+400086/@19.0967628,72.8861227,14.78z/data=!4m8!4m7!1m0!1m5!1m1!1s0x3be7c9b0fc2944db:0x57e851db57c453c5!2m2!1d72.8953797!2d19.0906853?entry=ttu&g_ep=EgoyMDI2MDExOS4wIKXMDSoASAFQAw%3D%3D', '_blank')}>
+                                    Get Directions <ArrowRight className="w-3 h-3 ml-1" />
+                                </Button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </Layout>
+    );
 }

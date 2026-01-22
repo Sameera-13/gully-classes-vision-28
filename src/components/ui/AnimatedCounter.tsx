@@ -17,13 +17,14 @@ export function AnimatedCounter({
   prefix = "",
   label,
   icon,
-}: AnimatedCounterProps) {
+  staticValue,
+}: AnimatedCounterProps & { staticValue?: string }) {
   const [count, setCount] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   useEffect(() => {
-    if (!isInView) return;
+    if (!isInView || staticValue) return;
 
     let startTime: number;
     let animationFrame: number;
@@ -31,7 +32,7 @@ export function AnimatedCounter({
     const animate = (timestamp: number) => {
       if (!startTime) startTime = timestamp;
       const progress = Math.min((timestamp - startTime) / (duration * 1000), 1);
-      
+
       // Easing function for smooth animation
       const easeOutQuart = 1 - Math.pow(1 - progress, 4);
       setCount(Math.floor(easeOutQuart * end));
@@ -44,7 +45,7 @@ export function AnimatedCounter({
     animationFrame = requestAnimationFrame(animate);
 
     return () => cancelAnimationFrame(animationFrame);
-  }, [isInView, end, duration]);
+  }, [isInView, end, duration, staticValue]);
 
   return (
     <motion.div
@@ -58,9 +59,7 @@ export function AnimatedCounter({
         {icon}
       </div>
       <div className="text-4xl md:text-5xl font-bold text-primary font-display mb-2">
-        {prefix}
-        {count.toLocaleString()}
-        {suffix}
+        {staticValue || `${prefix}${count.toLocaleString()}${suffix}`}
       </div>
       <p className="text-muted-foreground font-medium">{label}</p>
     </motion.div>

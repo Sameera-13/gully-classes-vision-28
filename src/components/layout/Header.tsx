@@ -13,7 +13,7 @@ const navigation = [
   { name: "Annual Report", href: "/annual-report" },
   { name: "Gallery", href: "/gallery" },
   { name: "Get Involved", href: "/get-involved" },
-  { name: "Contact", href: "/contact" },
+  { name: "Contact Us", href: "/contact" },
 ];
 
 export function Header() {
@@ -36,8 +36,8 @@ export function Header() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
-          ? "bg-white/95 backdrop-blur-md shadow-md py-2"
-          : "bg-transparent py-4"
+        ? "bg-white/95 backdrop-blur-md shadow-md py-2"
+        : "bg-transparent py-4"
         }`}
     >
       <div className="container mx-auto px-4">
@@ -65,12 +65,12 @@ export function Header() {
                 key={item.name}
                 to={item.href}
                 className={`px-3 py-2 text-sm font-medium rounded-lg transition-all duration-200 link-underline ${location.pathname === item.href
-                    ? scrolled
-                      ? "text-primary bg-primary/5"
-                      : "text-secondary bg-white/10"
-                    : scrolled
-                      ? "text-foreground/80 hover:text-primary hover:bg-primary/5"
-                      : "text-white/90 hover:text-white hover:bg-white/10"
+                  ? scrolled
+                    ? "text-primary bg-primary/5"
+                    : "text-secondary bg-white/10"
+                  : scrolled
+                    ? "text-foreground/80 hover:text-primary hover:bg-primary/5"
+                    : "text-white/90 hover:text-white hover:bg-white/10"
                   }`}
               >
                 {item.name}
@@ -113,10 +113,10 @@ export function Header() {
                     key={item.name}
                     to={item.href}
                     className={`block px-4 py-3 rounded-lg font-medium transition-colors ${location.pathname === item.href
-                        ? "bg-primary text-primary-foreground"
-                        : scrolled
-                          ? "text-foreground hover:bg-muted"
-                          : "text-white hover:bg-white/10"
+                      ? "bg-primary text-primary-foreground"
+                      : scrolled
+                        ? "text-foreground hover:bg-muted"
+                        : "text-white hover:bg-white/10"
                       }`}
                   >
                     {item.name}
