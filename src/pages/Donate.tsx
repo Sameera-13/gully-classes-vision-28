@@ -245,8 +245,8 @@ export default function Donate() {
                       key={method.id}
                       onClick={() => setPaymentMethod(method.id)}
                       className={`flex-1 py-3 px-4 rounded-xl border-2 flex items-center justify-center gap-2 transition-colors ${paymentMethod === method.id
-                          ? "border-primary bg-primary/5"
-                          : "border-border hover:border-primary/50"
+                        ? "border-primary bg-primary/5"
+                        : "border-border hover:border-primary/50"
                         }`}
                     >
                       <method.icon
@@ -268,7 +268,7 @@ export default function Donate() {
                 onClick={handleDonate}
                 className="w-full btn-secondary btn-hero gap-2"
               >
-                <Heart className="w-5 h-5" />
+                <Heart className="w-5 h-5 fill-white text-white" />
                 Donate ₹{customAmount || selectedAmount?.toLocaleString() || "0"}
               </Button>
 

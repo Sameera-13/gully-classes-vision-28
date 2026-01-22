@@ -21,7 +21,7 @@ import {
   Lightbulb,
 } from "lucide-react";
 
-import heroBanner from "@/assets/hero-banner.jpg";
+import heroBanner from "@/assets/hero-group-photo.jpg";
 import educationProgram from "@/assets/education-program.jpg";
 import communityProgram from "@/assets/community-program.jpg";
 import childDevelopment from "@/assets/child-development.jpg";
@@ -86,7 +86,7 @@ export default function Index() {
             alt="Children learning in classroom"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/85 to-primary/70" />
+          <div className="absolute inset-0 bg-gradient-to-r from-primary/90 via-primary/60 to-primary/30" />
         </div>
 
         {/* Decorative Elements */}
@@ -125,8 +125,8 @@ export default function Index() {
               transition={{ duration: 0.6, delay: 0.1 }}
               className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold font-display text-white mb-6 leading-tight"
             >
-              Every Child Deserves
-              <span className="block text-secondary">A Chance to Learn</span>
+              Together, We Can
+              <span className="block text-secondary">Build a Brighter Future</span>
             </motion.h1>
 
             <motion.p
@@ -135,9 +135,7 @@ export default function Index() {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="text-xl text-white/80 mb-8 max-w-2xl"
             >
-              Gully Classes Foundation is dedicated to providing quality education
-              to underprivileged children in urban slums, creating pathways to a
-              brighter, more equitable future.
+              Gully Classes Foundation is a non-profit organization dedicated to improving lives through education, women empowerment, animal welfare, environmental action, and poverty relief.
             </motion.p>
 
             <motion.div
@@ -148,7 +146,7 @@ export default function Index() {
             >
               <Link to="/donate">
                 <Button className="btn-secondary btn-hero gap-2">
-                  <Heart className="w-5 h-5" />
+                  <Heart className="w-5 h-5 fill-white text-white" />
                   Donate Now
                 </Button>
               </Link>
@@ -185,9 +183,9 @@ export default function Index() {
       <section className="py-20 bg-background relative overflow-hidden">
         <div className="container mx-auto px-4">
           <SectionTitle
-            subtitle="Our Impact"
+            subtitle="Driving Positive Social Impact"
             title="Making a Difference Every Day"
-            description="Numbers that reflect our commitment to transforming lives through education and community development."
+            description="Delivering measurable change through education, women empowerment, animal welfare, environmental action, and poverty relief initiatives."
           />
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mt-12">

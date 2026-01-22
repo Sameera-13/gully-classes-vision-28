@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Heart, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
-import logo from "@/assets/logo-new.jpg";
+import logo from "@/assets/gcf-logo-circle.jpg";
 
 const navigation = [
   { name: "Home", href: "/" },
@@ -82,7 +82,7 @@ export function Header() {
           <div className="hidden lg:flex items-center gap-3">
             <Link to="/donate">
               <Button className="btn-secondary btn-hero gap-2 py-2 px-5">
-                <Heart className="w-4 h-4" />
+                <Heart className="w-4 h-4 fill-white text-white" />
                 Donate Now
               </Button>
             </Link>
@@ -124,7 +124,7 @@ export function Header() {
                 ))}
                 <Link to="/donate" className="block pt-2">
                   <Button className="w-full btn-secondary gap-2">
-                    <Heart className="w-4 h-4" />
+                    <Heart className="w-4 h-4 fill-white text-white" />
                     Donate Now
                   </Button>
                 </Link>
