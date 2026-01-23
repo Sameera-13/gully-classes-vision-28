@@ -24,7 +24,7 @@ import {
 import heroBanner from "@/assets/hero-river-cleanup.jpg";
 import aboutStudent from "@/assets/education-class.jpg";
 import communityProgram from "@/assets/community-development-new.jpg";
-import childDevelopment from "@/assets/child-development.jpg";
+import childDevelopment from "@/assets/child-development-new.jpg";
 
 const initiatives = [
   {
