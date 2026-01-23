@@ -24,7 +24,7 @@ import educationGroup from "@/assets/education-group.jpg";
 import communityProgram from "@/assets/community-program.jpg";
 import animalWelfare from "@/assets/animal-welfare.jpg";
 import beachCleanup from "@/assets/beach-cleanup.jpg";
-import povertyAlleviation from "@/assets/poverty-alleviation-ration.jpg";
+import povertyAlleviation from "@/assets/poverty-alleviation-new.jpg";
 
 const programs = [
   {
