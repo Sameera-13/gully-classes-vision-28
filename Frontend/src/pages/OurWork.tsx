@@ -24,6 +24,7 @@ import educationGroup from "@/assets/education-group.jpg";
 import communityProgram from "@/assets/community-program.jpg";
 import animalWelfare from "@/assets/animal-welfare.jpg";
 import beachCleanup from "@/assets/beach-cleanup.jpg";
+import povertyAlleviation from "@/assets/poverty-alleviation-ration.jpg";
 
 const programs = [
   {
@@ -410,7 +411,7 @@ const programs = [
     icon: HandHelping,
     title: "Poverty Alleviation & Ration Support",
     description: "",
-    image: communityProgram, // Using placeholder
+    image: povertyAlleviation,
     summary: "At Gully Classes Foundation, our poverty alleviation efforts focus on supporting underprivileged families by providing essential food supplies during times of need. We believe that access to basic necessities is crucial for a dignified and stable life.",
     content: (
       <div className="space-y-6">
