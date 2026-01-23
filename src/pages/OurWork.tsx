@@ -19,16 +19,17 @@ import {
 } from "lucide-react";
 
 import educationProgram from "@/assets/education-program.jpg";
-import educationClass from "@/assets/education-class.jpg";
+import educationGroup from "@/assets/education-group.jpg";
 import communityProgram from "@/assets/community-program.jpg";
-import childDevelopment from "@/assets/child-development.jpg";
+import animalWelfare from "@/assets/animal-welfare.jpg";
+import beachCleanup from "@/assets/beach-cleanup.jpg";
 
 const programs = [
   {
     icon: BookOpen,
     title: "Education Support Program",
     description: "", // Fallback
-    image: educationClass,
+    image: educationGroup,
     content: (
       <div className="space-y-6">
         <p className="text-muted-foreground text-lg">
@@ -310,9 +311,21 @@ const programs = [
     icon: PawPrint,
     title: "Animal Welfare & Care",
     description: "",
-    image: childDevelopment, // Using placeholder
+    image: animalWelfare,
     content: (
       <div className="space-y-6">
+        <div className="mb-2">
+          <a
+            href="https://www.gullystraycare.org/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full font-semibold shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300 transform"
+            aria-label="Visit Our Animal Care Website"
+          >
+            Visit Our Animal Care Website 🐾
+            <PawPrint className="w-5 h-5 fill-current" />
+          </a>
+        </div>
         <p className="text-muted-foreground text-lg">
           At Gully Classes Foundation, our animal welfare initiative is focused
           exclusively on the care and support of dogs and cats. We are committed
@@ -365,7 +378,7 @@ const programs = [
     icon: Leaf,
     title: "Environment Protection & Beach Clean-Up Initiative",
     description: "",
-    image: educationProgram, // Using placeholder
+    image: beachCleanup,
     content: (
       <div className="space-y-6">
         <p className="text-muted-foreground text-lg">
