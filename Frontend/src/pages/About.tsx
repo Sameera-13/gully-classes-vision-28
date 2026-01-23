@@ -14,7 +14,8 @@ import {
 } from "lucide-react";
 
 import aboutTeam from "@/assets/about-team.jpg";
-import founder from "@/assets/founder.jpg";
+import abdulMunaf from "@/assets/abdul-munaf.jpg";
+import coFounder from "@/assets/co-founder.png";
 
 const values = [
   {
@@ -173,9 +174,9 @@ export default function About() {
               className="relative"
             >
               <img
-                src={founder}
-                alt="Founder"
-                className="rounded-2xl shadow-xl w-full max-w-md mx-auto"
+                src={abdulMunaf}
+                alt="Abdul Munaf - Founder"
+                className="rounded-2xl shadow-xl w-full max-w-sm mx-auto object-cover aspect-[3/4]"
               />
               <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-secondary rounded-2xl -z-10" />
             </motion.div>
@@ -197,15 +198,52 @@ export default function About() {
                 dreams. Education is not charity—it's justice."
               </blockquote>
               <p className="text-muted-foreground mb-4">
-                Dr. Sunita Sharma founded Gully Classes Foundation after witnessing
+                Abdul Munaf founded Gully Classes Foundation after witnessing
                 firsthand the educational barriers faced by children in urban
-                slums. With a background in education and social work, she
-                dedicated her life to creating a movement that would transform
+                slums. With a background in education and social work, he
+                dedicated his life to creating a movement that would transform
                 these barriers into bridges.
               </p>
-              <p className="font-semibold text-foreground">Dr. Sunita Sharma</p>
+              <p className="font-semibold text-foreground">Abdul Munaf</p>
               <p className="text-sm text-muted-foreground">
-                Founder & Executive Director
+                Founder & Director
+              </p>
+            </motion.div>
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-12 items-center mt-20">
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="lg:order-2 relative"
+            >
+              <img
+                src={coFounder}
+                alt="Co-Founder"
+                className="rounded-2xl shadow-xl w-full max-w-sm mx-auto object-cover aspect-[3/4]"
+              />
+              <div className="absolute -bottom-6 -left-6 w-32 h-32 bg-primary/20 rounded-2xl -z-10" />
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="lg:order-1"
+            >
+              <span className="inline-block px-4 py-1.5 bg-primary/10 text-primary-dark rounded-full text-sm font-semibold mb-4">
+                Co-Founder
+              </span>
+              <h2 className="text-3xl md:text-3xl font-bold font-display text-foreground mb-4">
+                Driving Impact Together
+              </h2>
+              <blockquote className="text-lg text-muted-foreground italic mb-6 border-l-4 border-secondary pl-6">
+                "We believe that real change happens when we empower communities to lead. Our vision is to create a sustainable ecosystem of support."
+              </blockquote>
+              <p className="font-semibold text-foreground">Co-Founder Name</p>
+              <p className="text-sm text-muted-foreground">
+                Co-Founder & Director
               </p>
             </motion.div>
           </div>
@@ -232,9 +270,8 @@ export default function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className={`relative flex items-center gap-8 mb-12 ${
-                  index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
-                }`}
+                className={`relative flex items-center gap-8 mb-12 ${index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
+                  }`}
               >
                 {/* Year Badge */}
                 <div className="absolute left-4 md:left-1/2 -translate-x-1/2 w-12 h-12 bg-primary rounded-full flex items-center justify-center text-primary-foreground font-bold shadow-primary z-10">
@@ -243,9 +280,8 @@ export default function About() {
 
                 {/* Content Card */}
                 <div
-                  className={`ml-20 md:ml-0 md:w-5/12 ${
-                    index % 2 === 0 ? "md:pr-12" : "md:pl-12"
-                  }`}
+                  className={`ml-20 md:ml-0 md:w-5/12 ${index % 2 === 0 ? "md:pr-12" : "md:pl-12"
+                    }`}
                 >
                   <div className="card-elevated p-6">
                     <h3 className="text-xl font-bold font-display text-foreground mb-2">
