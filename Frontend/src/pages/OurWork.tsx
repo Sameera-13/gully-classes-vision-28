@@ -3,6 +3,7 @@ import { Layout } from "@/components/layout/Layout";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { Button } from "@/components/ui/button";
+import { ProgramCard } from "@/components/ui/ProgramCard";
 import { Link } from "react-router-dom";
 import {
   BookOpen,
@@ -30,14 +31,9 @@ const programs = [
     title: "Education Support Program",
     description: "", // Fallback
     image: educationGroup,
+    summary: "At Gully Classes Foundation, our education initiative begins at the grassroots level. We conduct community surveys to identify children and youth who are either out of school or struggling to continue their education due to financial or social challenges.",
     content: (
       <div className="space-y-6">
-        <p className="text-muted-foreground text-lg">
-          At Gully Classes Foundation, our education initiative begins at the
-          grassroots level. We conduct community surveys to identify children
-          and youth who are either out of school or struggling to continue
-          their education due to financial or social challenges.
-        </p>
 
         <div className="space-y-3">
           <h4 className="text-xl font-bold text-foreground">
@@ -181,14 +177,9 @@ const programs = [
     title: "Women Empowerment & Livelihood Support Program",
     description: "",
     image: communityProgram,
+    summary: "At Gully Classes Foundation, our women empowerment initiatives focus on skill-building and income generation, enabling women to earn with dignity and become financially independent. We believe that practical skills create real opportunities and long-term self-reliance.",
     content: (
       <div className="space-y-6">
-        <p className="text-muted-foreground text-lg">
-          At Gully Classes Foundation, our women empowerment initiatives focus
-          on skill-building and income generation, enabling women to earn with
-          dignity and become financially independent. We believe that practical
-          skills create real opportunities and long-term self-reliance.
-        </p>
 
         <div className="space-y-3">
           <h4 className="text-xl font-bold text-foreground">
@@ -312,6 +303,7 @@ const programs = [
     title: "Animal Welfare & Care",
     description: "",
     image: animalWelfare,
+    summary: "At Gully Classes Foundation, our animal welfare initiative is focused exclusively on the care and support of dogs and cats. We are committed to reducing their suffering through consistent feeding, timely medical assistance, and responsible care.",
     content: (
       <div className="space-y-6">
         <div className="mb-2">
@@ -326,12 +318,6 @@ const programs = [
             <PawPrint className="w-5 h-5 fill-current" />
           </a>
         </div>
-        <p className="text-muted-foreground text-lg">
-          At Gully Classes Foundation, our animal welfare initiative is focused
-          exclusively on the care and support of dogs and cats. We are committed
-          to reducing their suffering through consistent feeding, timely medical
-          assistance, and responsible care.
-        </p>
 
         <div className="space-y-3">
           <h4 className="text-xl font-bold text-foreground">
@@ -379,15 +365,9 @@ const programs = [
     title: "Environment Protection & Beach Clean-Up Initiative",
     description: "",
     image: beachCleanup,
+    summary: "At Gully Classes Foundation, we believe that protecting the environment begins with taking responsibility at the ground level. Our environmental efforts focus on keeping public spaces clean and spreading awareness about environmental cleanliness, especially through beach clean-up drives.",
     content: (
       <div className="space-y-6">
-        <p className="text-muted-foreground text-lg">
-          At Gully Classes Foundation, we believe that protecting the
-          environment begins with taking responsibility at the ground level. Our
-          environmental efforts focus on keeping public spaces clean and
-          spreading awareness about environmental cleanliness, especially
-          through beach clean-up drives.
-        </p>
 
         <p className="text-muted-foreground">
           We actively participate in beach clean-up activities, where our team
@@ -431,14 +411,9 @@ const programs = [
     title: "Poverty Alleviation & Ration Support",
     description: "",
     image: communityProgram, // Using placeholder
+    summary: "At Gully Classes Foundation, our poverty alleviation efforts focus on supporting underprivileged families by providing essential food supplies during times of need. We believe that access to basic necessities is crucial for a dignified and stable life.",
     content: (
       <div className="space-y-6">
-        <p className="text-muted-foreground text-lg">
-          At Gully Classes Foundation, our poverty alleviation efforts focus on
-          supporting underprivileged families by providing essential food
-          supplies during times of need. We believe that access to basic
-          necessities is crucial for a dignified and stable life.
-        </p>
 
         <div className="space-y-3">
           <h4 className="text-xl font-bold text-foreground">
@@ -524,54 +499,8 @@ export default function OurWork() {
 
           <div className="space-y-16">
             {programs.map((program, index) => (
-              <motion.div
-                key={program.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                className={`grid lg:grid-cols-2 gap-12 items-center ${index % 2 === 1 ? "lg:flex-row-reverse" : ""
-                  }`}
-              >
-                <div className={index % 2 === 1 ? "lg:order-2" : ""}>
-                  <div className="relative">
-                    <img
-                      src={program.image}
-                      alt={program.title}
-                      className="rounded-2xl shadow-xl w-full"
-                    />
-                    <div className="absolute -bottom-4 -right-4 w-24 h-24 bg-secondary rounded-xl -z-10" />
-                  </div>
-                </div>
-
-                <div className={index % 2 === 1 ? "lg:order-1" : ""}>
-                  <div className="w-14 h-14 bg-gradient-primary rounded-xl flex items-center justify-center text-primary-foreground shadow-primary mb-6">
-                    <program.icon className="w-7 h-7" />
-                  </div>
-                  <h3 className="text-2xl md:text-3xl font-bold font-display text-foreground mb-4">
-                    {program.title}
-                  </h3>
-                  {/* @ts-ignore - Dynamic content support */}
-                  {program.content ? (
-                    program.content
-                  ) : (
-                    <>
-                      <p className="text-muted-foreground mb-6 text-lg">
-                        {program.description}
-                      </p>
-                      <ul className="grid grid-cols-2 gap-3">
-                        {program.features.map((feature) => (
-                          <li key={feature} className="flex items-center gap-2">
-                            <CheckCircle className="w-5 h-5 text-secondary-dark flex-shrink-0" />
-                            <span className="text-muted-foreground">
-                              {feature}
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-                    </>
-                  )}
-                </div>
-              </motion.div>
+              // @ts-ignore
+              <ProgramCard key={program.title} program={program} index={index} />
             ))}
           </div>
         </div>
