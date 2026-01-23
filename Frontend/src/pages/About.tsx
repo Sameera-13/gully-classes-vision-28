@@ -14,8 +14,7 @@ import {
 } from "lucide-react";
 
 import aboutTeam from "@/assets/about-team.jpg";
-import abdulMunaf from "@/assets/abdul-munaf-full.png";
-import coFounder from "@/assets/co-founder.png";
+import founder from "@/assets/abdul-munaf-founder.jpg";
 
 const values = [
   {
@@ -174,9 +173,9 @@ export default function About() {
               className="relative"
             >
               <img
-                src={abdulMunaf}
-                alt="Abdul Munaf - Founder"
-                className="rounded-2xl shadow-xl w-full max-w-sm mx-auto object-contain"
+                src={founder}
+                alt="Founder"
+                className="rounded-2xl shadow-xl w-full max-w-md mx-auto"
               />
               <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-secondary rounded-2xl -z-10" />
             </motion.div>
@@ -207,43 +206,6 @@ export default function About() {
               <p className="font-semibold text-foreground">Abdul Munaf</p>
               <p className="text-sm text-muted-foreground">
                 Founder & Director
-              </p>
-            </motion.div>
-          </div>
-
-          <div className="grid lg:grid-cols-2 gap-12 items-center mt-20">
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="lg:order-2 relative"
-            >
-              <img
-                src={coFounder}
-                alt="Co-Founder"
-                className="rounded-2xl shadow-xl w-full max-w-sm mx-auto object-contain"
-              />
-              <div className="absolute -bottom-6 -left-6 w-32 h-32 bg-primary/20 rounded-2xl -z-10" />
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="lg:order-1"
-            >
-              <span className="inline-block px-4 py-1.5 bg-primary/10 text-primary-dark rounded-full text-sm font-semibold mb-4">
-                Co-Founder
-              </span>
-              <h2 className="text-3xl md:text-3xl font-bold font-display text-foreground mb-4">
-                Driving Impact Together
-              </h2>
-              <blockquote className="text-lg text-muted-foreground italic mb-6 border-l-4 border-secondary pl-6">
-                "We believe that real change happens when we empower communities to lead. Our vision is to create a sustainable ecosystem of support."
-              </blockquote>
-              <p className="font-semibold text-foreground">Co-Founder Name</p>
-              <p className="text-sm text-muted-foreground">
-                Co-Founder & Director
               </p>
             </motion.div>
           </div>
