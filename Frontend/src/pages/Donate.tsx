@@ -59,6 +59,9 @@ const trustBadges = [
 ];
 
 export default function Donate() {
+  console.log("Donate Component Loaded - v1.1");
+  console.log("API URL:", import.meta.env.VITE_API_URL);
+
   const [selectedAmount, setSelectedAmount] = useState<number | null>(1000);
   const [customAmount, setCustomAmount] = useState("");
   const [paymentFrequency, setPaymentFrequency] = useState("Monthly");
