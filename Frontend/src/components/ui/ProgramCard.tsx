@@ -29,13 +29,15 @@ export const ProgramCard = ({ program, index }: ProgramProps) => {
                 }`}
         >
             <div className={index % 2 === 1 ? "lg:order-2" : ""}>
-                <div className="relative sticky top-24">
-                    <img
-                        src={program.image}
-                        alt={program.title}
-                        className={`rounded-2xl shadow-xl w-full object-cover ${program.imageClassName || ""}`}
-                    />
-                    <div className="absolute -bottom-4 -right-4 w-24 h-24 bg-secondary rounded-xl -z-10" />
+                <div className="relative sticky top-24 group">
+                    <div className="overflow-hidden rounded-2xl shadow-xl">
+                        <img
+                            src={program.image}
+                            alt={program.title}
+                            className={`w-full object-cover aspect-[4/3] transform group-hover:scale-105 transition-transform duration-700 ${program.imageClassName || ""}`}
+                        />
+                    </div>
+                    <div className="absolute -bottom-4 -right-4 w-24 h-24 bg-secondary rounded-xl -z-10 group-hover:rotate-6 transition-transform duration-300" />
                 </div>
             </div>
 
