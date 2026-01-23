@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 
 import aboutTeam from "@/assets/about-team.jpg";
-import abdulMunaf from "@/assets/abdul-munaf.jpg";
+import abdulMunaf from "@/assets/abdul-munaf-full.png";
 import coFounder from "@/assets/co-founder.png";
 
 const values = [
@@ -176,7 +176,7 @@ export default function About() {
               <img
                 src={abdulMunaf}
                 alt="Abdul Munaf - Founder"
-                className="rounded-2xl shadow-xl w-full max-w-sm mx-auto object-cover aspect-[3/4]"
+                className="rounded-2xl shadow-xl w-full max-w-sm mx-auto object-contain"
               />
               <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-secondary rounded-2xl -z-10" />
             </motion.div>
@@ -221,7 +221,7 @@ export default function About() {
               <img
                 src={coFounder}
                 alt="Co-Founder"
-                className="rounded-2xl shadow-xl w-full max-w-sm mx-auto object-cover aspect-[3/4]"
+                className="rounded-2xl shadow-xl w-full max-w-sm mx-auto object-contain"
               />
               <div className="absolute -bottom-6 -left-6 w-32 h-32 bg-primary/20 rounded-2xl -z-10" />
             </motion.div>
