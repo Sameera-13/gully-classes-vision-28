@@ -12,6 +12,7 @@ interface ProgramProps {
         content?: React.ReactNode;
         summary?: string;
         features: string[];
+        imageClassName?: string;
     };
     index: number;
 }
@@ -32,7 +33,7 @@ export const ProgramCard = ({ program, index }: ProgramProps) => {
                     <img
                         src={program.image}
                         alt={program.title}
-                        className="rounded-2xl shadow-xl w-full h-[300px] md:h-[400px] object-cover"
+                        className={`rounded-2xl shadow-xl w-full object-cover ${program.imageClassName || ""}`}
                     />
                     <div className="absolute -bottom-4 -right-4 w-24 h-24 bg-secondary rounded-xl -z-10" />
                 </div>

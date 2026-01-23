@@ -412,6 +412,7 @@ const programs = [
     title: "Poverty Alleviation & Ration Support",
     description: "",
     image: povertyAlleviation,
+    imageClassName: "object-top",
     summary: "At Gully Classes Foundation, our poverty alleviation efforts focus on supporting underprivileged families by providing essential food supplies during times of need. We believe that access to basic necessities is crucial for a dignified and stable life.",
     content: (
       <div className="space-y-6">
