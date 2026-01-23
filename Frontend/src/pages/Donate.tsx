@@ -97,7 +97,7 @@ export default function Donate() {
     try {
       if (paymentFrequency === "Monthly") {
         // Handle Subscription Flow
-        const response = await fetch("http://localhost:5000/api/payment/subscription", {
+        const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/payment/subscription`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -135,7 +135,7 @@ export default function Donate() {
 
       } else {
         // Handle One-time Payment Flow
-        const response = await fetch("http://localhost:5000/api/payment/order", {
+        const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/payment/order`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",

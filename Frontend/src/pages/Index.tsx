@@ -23,7 +23,7 @@ import {
 
 import heroBanner from "@/assets/hero-river-cleanup.jpg";
 import aboutStudent from "@/assets/education-class.jpg";
-import communityProgram from "@/assets/community-program.jpg";
+import communityProgram from "@/assets/community-development-new.jpg";
 import childDevelopment from "@/assets/child-development.jpg";
 
 const initiatives = [
@@ -145,17 +145,17 @@ export default function Index() {
               className="flex flex-wrap gap-4"
             >
               <Link to="/donate">
-                <Button className="btn-secondary btn-hero gap-2">
-                  <Heart className="w-5 h-5 fill-white text-white" />
+                <Button className="btn-hero bg-primary text-white border-2 border-primary hover:bg-white hover:text-primary transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-md hover:shadow-xl group gap-2">
+                  <Heart className="w-5 h-5 fill-white text-white group-hover:text-primary group-hover:fill-primary transition-colors" />
                   Donate Now
                 </Button>
               </Link>
               <Link to="/get-involved">
                 <Button
-                  className="btn-hero bg-primary text-white hover:bg-primary/90 border-2 border-primary"
+                  className="btn-hero bg-primary text-white border-2 border-primary hover:bg-white hover:text-primary transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-md hover:shadow-xl group"
                 >
                   Become a Partner
-                  <ArrowRight className="w-5 h-5 ml-2" />
+                  <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
                 </Button>
               </Link>
             </motion.div>
@@ -349,17 +349,17 @@ export default function Index() {
 
               <div className="flex flex-wrap justify-center gap-4">
                 <Link to="/donate">
-                  <Button className="btn-secondary btn-hero gap-2">
-                    <Heart className="w-5 h-5" />
+                  <Button className="btn-hero bg-primary text-white border-2 border-primary hover:bg-white hover:text-primary transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-md hover:shadow-xl group gap-2">
+                    <Heart className="w-5 h-5 fill-white text-white group-hover:text-primary group-hover:fill-primary transition-colors" />
                     Donate Now
                   </Button>
                 </Link>
                 <Link to="/get-involved">
                   <Button
-                    className="btn-hero bg-primary text-white hover:bg-primary/90 border-2 border-primary"
+                    className="btn-hero bg-primary text-white border-2 border-primary hover:bg-white hover:text-primary transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-md hover:shadow-xl group"
                   >
                     Get Involved
-                    <ArrowRight className="w-5 h-5 ml-2" />
+                    <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
                   </Button>
                 </Link>
               </div>
