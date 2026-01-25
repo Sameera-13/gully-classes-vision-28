@@ -16,6 +16,7 @@ import shemarooLogo from "@/assets/shemaroo-logo.jpg";
 import lorealLogo from "@/assets/loreal-india-logo.png";
 import connectForLogo from "@/assets/connect-for-logo.png";
 import chezubaLogo from "@/assets/chezuba-logo.jpg";
+import giveIndiaLogo from "@/assets/give-india-logo.jpg";
 
 const partnerCategories = [
   {
@@ -39,7 +40,7 @@ const partnerCategories = [
     partners: [
       { name: "Connect for", logo: connectForLogo },
       { name: "Chezuba", logo: chezubaLogo },
-      { name: "CRY", logo: "https://upload.wikimedia.org/wikipedia/en/thumb/3/30/Child_Rights_and_You_logo.svg/200px-Child_Rights_and_You_logo.svg.png" },
+      { name: "Give India", logo: giveIndiaLogo },
       { name: "Pratham", logo: "https://upload.wikimedia.org/wikipedia/en/thumb/4/4e/Pratham_Education_Foundation_logo.png/200px-Pratham_Education_Foundation_logo.png" },
     ],
   },
