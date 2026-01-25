@@ -17,6 +17,7 @@ import lorealLogo from "@/assets/loreal-india-logo-v2.jpg";
 import connectForLogo from "@/assets/connect-for-logo.png";
 import chezubaLogo from "@/assets/chezuba-logo.jpg";
 import giveIndiaLogo from "@/assets/give-india-logo.jpg";
+import hurmatLogo from "@/assets/hurmat-e-taleem-logo.jpg";
 
 const partnerCategories = [
   {
@@ -41,7 +42,7 @@ const partnerCategories = [
       { name: "Connect for", logo: connectForLogo },
       { name: "Chezuba", logo: chezubaLogo },
       { name: "Give India", logo: giveIndiaLogo },
-      { name: "Pratham", logo: "https://upload.wikimedia.org/wikipedia/en/thumb/4/4e/Pratham_Education_Foundation_logo.png/200px-Pratham_Education_Foundation_logo.png" },
+      { name: "Hurmat-e-Taleem Foundation", logo: hurmatLogo },
     ],
   },
   {
