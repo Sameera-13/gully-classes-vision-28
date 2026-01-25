@@ -48,6 +48,14 @@ const partnerCategories = [
     ],
   },
   {
+    title: "International NGO Partners",
+    description:
+      "Global organizations collaborating to amplify impact and share best practices worldwide.",
+    partners: [
+      { name: "International NGO Partner", logo: "" }, // Placeholder
+    ],
+  },
+  {
     title: "Government Partners",
     description:
       "Collaborating with government bodies to align with national education initiatives.",
