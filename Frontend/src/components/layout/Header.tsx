@@ -60,22 +60,57 @@ export function Header() {
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center gap-1">
-            {navigation.map((item) => (
-              <Link
-                key={item.name}
-                to={item.href}
-                className={`px-3 py-2 text-sm font-medium rounded-lg transition-all duration-200 link-underline ${location.pathname === item.href
-                  ? scrolled
-                    ? "text-primary bg-primary/5"
-                    : "text-secondary bg-white/10"
-                  : scrolled
-                    ? "text-foreground/80 hover:text-primary hover:bg-primary/5"
-                    : "text-white/90 hover:text-white hover:bg-white/10"
-                  }`}
-              >
-                {item.name}
-              </Link>
-            ))}
+            {navigation.map((item) => {
+              if (item.name === "About Us") {
+                return (
+                  <div key={item.name} className="relative group">
+                    <button
+                      className={`flex items-center gap-1 px-3 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${scrolled
+                        ? "text-foreground/80 hover:text-primary hover:bg-primary/5"
+                        : "text-white/90 hover:text-white hover:bg-white/10"
+                        }`}
+                    >
+                      {item.name}
+                      <ChevronDown className="w-4 h-4" />
+                    </button>
+                    {/* Dropdown */}
+                    <div className="absolute top-full left-0 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 min-w-[200px]">
+                      <div className="bg-white rounded-lg shadow-xl border border-gray-100 overflow-hidden py-2">
+                        <Link
+                          to="/about"
+                          className="block px-4 py-2 text-sm text-gray-700 hover:bg-primary/5 hover:text-primary transition-colors"
+                        >
+                          Vision & Mission
+                        </Link>
+                        <Link
+                          to="/team"
+                          className="block px-4 py-2 text-sm text-gray-700 hover:bg-primary/5 hover:text-primary transition-colors"
+                        >
+                          Our Team
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                );
+              }
+
+              return (
+                <Link
+                  key={item.name}
+                  to={item.href}
+                  className={`px-3 py-2 text-sm font-medium rounded-lg transition-all duration-200 link-underline ${location.pathname === item.href
+                    ? scrolled
+                      ? "text-primary bg-primary/5"
+                      : "text-secondary bg-white/10"
+                    : scrolled
+                      ? "text-foreground/80 hover:text-primary hover:bg-primary/5"
+                      : "text-white/90 hover:text-white hover:bg-white/10"
+                    }`}
+                >
+                  {item.name}
+                </Link>
+              );
+            })}
           </div>
 
           {/* CTA Buttons */}
@@ -108,20 +143,56 @@ export function Header() {
               className="lg:hidden overflow-hidden"
             >
               <div className="py-4 space-y-1">
-                {navigation.map((item) => (
-                  <Link
-                    key={item.name}
-                    to={item.href}
-                    className={`block px-4 py-3 rounded-lg font-medium transition-colors ${location.pathname === item.href
-                      ? "bg-primary text-primary-foreground"
-                      : scrolled
-                        ? "text-foreground hover:bg-muted"
-                        : "text-white hover:bg-white/10"
-                      }`}
-                  >
-                    {item.name}
-                  </Link>
-                ))}
+                {navigation.map((item) => {
+                  if (item.name === "About Us") {
+                    return (
+                      <div key={item.name} className="space-y-1">
+                        <div className={`block px-4 py-2 font-medium ${scrolled ? "text-foreground" : "text-white"}`}>
+                          {item.name}
+                        </div>
+                        <div className="pl-6 space-y-1">
+                          <Link
+                            to="/about"
+                            className={`block px-4 py-2 text-sm rounded-lg transition-colors ${location.pathname === "/about"
+                              ? "bg-primary text-primary-foreground"
+                              : scrolled
+                                ? "text-foreground hover:bg-muted"
+                                : "text-white/80 hover:bg-white/10"
+                              }`}
+                          >
+                            Vision & Mission
+                          </Link>
+                          <Link
+                            to="/team"
+                            className={`block px-4 py-2 text-sm rounded-lg transition-colors ${location.pathname === "/team"
+                              ? "bg-primary text-primary-foreground"
+                              : scrolled
+                                ? "text-foreground hover:bg-muted"
+                                : "text-white/80 hover:bg-white/10"
+                              }`}
+                          >
+                            Our Team
+                          </Link>
+                        </div>
+                      </div>
+                    );
+                  }
+
+                  return (
+                    <Link
+                      key={item.name}
+                      to={item.href}
+                      className={`block px-4 py-3 rounded-lg font-medium transition-colors ${location.pathname === item.href
+                        ? "bg-primary text-primary-foreground"
+                        : scrolled
+                          ? "text-foreground hover:bg-muted"
+                          : "text-white hover:bg-white/10"
+                        }`}
+                    >
+                      {item.name}
+                    </Link>
+                  )
+                })}
                 <Link to="/donate" className="block pt-2">
                   <Button className="w-full btn-secondary gap-2">
                     <Heart className="w-4 h-4 fill-white text-white" />
