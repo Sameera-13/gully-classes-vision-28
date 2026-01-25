@@ -11,10 +11,15 @@ import {
   Award,
   Lightbulb,
   Shield,
+  Twitter,
+  Linkedin,
+  Instagram,
+  Facebook,
 } from "lucide-react";
 
 import aboutTeam from "@/assets/about-team.jpg";
 import founder from "@/assets/abdul-munaf-founder.jpg";
+import coFounder from "@/assets/co-founder.png";
 
 const values = [
   {
@@ -69,6 +74,46 @@ const timeline = [
     title: "Pan-India Presence",
     description:
       "Expanded to 5 states with 25+ learning centers serving 15,000+ children.",
+  },
+  {
+    year: "2023",
+    title: "Pan-India Presence",
+    description:
+      "Expanded to 5 states with 25+ learning centers serving 15,000+ children.",
+  },
+];
+
+const teamMembers = [
+  {
+    name: "Abdul Munaf",
+    role: "Founder & Director",
+    image: founder,
+    bio: "Visionary leader dedicated to transforming education in urban slums.",
+    social: {
+      linkedin: "https://www.linkedin.com/company/gullyclassesfoundation",
+      twitter: "https://x.com/gullyclasses",
+      instagram: "https://www.instagram.com/gullyclasses",
+    },
+  },
+  {
+    name: "Co-Founder",
+    role: "Co-Founder",
+    image: coFounder,
+    bio: "Passionate about community development and driving social impact.",
+    social: {
+      linkedin: "#",
+      instagram: "#",
+    },
+  },
+  {
+    name: "Team Member Name",
+    role: "Role / Position",
+    image: aboutTeam, // Placeholder using the group photo or another generic if available
+    bio: "Dedicated to making a difference in the lives of children.",
+    social: {
+      linkedin: "#",
+      twitter: "#",
+    },
   },
 ];
 
@@ -267,30 +312,69 @@ export default function About() {
             description="Dedicated individuals working tirelessly to create lasting change."
           />
 
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="relative rounded-2xl overflow-hidden"
-          >
-            <img
-              src={aboutTeam}
-              alt="Our Team"
-              className="w-full h-[400px] object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent flex items-end">
-              <div className="p-8 text-white">
-                <h3 className="text-2xl font-bold font-display mb-2">
-                  A Family Committed to Change
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {teamMembers.map((member, index) => (
+              <motion.div
+                key={member.name}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+                className="group"
+              >
+                <div className="relative overflow-hidden rounded-2xl mb-4 aspect-[4/5]">
+                  <img
+                    src={member.image}
+                    alt={member.name}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+
+                  {/* Social Overlay */}
+                  <div className="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">
+                    {member.social.linkedin && (
+                      <a
+                        href={member.social.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="bg-white/10 p-2 rounded-full hover:bg-white/20 text-white transition-colors"
+                      >
+                        <Linkedin className="w-5 h-5" />
+                      </a>
+                    )}
+                    {member.social.twitter && (
+                      <a
+                        href={member.social.twitter}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="bg-white/10 p-2 rounded-full hover:bg-white/20 text-white transition-colors"
+                      >
+                        <Twitter className="w-5 h-5" />
+                      </a>
+                    )}
+                    {member.social.instagram && (
+                      <a
+                        href={member.social.instagram}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="bg-white/10 p-2 rounded-full hover:bg-white/20 text-white transition-colors"
+                      >
+                        <Instagram className="w-5 h-5" />
+                      </a>
+                    )}
+                    {/* Add Facebook if needed, logic similar */}
+                  </div>
+                </div>
+
+                <h3 className="text-xl font-bold font-display text-foreground">
+                  {member.name}
                 </h3>
-                <p className="text-white/80 max-w-2xl">
-                  Our team of 100+ dedicated staff and 500+ volunteers work
-                  together across 25 learning centers to ensure every child
-                  receives the education they deserve.
+                <p className="text-primary font-medium mb-2">{member.role}</p>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  {member.bio}
                 </p>
-              </div>
-            </div>
-          </motion.div>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </section>
     </Layout>
