@@ -19,6 +19,8 @@ import chezubaLogo from "@/assets/chezuba-logo.jpg";
 import giveIndiaLogo from "@/assets/give-india-logo.jpg";
 import hurmatLogo from "@/assets/hurmat-e-taleem-logo.jpg";
 import tajTheTreesLogo from "@/assets/taj-the-trees-logo.jpg";
+import riverCleanupLogo from "@/assets/river-cleanup-logo.png";
+import unitedWayLogo from "@/assets/united-way-mumbai-logo.png";
 
 const partnerCategories = [
   {
@@ -45,6 +47,7 @@ const partnerCategories = [
       { name: "Chezuba", logo: chezubaLogo },
       { name: "Give India", logo: giveIndiaLogo },
       { name: "Hurmat-e-Taleem Foundation", logo: hurmatLogo },
+      { name: "United Way of Mumbai", logo: unitedWayLogo },
     ],
   },
   {
@@ -52,7 +55,7 @@ const partnerCategories = [
     description:
       "Global organizations collaborating to amplify impact and share best practices worldwide.",
     partners: [
-      { name: "International NGO Partner", logo: "" }, // Placeholder
+      { name: "River Cleanup", logo: riverCleanupLogo },
     ],
   },
   {
