@@ -7,6 +7,7 @@ import { Link } from "react-router-dom";
 import { Handshake, Building, Users, Heart, ArrowRight } from "lucide-react";
 
 import aboutTeam from "@/assets/about-team.jpg";
+import firstsourceLogo from "@/assets/firstsource-logo.png";
 
 const partnerCategories = [
   {
@@ -14,7 +15,7 @@ const partnerCategories = [
     description:
       "Leading corporations supporting our mission through CSR initiatives and employee engagement programs.",
     partners: [
-      { name: "Tata Group", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Tata_logo.svg/200px-Tata_logo.svg.png" },
+      { name: "Firstsource", logo: firstsourceLogo },
       { name: "Infosys", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Infosys_logo.svg/200px-Infosys_logo.svg.png" },
       { name: "Reliance", logo: "https://upload.wikimedia.org/wikipedia/en/thumb/9/99/Reliance_Industries_Logo.svg/200px-Reliance_Industries_Logo.svg.png" },
       { name: "HDFC Bank", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/HDFC_Bank_Logo.svg/200px-HDFC_Bank_Logo.svg.png" },

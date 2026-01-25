@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 
 import aboutTeam from "@/assets/about-team.jpg";
-import founder from "@/assets/abdul-munaf-founder.jpg";
+import founder from "@/assets/abdul-munaf-new-full.png";
 import coFounder from "@/assets/co-founder.png";
 
 const teamMembers = [
@@ -89,7 +89,7 @@ export default function Team() {
                                     <img
                                         src={member.image}
                                         alt={member.name}
-                                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                        className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                                     />
 
                                     {/* Social Overlay */}
