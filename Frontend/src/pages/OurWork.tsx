@@ -568,8 +568,7 @@ export default function OurWork() {
               </Link>
               <Link to="/get-involved">
                 <Button
-                  variant="outline"
-                  className="btn-hero border-2 border-white text-white hover:bg-white hover:text-primary"
+                  className="btn-hero bg-white text-primary border-2 border-white hover:bg-transparent hover:text-white transition-all duration-300 transform hover:scale-105"
                 >
                   Volunteer With Us
                   <ArrowRight className="w-5 h-5 ml-2" />
