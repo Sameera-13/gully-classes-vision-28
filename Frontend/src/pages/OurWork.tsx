@@ -561,8 +561,8 @@ export default function OurWork() {
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link to="/donate">
-                <Button className="btn-secondary btn-hero gap-2">
-                  <Heart className="w-5 h-5" />
+                <Button className="btn-hero bg-primary text-white border-2 border-primary hover:bg-white hover:text-primary transition-all duration-300 transform hover:scale-105 gap-2">
+                  <Heart className="w-5 h-5 fill-white text-white group-hover:text-primary group-hover:fill-primary transition-colors" />
                   Donate Now
                 </Button>
               </Link>
