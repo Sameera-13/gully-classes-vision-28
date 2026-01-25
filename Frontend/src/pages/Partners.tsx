@@ -10,6 +10,8 @@ import aboutTeam from "@/assets/about-team.jpg";
 import firstsourceLogo from "@/assets/firstsource-logo.png";
 import svatantraLogo from "@/assets/svatantra-housing-logo.png";
 import futureGeneraliLogo from "@/assets/future-generali-logo.png";
+import relianceLogo from "@/assets/reliance-logo.png";
+import freePressJournalLogo from "@/assets/free-press-journal-logo.jpg";
 
 const partnerCategories = [
   {
@@ -20,7 +22,8 @@ const partnerCategories = [
       { name: "Firstsource", logo: firstsourceLogo },
       { name: "Svatantra Housing & Finance", logo: svatantraLogo },
       { name: "Future Generali", logo: futureGeneraliLogo },
-      { name: "Reliance", logo: "https://upload.wikimedia.org/wikipedia/en/thumb/9/99/Reliance_Industries_Logo.svg/200px-Reliance_Industries_Logo.svg.png" },
+      { name: "Reliance", logo: relianceLogo },
+      { name: "Free Press Journal", logo: freePressJournalLogo },
       { name: "HDFC Bank", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/HDFC_Bank_Logo.svg/200px-HDFC_Bank_Logo.svg.png" },
     ],
   },
