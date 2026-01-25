@@ -175,7 +175,7 @@ export default function Contact() {
 
                             <div className="grid sm:grid-cols-2 gap-6">
                                 <AnimatedCounter
-                                    end={100000}
+                                    end={200000}
                                     suffix="+"
                                     label="Lives Touched"
                                     icon={<Heart className="w-6 h-6" />}
