@@ -6,9 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { Handshake, Building, Users, Heart, ArrowRight } from "lucide-react";
 
-import aboutTeam from "@/assets/about-team.jpg";
 import firstsourceLogo from "@/assets/firstsource-logo.png";
-import infosysLogo from "@/assets/infosys-logo.png";
+import svatantraLogo from "@/assets/svatantra-housing-logo.png";
 import futureGeneraliLogo from "@/assets/future-generali-logo.png";
 
 const partnerCategories = [
@@ -18,7 +17,7 @@ const partnerCategories = [
       "Leading corporations supporting our mission through CSR initiatives and employee engagement programs.",
     partners: [
       { name: "Firstsource", logo: firstsourceLogo },
-      { name: "Infosys", logo: infosysLogo },
+      { name: "Svatantra Housing & Finance", logo: svatantraLogo },
       { name: "Future Generali", logo: futureGeneraliLogo },
       { name: "Reliance", logo: "https://upload.wikimedia.org/wikipedia/en/thumb/9/99/Reliance_Industries_Logo.svg/200px-Reliance_Industries_Logo.svg.png" },
       { name: "HDFC Bank", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/HDFC_Bank_Logo.svg/200px-HDFC_Bank_Logo.svg.png" },

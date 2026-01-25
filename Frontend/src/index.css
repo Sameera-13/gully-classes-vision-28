@@ -219,11 +219,11 @@
 
   /* Partner Logo Animation */
   .partner-logo {
-    @apply grayscale opacity-60 transition-all duration-300;
+    @apply transition-all duration-300;
   }
 
   .partner-logo:hover {
-    @apply grayscale-0 opacity-100;
+    @apply opacity-100 scale-105;
   }
 
   /* Gallery Item */
