@@ -18,6 +18,7 @@ import connectForLogo from "@/assets/connect-for-logo.png";
 import chezubaLogo from "@/assets/chezuba-logo.jpg";
 import giveIndiaLogo from "@/assets/give-india-logo.jpg";
 import hurmatLogo from "@/assets/hurmat-e-taleem-logo.jpg";
+import tajTheTreesLogo from "@/assets/taj-the-trees-logo.jpg";
 
 const partnerCategories = [
   {
@@ -29,6 +30,7 @@ const partnerCategories = [
       { name: "Svatantra Housing & Finance", logo: svatantraLogo },
       { name: "Future Generali", logo: futureGeneraliLogo },
       { name: "Reliance", logo: relianceLogo },
+      { name: "Taj The Trees Mumbai", logo: tajTheTreesLogo },
       { name: "Free Press Journal", logo: freePressJournalLogo },
       { name: "Shemaroo", logo: shemarooLogo },
       { name: "Loreal India", logo: lorealLogo },
