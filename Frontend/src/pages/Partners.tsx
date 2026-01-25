@@ -28,7 +28,7 @@ const partnerCategories = [
       { name: "Reliance", logo: relianceLogo },
       { name: "Free Press Journal", logo: freePressJournalLogo },
       { name: "Shemaroo", logo: shemarooLogo },
-      { name: "Loreal", logo: lorealLogo },
+      { name: "Loreal India", logo: lorealLogo },
     ],
   },
   {
