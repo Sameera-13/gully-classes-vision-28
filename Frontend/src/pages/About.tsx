@@ -266,41 +266,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* Team Section */}
-      <section className="py-20 bg-background">
-        <div className="container mx-auto px-4">
-          <SectionTitle
-            subtitle="Our Team"
-            title="Meet the People Behind the Mission"
-            description="Dedicated individuals working tirelessly to create lasting change."
-          />
 
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="relative rounded-2xl overflow-hidden"
-          >
-            <img
-              src={aboutTeam}
-              alt="Our Team"
-              className="w-full h-[400px] object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent flex items-end">
-              <div className="p-8 text-white">
-                <h3 className="text-2xl font-bold font-display mb-2">
-                  A Family Committed to Change
-                </h3>
-                <p className="text-white/80 max-w-2xl">
-                  Our team of 100+ dedicated staff and 500+ volunteers work
-                  together across 25 learning centers to ensure every child
-                  receives the education they deserve.
-                </p>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
     </Layout>
   );
 }
