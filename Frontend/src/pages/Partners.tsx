@@ -15,6 +15,7 @@ import freePressJournalLogo from "@/assets/free-press-journal-logo.jpg";
 import shemarooLogo from "@/assets/shemaroo-logo.jpg";
 import lorealLogo from "@/assets/loreal-logo.jpg";
 import connectForLogo from "@/assets/connect-for-logo.png";
+import chezubaLogo from "@/assets/chezuba-logo.jpg";
 
 const partnerCategories = [
   {
@@ -37,7 +38,7 @@ const partnerCategories = [
       "Fellow organizations collaborating to amplify impact and share best practices.",
     partners: [
       { name: "Connect for", logo: connectForLogo },
-      { name: "Save The Children", logo: "https://upload.wikimedia.org/wikipedia/en/thumb/8/86/Save_the_Children_logo.svg/200px-Save_the_Children_logo.svg.png" },
+      { name: "Chezuba", logo: chezubaLogo },
       { name: "CRY", logo: "https://upload.wikimedia.org/wikipedia/en/thumb/3/30/Child_Rights_and_You_logo.svg/200px-Child_Rights_and_You_logo.svg.png" },
       { name: "Pratham", logo: "https://upload.wikimedia.org/wikipedia/en/thumb/4/4e/Pratham_Education_Foundation_logo.png/200px-Pratham_Education_Foundation_logo.png" },
     ],
