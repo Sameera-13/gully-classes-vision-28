@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { Handshake, Building, Users, Heart, ArrowRight } from "lucide-react";
 
+import aboutTeam from "@/assets/about-team.jpg";
 import firstsourceLogo from "@/assets/firstsource-logo.png";
 import svatantraLogo from "@/assets/svatantra-housing-logo.png";
 import futureGeneraliLogo from "@/assets/future-generali-logo.png";
