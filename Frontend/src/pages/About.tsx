@@ -76,9 +76,9 @@ export default function About() {
   return (
     <Layout>
       <PageHero
-        title="About Us"
-        subtitle="Our Story"
-        description="Learn about our journey, mission, and the team dedicated to transforming lives through education."
+        title="Together, We Create Change"
+        subtitle="About Us"
+        description="We work with communities to provide education, health awareness, and opportunities for a better tomorrow."
         backgroundImage={aboutTeam}
       />
 
