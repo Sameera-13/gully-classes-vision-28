@@ -13,7 +13,7 @@ import futureGeneraliLogo from "@/assets/future-generali-logo.png";
 import relianceLogo from "@/assets/reliance-logo.png";
 import freePressJournalLogo from "@/assets/free-press-journal-logo.jpg";
 import shemarooLogo from "@/assets/shemaroo-logo.jpg";
-import lorealLogo from "@/assets/loreal-india-logo.png";
+import lorealLogo from "@/assets/loreal-india-logo-v2.jpg";
 import connectForLogo from "@/assets/connect-for-logo.png";
 import chezubaLogo from "@/assets/chezuba-logo.jpg";
 import giveIndiaLogo from "@/assets/give-india-logo.jpg";
