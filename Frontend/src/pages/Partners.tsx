@@ -23,6 +23,10 @@ import riverCleanupLogo from "@/assets/river-cleanup-logo.png";
 import unitedWayLogo from "@/assets/united-way-mumbai-logo.png";
 import plasticfreeLogo from "@/assets/plasticfree.png";
 
+import earthdayLogo from "@/assets/earthday.png";
+
+import plasticFishermanLogo from "@/assets/plasticfisherman-logo.png";
+
 const partnerCategories = [
   {
     title: "Corporate Partners",
@@ -58,6 +62,8 @@ const partnerCategories = [
     partners: [
       { name: "River Cleanup", logo: riverCleanupLogo },
       { name: "Plasticfree", logo: plasticfreeLogo },
+      { name: "EarthDay.org", logo: earthdayLogo },
+      { name: "Plastic Fisherman", logo: plasticFishermanLogo },
     ],
   },
   {
