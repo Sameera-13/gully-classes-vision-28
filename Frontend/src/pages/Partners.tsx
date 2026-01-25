@@ -21,6 +21,7 @@ import hurmatLogo from "@/assets/hurmat-e-taleem-logo.jpg";
 import tajTheTreesLogo from "@/assets/taj-the-trees-logo.jpg";
 import riverCleanupLogo from "@/assets/river-cleanup-logo.png";
 import unitedWayLogo from "@/assets/united-way-mumbai-logo.png";
+import plasticfreeLogo from "@/assets/plasticfree.png";
 
 const partnerCategories = [
   {
@@ -56,6 +57,7 @@ const partnerCategories = [
       "Global organizations collaborating to amplify impact and share best practices worldwide.",
     partners: [
       { name: "River Cleanup", logo: riverCleanupLogo },
+      { name: "Plasticfree", logo: plasticfreeLogo },
     ],
   },
   {
