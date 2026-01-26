@@ -372,9 +372,9 @@ export default function Index() {
       <section className="py-20 bg-background">
         <div className="container mx-auto px-4">
           <SectionTitle
-            subtitle="Our Partners"
-            title="Trusted By Leading Organizations"
-            description="We are proud to work alongside partners who share our vision for a better world."
+            subtitle="Building meaningful change through strong collaborations."
+            title="Trusted by Our Partners"
+            description="We proudly work with organizations that support education, child development, and community upliftment."
           />
 
           <PartnerCarousel />
