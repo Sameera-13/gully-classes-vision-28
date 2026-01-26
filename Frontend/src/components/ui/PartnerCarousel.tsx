@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import firstsourceLogo from "@/assets/firstsource-logo.png";
 import svatantraLogo from "@/assets/svatantra-housing-logo.png";
 import futureGeneraliLogo from "@/assets/future-generali-logo.png";
-import relianceLogo from "@/assets/reliance-logo.png";
+import relianceLogo from "@/assets/reliance-logo-new.png";
 import freePressJournalLogo from "@/assets/free-press-journal-logo.jpg";
 import shemarooLogo from "@/assets/shemaroo-logo.jpg";
 import lorealLogo from "@/assets/loreal-india-logo-v2.jpg";
