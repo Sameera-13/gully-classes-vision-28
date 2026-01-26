@@ -11,7 +11,7 @@ import {
 
 import aboutTeam from "@/assets/about-team.jpg";
 import founder from "@/assets/founder-final.png";
-import director from "@/assets/majid-khan.png";
+import director from "@/assets/majid-khan-original.jpg";
 
 const teamMembers = [
     {
