@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
+// Contact page component
 export default function Contact() {
     return (
         <Layout>
