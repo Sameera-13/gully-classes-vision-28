@@ -11,7 +11,7 @@ import {
 
 import aboutTeam from "@/assets/about-team.jpg";
 import founder from "@/assets/founder-final.png";
-import coFounder from "@/assets/co-founder.png";
+import director from "@/assets/majid-khan.png";
 
 const teamMembers = [
     {
@@ -26,10 +26,10 @@ const teamMembers = [
         },
     },
     {
-        name: "Co-Founder",
-        role: "Co-Founder",
-        image: coFounder,
-        bio: "Passionate about community development and driving social impact.",
+        name: "Majid Khan",
+        role: "Director",
+        image: director,
+        bio: "Passionate about empowering communities through education and social welfare.",
         social: {
             linkedin: "#",
             instagram: "#",
