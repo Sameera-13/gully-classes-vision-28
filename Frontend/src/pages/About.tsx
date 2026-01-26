@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 
 import aboutTeam from "@/assets/about-team.jpg";
-import founder from "@/assets/abdul-munaf-founder.jpg";
+import founder from "@/assets/founder-fixed.png";
 
 const values = [
   {
