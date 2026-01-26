@@ -12,6 +12,7 @@ import {
 import aboutTeam from "@/assets/about-team.jpg";
 import founder from "@/assets/founder-aligned-v3.png";
 import director from "@/assets/majid-khan-v2.png";
+import directorNilam from "@/assets/nilam-gawli.png";
 
 const teamMembers = [
     {
@@ -36,10 +37,10 @@ const teamMembers = [
         },
     },
     {
-        name: "Mrs. Mayuri",
-        role: "Head of Operations",
-        image: aboutTeam, // Placeholder
-        bio: "Ensuring smooth execution of all our educational programs.",
+        name: "Nilam Gawli",
+        role: "Director",
+        image: directorNilam,
+        bio: "Dedicated to operational excellence and expanding our educational reach.",
         social: {
             linkedin: "#",
             twitter: "#",
