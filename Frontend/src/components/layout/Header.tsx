@@ -118,8 +118,8 @@ export function Header() {
           {/* CTA Buttons */}
           <div className="hidden lg:flex items-center gap-3">
             <Link to="/donate">
-              <Button className="btn-secondary btn-hero gap-2 py-2 px-5">
-                <Heart className="w-4 h-4 fill-white text-white" />
+              <Button variant="secondary" className="btn-secondary btn-hero gap-2 py-2 px-5">
+                <Heart className="w-4 h-4 fill-current" />
                 Donate Now
               </Button>
             </Link>
@@ -190,8 +190,8 @@ export function Header() {
                   )
                 })}
                 <Link to="/donate" className="block pt-2">
-                  <Button className="w-full btn-secondary gap-2">
-                    <Heart className="w-4 h-4 fill-white text-white" />
+                  <Button variant="secondary" className="w-full btn-secondary gap-2">
+                    <Heart className="w-4 h-4 fill-current" />
                     Donate Now
                   </Button>
                 </Link>
