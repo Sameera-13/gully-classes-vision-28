@@ -26,6 +26,7 @@ import plasticfreeLogo from "@/assets/plasticfree.png";
 import earthdayLogo from "@/assets/earthday.png";
 
 import plasticFishermanLogo from "@/assets/plasticfisherman-logo.png";
+import tataMumbaiMarathonLogo from "@/assets/tata-mumbai-marathon-logo.png";
 
 const partnerCategories = [
   {
@@ -53,6 +54,7 @@ const partnerCategories = [
       { name: "Give India", logo: giveIndiaLogo },
       { name: "Hurmat-e-Taleem Foundation", logo: hurmatLogo },
       { name: "United Way of Mumbai", logo: unitedWayLogo },
+      { name: "TATA Mumbai Marathon", logo: tataMumbaiMarathonLogo },
     ],
   },
   {
