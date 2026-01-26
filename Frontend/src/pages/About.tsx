@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 
 import aboutTeam from "@/assets/about-team.jpg";
-import founder from "@/assets/founder-fixed.png";
+import founder from "@/assets/founder-final.png";
 
 const values = [
   {
@@ -183,7 +183,7 @@ export default function About() {
               <img
                 src={founder}
                 alt="Founder"
-                className="rounded-2xl shadow-xl w-full max-w-md mx-auto"
+                className="rounded-2xl shadow-xl w-full max-w-sm mx-auto"
               />
               <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-secondary rounded-2xl -z-10" />
             </motion.div>
