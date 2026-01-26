@@ -372,8 +372,8 @@ export default function Index() {
       <section className="py-20 bg-background">
         <div className="container mx-auto px-4">
           <SectionTitle
-            subtitle="Building meaningful change through strong collaborations."
-            title="Trusted by Our Partners"
+            subtitle="Trusted by Our Partners"
+            title="Building meaningful change through strong collaborations."
             description="We proudly work with organizations that support education, child development, and community upliftment."
           />
 
