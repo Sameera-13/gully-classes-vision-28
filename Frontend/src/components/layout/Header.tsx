@@ -39,7 +39,7 @@ export function Header() {
         ? "bg-primary py-2 shadow-md"
         : scrolled
           ? "bg-white/95 backdrop-blur-md shadow-md py-2"
-          : "bg-transparent py-4"
+          : "bg-primary py-4"
         }`}
     >
       <div className="container mx-auto px-4">
