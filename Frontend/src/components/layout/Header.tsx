@@ -35,9 +35,11 @@ export function Header() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
-        ? "bg-white/95 backdrop-blur-md shadow-md py-2"
-        : "bg-transparent py-4"
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isOpen
+        ? "bg-primary py-2 shadow-md"
+        : scrolled
+          ? "bg-white/95 backdrop-blur-md shadow-md py-2"
+          : "bg-transparent py-4"
         }`}
     >
       <div className="container mx-auto px-4">
@@ -52,7 +54,7 @@ export function Header() {
               />
             </div>
             <div className="hidden sm:block">
-              <h1 className={`text-lg font-bold font-display transition-colors whitespace-nowrap ${scrolled ? 'text-primary' : 'text-white'}`}>
+              <h1 className={`text-lg font-bold font-display transition-colors whitespace-nowrap ${isOpen || !scrolled ? 'text-white' : 'text-primary'}`}>
                 Gully Classes Foundation
               </h1>
             </div>
@@ -126,7 +128,7 @@ export function Header() {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className={`lg:hidden p-2 rounded-lg transition-colors ${scrolled ? "text-foreground" : "text-white"
+            className={`lg:hidden p-2 rounded-lg transition-colors ${isOpen || !scrolled ? "text-white" : "text-foreground"
               }`}
           >
             {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -147,17 +149,15 @@ export function Header() {
                   if (item.name === "About Us") {
                     return (
                       <div key={item.name} className="space-y-1">
-                        <div className={`block px-4 py-2 font-medium ${scrolled ? "text-foreground" : "text-white"}`}>
+                        <div className="block px-4 py-2 font-medium text-white">
                           {item.name}
                         </div>
                         <div className="pl-6 space-y-1">
                           <Link
                             to="/about"
                             className={`block px-4 py-2 text-sm rounded-lg transition-colors ${location.pathname === "/about"
-                              ? "bg-primary text-primary-foreground"
-                              : scrolled
-                                ? "text-foreground hover:bg-muted"
-                                : "text-white/80 hover:bg-white/10"
+                              ? "bg-white text-primary"
+                              : "text-white/80 hover:bg-white/10"
                               }`}
                           >
                             Vision & Mission
@@ -165,10 +165,8 @@ export function Header() {
                           <Link
                             to="/team"
                             className={`block px-4 py-2 text-sm rounded-lg transition-colors ${location.pathname === "/team"
-                              ? "bg-primary text-primary-foreground"
-                              : scrolled
-                                ? "text-foreground hover:bg-muted"
-                                : "text-white/80 hover:bg-white/10"
+                              ? "bg-white text-primary"
+                              : "text-white/80 hover:bg-white/10"
                               }`}
                           >
                             Our Team
@@ -183,10 +181,8 @@ export function Header() {
                       key={item.name}
                       to={item.href}
                       className={`block px-4 py-3 rounded-lg font-medium transition-colors ${location.pathname === item.href
-                        ? "bg-primary text-primary-foreground"
-                        : scrolled
-                          ? "text-foreground hover:bg-muted"
-                          : "text-white hover:bg-white/10"
+                        ? "bg-white text-primary"
+                        : "text-white hover:bg-white/10"
                         }`}
                     >
                       {item.name}
