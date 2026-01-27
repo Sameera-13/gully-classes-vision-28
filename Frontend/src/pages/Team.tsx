@@ -12,6 +12,7 @@ import {
 import aboutTeam from "@/assets/about-team.jpg";
 import founder from "@/assets/founder-aligned-v3.png";
 import director from "@/assets/majid-khan-v2.png";
+import volunteerMira from "@/assets/volunteer-mira.jpg";
 
 
 const directors = [
@@ -84,10 +85,10 @@ const team = [
         },
     },
     {
-        name: "Priya Sharma",
-        role: "Senior Volunteer",
-        image: aboutTeam, // Placeholder
-        bio: "Leading field operations and coordinating volunteer activities.",
+        name: "Mira Sayyed",
+        role: "Volunteer",
+        image: volunteerMira,
+        bio: "Dedicated volunteer contributing time and effort to support our educational initiatives.",
         category: "Volunteer",
         social: {
             facebook: "#",
