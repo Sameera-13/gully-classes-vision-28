@@ -15,6 +15,7 @@ import {
 
 import aboutTeam from "@/assets/about-team.jpg";
 import founder from "@/assets/founder-final.png";
+import miraSayyed from "@/assets/mira-sayyed-director.png";
 
 const values = [
   {
@@ -170,50 +171,74 @@ export default function About() {
         </div>
       </section>
 
-      {/* Founder Section */}
+      {/* Leadership Section */}
       <section className="py-20 bg-background">
         <div className="container mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="relative"
-            >
-              <img
-                src={founder}
-                alt="Founder"
-                className="rounded-2xl shadow-xl w-full max-w-sm mx-auto"
-              />
-              <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-secondary rounded-2xl -z-10" />
-            </motion.div>
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <span className="inline-block px-4 py-1.5 bg-secondary/20 text-secondary-dark rounded-full text-sm font-semibold mb-4">
+              Our Leadership
+            </span>
+            <h2 className="text-3xl md:text-4xl font-bold font-display text-foreground mb-6">
+              Guiding the Vision
+            </h2>
+          </div>
 
+          <div className="grid md:grid-cols-2 gap-8 justify-center max-w-4xl mx-auto">
+            {/* Abdul Munaf Card */}
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
+              className="card-elevated p-8 text-center flex flex-col items-center h-full"
             >
-              <span className="inline-block px-4 py-1.5 bg-secondary/20 text-secondary-dark rounded-full text-sm font-semibold mb-4">
-                Founder's Message
-              </span>
-              <h2 className="text-3xl md:text-4xl font-bold font-display text-foreground mb-6">
-                A Journey of Hope
-              </h2>
-              <blockquote className="text-lg text-muted-foreground italic mb-6 border-l-4 border-primary pl-6">
+              <div className="relative mb-6">
+                <div className="w-48 h-48 rounded-full overflow-hidden border-4 border-primary shadow-lg mx-auto">
+                  <img
+                    src={founder}
+                    alt="Abdul Munaf"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+              <h3 className="text-2xl font-bold font-display text-foreground mb-2">
+                Abdul Munaf
+              </h3>
+              <p className="text-primary font-medium mb-4">Founder & Director</p>
+              <blockquote className="text-muted-foreground text-sm italic mb-4 flex-grow">
                 "Every child in the gullies of our cities carries dreams as big as
                 the sky. Our job is simply to give them the tools to reach those
                 dreams. Education is not charity—it's justice."
               </blockquote>
-              <p className="text-muted-foreground mb-4">
-                Abdul Munaf founded Gully Classes Foundation after witnessing
-                firsthand the educational barriers faced by children in urban
-                slums. With a background in education and social work, he
-                dedicated his life to creating a movement that would transform
-                these barriers into bridges.
+              <p className="text-muted-foreground text-sm">
+                Abdul Munaf founded Gully Classes Foundation to transform
+                educational barriers into bridges for children in urban slums.
               </p>
-              <p className="font-semibold text-foreground">Abdul Munaf</p>
-              <p className="text-sm text-muted-foreground">
-                Founder & Director
+            </motion.div>
+
+            {/* Mira Sayyed Card */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="card-elevated p-8 text-center flex flex-col items-center h-full"
+            >
+              <div className="relative mb-6">
+                <div className="w-48 h-48 rounded-full overflow-hidden border-4 border-secondary shadow-lg mx-auto">
+                  <img
+                    src={miraSayyed}
+                    alt="Mira Sayyed"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+              <h3 className="text-2xl font-bold font-display text-foreground mb-2">
+                Mira Sayyed
+              </h3>
+              <p className="text-secondary-dark font-medium mb-4">Volunteer</p>
+              <p className="text-muted-foreground text-sm flex-grow">
+                Dedicated volunteer contributing time and effort to support our
+                educational initiatives.
               </p>
             </motion.div>
           </div>

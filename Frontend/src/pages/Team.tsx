@@ -12,7 +12,7 @@ import {
 import aboutTeam from "@/assets/about-team.jpg";
 import founder from "@/assets/founder-aligned-v3.png";
 import director from "@/assets/majid-khan-v2.png";
-import volunteerMira from "@/assets/mira-sayyed.jpg";
+import directorNilam from "@/assets/nilam-gawli.png";
 
 const teamMembers = [
     {
@@ -37,10 +37,10 @@ const teamMembers = [
         },
     },
     {
-        name: "Mira Sayyed",
-        role: "Volunteer",
-        image: volunteerMira,
-        bio: "Dedicated volunteer contributing time and effort to support our educational initiatives.",
+        name: "Nilam Gawli",
+        role: "Director",
+        image: directorNilam,
+        bio: "Dedicated to operational excellence and expanding our educational reach.",
         social: {
             linkedin: "#",
             twitter: "#",
