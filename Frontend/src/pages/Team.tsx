@@ -139,10 +139,7 @@ export default function Team() {
                                         className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                                     />
 
-                                    {/* Category Badge */}
-                                    <div className="absolute top-3 right-12 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold text-primary shadow-sm z-10 border-2 border-yellow-400">
-                                        {member.category}
-                                    </div>
+
 
                                     {/* Social Overlay */}
                                     <div className="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">
