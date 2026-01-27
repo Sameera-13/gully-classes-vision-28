@@ -25,6 +25,7 @@ const directors = [
             linkedin: "https://www.linkedin.com/company/gullyclassesfoundation",
             twitter: "https://x.com/gullyclasses",
             instagram: "https://www.instagram.com/gullyclasses",
+            facebook: "#",
         },
     },
     {
@@ -36,6 +37,8 @@ const directors = [
         social: {
             linkedin: "#",
             instagram: "#",
+            twitter: "#",
+            facebook: "#",
         },
     },
 ];
@@ -48,7 +51,10 @@ const team = [
         bio: "Building bridges between the foundation and the communities we serve.",
         category: "Advisory Board",
         social: {
+            facebook: "#",
+            twitter: "#",
             linkedin: "#",
+            instagram: "#",
         },
     },
     {
@@ -58,7 +64,10 @@ const team = [
         bio: "Providing expert guidance on curriculum development and pedagogy.",
         category: "Advisory Board",
         social: {
+            facebook: "#",
+            twitter: "#",
             linkedin: "#",
+            instagram: "#",
         },
     },
     {
@@ -68,7 +77,10 @@ const team = [
         bio: "Helping shape long-term sustainability and growth strategies.",
         category: "Advisory Board",
         social: {
+            facebook: "#",
+            twitter: "#",
             linkedin: "#",
+            instagram: "#",
         },
     },
     {
@@ -78,6 +90,9 @@ const team = [
         bio: "Leading field operations and coordinating volunteer activities.",
         category: "Volunteer",
         social: {
+            facebook: "#",
+            twitter: "#",
+            linkedin: "#",
             instagram: "#",
         },
     },
@@ -88,7 +103,10 @@ const team = [
         bio: "Supporting digital literacy programs and technical infrastructure.",
         category: "Volunteer",
         social: {
+            facebook: "#",
+            twitter: "#",
             linkedin: "#",
+            instagram: "#",
         },
     },
     {
@@ -98,6 +116,9 @@ const team = [
         bio: "Dedicated to mentoring students and organizing extracurricular events.",
         category: "Volunteer",
         social: {
+            facebook: "#",
+            twitter: "#",
+            linkedin: "#",
             instagram: "#",
         },
     },
@@ -160,7 +181,9 @@ export default function Team() {
                                                 rel="noopener noreferrer"
                                                 className="bg-white/10 p-2 rounded-full hover:bg-white/20 text-white transition-colors"
                                             >
-                                                <Twitter className="w-5 h-5" />
+                                                <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
+                                                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                                                </svg>
                                             </a>
                                         )}
                                         {member.social.instagram && (
@@ -171,6 +194,16 @@ export default function Team() {
                                                 className="bg-white/10 p-2 rounded-full hover:bg-white/20 text-white transition-colors"
                                             >
                                                 <Instagram className="w-5 h-5" />
+                                            </a>
+                                        )}
+                                        {member.social.facebook && (
+                                            <a
+                                                href={member.social.facebook}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="bg-white/10 p-2 rounded-full hover:bg-white/20 text-white transition-colors"
+                                            >
+                                                <Facebook className="w-5 h-5" />
                                             </a>
                                         )}
                                     </div>
@@ -212,8 +245,50 @@ export default function Team() {
                                         alt={member.name}
                                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                                     />
-                                    <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold text-primary shadow-sm">
-                                        {member.category}
+                                    {/* Social Overlay */}
+                                    <div className="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">
+                                        {member.social.linkedin && (
+                                            <a
+                                                href={member.social.linkedin}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="bg-white/10 p-2 rounded-full hover:bg-white/20 text-white transition-colors"
+                                            >
+                                                <Linkedin className="w-5 h-5" />
+                                            </a>
+                                        )}
+                                        {member.social.twitter && (
+                                            <a
+                                                href={member.social.twitter}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="bg-white/10 p-2 rounded-full hover:bg-white/20 text-white transition-colors"
+                                            >
+                                                <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
+                                                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                                                </svg>
+                                            </a>
+                                        )}
+                                        {member.social.instagram && (
+                                            <a
+                                                href={member.social.instagram}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="bg-white/10 p-2 rounded-full hover:bg-white/20 text-white transition-colors"
+                                            >
+                                                <Instagram className="w-5 h-5" />
+                                            </a>
+                                        )}
+                                        {member.social.facebook && (
+                                            <a
+                                                href={member.social.facebook}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="bg-white/10 p-2 rounded-full hover:bg-white/20 text-white transition-colors"
+                                            >
+                                                <Facebook className="w-5 h-5" />
+                                            </a>
+                                        )}
                                     </div>
                                 </div>
 
