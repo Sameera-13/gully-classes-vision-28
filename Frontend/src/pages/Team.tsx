@@ -20,6 +20,7 @@ const directors = [
         role: "Founder & Director",
         image: founder,
         bio: "Visionary leader dedicated to transforming education in urban slums.",
+        category: "Founder",
         social: {
             linkedin: "https://www.linkedin.com/company/gullyclassesfoundation",
             twitter: "https://x.com/gullyclasses",
@@ -31,6 +32,7 @@ const directors = [
         role: "Director",
         image: director,
         bio: "Passionate about empowering communities through education and social welfare.",
+        category: "Director",
         social: {
             linkedin: "#",
             instagram: "#",
@@ -136,6 +138,11 @@ export default function Team() {
                                         alt={member.name}
                                         className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                                     />
+
+                                    {/* Category Badge */}
+                                    <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold text-primary shadow-sm z-10">
+                                        {member.category}
+                                    </div>
 
                                     {/* Social Overlay */}
                                     <div className="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">
