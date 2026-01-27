@@ -12,7 +12,7 @@ import {
 import aboutTeam from "@/assets/about-team.jpg";
 import founder from "@/assets/founder-aligned-v3.png";
 import director from "@/assets/majid-khan-v2.png";
-import volunteerMira from "@/assets/volunteer-mira.jpg";
+import volunteerMira from "@/assets/volunteer-mira-aligned.jpg";
 
 
 const directors = [
@@ -244,7 +244,7 @@ export default function Team() {
                                     <img
                                         src={member.image}
                                         alt={member.name}
-                                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                        className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 ${member.name === "Mira Sayyed" ? "object-top" : "object-center"}`}
                                     />
                                     {/* Social Overlay */}
                                     <div className="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">

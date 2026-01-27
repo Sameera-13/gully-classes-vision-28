@@ -15,7 +15,7 @@ import {
 
 import aboutTeam from "@/assets/about-team.jpg";
 import founder from "@/assets/founder-final.png";
-import miraSayyed from "@/assets/mira-sayyed-director.png";
+import miraSayyed from "@/assets/volunteer-mira-aligned.jpg";
 
 const values = [
   {
@@ -228,7 +228,7 @@ export default function About() {
                   <img
                     src={miraSayyed}
                     alt="Mira Sayyed"
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover object-top"
                   />
                 </div>
               </div>
