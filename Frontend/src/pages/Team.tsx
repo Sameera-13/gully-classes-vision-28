@@ -20,7 +20,7 @@ const directors = [
         role: "Founder & Director",
         image: founder,
         bio: "Visionary leader dedicated to transforming education in urban slums.",
-        category: "Founder",
+        category: "Founder & Director",
         social: {
             linkedin: "https://www.linkedin.com/company/gullyclassesfoundation",
             twitter: "https://x.com/gullyclasses",
