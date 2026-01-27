@@ -140,7 +140,7 @@ export default function Team() {
                                     />
 
                                     {/* Category Badge */}
-                                    <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold text-primary shadow-sm z-10 border-2 border-yellow-400">
+                                    <div className="absolute top-3 right-12 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold text-primary shadow-sm z-10 border-2 border-yellow-400">
                                         {member.category}
                                     </div>
 
