@@ -26,7 +26,7 @@ const directors = [
         category: "Founder & Director",
         social: {
             linkedin: "https://in.linkedin.com/in/thisismunnu",
-            twitter: "https://x.com/gullyclasses",
+            twitter: "https://x.com/thisismunnu",
             instagram: "https://www.instagram.com/gullyclasses",
             facebook: "https://www.facebook.com/khan.hayaan.1",
         },
