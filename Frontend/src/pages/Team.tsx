@@ -38,7 +38,7 @@ const directors = [
         bio: "Passionate about empowering communities through education and social welfare.",
         category: "Director",
         social: {
-            linkedin: "#",
+            linkedin: "https://www.linkedin.com/in/majid-niyazuddin-khan-2a05b6219/",
             instagram: "#",
             twitter: "#",
             facebook: "#",
