@@ -27,7 +27,7 @@ const directors = [
         social: {
             linkedin: "https://in.linkedin.com/in/thisismunnu",
             twitter: "https://x.com/thisismunnu",
-            instagram: "https://www.instagram.com/gullyclasses",
+            instagram: "https://www.instagram.com/thisismunnu",
             facebook: "https://www.facebook.com/khan.hayaan.1",
         },
     },
