@@ -28,7 +28,7 @@ const directors = [
             linkedin: "https://in.linkedin.com/in/thisismunnu",
             twitter: "https://x.com/gullyclasses",
             instagram: "https://www.instagram.com/gullyclasses",
-            facebook: "#",
+            facebook: "https://www.facebook.com/khan.hayaan.1",
         },
     },
     {
