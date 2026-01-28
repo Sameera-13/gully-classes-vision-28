@@ -25,7 +25,7 @@ const directors = [
         bio: "Visionary leader dedicated to transforming education in urban slums.",
         category: "Founder & Director",
         social: {
-            linkedin: "https://www.linkedin.com/company/gullyclassesfoundation",
+            linkedin: "https://in.linkedin.com/in/thisismunnu",
             twitter: "https://x.com/gullyclasses",
             instagram: "https://www.instagram.com/gullyclasses",
             facebook: "#",
