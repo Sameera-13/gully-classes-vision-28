@@ -14,6 +14,7 @@ import founder from "@/assets/founder-aligned-v3.png";
 import director from "@/assets/majid-khan-v2.png";
 import volunteerMira from "@/assets/volunteer-mira-aligned.jpg";
 import razaAnsari from "@/assets/raza-ansari.jpg";
+import sajidKhan from "@/assets/sajid-khan.jpg";
 
 
 const directors = [
@@ -112,9 +113,9 @@ const team = [
         },
     },
     {
-        name: "Anjali Gupta",
-        role: "teaching  Volunteer",
-        image: aboutTeam, // Placeholder
+        name: "Sajid Khan",
+        role: "Volunteer",
+        image: sajidKhan,
         bio: "Dedicated to mentoring students and organizing extracurricular events.",
         category: "Volunteer",
         social: {
@@ -245,7 +246,7 @@ export default function Team() {
                                     <img
                                         src={member.image}
                                         alt={member.name}
-                                        className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 ${(member.name === "Mira Sayyed" || member.name === "Raza Ansari") ? "object-top" : "object-center"}`}
+                                        className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 ${(member.name === "Mira Sayyed" || member.name === "Raza Ansari" || member.name === "Sajid Khan") ? "object-top" : "object-center"}`}
                                     />
                                     {/* Social Overlay */}
                                     <div className="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">
