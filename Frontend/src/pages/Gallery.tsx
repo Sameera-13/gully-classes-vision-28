@@ -15,8 +15,9 @@ import communityProgram from "@/assets/community-program.jpg";
 import childDevelopment from "@/assets/child-development.jpg";
 import galleryChildren from "@/assets/gallery-children.png";
 import galleryGroup from "@/assets/gallery-group.jpg";
-import bookDistributionNew from "@/assets/book-distribution-new.jpg";
+import bookDistributionNew from "@/assets/book-distribution-updated.png";
 import beachCleanupNew from "@/assets/beach-cleanup-new.jpg";
+import librarySession from "@/assets/library-session.jpg";
 
 const categories = ["All", "Education", "Events", "Awareness", "Community"];
 
@@ -26,6 +27,12 @@ const galleryItems = [
     category: "Education",
     title: "Book Distribution",
     description: "Books were distributed to children to support learning, encourage reading habits, and promote education"
+  },
+  {
+    src: librarySession,
+    category: "Education",
+    title: "Library Session",
+    description: "A reading and learning session conducted to encourage reading habits and support children’s education."
   },
   {
     src: galleryGroup,
