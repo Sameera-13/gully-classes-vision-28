@@ -16,6 +16,7 @@ import childDevelopment from "@/assets/child-development.jpg";
 import galleryChildren from "@/assets/gallery-children.png";
 import galleryGroup from "@/assets/gallery-group.jpg";
 import bookDistributionNew from "@/assets/book-distribution-new.jpg";
+import beachCleanupNew from "@/assets/beach-cleanup-new.jpg";
 
 const categories = ["All", "Education", "Events", "Awareness", "Community"];
 
@@ -32,7 +33,12 @@ const galleryItems = [
     title: "Mehndi Classes",
     description: "A skill-building session where women learned Mehndi designs, promoting creativity and self-reliance."
   },
-  { src: gallery1, category: "Events", title: "Annual Day Celebration" },
+  {
+    src: beachCleanupNew,
+    category: "Awareness",
+    title: "Beach Cleanup Drive",
+    description: "A cleanliness drive conducted to remove waste, protect marine life, and promote environmental awareness."
+  },
   { src: gallery2, category: "Education", title: "Book Distribution Drive" },
   { src: gallery3, category: "Events", title: "Cultural Performance" },
   { src: gallery4, category: "Awareness", title: "Health Camp" },
