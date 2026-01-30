@@ -15,11 +15,17 @@ import communityProgram from "@/assets/community-program.jpg";
 import childDevelopment from "@/assets/child-development.jpg";
 import galleryChildren from "@/assets/gallery-children.png";
 import galleryGroup from "@/assets/gallery-group.jpg";
+import bookDistributionNew from "@/assets/book-distribution-new.jpg";
 
 const categories = ["All", "Education", "Events", "Awareness", "Community"];
 
 const galleryItems = [
-  { src: galleryChildren, category: "Events", title: "Celebration of Joy" },
+  {
+    src: bookDistributionNew,
+    category: "Education",
+    title: "Book Distribution",
+    description: "Books were distributed to children to support learning, encourage reading habits, and promote education"
+  },
   {
     src: galleryGroup,
     category: "Community",
