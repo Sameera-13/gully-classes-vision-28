@@ -13,10 +13,14 @@ import gallery6 from "@/assets/gallery-6.jpg";
 import educationProgram from "@/assets/education-program.jpg";
 import communityProgram from "@/assets/community-program.jpg";
 import childDevelopment from "@/assets/child-development.jpg";
+import galleryChildren from "@/assets/gallery-children.png";
+import galleryGroup from "@/assets/gallery-group.jpg";
 
 const categories = ["All", "Education", "Events", "Awareness", "Community"];
 
 const galleryItems = [
+  { src: galleryChildren, category: "Events", title: "Celebration of Joy" },
+  { src: galleryGroup, category: "Community", title: "Community Building" },
   { src: gallery1, category: "Events", title: "Annual Day Celebration" },
   { src: gallery2, category: "Education", title: "Book Distribution Drive" },
   { src: gallery3, category: "Events", title: "Cultural Performance" },
@@ -43,7 +47,7 @@ export default function Gallery() {
         title="Gallery"
         subtitle="Moments of Impact"
         description="Glimpses of our journey, our children, and the transformations we witness every day."
-        backgroundImage={gallery1}
+        backgroundImage={galleryChildren}
       />
 
       {/* Filters */}
@@ -54,11 +58,10 @@ export default function Gallery() {
               <button
                 key={category}
                 onClick={() => setActiveCategory(category)}
-                className={`px-6 py-2 rounded-full font-medium transition-all ${
-                  activeCategory === category
+                className={`px-6 py-2 rounded-full font-medium transition-all ${activeCategory === category
                     ? "bg-primary text-primary-foreground shadow-primary"
                     : "bg-muted text-muted-foreground hover:bg-primary/10 hover:text-primary"
-                }`}
+                  }`}
               >
                 {category}
               </button>

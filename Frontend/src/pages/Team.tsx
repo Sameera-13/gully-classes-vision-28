@@ -15,6 +15,7 @@ import director from "@/assets/majid-khan-v2.png";
 import volunteerMira from "@/assets/volunteer-mira-aligned.jpg";
 import razaAnsari from "@/assets/raza-ansari.jpg";
 import sajidKhan from "@/assets/sajid-khan.jpg";
+import vinodTilwani from "@/assets/vinod-tilwani-white.png";
 
 
 const directors = [
@@ -61,10 +62,10 @@ const team = [
         },
     },
     {
-        name: "Dr. Sarah Johnson",
-        role: "Educational Advisor",
-        image: aboutTeam, // Placeholder
-        bio: "Providing expert guidance on curriculum development and pedagogy.",
+        name: "CA Vinod Tilwani",
+        role: "Advisory",
+        image: vinodTilwani,
+        bio: "Providing expert financial guidance and strategic advisory.",
         category: "Advisory Board",
         social: {
             facebook: "#",
