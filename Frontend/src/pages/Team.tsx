@@ -87,19 +87,7 @@ const team = [
             instagram: "#",
         },
     },
-    {
-        name: "Mira Sayyed",
-        role: "Volunteer",
-        image: volunteerMira,
-        bio: "Dedicated volunteer contributing time and effort to support our educational initiatives.",
-        category: "Volunteer",
-        social: {
-            facebook: "#",
-            twitter: "#",
-            linkedin: "#",
-            instagram: "#",
-        },
-    },
+
     {
         name: "Raza Ansari",
         role: "Volunteer",
