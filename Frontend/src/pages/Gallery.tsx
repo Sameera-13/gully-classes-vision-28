@@ -28,12 +28,7 @@ interface GalleryItem {
 }
 
 const galleryItems: GalleryItem[] = [
-  {
-    src: bookDistributionDrive,
-    category: "Education",
-    title: "Book Distribution",
-    description: "Books were distributed to children to support learning, encourage reading habits, and promote education"
-  },
+
   {
     src: galleryGroup,
     category: "Community",
