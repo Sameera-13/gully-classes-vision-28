@@ -20,7 +20,12 @@ const categories = ["All", "Education", "Events", "Awareness", "Community"];
 
 const galleryItems = [
   { src: galleryChildren, category: "Events", title: "Celebration of Joy" },
-  { src: galleryGroup, category: "Community", title: "Community Building" },
+  {
+    src: galleryGroup,
+    category: "Community",
+    title: "Mehndi Classes",
+    description: "A skill-building session where women learned Mehndi designs, promoting creativity and self-reliance."
+  },
   { src: gallery1, category: "Events", title: "Annual Day Celebration" },
   { src: gallery2, category: "Education", title: "Book Distribution Drive" },
   { src: gallery3, category: "Events", title: "Cultural Performance" },
@@ -59,8 +64,8 @@ export default function Gallery() {
                 key={category}
                 onClick={() => setActiveCategory(category)}
                 className={`px-6 py-2 rounded-full font-medium transition-all ${activeCategory === category
-                    ? "bg-primary text-primary-foreground shadow-primary"
-                    : "bg-muted text-muted-foreground hover:bg-primary/10 hover:text-primary"
+                  ? "bg-primary text-primary-foreground shadow-primary"
+                  : "bg-muted text-muted-foreground hover:bg-primary/10 hover:text-primary"
                   }`}
               >
                 {category}
@@ -86,7 +91,7 @@ export default function Gallery() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ duration: 0.3 }}
-                  className="gallery-item aspect-[4/3]"
+                  className="gallery-item aspect-[4/3] group"
                   onClick={() => setSelectedImage(item.src)}
                 >
                   <img
@@ -99,6 +104,11 @@ export default function Gallery() {
                       {item.category}
                     </span>
                     <h3 className="text-white font-semibold">{item.title}</h3>
+                    {/* @ts-ignore */}
+                    {item.description && (
+                      // @ts-ignore
+                      <p className="text-white/90 text-sm mt-2">{item.description}</p>
+                    )}
                   </div>
                 </motion.div>
               ))}
