@@ -21,6 +21,7 @@ import bookDistributionGroupNew from "@/assets/book-distribution-group-new.jpg";
 import librarySessionNew from "@/assets/library-session-new.jpg";
 import menstrualHygieneSession from "@/assets/menstrual-hygiene-session.jpg";
 import internsVisitNew from "@/assets/interns-visit-new.jpg";
+import digitalLearning from "@/assets/digital-learning.jpg";
 
 const categories = ["All", "Education", "Events", "Awareness", "Community"];
 
@@ -69,6 +70,12 @@ const galleryItems: GalleryItem[] = [
     category: "Community",
     title: "Interns’ Visit & Student Interaction",
     description: "Interns visited the Community Resource Centre and interacted with students, engaging in learning activities and knowledge sharing."
+  },
+  {
+    src: digitalLearning,
+    category: "Education",
+    title: "Digital Learning",
+    description: "Empowering students with digital literacy and computer skills for a brighter future."
   },
   { src: educationProgram, category: "Education", title: "Classroom Learning" },
   { src: communityProgram, category: "Community", title: "Community Outreach" },
