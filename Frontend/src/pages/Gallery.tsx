@@ -17,6 +17,7 @@ import galleryGroup from "@/assets/gallery-group.jpg";
 import bookDistributionGroup from "@/assets/book-distribution-group.jpg";
 import bookDistributionDrive from "@/assets/book-distribution-drive.png";
 import beachCleanupNew from "@/assets/beach-cleanup-new.jpg";
+import bookDistributionGroupNew from "@/assets/book-distribution-group-new.jpg";
 
 const categories = ["All", "Education", "Events", "Awareness", "Community"];
 
@@ -42,7 +43,12 @@ const galleryItems: GalleryItem[] = [
     description: "A cleanliness drive conducted to remove waste, protect marine life, and promote environmental awareness."
   },
 
-  { src: gallery3, category: "Events", title: "Cultural Performance" },
+  {
+    src: bookDistributionGroupNew,
+    category: "Events",
+    title: "Book Distribution",
+    description: "Books were distributed to children to support learning, encourage reading habits, and promote education."
+  },
   { src: gallery4, category: "Awareness", title: "Health Camp" },
   { src: gallery5, category: "Community", title: "Tree Plantation Drive" },
   { src: gallery6, category: "Community", title: "Women Empowerment" },
