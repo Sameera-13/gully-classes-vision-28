@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Layout } from "@/components/layout/Layout";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionTitle } from "@/components/ui/SectionTitle";
@@ -7,6 +8,7 @@ import {
     Linkedin,
     Instagram,
     Facebook,
+    Heart
 } from "lucide-react";
 
 import aboutTeam from "@/assets/about-team.jpg";
@@ -24,7 +26,6 @@ const directors = [
         role: "Founder & Director",
         image: founder,
         bio: "Visionary leader dedicated to transforming education in urban slums.",
-        category: "Founder & Director",
         social: {
             linkedin: "https://in.linkedin.com/in/thisismunnu",
             twitter: "https://x.com/thisismunnu",
@@ -37,7 +38,6 @@ const directors = [
         role: "Director",
         image: director,
         bio: "Passionate about empowering communities through education and social welfare.",
-        category: "Director",
         social: {
             linkedin: "https://www.linkedin.com/in/majid-niyazuddin-khan-2a05b6219/",
             instagram: "#",
@@ -47,76 +47,136 @@ const directors = [
     },
 ];
 
-const team = [
-    {
-        name: "Mr. Rajesh",
-        role: "Community Manager",
-        image: aboutTeam,
-        bio: "Building bridges between the foundation and the communities we serve.",
-        category: "Advisory Board",
-        social: {
-            facebook: "#",
-            twitter: "#",
-            linkedin: "#",
-            instagram: "#",
-        },
-    },
+const advisoryBoard = [
     {
         name: "CA Vinod Tilwani",
         role: "Advisory",
         image: vinodTilwani,
         bio: "Providing expert financial guidance and strategic advisory.",
-        category: "Advisory Board",
-        social: {
-            facebook: "#",
-            twitter: "#",
-            linkedin: "#",
-            instagram: "#",
-        },
+        social: { linkedin: "#" },
     },
     {
         name: "Amit Patel",
         role: "Strategy Consultant",
         image: aboutTeam, // Placeholder
         bio: "Helping shape long-term sustainability and growth strategies.",
-        category: "Advisory Board",
-        social: {
-            facebook: "#",
-            twitter: "#",
-            linkedin: "#",
-            instagram: "#",
-        },
+        social: { linkedin: "#" },
     },
+];
 
+const coreTeam = [
+    {
+        name: "Mr. Rajesh",
+        role: "Community Manager",
+        image: aboutTeam,
+        bio: "Building bridges between the foundation and the communities we serve.",
+        social: { facebook: "#" },
+    },
+];
+
+const volunteers = [
+    {
+        name: "Mira Sayyed",
+        role: "Volunteer",
+        image: volunteerMira,
+        bio: "Dedicated volunteer supporting our community initiatives.",
+        social: { instagram: "#" },
+    },
     {
         name: "Raza Ansari",
         role: "Volunteer",
         image: razaAnsari,
         bio: "Supporting digital literacy programs and technical infrastructure.",
-        category: "Volunteer",
-        social: {
-            facebook: "#",
-            twitter: "#",
-            linkedin: "#",
-            instagram: "#",
-        },
+        social: { instagram: "#" },
     },
     {
         name: "Sajid Khan",
         role: "Volunteer",
         image: sajidKhan,
         bio: "Dedicated to mentoring students and organizing extracurricular events.",
-        category: "Volunteer",
-        social: {
-            facebook: "#",
-            twitter: "#",
-            linkedin: "#",
-            instagram: "#",
-        },
+        social: { instagram: "#" },
     },
 ];
 
+const donors = [
+    // Placeholder donors - user can update these
+    {
+        name: "Generous Supporter",
+        role: "Gold Donor",
+        image: aboutTeam, // Placeholder
+        bio: "Helping us reach more children through generous contributions.",
+        social: {},
+    },
+    {
+        name: "Kind Contributor",
+        role: "Silver Donor",
+        image: aboutTeam, // Placeholder
+        bio: "Supporting our daily operations and student needs.",
+        social: {},
+    },
+    {
+        name: "Community Partner",
+        role: "Partner",
+        image: aboutTeam, // Placeholder
+        bio: "Standing with us to build a better future.",
+        social: {},
+    },
+];
+
+const TeamMemberCard = ({ member, index, variant = "default" }: { member: any, index: number, variant?: "default" | "compact" }) => (
+    <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ delay: index * 0.1 }}
+        className={`group bg-card rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow border border-border/50 ${variant === "default" ? "" : "max-w-xs mx-auto"}`}
+    >
+        <div className="relative overflow-hidden aspect-[4/5] bg-muted">
+            <img
+                src={member.image}
+                alt={member.name}
+                className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 ${(member.name === "Mira Sayyed" || member.name === "Raza Ansari" || member.name === "Sajid Khan") ? "object-top" : "object-center"}`}
+            />
+            {/* Social Overlay */}
+            <div className="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">
+                {member.social?.linkedin && (
+                    <a href={member.social.linkedin} target="_blank" rel="noopener noreferrer" className="bg-white/10 p-2 rounded-full hover:bg-white/20 text-white transition-colors">
+                        <Linkedin className="w-5 h-5" />
+                    </a>
+                )}
+                {member.social?.twitter && (
+                    <a href={member.social.twitter} target="_blank" rel="noopener noreferrer" className="bg-white/10 p-2 rounded-full hover:bg-white/20 text-white transition-colors">
+                        <Twitter className="w-5 h-5" />
+                    </a>
+                )}
+                {member.social?.instagram && (
+                    <a href={member.social.instagram} target="_blank" rel="noopener noreferrer" className="bg-white/10 p-2 rounded-full hover:bg-white/20 text-white transition-colors">
+                        <Instagram className="w-5 h-5" />
+                    </a>
+                )}
+                {member.social?.facebook && (
+                    <a href={member.social.facebook} target="_blank" rel="noopener noreferrer" className="bg-white/10 p-2 rounded-full hover:bg-white/20 text-white transition-colors">
+                        <Facebook className="w-5 h-5" />
+                    </a>
+                )}
+            </div>
+        </div>
+
+        <div className="p-5 text-center">
+            <h3 className="text-xl font-bold font-display text-foreground mb-1">
+                {member.name}
+            </h3>
+            <p className="text-primary text-sm font-medium mb-3">{member.role}</p>
+            <p className="text-muted-foreground text-sm leading-relaxed line-clamp-3">
+                {member.bio}
+            </p>
+        </div>
+    </motion.div>
+);
+
 export default function Team() {
+    const [activeTeam, setActiveTeam] = useState<"mumbai" | "rajasthan">("mumbai");
+
     return (
         <Layout>
             <PageHero
@@ -126,178 +186,199 @@ export default function Team() {
                 backgroundImage={aboutTeam}
             />
 
-            <section className="py-20 bg-background">
-                <div className="container mx-auto px-4">
-                    <SectionTitle
-                        subtitle="Leadership"
-                        title="Board of Directors"
-                        description="Guiding our vision and ensuring we stay true to our mission."
-                    />
+            <div className="bg-background min-h-screen">
 
-                    {/* Directors Section - Centered */}
-                    <div className="flex flex-wrap justify-center gap-8 mb-20">
-                        {directors.map((member, index) => (
-                            <motion.div
-                                key={member.name}
-                                initial={{ opacity: 0, y: 30 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ delay: index * 0.1 }}
-                                className="group w-full md:w-[45%] lg:w-[30%]"
-                            >
-                                <div className="relative overflow-hidden rounded-2xl mb-4 aspect-[4/5] shadow-lg">
-                                    <img
-                                        src={member.image}
-                                        alt={member.name}
-                                        className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                                    />
-
-
-
-                                    {/* Social Overlay */}
-                                    <div className="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">
-                                        {member.social.linkedin && (
-                                            <a
-                                                href={member.social.linkedin}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="bg-white/10 p-2 rounded-full hover:bg-white/20 text-white transition-colors"
-                                            >
-                                                <Linkedin className="w-5 h-5" />
-                                            </a>
-                                        )}
-                                        {member.social.twitter && (
-                                            <a
-                                                href={member.social.twitter}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="bg-white/10 p-2 rounded-full hover:bg-white/20 text-white transition-colors"
-                                            >
-                                                <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
-                                                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                                                </svg>
-                                            </a>
-                                        )}
-                                        {member.social.instagram && (
-                                            <a
-                                                href={member.social.instagram}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="bg-white/10 p-2 rounded-full hover:bg-white/20 text-white transition-colors"
-                                            >
-                                                <Instagram className="w-5 h-5" />
-                                            </a>
-                                        )}
-                                        {member.social.facebook && (
-                                            <a
-                                                href={member.social.facebook}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="bg-white/10 p-2 rounded-full hover:bg-white/20 text-white transition-colors"
-                                            >
-                                                <Facebook className="w-5 h-5" />
-                                            </a>
-                                        )}
-                                    </div>
-                                </div>
-
-                                <div className="text-center">
-                                    <h3 className="text-2xl font-bold font-display text-foreground">
-                                        {member.name}
-                                    </h3>
-                                    <p className="text-primary text-lg font-medium mb-2">{member.role}</p>
-                                    <p className="text-muted-foreground leading-relaxed max-w-sm mx-auto">
-                                        {member.bio}
-                                    </p>
-                                </div>
-                            </motion.div>
-                        ))}
-                    </div>
-
-                    {/* Advisory & Volunteers Section */}
-                    <SectionTitle
-                        subtitle="Support Team"
-                        title="Advisory Board & Volunteers"
-                        description="The experts and dedicated hands that make our work possible."
-                    />
-
-                    <div className="grid md:grid-cols-3 lg:grid-cols-4 gap-6">
-                        {team.map((member, index) => (
-                            <motion.div
-                                key={member.name}
-                                initial={{ opacity: 0, y: 30 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ delay: index * 0.1 }}
-                                className="group bg-card rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow border border-border/50"
-                            >
-                                <div className="relative overflow-hidden aspect-square">
-                                    <img
-                                        src={member.image}
-                                        alt={member.name}
-                                        className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 ${(member.name === "Mira Sayyed" || member.name === "Raza Ansari" || member.name === "Sajid Khan") ? "object-top" : "object-center"}`}
-                                    />
-                                    {/* Social Overlay */}
-                                    <div className="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">
-                                        {member.social.linkedin && (
-                                            <a
-                                                href={member.social.linkedin}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="bg-white/10 p-2 rounded-full hover:bg-white/20 text-white transition-colors"
-                                            >
-                                                <Linkedin className="w-5 h-5" />
-                                            </a>
-                                        )}
-                                        {member.social.twitter && (
-                                            <a
-                                                href={member.social.twitter}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="bg-white/10 p-2 rounded-full hover:bg-white/20 text-white transition-colors"
-                                            >
-                                                <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
-                                                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                                                </svg>
-                                            </a>
-                                        )}
-                                        {member.social.instagram && (
-                                            <a
-                                                href={member.social.instagram}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="bg-white/10 p-2 rounded-full hover:bg-white/20 text-white transition-colors"
-                                            >
-                                                <Instagram className="w-5 h-5" />
-                                            </a>
-                                        )}
-                                        {member.social.facebook && (
-                                            <a
-                                                href={member.social.facebook}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="bg-white/10 p-2 rounded-full hover:bg-white/20 text-white transition-colors"
-                                            >
-                                                <Facebook className="w-5 h-5" />
-                                            </a>
-                                        )}
-                                    </div>
-                                </div>
-
-                                <div className="p-5 text-center">
-                                    <h3 className="text-lg font-bold font-display text-foreground mb-1">
-                                        {member.name}
-                                    </h3>
-                                    <p className="text-primary text-sm font-medium mb-3">{member.role}</p>
-                                    <p className="text-muted-foreground text-xs leading-relaxed line-clamp-3">
-                                        {member.bio}
-                                    </p>
-                                </div>
-                            </motion.div>
-                        ))}
+                {/* --- TOGGLE BUTTONS --- */}
+                <div className="sticky top-16 z-30 bg-background/80 backdrop-blur-md border-b">
+                    <div className="container mx-auto px-4 py-4">
+                        <div className="flex justify-center">
+                            <div className="bg-muted p-1 rounded-full inline-flex">
+                                <button
+                                    onClick={() => setActiveTeam("mumbai")}
+                                    className={`px-8 py-2 rounded-full text-sm font-bold transition-all ${activeTeam === "mumbai"
+                                            ? "bg-white text-primary shadow-sm"
+                                            : "text-muted-foreground hover:text-foreground"
+                                        }`}
+                                >
+                                    Mumbai Team
+                                </button>
+                                <button
+                                    onClick={() => setActiveTeam("rajasthan")}
+                                    className={`px-8 py-2 rounded-full text-sm font-bold transition-all ${activeTeam === "rajasthan"
+                                            ? "bg-white text-primary shadow-sm"
+                                            : "text-muted-foreground hover:text-foreground"
+                                        }`}
+                                >
+                                    Rajasthan Team
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </section>
+
+                <AnimatePresence mode="wait">
+                    {activeTeam === "mumbai" ? (
+                        <motion.div
+                            key="mumbai"
+                            initial={{ opacity: 0, x: -20 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            exit={{ opacity: 0, x: 20 }}
+                            transition={{ duration: 0.3 }}
+                        >
+                            {/* --- MUMBAI TEAM CONTENT --- */}
+
+                            {/* 1. Founder & Director Section */}
+                            <section className="py-12 container mx-auto px-4">
+                                <SectionTitle
+                                    subtitle="Leadership"
+                                    title="Founder & Directors"
+                                    description="Guiding our vision and ensuring we stay true to our mission."
+                                />
+                                <div className="flex flex-wrap justify-center gap-8">
+                                    {directors.map((member, index) => (
+                                        <div key={member.name} className="w-full md:w-[45%] lg:w-[30%]">
+                                            <TeamMemberCard member={member} index={index} />
+                                        </div>
+                                    ))}
+                                </div>
+                            </section>
+
+                            {/* 2. Advisory Board Section */}
+                            <section className="py-12 bg-muted/30">
+                                <div className="container mx-auto px-4">
+                                    <SectionTitle
+                                        subtitle="Guidance"
+                                        title="Mumbai Advisory Board"
+                                        description="Providing expert counsel and strategic direction."
+                                    />
+                                    <div className="flex flex-wrap justify-center gap-8">
+                                        {advisoryBoard.map((member, index) => (
+                                            <div key={member.name} className="w-full md:w-80">
+                                                <TeamMemberCard member={member} index={index} variant="compact" />
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            </section>
+
+                            {/* 3. Core Team Section */}
+                            <section className="py-12 container mx-auto px-4">
+                                <SectionTitle
+                                    subtitle="Execution"
+                                    title="Core Team"
+                                    description="The driving force behind our daily operations and impact in Mumbai."
+                                />
+                                <div className="flex flex-wrap justify-center gap-8">
+                                    {coreTeam.map((member, index) => (
+                                        <div key={member.name} className="w-full md:w-80">
+                                            <TeamMemberCard member={member} index={index} variant="compact" />
+                                        </div>
+                                    ))}
+                                </div>
+                            </section>
+
+                            {/* 4. Team (Volunteers) Section */}
+                            <section className="py-12 bg-muted/30">
+                                <div className="container mx-auto px-4">
+                                    <SectionTitle
+                                        subtitle="Support"
+                                        title="Dedicated Volunteers"
+                                        description="Passionate volunteers making a real difference on the ground."
+                                    />
+                                    <div className="grid md:grid-cols-3 lg:grid-cols-4 gap-6 justify-center">
+                                        {volunteers.map((member, index) => (
+                                            <TeamMemberCard key={member.name} member={member} index={index} />
+                                        ))}
+                                    </div>
+                                </div>
+                            </section>
+                        </motion.div>
+                    ) : (
+                        <motion.div
+                            key="rajasthan"
+                            initial={{ opacity: 0, x: 20 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            exit={{ opacity: 0, x: -20 }}
+                            transition={{ duration: 0.3 }}
+                            className="min-h-[50vh]"
+                        >
+                            {/* --- RAJASTHAN TEAM CONTENT --- */}
+
+                            {/* Placeholder Content for Rajasthan - Can be replaced with actual structure when data is available */}
+                            <section className="py-20 container mx-auto px-4">
+                                <div className="text-center bg-card max-w-2xl mx-auto p-12 rounded-2xl border-2 border-dashed border-muted-foreground/20">
+                                    <div className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary mb-4">
+                                        <FlagIcon className="w-8 h-8" />
+                                    </div>
+                                    <h3 className="text-2xl font-bold text-foreground mb-2">Rajasthan Team Formation</h3>
+                                    <p className="text-muted-foreground mb-6">
+                                        We are currently in the process of establishing our dedicated team in Rajasthan.
+                                        Our mission is expanding, and we are excited to bring our impact to new communities.
+                                    </p>
+                                    <div className="bg-muted p-4 rounded-lg inline-block text-sm font-medium text-muted-foreground">
+                                        Coming Soon
+                                    </div>
+                                </div>
+                            </section>
+                        </motion.div>
+                    )}
+                </AnimatePresence>
+
+                {/* 5. Donors Section - Visible for both */}
+                <section className="py-20 container mx-auto px-4 border-t border-border">
+                    <SectionTitle
+                        subtitle="Gratitude"
+                        title="Our Esteemed Donors"
+                        description="We are deeply grateful for the generosity that fuels our work."
+                    />
+                    <div className="grid md:grid-cols-3 lg:grid-cols-4 gap-6 justify-center">
+                        {donors.map((member, index) => (
+                            <motion.div
+                                key={member.name}
+                                initial={{ opacity: 0, scale: 0.9 }}
+                                whileInView={{ opacity: 1, scale: 1 }}
+                                viewport={{ once: true }}
+                                transition={{ delay: index * 0.1 }}
+                                className="text-center group"
+                            >
+                                <div className="relative w-40 h-40 mx-auto mb-4 rounded-full overflow-hidden border-4 border-primary/20 group-hover:border-primary transition-colors">
+                                    <img src={member.image} alt={member.name} className="w-full h-full object-cover" />
+                                </div>
+                                <h3 className="text-lg font-bold">{member.name}</h3>
+                                <p className="text-primary text-sm font-medium">{member.role}</p>
+                            </motion.div>
+                        ))}
+                    </div>
+
+                    <div className="mt-12 text-center">
+                        <p className="text-muted-foreground mb-6">Want to join this list of changemakers?</p>
+                        <a href="/donate" className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-full font-semibold hover:bg-primary/90 transition-colors">
+                            <Heart className="w-4 h-4 fill-current" />
+                            Become a Donor
+                        </a>
+                    </div>
+                </section>
+            </div>
         </Layout>
     );
+}
+
+function FlagIcon(props: any) {
+    return (
+        <svg
+            {...props}
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+        >
+            <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
+            <line x1="4" x2="4" y1="22" y2="15" />
+        </svg>
+    )
 }

@@ -9,9 +9,7 @@ import gallery3 from "@/assets/gallery-3.jpg";
 import gallery4 from "@/assets/gallery-4.jpg";
 import gallery5 from "@/assets/gallery-5.jpg";
 import gallery6 from "@/assets/gallery-6.jpg";
-import educationProgram from "@/assets/education-program.jpg";
-import communityProgram from "@/assets/community-program.jpg";
-import childDevelopment from "@/assets/child-development.jpg";
+
 import galleryChildren from "@/assets/gallery-children.png";
 import galleryGroup from "@/assets/gallery-group.jpg";
 import bookDistributionGroup from "@/assets/book-distribution-group.jpg";
@@ -22,6 +20,8 @@ import librarySessionNew from "@/assets/library-session-new.jpg";
 import menstrualHygieneSession from "@/assets/menstrual-hygiene-session.jpg";
 import internsVisitNew from "@/assets/interns-visit-new.jpg";
 import digitalLearning from "@/assets/digital-learning.jpg";
+import communityVisitWalk from "@/assets/community-visit-walk.jpg";
+import workshopSession from "@/assets/workshop-session.jpg";
 
 const categories = ["All", "Education", "Events", "Awareness", "Community"];
 
@@ -72,14 +72,24 @@ const galleryItems: GalleryItem[] = [
     description: "Interns visited the Community Resource Centre and interacted with students, engaging in learning activities and knowledge sharing."
   },
   {
+    src: communityVisitWalk,
+    category: "Community",
+    title: "Community Field Visit",
+    description: "Volunteers and team members navigating the community lanes to reach out to families."
+  },
+  {
+    src: workshopSession,
+    category: "Education",
+    title: "Student Workshop",
+    description: "An interactive session where students engaged in learning and discussion."
+  },
+  {
     src: digitalLearning,
     category: "Education",
     title: "Digital Learning",
     description: "Empowering students with digital literacy and computer skills for a brighter future."
   },
-  { src: educationProgram, category: "Education", title: "Classroom Learning" },
-  { src: communityProgram, category: "Community", title: "Community Outreach" },
-  { src: childDevelopment, category: "Education", title: "Child Activities" },
+
 ];
 
 export default function Gallery() {

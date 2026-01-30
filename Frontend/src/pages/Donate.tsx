@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Layout } from "@/components/layout/Layout";
 import { PageHero } from "@/components/ui/PageHero";
 import { Button } from "@/components/ui/button";
+import { SectionTitle } from "@/components/ui/SectionTitle";
 import {
   Heart,
   BookOpen,
@@ -12,11 +13,14 @@ import {
   CreditCard,
   Banknote,
   Smartphone,
+  Star,
+  Award
 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
 import educationProgram from "@/assets/education-class.jpg";
+import aboutTeam from "@/assets/about-team.jpg"; // Using as placeholder for donors
 
 const donationAmounts = [
   { amount: 100, impact: "Contributes to daily school supplies" },
@@ -58,8 +62,24 @@ const trustBadges = [
   "CSR Compliant",
 ];
 
+// Placeholder Data for Donors
+const oneTimeDonors = [
+  { name: "Rahul S.", amount: "₹5,000", image: aboutTeam, story: "Supporting education for kids." },
+  { name: "Priya M.", amount: "₹2,500", image: aboutTeam, story: "Grateful to give back." },
+  { name: "Amit K.", amount: "₹10,000", image: aboutTeam, story: "Believer in community welfare." },
+  { name: "Sneha G.", amount: "₹3,000", image: aboutTeam, story: "Helping specific child needs." },
+];
+
+const monthlyDonors = [
+  { name: "Vikram R.", amount: "₹1,000/mo", image: aboutTeam, story: "Consistent support for tuition." },
+  { name: "Anjali P.", amount: "₹500/mo", image: aboutTeam, story: "Small steps, big impact." },
+  { name: "David L.", amount: "₹2,000/mo", image: aboutTeam, story: "Ensuring steady resources." },
+  { name: "Sarah J.", amount: "₹1,500/mo", image: aboutTeam, story: "Monthly nutrition sponsor." },
+];
+
+
 export default function Donate() {
-  console.log("Donate Component Loaded - v1.2");
+  console.log("Donate Component Loaded - v1.4");
   console.log("API URL:", import.meta.env.VITE_API_URL);
 
   const [selectedAmount, setSelectedAmount] = useState<number | null>(1000);
@@ -239,12 +259,6 @@ export default function Donate() {
                     <span className="text-2xl font-bold text-primary font-display">
                       ₹{item.amount.toLocaleString()}
                     </span>
-                    <p className="text-xs font-medium text-secondary-dark uppercase tracking-wider mb-1">
-                      {paymentFrequency === "Monthly" ? "Starting at" : ""}{" "}
-                    </p>
-                    <p className="text-sm text-muted-foreground">
-                      {item.impact}
-                    </p>
                   </button>
                 ))}
               </div>
@@ -383,6 +397,81 @@ export default function Donate() {
                 ))}
               </div>
             </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* --- IMPACT MAKERS / DONORS SECTION --- */}
+      <section className="py-20 bg-muted/30">
+        <div className="container mx-auto px-4">
+          <SectionTitle
+            subtitle="Community"
+            title="Our Impact Makers"
+            description="We are deeply grateful for the changemakers who support our mission."
+          />
+
+          <div className="grid md:grid-cols-2 gap-12 mt-12">
+            {/* Monthly Donors */}
+            <div>
+              <div className="flex items-center gap-3 mb-8">
+                <div className="p-3 bg-secondary/10 rounded-full">
+                  <Award className="w-6 h-6 text-secondary-dark" />
+                </div>
+                <h3 className="text-2xl font-bold font-display text-foreground">Monthly Donors</h3>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                {monthlyDonors.map((donor, index) => (
+                  <motion.div
+                    key={index}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.1 }}
+                    className="bg-background p-6 rounded-xl shadow-sm border border-border/50 flex flex-col items-center text-center gap-4"
+                  >
+                    <div className="w-40 h-40 rounded-full overflow-hidden border-4 border-primary/10">
+                      <img src={donor.image} alt={donor.name} className="w-full h-full object-cover" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-foreground text-lg">{donor.name}</h4>
+                      <p className="text-primary font-bold text-md mb-2">{donor.amount}</p>
+                      <p className="text-muted-foreground text-sm italic">"{donor.story}"</p>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+
+            {/* One-Time Donors */}
+            <div>
+              <div className="flex items-center gap-3 mb-8">
+                <div className="p-3 bg-primary/10 rounded-full">
+                  <Heart className="w-6 h-6 text-primary" />
+                </div>
+                <h3 className="text-2xl font-bold font-display text-foreground">Regular Donors</h3>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                {oneTimeDonors.map((donor, index) => (
+                  <motion.div
+                    key={index}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.1 }}
+                    className="bg-background p-6 rounded-xl shadow-sm border border-border/50 flex flex-col items-center text-center gap-4"
+                  >
+                    <div className="w-40 h-40 rounded-full overflow-hidden border-4 border-primary/10">
+                      <img src={donor.image} alt={donor.name} className="w-full h-full object-cover" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-foreground text-lg">{donor.name}</h4>
+                      <p className="text-primary font-bold text-md mb-2">{donor.amount}</p>
+                      <p className="text-muted-foreground text-sm italic">"{donor.story}"</p>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
