@@ -46,7 +46,7 @@ const galleryItems: GalleryItem[] = [
     title: "Beach Cleanup Drive",
     description: "A cleanliness drive conducted to remove waste, protect marine life, and promote environmental awareness."
   },
-  { src: bookDistributionGroup, category: "Education", title: "Book Distribution Drive" },
+
   { src: gallery3, category: "Events", title: "Cultural Performance" },
   { src: gallery4, category: "Awareness", title: "Health Camp" },
   { src: gallery5, category: "Community", title: "Tree Plantation Drive" },
