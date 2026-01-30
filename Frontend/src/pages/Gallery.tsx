@@ -20,6 +20,7 @@ import beachCleanupNew from "@/assets/beach-cleanup-new.jpg";
 import bookDistributionGroupNew from "@/assets/book-distribution-group-new.jpg";
 import librarySessionNew from "@/assets/library-session-new.jpg";
 import menstrualHygieneSession from "@/assets/menstrual-hygiene-session.jpg";
+import internsVisitNew from "@/assets/interns-visit-new.jpg";
 
 const categories = ["All", "Education", "Events", "Awareness", "Community"];
 
@@ -63,7 +64,12 @@ const galleryItems: GalleryItem[] = [
     title: "Menstrual Hygiene Session",
     description: "An awareness session conducted to educate girls on menstrual hygiene, health, and safe practices."
   },
-  { src: gallery6, category: "Community", title: "Women Empowerment" },
+  {
+    src: internsVisitNew,
+    category: "Community",
+    title: "Interns’ Visit & Student Interaction",
+    description: "Interns visited the Community Resource Centre and interacted with students, engaging in learning activities and knowledge sharing."
+  },
   { src: educationProgram, category: "Education", title: "Classroom Learning" },
   { src: communityProgram, category: "Community", title: "Community Outreach" },
   { src: childDevelopment, category: "Education", title: "Child Activities" },
