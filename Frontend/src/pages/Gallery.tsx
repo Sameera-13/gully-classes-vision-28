@@ -19,6 +19,7 @@ import bookDistributionDrive from "@/assets/book-distribution-drive.png";
 import beachCleanupNew from "@/assets/beach-cleanup-new.jpg";
 import bookDistributionGroupNew from "@/assets/book-distribution-group-new.jpg";
 import librarySessionNew from "@/assets/library-session-new.jpg";
+import menstrualHygieneSession from "@/assets/menstrual-hygiene-session.jpg";
 
 const categories = ["All", "Education", "Events", "Awareness", "Community"];
 
@@ -56,7 +57,12 @@ const galleryItems: GalleryItem[] = [
     title: "Library Session",
     description: "A reading and learning session conducted to encourage reading habits and support children’s education"
   },
-  { src: gallery5, category: "Community", title: "Tree Plantation Drive" },
+  {
+    src: menstrualHygieneSession,
+    category: "Awareness",
+    title: "Menstrual Hygiene Session",
+    description: "An awareness session conducted to educate girls on menstrual hygiene, health, and safe practices."
+  },
   { src: gallery6, category: "Community", title: "Women Empowerment" },
   { src: educationProgram, category: "Education", title: "Classroom Learning" },
   { src: communityProgram, category: "Community", title: "Community Outreach" },
