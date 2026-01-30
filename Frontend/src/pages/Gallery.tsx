@@ -15,6 +15,7 @@ import communityProgram from "@/assets/community-program.jpg";
 import childDevelopment from "@/assets/child-development.jpg";
 import galleryChildren from "@/assets/gallery-children.png";
 import galleryGroup from "@/assets/gallery-group.jpg";
+import bookDistributionGroup from "@/assets/book-distribution-group.jpg";
 import bookDistributionNew from "@/assets/book-distribution-new.jpg";
 import beachCleanupNew from "@/assets/beach-cleanup-new.jpg";
 
@@ -46,7 +47,7 @@ const galleryItems: GalleryItem[] = [
     title: "Beach Cleanup Drive",
     description: "A cleanliness drive conducted to remove waste, protect marine life, and promote environmental awareness."
   },
-  { src: gallery2, category: "Education", title: "Book Distribution Drive" },
+  { src: bookDistributionGroup, category: "Education", title: "Book Distribution Drive" },
   { src: gallery3, category: "Events", title: "Cultural Performance" },
   { src: gallery4, category: "Awareness", title: "Health Camp" },
   { src: gallery5, category: "Community", title: "Tree Plantation Drive" },
