@@ -15,7 +15,7 @@ import childDevelopment from "@/assets/child-development.jpg";
 import galleryChildren from "@/assets/gallery-children.png";
 import galleryGroup from "@/assets/gallery-group.jpg";
 import bookDistributionGroup from "@/assets/book-distribution-group.jpg";
-import bookDistributionNew from "@/assets/book-distribution-new.jpg";
+import bookDistributionDrive from "@/assets/book-distribution-drive.png";
 import beachCleanupNew from "@/assets/beach-cleanup-new.jpg";
 
 const categories = ["All", "Education", "Events", "Awareness", "Community"];
@@ -29,7 +29,7 @@ interface GalleryItem {
 
 const galleryItems: GalleryItem[] = [
   {
-    src: bookDistributionNew,
+    src: bookDistributionDrive,
     category: "Education",
     title: "Book Distribution",
     description: "Books were distributed to children to support learning, encourage reading habits, and promote education"
