@@ -17,7 +17,7 @@ import director from "@/assets/majid-khan-v2.png";
 import volunteerMira from "@/assets/volunteer-mira-aligned.jpg";
 import razaAnsari from "@/assets/raza-ansari.jpg";
 import sajidKhan from "@/assets/sajid-khan.jpg";
-import vinodTilwani from "@/assets/vinod-tilwani-white.png";
+import vinodTilwani from "@/assets/vinod-tilwani-final-white.png";
 
 
 const directors = [
@@ -72,9 +72,6 @@ const coreTeam = [
         bio: "Building bridges between the foundation and the communities we serve.",
         social: { facebook: "#" },
     },
-];
-
-const volunteers = [
     {
         name: "Mira Sayyed",
         role: "Volunteer",
@@ -96,6 +93,10 @@ const volunteers = [
         bio: "Dedicated to mentoring students and organizing extracurricular events.",
         social: { instagram: "#" },
     },
+];
+
+const volunteers = [
+    // Volunteers can be added here
 ];
 
 const donors = [
@@ -196,8 +197,8 @@ export default function Team() {
                                 <button
                                     onClick={() => setActiveTeam("mumbai")}
                                     className={`px-8 py-2 rounded-full text-sm font-bold transition-all ${activeTeam === "mumbai"
-                                            ? "bg-white text-primary shadow-sm"
-                                            : "text-muted-foreground hover:text-foreground"
+                                        ? "bg-white text-primary shadow-sm"
+                                        : "text-muted-foreground hover:text-foreground"
                                         }`}
                                 >
                                     Mumbai Team
@@ -205,8 +206,8 @@ export default function Team() {
                                 <button
                                     onClick={() => setActiveTeam("rajasthan")}
                                     className={`px-8 py-2 rounded-full text-sm font-bold transition-all ${activeTeam === "rajasthan"
-                                            ? "bg-white text-primary shadow-sm"
-                                            : "text-muted-foreground hover:text-foreground"
+                                        ? "bg-white text-primary shadow-sm"
+                                        : "text-muted-foreground hover:text-foreground"
                                         }`}
                                 >
                                     Rajasthan Team
