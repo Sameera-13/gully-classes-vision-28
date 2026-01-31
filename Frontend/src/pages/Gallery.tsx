@@ -21,9 +21,11 @@ import menstrualHygieneSession from "@/assets/menstrual-hygiene-session.jpg";
 import internsVisitNew from "@/assets/interns-visit-new.jpg";
 import digitalLearning from "@/assets/digital-learning.jpg";
 import communityVisitWalk from "@/assets/community-visit-walk.jpg";
+import womenEmpowerment from "@/assets/women-empowerment.png";
+import animalWelfare from "@/assets/animal-welfare.jpg";
 import workshopSession from "@/assets/workshop-session.jpg";
 
-const categories = ["All", "Education", "Events", "Awareness", "Community"];
+const categories = ["All", "Education", "Women Empowerment", "Animal", "Events", "Awareness", "Community"];
 
 interface GalleryItem {
   src: string;
@@ -39,6 +41,12 @@ const galleryItems: GalleryItem[] = [
     category: "Community",
     title: "Mehndi Classes",
     description: "A skill-building session where women learned Mehndi designs, promoting creativity and self-reliance."
+  },
+  {
+    src: animalWelfare,
+    category: "Animal",
+    title: "Animal Welfare Drive",
+    description: "Feeding and caring for stray animals, ensuring they receive medical attention and love."
   },
   {
     src: beachCleanupNew,

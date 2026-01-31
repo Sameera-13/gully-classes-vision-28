@@ -25,6 +25,7 @@ import communityProgram from "@/assets/community-program.jpg";
 import animalWelfare from "@/assets/animal-welfare.jpg";
 import beachCleanup from "@/assets/beach-cleanup.jpg";
 import povertyAlleviation from "@/assets/poverty-alleviation-new.jpg";
+import womenEmpowermentWork from "@/assets/women-empowerment-work.jpg";
 
 const programs = [
   {
@@ -177,7 +178,7 @@ const programs = [
     icon: Users,
     title: "Women Empowerment & Livelihood Support Program",
     description: "",
-    image: communityProgram,
+    image: womenEmpowermentWork,
     summary: "At Gully Classes Foundation, our women empowerment initiatives focus on skill-building and income generation, enabling women to earn with dignity and become financially independent. We believe that practical skills create real opportunities and long-term self-reliance.",
     content: (
       <div className="space-y-6">

@@ -18,6 +18,7 @@ import volunteerMira from "@/assets/volunteer-mira-aligned.jpg";
 import razaAnsari from "@/assets/raza-ansari.jpg";
 import sajidKhan from "@/assets/sajid-khan.jpg";
 import vinodTilwani from "@/assets/vinod-tilwani-final-white.png";
+import gurudattRao from "@/assets/gurudatt-rao.png";
 
 
 const directors = [
@@ -56,22 +57,18 @@ const advisoryBoard = [
         social: { linkedin: "#" },
     },
     {
-        name: "Amit Patel",
-        role: "Strategy Consultant",
-        image: aboutTeam, // Placeholder
-        bio: "Helping shape long-term sustainability and growth strategies.",
+        name: "Gurudatt Rao",
+        role: "Advisory",
+        image: gurudattRao,
+        bio: "IIT Bombay & Ohio State University Alumni",
         social: { linkedin: "#" },
     },
 ];
 
+import coreTeamNew from "@/assets/core-team-new.jpg";
+import coreTeamNew2 from "@/assets/core-team-new-2.jpg";
+
 const coreTeam = [
-    {
-        name: "Mr. Rajesh",
-        role: "Community Manager",
-        image: aboutTeam,
-        bio: "Building bridges between the foundation and the communities we serve.",
-        social: { facebook: "#" },
-    },
     {
         name: "Mira Sayyed",
         role: "Volunteer",
