@@ -19,6 +19,7 @@ import razaAnsari from "@/assets/raza-ansari.jpg";
 import sajidKhan from "@/assets/sajid-khan.jpg";
 import vinodTilwani from "@/assets/vinod-tilwani-final-white.png";
 import gurudattRao from "@/assets/gurudatt-rao.png";
+import abdulHakimNagori from "@/assets/abdul-hakim-final-v4.png";
 
 
 const directors = [
@@ -94,6 +95,16 @@ const coreTeam = [
 
 const volunteers = [
     // Volunteers can be added here
+];
+
+const rajasthanTeam = [
+    {
+        name: "Abdul Hakim Nagori",
+        role: "Core Team Member",
+        image: abdulHakimNagori,
+        bio: "Dedicated core team member leading initiatives in Rajasthan.",
+        social: { instagram: "#" },
+    },
 ];
 
 const donors = [
@@ -302,20 +313,18 @@ export default function Team() {
                         >
                             {/* --- RAJASTHAN TEAM CONTENT --- */}
 
-                            {/* Placeholder Content for Rajasthan - Can be replaced with actual structure when data is available */}
-                            <section className="py-20 container mx-auto px-4">
-                                <div className="text-center bg-card max-w-2xl mx-auto p-12 rounded-2xl border-2 border-dashed border-muted-foreground/20">
-                                    <div className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary mb-4">
-                                        <FlagIcon className="w-8 h-8" />
-                                    </div>
-                                    <h3 className="text-2xl font-bold text-foreground mb-2">Rajasthan Team Formation</h3>
-                                    <p className="text-muted-foreground mb-6">
-                                        We are currently in the process of establishing our dedicated team in Rajasthan.
-                                        Our mission is expanding, and we are excited to bring our impact to new communities.
-                                    </p>
-                                    <div className="bg-muted p-4 rounded-lg inline-block text-sm font-medium text-muted-foreground">
-                                        Coming Soon
-                                    </div>
+                            <section className="py-12 container mx-auto px-4">
+                                <SectionTitle
+                                    subtitle="Execution"
+                                    title="Rajasthan Core Team"
+                                    description="Driving our mission forward in Rajasthan."
+                                />
+                                <div className="flex flex-wrap justify-center gap-8">
+                                    {rajasthanTeam.map((member, index) => (
+                                        <div key={member.name} className="w-full md:w-80">
+                                            <TeamMemberCard member={member} index={index} variant="compact" />
+                                        </div>
+                                    ))}
                                 </div>
                             </section>
                         </motion.div>
