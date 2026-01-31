@@ -21,7 +21,7 @@ import vinodTilwani from "@/assets/vinod-tilwani-final-white.png";
 import gurudattRao from "@/assets/gurudatt-rao.png";
 import abdulHakimNagori from "@/assets/abdul-hakim-final-v4.png";
 import conenRaza from "@/assets/conen-raza-final.png";
-import sobanNagori from "@/assets/soban-nagori-final-v2.png";
+import sobanNagori from "@/assets/soban-nagori-final-v4.png";
 
 
 const directors = [
