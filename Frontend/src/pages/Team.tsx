@@ -13,7 +13,7 @@ import {
 
 import aboutTeam from "@/assets/about-team.jpg";
 import founder from "@/assets/founder-aligned-v3.png";
-import director from "@/assets/majid-khan-v2.png";
+import director from "@/assets/majid-khan-final.png";
 import volunteerMira from "@/assets/volunteer-mira-aligned.jpg";
 import razaAnsari from "@/assets/raza-ansari.jpg";
 import sajidKhan from "@/assets/sajid-khan.jpg";
@@ -219,7 +219,7 @@ const TeamMemberCard = ({ member, index, variant = "default" }: { member: any, i
             <img
                 src={member.image}
                 alt={member.name}
-                className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 ${(member.name === "Mira Sayyed" || member.name === "Raza Ansari" || member.name === "Sajid Khan") ? "object-top" : "object-center"}`}
+                className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 ${(member.name === "Mira Sayyed" || member.name === "Raza Ansari" || member.name === "Sajid Khan" || member.name === "Majid Khan") ? "object-top" : "object-center"}`}
             />
             {/* Social Overlay */}
             <div className="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4 z-20">
