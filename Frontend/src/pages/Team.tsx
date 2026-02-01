@@ -178,6 +178,10 @@ const rajasthanTeam = [
     },
 ];
 
+const youngTeam = [
+    // Placeholder - to be updated
+];
+
 const donors = [
     // Placeholder donors - user can update these
     {
@@ -255,7 +259,7 @@ const TeamMemberCard = ({ member, index, variant = "default" }: { member: any, i
 );
 
 export default function Team() {
-    const [activeTeam, setActiveTeam] = useState<"mumbai" | "rajasthan">("mumbai");
+    const [activeTeam, setActiveTeam] = useState<"mumbai" | "rajasthan" | "young">("mumbai");
 
     return (
         <Layout>
@@ -290,6 +294,15 @@ export default function Team() {
                                         }`}
                                 >
                                     Rajasthan Team
+                                </button>
+                                <button
+                                    onClick={() => setActiveTeam("young")}
+                                    className={`px-8 py-2 rounded-full text-sm font-bold transition-all ${activeTeam === "young"
+                                        ? "bg-white text-primary shadow-sm"
+                                        : "text-muted-foreground hover:text-foreground"
+                                        }`}
+                                >
+                                    Young Team
                                 </button>
                             </div>
                         </div>
@@ -371,7 +384,7 @@ export default function Team() {
                                 </div>
                             </section>
                         </motion.div>
-                    ) : (
+                    ) : activeTeam === "rajasthan" ? (
                         <motion.div
                             key="rajasthan"
                             initial={{ opacity: 0, x: 20 }}
@@ -393,6 +406,39 @@ export default function Team() {
                                         <TeamMemberCard key={member.name} member={member} index={index} variant="compact" />
                                     ))}
                                 </div>
+                            </section>
+                        </motion.div>
+
+                    ) : (
+                        <motion.div
+                            key="young"
+                            initial={{ opacity: 0, x: 20 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            exit={{ opacity: 0, x: -20 }}
+                            transition={{ duration: 0.3 }}
+                            className="min-h-[50vh]"
+                        >
+                            {/* --- YOUNG TEAM CONTENT --- */}
+
+                            <section className="py-12 container mx-auto px-4">
+                                <SectionTitle
+                                    subtitle="Future Leaders"
+                                    title="Young Team"
+                                    description="The energetic youth driving change and innovation."
+                                />
+                                {youngTeam.length > 0 ? (
+                                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 justify-center">
+                                        {youngTeam.map((member, index) => (
+                                            <TeamMemberCard key={member.name} member={member} index={index} variant="compact" />
+                                        ))}
+                                    </div>
+                                ) : (
+                                    <div className="text-center py-12">
+                                        <p className="text-muted-foreground text-lg italic">
+                                            Meet our Young Team soon! We are updating the profiles.
+                                        </p>
+                                    </div>
+                                )}
                             </section>
                         </motion.div>
                     )}
@@ -433,7 +479,7 @@ export default function Team() {
                     </div>
                 </section>
             </div>
-        </Layout>
+        </Layout >
     );
 }
 
