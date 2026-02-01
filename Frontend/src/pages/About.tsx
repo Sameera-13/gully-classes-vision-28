@@ -215,32 +215,7 @@ export default function About() {
               </p>
             </motion.div>
 
-            {/* Mira Sayyed Card */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-              className="card-elevated p-8 text-center flex flex-col items-center h-full"
-            >
-              <div className="relative mb-6">
-                <div className="w-48 h-48 rounded-full overflow-hidden border-4 border-secondary shadow-lg mx-auto">
-                  <img
-                    src={miraSayyed}
-                    alt="Mira Sayyed"
-                    className="w-full h-full object-cover object-top"
-                  />
-                </div>
-              </div>
-              <h3 className="text-2xl font-bold font-display text-foreground mb-2">
-                Mira Sayyed
-              </h3>
-              <p className="text-secondary-dark font-medium mb-4">Volunteer</p>
-              <p className="text-muted-foreground text-sm flex-grow">
-                Dedicated volunteer contributing time and effort to support our
-                educational initiatives.
-              </p>
-            </motion.div>
+            {/* Mira Sayyed Card removed as per request */}
           </div>
         </div>
       </section>
