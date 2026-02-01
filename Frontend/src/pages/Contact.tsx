@@ -64,8 +64,6 @@ export default function Contact() {
                                         <h3 className="font-semibold text-lg mb-2">Phone Number</h3>
                                         <p className="text-muted-foreground">
                                             +91 9323263322
-                                            <br />
-                                            +91 9950993330
                                         </p>
                                     </div>
                                 </CardContent>

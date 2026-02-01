@@ -161,13 +161,6 @@ export function Footer() {
                     >
                       +91 9323263322
                     </a>
-                    <span>/</span>
-                    <a
-                      href="tel:+919950993330"
-                      className="hover:text-secondary transition-colors"
-                    >
-                      +91 9950993330
-                    </a>
                   </div>
                 </li>
                 <li className="flex items-center gap-3">

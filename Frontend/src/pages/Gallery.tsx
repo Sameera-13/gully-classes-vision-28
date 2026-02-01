@@ -24,6 +24,7 @@ import communityVisitWalk from "@/assets/community-visit-walk.jpg";
 import womenEmpowerment from "@/assets/women-empowerment.png";
 import animalWelfare from "@/assets/animal-welfare.jpg";
 import workshopSession from "@/assets/workshop-session.jpg";
+import diyaPainting from "@/assets/diya-painting-empowerment.jpg";
 
 const categories = ["All", "Education", "Women Empowerment", "Animal", "Events", "Awareness", "Community"];
 
@@ -96,6 +97,12 @@ const galleryItems: GalleryItem[] = [
     category: "Education",
     title: "Digital Learning",
     description: "Empowering students with digital literacy and computer skills for a brighter future."
+  },
+  {
+    src: diyaPainting,
+    category: "Women Empowerment",
+    title: "Diya Painting Activity",
+    description: "Women from the community painting Diyas (earthen lamps) as part of our livelihood and skill development program."
   },
 
 ];
