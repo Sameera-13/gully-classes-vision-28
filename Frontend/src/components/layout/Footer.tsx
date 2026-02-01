@@ -13,7 +13,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
-import logo from "@/assets/gully-classes-logo-new.jpg";
+import logo from "@/assets/gully-classes-logo-transparent.png";
 const quickLinks = [
   { name: "About Us", href: "/about" },
   { name: "Our Work", href: "/our-work" },
