@@ -24,6 +24,7 @@ import conenRaza from "@/assets/conen-raza-final.png";
 import sobanNagori from "@/assets/soban-nagori-final-v4.png";
 import abuTalhaBaliwala from "@/assets/abu-talha-baliwala.png";
 import junaidIdrisi from "@/assets/junaid-idrisi.png";
+import arfatIdrisi from "@/assets/arfat-idrisi.png";
 
 const directors = [
     {
@@ -99,6 +100,13 @@ const coreTeam = [
         role: "Core Team Member",
         image: junaidIdrisi,
         bio: "Dedicated core team member engaged in driving impactful initiatives.",
+        social: { instagram: "#" },
+    },
+    {
+        name: "Arfat Idrisi",
+        role: "Core Team Member",
+        image: arfatIdrisi,
+        bio: "Committed core team member contributing to organization growth.",
         social: { instagram: "#" },
     },
 ];
