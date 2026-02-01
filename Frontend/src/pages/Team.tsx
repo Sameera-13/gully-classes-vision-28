@@ -75,21 +75,21 @@ import coreTeamNew2 from "@/assets/core-team-new-2.jpg";
 const coreTeam = [
     {
         name: "Mira Sayyed",
-        role: "Volunteer",
+        role: "Core Team Member",
         image: volunteerMira,
         bio: "Dedicated volunteer supporting our community initiatives.",
         social: { instagram: "#" },
     },
     {
         name: "Raza Ansari",
-        role: "Volunteer",
+        role: "Core Team Member",
         image: razaAnsari,
         bio: "Supporting digital literacy programs and technical infrastructure.",
         social: { instagram: "#" },
     },
     {
         name: "Sajid Khan",
-        role: "Volunteer",
+        role: "Core Team Member",
         image: sajidKhan,
         bio: "Dedicated to mentoring students and organizing extracurricular events.",
         social: { instagram: "#" },
