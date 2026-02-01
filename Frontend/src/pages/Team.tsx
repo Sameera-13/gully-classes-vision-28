@@ -169,7 +169,7 @@ const TeamMemberCard = ({ member, index, variant = "default" }: { member: any, i
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ delay: index * 0.1 }}
-        className={`group bg-card rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow border border-border/50 ${variant === "default" ? "" : "max-w-xs mx-auto"}`}
+        className={`group bg-card rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow border border-border/50 ${variant === "default" ? "" : "w-full"}`}
     >
         <div className="relative overflow-hidden aspect-[4/5] bg-muted">
             <img
@@ -308,11 +308,9 @@ export default function Team() {
                                     title="Core Team"
                                     description="The driving force behind our daily operations and impact in Mumbai."
                                 />
-                                <div className="flex flex-wrap justify-center gap-8">
+                                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 justify-center">
                                     {coreTeam.map((member, index) => (
-                                        <div key={member.name} className="w-full md:w-80">
-                                            <TeamMemberCard member={member} index={index} variant="compact" />
-                                        </div>
+                                        <TeamMemberCard key={member.name} member={member} index={index} variant="compact" />
                                     ))}
                                 </div>
                             </section>
@@ -350,11 +348,9 @@ export default function Team() {
                                     title="Rajasthan Core Team"
                                     description="Driving our mission forward in Rajasthan."
                                 />
-                                <div className="flex flex-wrap justify-center gap-8">
+                                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 justify-center">
                                     {rajasthanTeam.map((member, index) => (
-                                        <div key={member.name} className="w-full md:w-80">
-                                            <TeamMemberCard member={member} index={index} variant="compact" />
-                                        </div>
+                                        <TeamMemberCard key={member.name} member={member} index={index} variant="compact" />
                                     ))}
                                 </div>
                             </section>
