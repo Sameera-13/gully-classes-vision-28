@@ -22,7 +22,7 @@ import gurudattRao from "@/assets/gurudatt-rao.png";
 import abdulHakimNagori from "@/assets/abdul-hakim-final-v4.png";
 import conenRaza from "@/assets/conen-raza-final.png";
 import sobanNagori from "@/assets/soban-nagori-final-v4.png";
-
+import abuTalhaBaliwala from "@/assets/abu-talha-baliwala.png";
 
 const directors = [
     {
@@ -119,6 +119,13 @@ const rajasthanTeam = [
         role: "Core Team Member",
         image: sobanNagori,
         bio: "Contributing to the growth and impact of the foundation in Rajasthan.",
+        social: { instagram: "#" },
+    },
+    {
+        name: "Abu Talha Baliwala",
+        role: "Core Team Member",
+        image: abuTalhaBaliwala,
+        bio: "Dedicated core team member engaged in community development.",
         social: { instagram: "#" },
     },
 ];
