@@ -25,6 +25,7 @@ import sobanNagori from "@/assets/soban-nagori-final-v4.png";
 import abuTalhaBaliwala from "@/assets/abu-talha-baliwala.png";
 import junaidIdrisi from "@/assets/junaid-idrisi.png";
 import arfatIdrisi from "@/assets/arfat-idrisi.png";
+import vikasChinchkar from "@/assets/vikas-chinchkar.png";
 
 const directors = [
     {
@@ -107,6 +108,13 @@ const coreTeam = [
         role: "Core Team Member",
         image: arfatIdrisi,
         bio: "Committed core team member contributing to organization growth.",
+        social: { instagram: "#" },
+    },
+    {
+        name: "Vikas Chinchkar",
+        role: "Core Team Member",
+        image: vikasChinchkar,
+        bio: "Passionate core team member dedicated to social service.",
         social: { instagram: "#" },
     },
 ];
