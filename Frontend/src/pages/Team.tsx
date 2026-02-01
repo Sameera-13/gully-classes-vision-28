@@ -20,6 +20,7 @@ import sajidKhan from "@/assets/sajid-khan.jpg";
 import vinodTilwani from "@/assets/vinod-tilwani-final-white.png";
 import gurudattRao from "@/assets/gurudatt-rao.png";
 import abdulHakimNagori from "@/assets/abdul-hakim-final-v4.png";
+import abdulKareem from "@/assets/abdul-kareem-advisory.png";
 import conenRaza from "@/assets/conen-raza-final.png";
 import sobanNagori from "@/assets/soban-nagori-final-v4.png";
 import abuTalhaBaliwala from "@/assets/abu-talha-baliwala.png";
@@ -27,6 +28,7 @@ import junaidIdrisi from "@/assets/junaid-idrisi.png";
 import arfatIdrisi from "@/assets/arfat-idrisi.png";
 import vikasChinchkar from "@/assets/vikas-chinchkar.png";
 import kishorJaiswar from "@/assets/kishor-jaiswar.png";
+import razaNagori from "@/assets/raza-nagori.png";
 
 const directors = [
     {
@@ -68,6 +70,13 @@ const advisoryBoard = [
         role: "Advisory",
         image: gurudattRao,
         bio: "IIT Bombay & Ohio State University Alumni",
+        social: { linkedin: "#" },
+    },
+    {
+        name: "Abdul Kareem",
+        role: "Advisory",
+        image: abdulKareem,
+        bio: "Chartered Accountant providing financial oversight and guidance.",
         social: { linkedin: "#" },
     },
 ];
@@ -158,6 +167,13 @@ const rajasthanTeam = [
         role: "Core Team Member",
         image: abuTalhaBaliwala,
         bio: "Dedicated core team member engaged in community development.",
+        social: { instagram: "#" },
+    },
+    {
+        name: "Raza Nagori",
+        role: "Core Team Member",
+        image: razaNagori,
+        bio: "Dedicated core team member contributing to our mission in Rajasthan.",
         social: { instagram: "#" },
     },
 ];
