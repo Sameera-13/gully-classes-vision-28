@@ -26,6 +26,7 @@ import abuTalhaBaliwala from "@/assets/abu-talha-baliwala.png";
 import junaidIdrisi from "@/assets/junaid-idrisi.png";
 import arfatIdrisi from "@/assets/arfat-idrisi.png";
 import vikasChinchkar from "@/assets/vikas-chinchkar.png";
+import kishorJaiswar from "@/assets/kishor-jaiswar.png";
 
 const directors = [
     {
@@ -115,6 +116,13 @@ const coreTeam = [
         role: "Core Team Member",
         image: vikasChinchkar,
         bio: "Passionate core team member dedicated to social service.",
+        social: { instagram: "#" },
+    },
+    {
+        name: "Kishor Jaiswar",
+        role: "Core Team Member",
+        image: kishorJaiswar,
+        bio: "Dedicated core team member engaged in community development.",
         social: { instagram: "#" },
     },
 ];
