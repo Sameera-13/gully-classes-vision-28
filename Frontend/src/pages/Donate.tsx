@@ -139,7 +139,7 @@ export default function Donate() {
           subscription_id: data.subscription_id,
           name: "Gully Classes Foundation",
           description: "Monthly Donation",
-          image: "https://gullyclasses.org/logo.png",
+          image: "https://www.gcfindia.in/logo.png",
           handler: function (response: any) {
             toast.success(`Subscription Successful! Payment ID: ${response.razorpay_payment_id}`);
           },
@@ -178,7 +178,7 @@ export default function Donate() {
           currency: order.currency,
           name: "Gully Classes Foundation",
           description: "Donation for Education",
-          image: "https://gullyclasses.org/logo.png",
+          image: "https://www.gcfindia.in/logo.png",
           order_id: order.id,
           handler: function (response: any) {
             toast.success(`Payment Successful! Payment ID: ${response.razorpay_payment_id}`);

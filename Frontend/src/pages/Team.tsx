@@ -63,21 +63,21 @@ const advisoryBoard = [
         role: "Advisory",
         image: vinodTilwani,
         bio: "Providing expert financial guidance and strategic advisory.",
-        social: { linkedin: "#" },
+        social: { linkedin: "https://www.linkedin.com/in/vinodtilwani/" },
     },
     {
         name: "Gurudatt Rao",
         role: "Advisory",
         image: gurudattRao,
         bio: "IIT Bombay & Ohio State University Alumni",
-        social: { linkedin: "#" },
+        social: { linkedin: "https://www.linkedin.com/in/gurudattrao/" },
     },
     {
         name: "Abdul Kareem",
         role: "Advisory",
         image: abdulKareem,
         bio: "Chartered Accountant providing financial oversight and guidance.",
-        social: { linkedin: "#" },
+        social: { linkedin: "https://www.linkedin.com/in/ca-abdul-kareem-8050524b/" },
     },
 ];
 
@@ -218,7 +218,7 @@ const TeamMemberCard = ({ member, index, variant = "default" }: { member: any, i
                 className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 ${(member.name === "Mira Sayyed" || member.name === "Raza Ansari" || member.name === "Sajid Khan") ? "object-top" : "object-center"}`}
             />
             {/* Social Overlay */}
-            <div className="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">
+            <div className="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4 z-20">
                 {member.social?.linkedin && (
                     <a href={member.social.linkedin} target="_blank" rel="noopener noreferrer" className="bg-white/10 p-2 rounded-full hover:bg-white/20 text-white transition-colors">
                         <Linkedin className="w-5 h-5" />

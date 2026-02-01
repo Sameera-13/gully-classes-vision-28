@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Heart, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
-import logo from "@/assets/gully-classes-logo-transparent.png";
+import logo from "@/assets/logo-main.png";
 
 const navigation = [
   { name: "Home", href: "/" },

@@ -25,7 +25,7 @@ import communityProgram from "@/assets/community-program.jpg";
 import animalWelfare from "@/assets/animal-welfare.jpg";
 import beachCleanup from "@/assets/beach-cleanup.jpg";
 import povertyAlleviation from "@/assets/poverty-alleviation-new.jpg";
-import womenEmpowermentWork from "@/assets/women-empowerment-work.jpg";
+import womenEmpowermentWork from "@/assets/women-empowerment-new.jpg";
 
 const programs = [
   {
