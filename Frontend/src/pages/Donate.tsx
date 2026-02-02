@@ -66,7 +66,7 @@ import drPradeepKaur from "@/assets/dr-pradeep-kaur-white.png";
 
 // Placeholder Data for Donors
 const oneTimeDonors = [
-  { name: "Dr Pradeep Kaur", amount: "₹5,000", image: drPradeepKaur, story: "Supporting education for kids." },
+  { name: "Dr Pradeep Kaur", amount: "", image: drPradeepKaur, story: "Supporting education for kids." },
 ];
 
 import gayatriShinde from "@/assets/gayatri-shinde-white.png";
@@ -432,7 +432,7 @@ export default function Donate() {
                     </div>
                     <div>
                       <h4 className="font-bold text-foreground text-lg">{donor.name}</h4>
-                      <p className="text-primary font-bold text-md mb-2">{donor.amount}</p>
+                      {donor.amount && <p className="text-primary font-bold text-md mb-2">{donor.amount}</p>}
                       <p className="text-muted-foreground text-sm italic">"{donor.story}"</p>
                     </div>
                   </motion.div>
@@ -463,7 +463,7 @@ export default function Donate() {
                     </div>
                     <div>
                       <h4 className="font-bold text-foreground text-lg">{donor.name}</h4>
-                      <p className="text-primary font-bold text-md mb-2">{donor.amount}</p>
+                      {donor.amount && <p className="text-primary font-bold text-md mb-2">{donor.amount}</p>}
                       <p className="text-muted-foreground text-sm italic">"{donor.story}"</p>
                     </div>
                   </motion.div>
