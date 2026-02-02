@@ -23,6 +23,7 @@ import riverCleanupLogo from "@/assets/river-cleanup-logo.png";
 import unitedWayLogo from "@/assets/united-way-mumbai-logo.png";
 import plasticfreeLogo from "@/assets/plasticfree.png";
 
+import bhumiLogo from "@/assets/bhumi-logo.png";
 import earthdayLogo from "@/assets/earthday.png";
 
 import plasticFishermanLogo from "@/assets/plasticfisherman-logo.png";
@@ -55,6 +56,7 @@ const partnerCategories = [
       { name: "Hurmat-e-Taleem Foundation", logo: hurmatLogo },
       { name: "United Way of Mumbai", logo: unitedWayLogo },
       { name: "TATA Mumbai Marathon", logo: tataMumbaiMarathonLogo },
+      { name: "Bhumi", logo: bhumiLogo },
     ],
   },
   {
