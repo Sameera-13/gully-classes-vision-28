@@ -63,16 +63,20 @@ const trustBadges = [
 ];
 
 import drPradeepKaur from "@/assets/dr-pradeep-kaur-white.png";
+import abdulRabRehmani from "@/assets/abdul-rab-rehmani.png";
 
 // Placeholder Data for Donors
-const oneTimeDonors = [
-  { name: "Dr Pradeep Kaur", amount: "", image: drPradeepKaur, story: "Supporting education for kids." },
+// Placeholder Data for Donors
+const oneTimeDonors: any[] = [
+  { name: "Dr Pradeep Kaur", amount: "", image: gayatriShinde, story: "Committed to making a difference." },
 ];
 
-import gayatriShinde from "@/assets/gayatri-shinde-white.png";
+import gayatriShinde from "@/assets/gayatri-shinde-aligned.png";
+import gayatriShindeFinal from "@/assets/gayatri-shinde-final.png";
 
 const monthlyDonors = [
-  { name: "Gayatri Shinde", amount: "", image: gayatriShinde, story: "Committed to making a difference." },
+  { name: "Abdul Rab Rehmani", amount: "", image: abdulRabRehmani, story: "Helping us reach more children." },
+  { name: "Gayatri Shinde", amount: "", image: gayatriShindeFinal, story: "Committed to making a difference." },
 ];
 
 

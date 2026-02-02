@@ -6,7 +6,7 @@ export default function Finance() {
     return (
         <Layout>
             <PageHero
-                title="Finance"
+                title="Financials"
                 subtitle="Financial Information"
                 description="Our financial reports and statements."
                 backgroundImage={aboutTeam}

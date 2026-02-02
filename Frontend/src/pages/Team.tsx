@@ -30,6 +30,9 @@ import vikasChinchkar from "@/assets/vikas-chinchkar.png";
 import kishorJaiswar from "@/assets/kishor-jaiswar.png";
 import razaNagori from "@/assets/raza-nagori.png";
 import ziyaSayyed from "@/assets/ziya-sayyed.png";
+import veerpatSharma from "@/assets/veerpat-sharma.png";
+import abdulRabRehmani from "@/assets/abdul-rab-rehmani.png";
+import jubairNagori from "@/assets/jubair-nagori.png";
 
 const directors = [
     {
@@ -142,6 +145,13 @@ const coreTeam = [
         bio: "Dedicated core team member engaged in community development.",
         social: { instagram: "#" },
     },
+    {
+        name: "Veerpat Sharma",
+        role: "Core Team Member",
+        image: veerpatSharma,
+        bio: "Dedicated core team member engaged in community development.",
+        social: { instagram: "#" },
+    },
 ];
 
 const volunteers = [
@@ -187,15 +197,21 @@ const rajasthanTeam = [
 ];
 
 const youngTeam = [
-    // Placeholder - to be updated
+    {
+        name: "Jubair Nagori",
+        role: "Young Team Member",
+        image: jubairNagori,
+        bio: "Energetic and dedicated member contributing to our youth initiatives.",
+        social: { instagram: "#" },
+    },
 ];
 
 const donors = [
     // Placeholder donors - user can update these
     {
-        name: "Generous Supporter",
+        name: "Abdul Rab Rehmani",
         role: "Gold Donor",
-        image: aboutTeam, // Placeholder
+        image: abdulRabRehmani,
         bio: "Helping us reach more children through generous contributions.",
         social: {},
     },

@@ -10,7 +10,7 @@ const navigation = [
   { name: "About Us", href: "/about" },
   { name: "Our Work", href: "/our-work" },
   { name: "Partners", href: "/partners" },
-  { name: "Annual Report", href: "/annual-report" },
+  { name: "Media Coverage", href: "/media-coverage" },
   { name: "Gallery", href: "/gallery" },
   { name: "Get Involved", href: "/get-involved" },
   { name: "Contact Us", href: "/contact" },
@@ -96,7 +96,13 @@ export function Header() {
                           to="/finance"
                           className="block px-4 py-2 text-sm text-gray-700 hover:bg-primary/5 hover:text-primary transition-colors"
                         >
-                          Finance
+                          Financial
+                        </Link>
+                        <Link
+                          to="/annual-report"
+                          className="block px-4 py-2 text-sm text-gray-700 hover:bg-primary/5 hover:text-primary transition-colors"
+                        >
+                          Annual Reports
                         </Link>
                         <Link
                           to="/legal"
@@ -186,8 +192,8 @@ export function Header() {
                                 <Link
                                   to="/about"
                                   className={`block px-4 py-2 text-sm rounded-lg transition-colors ${location.pathname === "/about"
-                                      ? "bg-white text-primary"
-                                      : "text-white/80 hover:bg-white/10"
+                                    ? "bg-white text-primary"
+                                    : "text-white/80 hover:bg-white/10"
                                     }`}
                                 >
                                   Vision & Mission
@@ -195,8 +201,8 @@ export function Header() {
                                 <Link
                                   to="/team"
                                   className={`block px-4 py-2 text-sm rounded-lg transition-colors ${location.pathname === "/team"
-                                      ? "bg-white text-primary"
-                                      : "text-white/80 hover:bg-white/10"
+                                    ? "bg-white text-primary"
+                                    : "text-white/80 hover:bg-white/10"
                                     }`}
                                 >
                                   Our Team
@@ -204,17 +210,26 @@ export function Header() {
                                 <Link
                                   to="/finance"
                                   className={`block px-4 py-2 text-sm rounded-lg transition-colors ${location.pathname === "/finance"
-                                      ? "bg-white text-primary"
-                                      : "text-white/80 hover:bg-white/10"
+                                    ? "bg-white text-primary"
+                                    : "text-white/80 hover:bg-white/10"
                                     }`}
                                 >
-                                  Finance
+                                  Financial
+                                </Link>
+                                <Link
+                                  to="/annual-report"
+                                  className={`block px-4 py-2 text-sm rounded-lg transition-colors ${location.pathname === "/annual-report"
+                                    ? "bg-white text-primary"
+                                    : "text-white/80 hover:bg-white/10"
+                                    }`}
+                                >
+                                  Annual Reports
                                 </Link>
                                 <Link
                                   to="/legal"
                                   className={`block px-4 py-2 text-sm rounded-lg transition-colors ${location.pathname === "/legal"
-                                      ? "bg-white text-primary"
-                                      : "text-white/80 hover:bg-white/10"
+                                    ? "bg-white text-primary"
+                                    : "text-white/80 hover:bg-white/10"
                                     }`}
                                 >
                                   Legal

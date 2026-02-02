@@ -7,14 +7,15 @@ import Index from "./pages/Index";
 import About from "./pages/About";
 import OurWork from "./pages/OurWork";
 import Partners from "./pages/Partners";
-import AnnualReport from "./pages/AnnualReport";
 import Gallery from "./pages/Gallery";
 import GetInvolved from "./pages/GetInvolved";
 import Donate from "./pages/Donate";
 import Contact from "./pages/Contact";
 import Team from "./pages/Team";
 import Finance from "./pages/Finance";
-import Legal from "./pages/Legal";
+import Legal from "./pages/Legal"; // Keeping order
+import MediaCoverage from "./pages/MediaCoverage";
+import AnnualReport from "./pages/AnnualReport";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -33,6 +34,7 @@ const App = () => (
           <Route path="/legal" element={<Legal />} />
           <Route path="/our-work" element={<OurWork />} />
           <Route path="/partners" element={<Partners />} />
+          <Route path="/media-coverage" element={<MediaCoverage />} />
           <Route path="/annual-report" element={<AnnualReport />} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/get-involved" element={<GetInvolved />} />
