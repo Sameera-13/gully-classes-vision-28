@@ -67,7 +67,7 @@ const partnerCategories = [
     partners: [
       { name: "River Cleanup", logo: riverCleanupLogo },
       { name: "Plasticfree", logo: plasticfreeLogo },
-      { name: "EarthDay.org", logo: earthdayLogo },
+      { name: "Earth Day", logo: earthdayLogo },
       { name: "Plastic Fisherman", logo: plasticFishermanLogo },
       { name: "Shumei India", logo: shumeiLogo },
     ],
