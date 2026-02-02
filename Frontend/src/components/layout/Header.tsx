@@ -19,6 +19,7 @@ const navigation = [
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [mobileAboutOpen, setMobileAboutOpen] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
@@ -31,6 +32,7 @@ export function Header() {
 
   useEffect(() => {
     setIsOpen(false);
+    setMobileAboutOpen(false);
   }, [location]);
 
   return (
@@ -89,6 +91,18 @@ export function Header() {
                           className="block px-4 py-2 text-sm text-gray-700 hover:bg-primary/5 hover:text-primary transition-colors"
                         >
                           Our Team
+                        </Link>
+                        <Link
+                          to="/finance"
+                          className="block px-4 py-2 text-sm text-gray-700 hover:bg-primary/5 hover:text-primary transition-colors"
+                        >
+                          Finance
+                        </Link>
+                        <Link
+                          to="/legal"
+                          className="block px-4 py-2 text-sm text-gray-700 hover:bg-primary/5 hover:text-primary transition-colors"
+                        >
+                          Legal
                         </Link>
                       </div>
                     </div>
@@ -149,29 +163,66 @@ export function Header() {
                   if (item.name === "About Us") {
                     return (
                       <div key={item.name} className="space-y-1">
-                        <div className="block px-4 py-2 font-medium text-white">
+                        <button
+                          onClick={() => setMobileAboutOpen(!mobileAboutOpen)}
+                          className="flex items-center justify-between w-full px-4 py-2 font-medium text-white transition-colors hover:bg-white/10 rounded-lg"
+                        >
                           {item.name}
-                        </div>
-                        <div className="pl-6 space-y-1">
-                          <Link
-                            to="/about"
-                            className={`block px-4 py-2 text-sm rounded-lg transition-colors ${location.pathname === "/about"
-                              ? "bg-white text-primary"
-                              : "text-white/80 hover:bg-white/10"
+                          <ChevronDown
+                            className={`w-4 h-4 transition-transform duration-200 ${mobileAboutOpen ? "rotate-180" : ""
                               }`}
-                          >
-                            Vision & Mission
-                          </Link>
-                          <Link
-                            to="/team"
-                            className={`block px-4 py-2 text-sm rounded-lg transition-colors ${location.pathname === "/team"
-                              ? "bg-white text-primary"
-                              : "text-white/80 hover:bg-white/10"
-                              }`}
-                          >
-                            Our Team
-                          </Link>
-                        </div>
+                          />
+                        </button>
+                        <AnimatePresence>
+                          {mobileAboutOpen && (
+                            <motion.div
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: "auto", opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.2 }}
+                              className="overflow-hidden"
+                            >
+                              <div className="pl-6 space-y-1 pb-1">
+                                <Link
+                                  to="/about"
+                                  className={`block px-4 py-2 text-sm rounded-lg transition-colors ${location.pathname === "/about"
+                                      ? "bg-white text-primary"
+                                      : "text-white/80 hover:bg-white/10"
+                                    }`}
+                                >
+                                  Vision & Mission
+                                </Link>
+                                <Link
+                                  to="/team"
+                                  className={`block px-4 py-2 text-sm rounded-lg transition-colors ${location.pathname === "/team"
+                                      ? "bg-white text-primary"
+                                      : "text-white/80 hover:bg-white/10"
+                                    }`}
+                                >
+                                  Our Team
+                                </Link>
+                                <Link
+                                  to="/finance"
+                                  className={`block px-4 py-2 text-sm rounded-lg transition-colors ${location.pathname === "/finance"
+                                      ? "bg-white text-primary"
+                                      : "text-white/80 hover:bg-white/10"
+                                    }`}
+                                >
+                                  Finance
+                                </Link>
+                                <Link
+                                  to="/legal"
+                                  className={`block px-4 py-2 text-sm rounded-lg transition-colors ${location.pathname === "/legal"
+                                      ? "bg-white text-primary"
+                                      : "text-white/80 hover:bg-white/10"
+                                    }`}
+                                >
+                                  Legal
+                                </Link>
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
                       </div>
                     );
                   }

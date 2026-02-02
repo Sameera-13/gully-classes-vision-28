@@ -13,6 +13,8 @@ import GetInvolved from "./pages/GetInvolved";
 import Donate from "./pages/Donate";
 import Contact from "./pages/Contact";
 import Team from "./pages/Team";
+import Finance from "./pages/Finance";
+import Legal from "./pages/Legal";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -27,6 +29,8 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/about" element={<About />} />
           <Route path="/team" element={<Team />} />
+          <Route path="/finance" element={<Finance />} />
+          <Route path="/legal" element={<Legal />} />
           <Route path="/our-work" element={<OurWork />} />
           <Route path="/partners" element={<Partners />} />
           <Route path="/annual-report" element={<AnnualReport />} />

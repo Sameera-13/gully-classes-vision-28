@@ -18,34 +18,16 @@ const reports = [
   {
     year: "2023-24",
     title: "Annual Report 2023-24",
-    highlights: [
-      "15,000+ children educated",
-      "25 learning centers operational",
-      "5 new state expansions",
-      "₹8.5 Cr funds utilized",
-    ],
     downloadLink: "#",
   },
   {
     year: "2022-23",
     title: "Annual Report 2022-23",
-    highlights: [
-      "12,000+ children educated",
-      "20 learning centers",
-      "Digital learning program launched",
-      "₹6.2 Cr funds utilized",
-    ],
     downloadLink: "#",
   },
   {
     year: "2021-22",
     title: "Annual Report 2021-22",
-    highlights: [
-      "8,000+ children educated",
-      "15 learning centers",
-      "Pandemic response programs",
-      "₹4.8 Cr funds utilized",
-    ],
     downloadLink: "#",
   },
 ];
@@ -207,11 +189,7 @@ export default function AnnualReport() {
                 <h3 className="text-xl font-bold font-display text-foreground mb-4">
                   {report.title}
                 </h3>
-                <ul className="text-sm text-muted-foreground space-y-2 mb-6">
-                  {report.highlights.map((highlight) => (
-                    <li key={highlight}>• {highlight}</li>
-                  ))}
-                </ul>
+
                 <Button className="w-full btn-primary gap-2">
                   <Download className="w-4 h-4" />
                   Download PDF
