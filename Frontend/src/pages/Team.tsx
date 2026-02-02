@@ -29,6 +29,7 @@ import arfatIdrisi from "@/assets/arfat-idrisi.png";
 import vikasChinchkar from "@/assets/vikas-chinchkar.png";
 import kishorJaiswar from "@/assets/kishor-jaiswar.png";
 import razaNagori from "@/assets/raza-nagori.png";
+import ziyaSayyed from "@/assets/ziya-sayyed.png";
 
 const directors = [
     {
@@ -131,6 +132,13 @@ const coreTeam = [
         name: "Kishor Jaiswar",
         role: "Core Team Member",
         image: kishorJaiswar,
+        bio: "Dedicated core team member engaged in community development.",
+        social: { instagram: "#" },
+    },
+    {
+        name: "Ziya Sayyed",
+        role: "Core Team Member",
+        image: ziyaSayyed,
         bio: "Dedicated core team member engaged in community development.",
         social: { instagram: "#" },
     },

@@ -62,19 +62,17 @@ const trustBadges = [
   "CSR Compliant",
 ];
 
+import drPradeepKaur from "@/assets/dr-pradeep-kaur-white.png";
+
 // Placeholder Data for Donors
 const oneTimeDonors = [
-  { name: "Rahul S.", amount: "₹5,000", image: aboutTeam, story: "Supporting education for kids." },
-  { name: "Priya M.", amount: "₹2,500", image: aboutTeam, story: "Grateful to give back." },
-  { name: "Amit K.", amount: "₹10,000", image: aboutTeam, story: "Believer in community welfare." },
-  { name: "Sneha G.", amount: "₹3,000", image: aboutTeam, story: "Helping specific child needs." },
+  { name: "Dr Pradeep Kaur", amount: "₹5,000", image: drPradeepKaur, story: "Supporting education for kids." },
 ];
 
+import gayatriShinde from "@/assets/gayatri-shinde-white.png";
+
 const monthlyDonors = [
-  { name: "Vikram R.", amount: "₹1,000/mo", image: aboutTeam, story: "Consistent support for tuition." },
-  { name: "Anjali P.", amount: "₹500/mo", image: aboutTeam, story: "Small steps, big impact." },
-  { name: "David L.", amount: "₹2,000/mo", image: aboutTeam, story: "Ensuring steady resources." },
-  { name: "Sarah J.", amount: "₹1,500/mo", image: aboutTeam, story: "Monthly nutrition sponsor." },
+  { name: "Gayatri Shinde", amount: "", image: gayatriShinde, story: "Committed to making a difference." },
 ];
 
 
