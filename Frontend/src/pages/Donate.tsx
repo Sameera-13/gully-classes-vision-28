@@ -68,7 +68,7 @@ import abdulRabRehmani from "@/assets/abdul-rab-rehmani.png";
 // Placeholder Data for Donors
 // Placeholder Data for Donors
 const oneTimeDonors: any[] = [
-  { name: "Dr Pradeep Kaur", amount: "", image: gayatriShinde, story: "Committed to making a difference." },
+  { name: "Dr. Pardeep Kaur", amount: "", image: gayatriShinde, story: "Committed to making a difference." },
 ];
 
 import gayatriShinde from "@/assets/gayatri-shinde-aligned.png";
