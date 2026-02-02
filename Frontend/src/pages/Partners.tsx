@@ -24,6 +24,7 @@ import unitedWayLogo from "@/assets/united-way-mumbai-logo.png";
 import plasticfreeLogo from "@/assets/plasticfree.png";
 
 import bhumiLogo from "@/assets/bhumi-logo.png";
+import shumeiLogo from "@/assets/shumei-logo.png";
 import earthdayLogo from "@/assets/earthday.png";
 
 import plasticFishermanLogo from "@/assets/plasticfisherman-logo.png";
@@ -68,6 +69,7 @@ const partnerCategories = [
       { name: "Plasticfree", logo: plasticfreeLogo },
       { name: "EarthDay.org", logo: earthdayLogo },
       { name: "Plastic Fisherman", logo: plasticFishermanLogo },
+      { name: "Shumei India", logo: shumeiLogo },
     ],
   },
   {
