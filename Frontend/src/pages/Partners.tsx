@@ -28,6 +28,7 @@ import shumeiLogo from "@/assets/shumei-logo.png";
 import earthdayLogo from "@/assets/earthday.png";
 
 import plasticFishermanLogo from "@/assets/plasticfisherman-logo.png";
+import bmcLogo from "@/assets/bmc-logo.jpg";
 import tataMumbaiMarathonLogo from "@/assets/tata-mumbai-marathon-logo.png";
 
 const partnerCategories = [
@@ -79,7 +80,7 @@ const partnerCategories = [
     partners: [
       { name: "Ministry of Education", logo: "" },
       { name: "State Education Boards", logo: "" },
-      { name: "Municipal Corporations", logo: "" },
+      { name: "Brihanmumbai Municipal Corporation", logo: bmcLogo },
       { name: "Skill Development Council", logo: "" },
     ],
   },
