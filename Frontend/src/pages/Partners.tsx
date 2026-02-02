@@ -78,10 +78,7 @@ const partnerCategories = [
     description:
       "Collaborating with government bodies to align with national education initiatives.",
     partners: [
-      { name: "Ministry of Education", logo: "" },
-      { name: "State Education Boards", logo: "" },
       { name: "Brihanmumbai Municipal Corporation", logo: bmcLogo },
-      { name: "Skill Development Council", logo: "" },
     ],
   },
 ];
