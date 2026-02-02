@@ -93,6 +93,12 @@ export function Header() {
                           Our Team
                         </Link>
                         <Link
+                          to="/legal"
+                          className="block px-4 py-2 text-sm text-gray-700 hover:bg-primary/5 hover:text-primary transition-colors"
+                        >
+                          Legal
+                        </Link>
+                        <Link
                           to="/finance"
                           className="block px-4 py-2 text-sm text-gray-700 hover:bg-primary/5 hover:text-primary transition-colors"
                         >
@@ -103,12 +109,6 @@ export function Header() {
                           className="block px-4 py-2 text-sm text-gray-700 hover:bg-primary/5 hover:text-primary transition-colors"
                         >
                           Annual Reports
-                        </Link>
-                        <Link
-                          to="/legal"
-                          className="block px-4 py-2 text-sm text-gray-700 hover:bg-primary/5 hover:text-primary transition-colors"
-                        >
-                          Legal
                         </Link>
                       </div>
                     </div>
@@ -208,6 +208,15 @@ export function Header() {
                                   Our Team
                                 </Link>
                                 <Link
+                                  to="/legal"
+                                  className={`block px-4 py-2 text-sm rounded-lg transition-colors ${location.pathname === "/legal"
+                                    ? "bg-white text-primary"
+                                    : "text-white/80 hover:bg-white/10"
+                                    }`}
+                                >
+                                  Legal
+                                </Link>
+                                <Link
                                   to="/finance"
                                   className={`block px-4 py-2 text-sm rounded-lg transition-colors ${location.pathname === "/finance"
                                     ? "bg-white text-primary"
@@ -224,15 +233,6 @@ export function Header() {
                                     }`}
                                 >
                                   Annual Reports
-                                </Link>
-                                <Link
-                                  to="/legal"
-                                  className={`block px-4 py-2 text-sm rounded-lg transition-colors ${location.pathname === "/legal"
-                                    ? "bg-white text-primary"
-                                    : "text-white/80 hover:bg-white/10"
-                                    }`}
-                                >
-                                  Legal
                                 </Link>
                               </div>
                             </motion.div>
