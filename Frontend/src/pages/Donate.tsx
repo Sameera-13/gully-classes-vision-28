@@ -64,8 +64,8 @@ const trustBadges = [
 
 import drPradeepKaur from "@/assets/dr-pradeep-kaur-white.png";
 import abdulRabRehmani from "@/assets/abdul-rab-rehmani.png";
+import vinodTilwani from "@/assets/vinod-tilwani-final-white.png";
 
-// Placeholder Data for Donors
 // Placeholder Data for Donors
 const oneTimeDonors: any[] = [
   { name: "Dr. Pardeep Kaur", amount: "", image: gayatriShinde, story: "Committed to making a difference." },

@@ -33,6 +33,7 @@ import ziyaSayyed from "@/assets/ziya-sayyed.png";
 import veerpatSharma from "@/assets/veerpat-sharma.png";
 import abdulRabRehmani from "@/assets/abdul-rab-rehmani.png";
 import jubairNagori from "@/assets/jubair-nagori.png";
+import uzairShaikh from "@/assets/uzair-shaikh.png";
 
 const directors = [
     {
@@ -63,10 +64,10 @@ const directors = [
 
 const advisoryBoard = [
     {
-        name: "CA Vinod Tilwani",
+        name: "Vinod Tilwani",
         role: "Advisory",
         image: vinodTilwani,
-        bio: "Providing expert financial guidance and strategic advisory.",
+        bio: "Chartered Accountant providing expert financial guidance and strategic advisory.",
         social: { linkedin: "https://www.linkedin.com/in/vinodtilwani/" },
     },
     {
@@ -151,6 +152,12 @@ const coreTeam = [
         image: veerpatSharma,
         bio: "Dedicated core team member engaged in community development.",
         social: { instagram: "#" },
+    {
+        name: "Uzair Shaikh",
+        role: "Core Team Member",
+        image: uzairShaikh,
+        bio: "Dedicated core team member engaged in community initiatives.",
+        social: { instagram: "#" },
     },
 ];
 
@@ -207,13 +214,19 @@ const youngTeam = [
 ];
 
 const donors = [
-    // Placeholder donors - user can update these
     {
         name: "Abdul Rab Rehmani",
         role: "Gold Donor",
         image: abdulRabRehmani,
         bio: "Helping us reach more children through generous contributions.",
         social: {},
+    },
+    {
+        name: "CA Vinod Tilwani",
+        role: "Silver Donor",
+        image: vinodTilwani,
+        bio: "Supporting our daily operations and student needs.",
+        social: { linkedin: "https://www.linkedin.com/in/vinodtilwani/" },
     },
     {
         name: "Kind Contributor",
@@ -485,11 +498,17 @@ export default function Team() {
                                 transition={{ delay: index * 0.1 }}
                                 className="text-center group"
                             >
-                                <div className="relative w-40 h-40 mx-auto mb-4 rounded-full overflow-hidden border-4 border-primary/20 group-hover:border-primary transition-colors">
+                                <div className={`relative w-40 h-40 mx-auto mb-4 rounded-full overflow-hidden border-4 transition-colors duration-300 ${member.role === "Gold Donor" ? "border-primary/20 group-hover:border-yellow-400" :
+                                    member.role === "Silver Donor" ? "border-primary/20 group-hover:border-gray-400" :
+                                        "border-primary/20 group-hover:border-primary"
+                                    }`}>
                                     <img src={member.image} alt={member.name} className="w-full h-full object-cover" />
                                 </div>
                                 <h3 className="text-lg font-bold">{member.name}</h3>
-                                <p className="text-primary text-sm font-medium">{member.role}</p>
+                                <p className={`text-sm font-medium ${member.role === "Gold Donor" ? "text-yellow-600" :
+                                    member.role === "Silver Donor" ? "text-gray-500" :
+                                        "text-primary"
+                                    }`}>{member.role}</p>
                             </motion.div>
                         ))}
                     </div>
