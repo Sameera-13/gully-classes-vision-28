@@ -152,6 +152,7 @@ const coreTeam = [
         image: veerpatSharma,
         bio: "Dedicated core team member engaged in community development.",
         social: { instagram: "#" },
+    },
     {
         name: "Uzair Shaikh",
         role: "Core Team Member",
