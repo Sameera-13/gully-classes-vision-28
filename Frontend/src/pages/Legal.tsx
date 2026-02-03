@@ -1,8 +1,12 @@
 import { Layout } from "@/components/layout/Layout";
 import { PageHero } from "@/components/ui/PageHero";
 import aboutTeam from "@/assets/about-team.jpg";
+import { useState } from "react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 export default function Legal() {
+    const [selectedDoc, setSelectedDoc] = useState<{ title: string; type: string; url: string } | null>(null);
+
     return (
         <Layout>
             <PageHero
@@ -45,60 +49,63 @@ export default function Legal() {
                                 Transparency is key to our values. You can view and download our legal documents below.
                             </p>
                             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                                <a href="/legal/CERTIFICATE OF INCORPORATION.PDF" target="_blank" rel="noopener noreferrer" className="flex items-center p-4 border rounded-lg hover:border-primary hover:bg-primary/5 transition-colors group">
-                                    <div className="p-2 bg-primary/10 rounded-full mr-3 group-hover:bg-primary/20">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-primary"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" /><polyline points="14 2 14 8 20 8" /></svg>
-                                    </div>
-                                    <div>
-                                        <p className="font-semibold text-foreground">Certificate of Incorporation</p>
-                                        <p className="text-xs text-muted-foreground">PDF Document</p>
-                                    </div>
-                                </a>
-
-                                <a href="/legal/12A Gully Classes Foundation (1).pdf" target="_blank" rel="noopener noreferrer" className="flex items-center p-4 border rounded-lg hover:border-primary hover:bg-primary/5 transition-colors group">
-                                    <div className="p-2 bg-primary/10 rounded-full mr-3 group-hover:bg-primary/20">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-primary"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" /><polyline points="14 2 14 8 20 8" /></svg>
-                                    </div>
-                                    <div>
-                                        <p className="font-semibold text-foreground">12A Certificate</p>
-                                        <p className="text-xs text-muted-foreground">PDF Document</p>
-                                    </div>
-                                </a>
-
-                                <a href="/legal/80G Gully Classes Foundation (1).pdf" target="_blank" rel="noopener noreferrer" className="flex items-center p-4 border rounded-lg hover:border-primary hover:bg-primary/5 transition-colors group">
-                                    <div className="p-2 bg-primary/10 rounded-full mr-3 group-hover:bg-primary/20">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-primary"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" /><polyline points="14 2 14 8 20 8" /></svg>
-                                    </div>
-                                    <div>
-                                        <p className="font-semibold text-foreground">80G Certificate</p>
-                                        <p className="text-xs text-muted-foreground">PDF Document</p>
-                                    </div>
-                                </a>
-
-                                <a href="/legal/CSR.pdf" target="_blank" rel="noopener noreferrer" className="flex items-center p-4 border rounded-lg hover:border-primary hover:bg-primary/5 transition-colors group">
-                                    <div className="p-2 bg-primary/10 rounded-full mr-3 group-hover:bg-primary/20">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-primary"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" /><polyline points="14 2 14 8 20 8" /></svg>
-                                    </div>
-                                    <div>
-                                        <p className="font-semibold text-foreground">CSR Certificate</p>
-                                        <p className="text-xs text-muted-foreground">PDF Document</p>
-                                    </div>
-                                </a>
-
-                                <a href="/legal/PAN CARD .jpg" target="_blank" rel="noopener noreferrer" className="flex items-center p-4 border rounded-lg hover:border-primary hover:bg-primary/5 transition-colors group">
-                                    <div className="p-2 bg-primary/10 rounded-full mr-3 group-hover:bg-primary/20">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-primary"><rect x="3" y="3" width="18" height="18" rx="2" ry="2" /><circle cx="8.5" cy="8.5" r="1.5" /><polyline points="21 15 16 10 5 21" /></svg>
-                                    </div>
-                                    <div>
-                                        <p className="font-semibold text-foreground">PAN Card</p>
-                                        <p className="text-xs text-muted-foreground">Image Document</p>
-                                    </div>
-                                </a>
+                                {[
+                                    { title: "Certificate of Incorporation", type: "pdf", url: "/legal/CERTIFICATE OF INCORPORATION.PDF" },
+                                    { title: "12A Certificate", type: "pdf", url: "/legal/12A Gully Classes Foundation (1).pdf" },
+                                    { title: "80G Certificate", type: "pdf", url: "/legal/80G Gully Classes Foundation (1).pdf" },
+                                    { title: "CSR Certificate", type: "pdf", url: "/legal/CSR.pdf" },
+                                    { title: "PAN Card", type: "image", url: "/legal/PAN CARD .jpg" },
+                                    { title: "Darpan Certificate", type: "pdf", url: "/legal/Darpan_Certificate_GCF.pdf" },
+                                    { title: "Licence", type: "pdf", url: "/legal/Licence_of_gcf.pdf" },
+                                ].map((doc, index) => (
+                                    <button
+                                        key={index}
+                                        onClick={() => setSelectedDoc(doc)}
+                                        className="flex items-center p-4 border rounded-lg hover:border-primary hover:bg-primary/5 transition-colors group w-full text-left"
+                                    >
+                                        <div className="p-2 bg-primary/10 rounded-full mr-3 group-hover:bg-primary/20">
+                                            {doc.type === 'pdf' ? (
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-primary"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" /><polyline points="14 2 14 8 20 8" /></svg>
+                                            ) : (
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-primary"><rect x="3" y="3" width="18" height="18" rx="2" ry="2" /><circle cx="8.5" cy="8.5" r="1.5" /><polyline points="21 15 16 10 5 21" /></svg>
+                                            )}
+                                        </div>
+                                        <div>
+                                            <p className="font-semibold text-foreground">{doc.title}</p>
+                                            <p className="text-xs text-muted-foreground">{doc.type === 'pdf' ? 'PDF Document' : 'Image Document'}</p>
+                                        </div>
+                                    </button>
+                                ))}
                             </div>
                         </div>
                     </div>
                 </div>
             </section>
+
+            <Dialog open={!!selectedDoc} onOpenChange={(open) => !open && setSelectedDoc(null)}>
+                <DialogContent className="max-w-4xl w-[95vw] h-[90vh] flex flex-col p-6">
+                    <DialogHeader>
+                        <DialogTitle>{selectedDoc?.title}</DialogTitle>
+                    </DialogHeader>
+                    <div className="flex-1 w-full h-full bg-muted/20 rounded-lg overflow-hidden border">
+                        {selectedDoc?.type === 'pdf' ? (
+                            <iframe
+                                src={selectedDoc.url}
+                                className="w-full h-full"
+                                title={selectedDoc.title}
+                            />
+                        ) : (
+                            <div className="w-full h-full flex items-center justify-center p-4">
+                                <img
+                                    src={selectedDoc?.url}
+                                    alt={selectedDoc?.title}
+                                    className="max-w-full max-h-full object-contain"
+                                />
+                            </div>
+                        )}
+                    </div>
+                </DialogContent>
+            </Dialog>
         </Layout>
     );
 }

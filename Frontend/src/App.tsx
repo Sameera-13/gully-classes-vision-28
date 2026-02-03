@@ -16,6 +16,7 @@ import Finance from "./pages/Finance";
 import Legal from "./pages/Legal"; // Keeping order
 import MediaCoverage from "./pages/MediaCoverage";
 import AnnualReport from "./pages/AnnualReport";
+import Awards from "./pages/Awards";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -30,6 +31,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/about" element={<About />} />
           <Route path="/team" element={<Team />} />
+          <Route path="/awards" element={<Awards />} />
           <Route path="/finance" element={<Finance />} />
           <Route path="/legal" element={<Legal />} />
           <Route path="/our-work" element={<OurWork />} />

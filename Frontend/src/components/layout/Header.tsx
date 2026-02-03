@@ -110,6 +110,12 @@ export function Header() {
                         >
                           Annual Reports
                         </Link>
+                        <Link
+                          to="/awards"
+                          className="block px-4 py-2 text-sm text-gray-700 hover:bg-primary/5 hover:text-primary transition-colors"
+                        >
+                          Awards & Recognitions
+                        </Link>
                       </div>
                     </div>
                   </div>
@@ -233,6 +239,15 @@ export function Header() {
                                     }`}
                                 >
                                   Annual Reports
+                                </Link>
+                                <Link
+                                  to="/awards"
+                                  className={`block px-4 py-2 text-sm rounded-lg transition-colors ${location.pathname === "/awards"
+                                    ? "bg-white text-primary"
+                                    : "text-white/80 hover:bg-white/10"
+                                    }`}
+                                >
+                                  Awards & Recognitions
                                 </Link>
                               </div>
                             </motion.div>
