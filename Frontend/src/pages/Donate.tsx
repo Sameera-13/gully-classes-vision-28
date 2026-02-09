@@ -131,7 +131,8 @@ export default function Donate() {
         });
 
         if (!response.ok) {
-          throw new Error("Failed to create subscription");
+          const errorData = await response.json().catch(() => ({}));
+          throw new Error(errorData.error || `Subscription server error: ${response.status}`);
         }
 
         const data = await response.json();
@@ -169,7 +170,8 @@ export default function Donate() {
         });
 
         if (!response.ok) {
-          throw new Error("Failed to create order");
+          const errorData = await response.json().catch(() => ({}));
+          throw new Error(errorData.error || `Server error: ${response.status} ${response.statusText}`);
         }
 
         const order = await response.json();
@@ -198,9 +200,9 @@ export default function Donate() {
         const paymentObject = new (window as any).Razorpay(options);
         paymentObject.open();
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error("Payment Error:", error);
-      toast.error("Something went wrong with the payment request.");
+      toast.error(`Payment Error: ${error.message || "Unknown error occurred"}`);
     }
   };
 
