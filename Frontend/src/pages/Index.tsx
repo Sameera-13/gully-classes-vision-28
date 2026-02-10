@@ -124,28 +124,30 @@ export default function Index() {
     <Layout>
       {/* Hero Section */}
       {/* Hero Section */}
-      <section className="relative h-[600px] lg:h-[750px] flex items-center justify-center overflow-hidden bg-gray-900 border-b border-white/10">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={currentSlide}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 1 }}
-            className="absolute inset-0 w-full h-full"
-          >
-            {/* Background Image - Full Cover */}
-            <div className="absolute inset-0">
-              <img
-                src={heroSlides[currentSlide].image}
-                alt={heroSlides[currentSlide].title}
-                className="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
-              />
-              {/* Gradient Overlay for Text Readability */}
-              <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent" />
-            </div>
-          </motion.div>
-        </AnimatePresence>
+      <section className="relative lg:h-[750px] flex flex-col lg:block overflow-hidden bg-gray-900 border-b border-white/10">
+        <div className="relative aspect-[16/10] sm:aspect-video lg:absolute lg:inset-0 lg:aspect-auto lg:h-full">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={currentSlide}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 1 }}
+              className="absolute inset-0 w-full h-full"
+            >
+              {/* Background Image - Full Visibility on Mobile, Cover on Desktop */}
+              <div className="absolute inset-0 bg-gray-900">
+                <img
+                  src={heroSlides[currentSlide].image}
+                  alt={heroSlides[currentSlide].title}
+                  className="w-full h-full object-contain lg:object-cover object-center transition-transform duration-700"
+                />
+                {/* Gradient Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent lg:bg-gradient-to-r lg:from-black/80 lg:via-black/50 lg:to-transparent" />
+              </div>
+            </motion.div>
+          </AnimatePresence>
+        </div>
 
         {/* Decorative Elements */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none z-10">
@@ -155,7 +157,7 @@ export default function Index() {
               opacity: [0.3, 0.5, 0.3]
             }}
             transition={{ duration: 8, repeat: Infinity }}
-            className="absolute top-20 right-20 w-96 h-96 bg-secondary/20 rounded-full blur-3xl"
+            className="absolute top-10 right-10 md:top-20 md:right-20 w-64 h-64 md:w-96 md:h-96 bg-secondary/20 rounded-full blur-3xl"
           />
           <motion.div
             animate={{
@@ -163,12 +165,11 @@ export default function Index() {
               opacity: [0.3, 0.5, 0.3]
             }}
             transition={{ duration: 8, repeat: Infinity, delay: 4 }}
-            className="absolute bottom-20 left-20 w-64 h-64 bg-white/10 rounded-full blur-3xl"
+            className="absolute bottom-10 left-10 md:bottom-20 md:left-20 w-48 h-48 md:w-64 md:h-64 bg-white/10 rounded-full blur-3xl"
           />
         </div>
 
-        {/* Content */}
-        <div className="absolute inset-0 container mx-auto px-4 flex items-center z-20">
+        <div className="relative lg:absolute lg:inset-0 container mx-auto px-4 flex items-center z-20 py-12 lg:py-0">
           <div className="max-w-3xl">
             <AnimatePresence mode="wait">
               <motion.div
@@ -185,25 +186,25 @@ export default function Index() {
                   </span>
                 </div>
 
-                <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold font-display text-white mb-6 leading-tight drop-shadow-2xl">
+                <h1 className="text-3xl md:text-5xl lg:text-7xl font-bold font-display text-white mb-6 leading-tight drop-shadow-2xl">
                   {heroSlides[currentSlide].title}
                   <span className="block text-secondary drop-shadow-md mt-2">{heroSlides[currentSlide].highlight}</span>
                 </h1>
 
-                <p className="text-xl md:text-2xl text-white/95 mb-8 max-w-2xl drop-shadow-lg leading-relaxed font-medium">
+                <p className="text-lg md:text-2xl text-white/95 mb-8 max-w-2xl drop-shadow-lg leading-relaxed font-medium">
                   {heroSlides[currentSlide].description}
                 </p>
 
                 <div className="flex flex-wrap gap-4">
-                  <Link to="/donate">
-                    <Button className="btn-hero bg-primary text-white border-2 border-primary hover:bg-transparent hover:border-white hover:text-white transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-xl hover:shadow-2xl group gap-2 text-lg px-8 py-6 h-auto">
+                  <Link to="/donate" className="w-full sm:w-auto">
+                    <Button className="btn-hero w-full bg-primary text-white border-2 border-primary hover:bg-transparent hover:border-white hover:text-white transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-xl hover:shadow-2xl group gap-2 text-lg px-8 py-6 h-auto">
                       <Heart className="w-6 h-6 fill-white text-white group-hover:fill-transparent transition-colors" />
                       Donate Now
                     </Button>
                   </Link>
-                  <Link to="/get-involved">
+                  <Link to="/get-involved" className="w-full sm:w-auto">
                     <Button
-                      className="btn-hero bg-white/10 text-white border-2 border-white/80 hover:bg-white hover:text-primary transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-xl hover:shadow-2xl group backdrop-blur-sm text-lg px-8 py-6 h-auto"
+                      className="btn-hero w-full bg-white/10 text-white border-2 border-white/80 hover:bg-white hover:text-primary transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-xl hover:shadow-2xl group backdrop-blur-sm text-lg px-8 py-6 h-auto"
                     >
                       Become a Partner
                       <ArrowRight className="w-6 h-6 ml-2 group-hover:translate-x-1 transition-transform" />
@@ -242,7 +243,7 @@ export default function Index() {
             description="Delivering measurable change through education, women empowerment, animal welfare, environmental action, and poverty relief initiatives."
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mt-12">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8 mt-12">
             <AnimatedCounter
               end={100000}
               suffix="+"
@@ -289,8 +290,8 @@ export default function Index() {
                   className="rounded-2xl shadow-xl w-full"
                 />
               </div>
-              <div className="absolute -bottom-6 -right-6 w-48 h-48 bg-secondary rounded-2xl -z-10" />
-              <div className="absolute -top-6 -left-6 w-32 h-32 bg-primary/20 rounded-2xl -z-10" />
+              <div className="absolute -bottom-4 -right-4 md:-bottom-6 md:-right-6 w-32 h-32 md:w-48 md:h-48 bg-secondary rounded-2xl -z-10" />
+              <div className="absolute -top-4 -left-4 md:-top-6 md:-left-6 w-24 h-24 md:w-32 md:h-32 bg-primary/20 rounded-2xl -z-10" />
             </motion.div>
 
             <motion.div

@@ -1,8 +1,11 @@
 import { Layout } from "@/components/layout/Layout";
 import { PageHero } from "@/components/ui/PageHero";
-import aboutTeam from "@/assets/about-team.jpg";
 import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { Eye, Download, FileText, ClipboardCheck, Scale } from "lucide-react";
+import { motion } from "framer-motion";
+import aboutTeam from "@/assets/about-team.jpg";
 
 export default function Finance() {
     const [selectedDoc, setSelectedDoc] = useState<{ title: string; type: string; url: string } | null>(null);
@@ -11,23 +14,30 @@ export default function Finance() {
         {
             title: "Audit Report 2024-25",
             type: "pdf",
-            url: "/legal/GCF_Audit_Report_2024-25.pdf"
+            url: "/legal/GCF_Audit_Report_2024-25.pdf",
+            year: "Audited",
+            color: "bg-blue-50/50"
         },
         {
             title: "Audit Report 2023-24",
             type: "pdf",
-            url: "/legal/GCF_Audit_Report_2023-24.pdf"
+            url: "/legal/GCF_Audit_Report_2023-24.pdf",
+            year: "Audited",
+            color: "bg-slate-50/50"
         },
-        // Note: 2022-23 was not present in the user's list, skipping.
         {
             title: "Audit Report 2021-22",
             type: "pdf",
-            url: "/legal/GCF_Audit_Report_2021-22.pdf"
+            url: "/legal/GCF_Audit_Report_2021-22.pdf",
+            year: "Audited",
+            color: "bg-blue-50/50"
         },
         {
             title: "Audit Report 2020-21",
             type: "pdf",
-            url: "/legal/GCF_Audit_Report_2020-21.pdf"
+            url: "/legal/GCF_Audit_Report_2020-21.pdf",
+            year: "Audited",
+            color: "bg-slate-50/50"
         }
     ];
 
@@ -47,21 +57,79 @@ export default function Finance() {
                             We are committed to full financial transparency. Our audited financial statements and annual returns are available for public review.
                         </p>
 
-                        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 mt-12">
                             {auditReports.map((doc, index) => (
-                                <button
+                                <motion.div
                                     key={index}
-                                    onClick={() => setSelectedDoc(doc)}
-                                    className="flex items-center p-4 border rounded-lg hover:border-primary hover:bg-primary/5 transition-colors group w-full text-left"
+                                    initial={{ opacity: 0, y: 30 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true }}
+                                    transition={{ delay: index * 0.1 }}
+                                    className="bg-card rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 flex flex-col group border border-gray-100 text-left"
                                 >
-                                    <div className="p-2 bg-primary/10 rounded-full mr-3 group-hover:bg-primary/20">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-primary"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" /><polyline points="14 2 14 8 20 8" /></svg>
+                                    {/* Stylized Audit Document Thumbnail */}
+                                    <div className={`relative h-56 ${doc.color} border-b overflow-hidden flex flex-col items-center pt-8 px-6`}>
+                                        <div className="w-full flex flex-col space-y-3 opacity-60 group-hover:opacity-100 transition-opacity">
+                                            <div className="flex justify-between items-center w-full mb-2">
+                                                <ClipboardCheck className="w-8 h-8 text-primary/30" />
+                                                <div className="h-10 w-10 border-2 border-primary/20 rounded-full flex items-center justify-center">
+                                                    <Scale className="w-5 h-5 text-primary/20" />
+                                                </div>
+                                            </div>
+                                            <div className="h-2 w-full bg-gray-200/50 rounded" />
+                                            <div className="h-2 w-3/4 bg-gray-200/50 rounded" />
+                                            <div className="mt-4 w-full border-t border-gray-100" />
+                                            <div className="pt-2 grid grid-cols-2 gap-2 w-full">
+                                                <div className="h-1.5 w-full bg-gray-100/50 rounded" />
+                                                <div className="h-1.5 w-full bg-gray-100/50 rounded" />
+                                                <div className="h-1.5 w-full bg-gray-100/50 rounded" />
+                                                <div className="h-1.5 w-full bg-gray-100/50 rounded" />
+                                            </div>
+                                            <div className="mt-4 flex justify-end w-full pr-4">
+                                                <div className="h-8 w-8 bg-primary/5 rounded border border-primary/10 rotate-12" />
+                                            </div>
+                                        </div>
+
+                                        <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 bg-secondary text-secondary-dark rounded-full text-[10px] font-bold shadow-sm z-10">
+                                            <FileText className="w-3 h-3" />
+                                            {doc.year}
+                                        </div>
                                     </div>
-                                    <div>
-                                        <p className="font-semibold text-foreground">{doc.title}</p>
-                                        <p className="text-xs text-muted-foreground">PDF Document</p>
+
+                                    {/* Content */}
+                                    <div className="p-6 flex flex-col flex-grow bg-white">
+                                        <h3 className="text-xl font-bold font-display text-foreground mb-3 leading-tight min-h-[56px] flex items-center">
+                                            {doc.title}
+                                        </h3>
+                                        <p className="text-sm text-muted-foreground mb-6 line-clamp-2">
+                                            Full audited financial statements providing complete transparency of our operations.
+                                        </p>
+
+                                        {/* Actions */}
+                                        <div className="grid grid-cols-2 gap-3 mt-auto">
+                                            <Button
+                                                variant="outline"
+                                                onClick={() => setSelectedDoc(doc)}
+                                                className="border-primary/30 text-primary-dark hover:bg-primary/5 rounded-xl gap-2 h-11"
+                                            >
+                                                <Eye className="w-4 h-4" />
+                                                Read
+                                            </Button>
+                                            <a
+                                                href={doc.url}
+                                                download={doc.title}
+                                                className="block"
+                                            >
+                                                <Button
+                                                    className="w-full btn-secondary rounded-xl gap-2 h-11"
+                                                >
+                                                    <Download className="w-4 h-4" />
+                                                    Download
+                                                </Button>
+                                            </a>
+                                        </div>
                                     </div>
-                                </button>
+                                </motion.div>
                             ))}
                         </div>
                     </div>

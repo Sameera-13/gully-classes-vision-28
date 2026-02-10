@@ -1,8 +1,9 @@
 import { Layout } from "@/components/layout/Layout";
 import { PageHero } from "@/components/ui/PageHero";
 import aboutTeam from "@/assets/about-team.jpg";
-import { Award, Star } from "lucide-react";
+import { Award, Star, Trophy, BadgeCheck } from "lucide-react";
 import { SectionTitle } from "@/components/ui/SectionTitle";
+import { motion } from "framer-motion";
 
 export default function Awards() {
     return (
@@ -23,27 +24,45 @@ export default function Awards() {
                     />
 
                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
-                        {/* Placeholder for Awards */}
-                        {[1, 2, 3].map((item) => (
-                            <div key={item} className="bg-card border rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow group">
-                                <div className="aspect-video bg-muted relative overflow-hidden">
-                                    <div className="absolute inset-0 flex items-center justify-center bg-primary/5 group-hover:bg-primary/10 transition-colors">
-                                        <Award className="w-12 h-12 text-primary/40" />
+                        {[
+                            { title: "Excellence in Education Award", year: "2024", color: "bg-amber-50/50", description: "Awarded for our outstanding contribution to underprivileged child education and learning center expansion." },
+                            { title: "Community Impact Hero", year: "2023", color: "bg-blue-50/50", description: "Recognized for our tireless efforts in community development and grassroots level primary education." },
+                            { title: "Environmental Action Leader", year: "2023", color: "bg-green-50/50", description: "Honored for our consistent beach cleanup drives and promoting environmental consciousness." },
+                        ].map((item, index) => (
+                            <motion.div
+                                key={index}
+                                initial={{ opacity: 0, y: 30 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ delay: index * 0.1 }}
+                                className="bg-card rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 flex flex-col group border border-gray-100"
+                            >
+                                <div className={`relative h-48 ${item.color} overflow-hidden border-b flex flex-col items-center justify-center`}>
+                                    <div className="w-full px-6 flex flex-col items-center space-y-2 opacity-60 group-hover:opacity-100 transition-opacity">
+                                        <Trophy className="w-12 h-12 text-primary/40 mb-2" />
+                                        <div className="h-2 w-3/4 bg-gray-200/50 rounded" />
+                                        <div className="h-2 w-1/2 bg-gray-200/50 rounded" />
+                                        <div className="mt-4 flex gap-3">
+                                            <div className="w-8 h-8 rounded-full border-2 border-primary/20 flex items-center justify-center">
+                                                <Star className="w-4 h-4 text-primary/20" />
+                                            </div>
+                                            <div className="w-8 h-8 rounded-full border-2 border-primary/20" />
+                                        </div>
+                                    </div>
+                                    <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 bg-secondary text-secondary-dark rounded-full text-[10px] font-bold shadow-md">
+                                        <Award className="w-3 h-3" />
+                                        {item.year}
                                     </div>
                                 </div>
-                                <div className="p-6">
-                                    <div className="flex items-center gap-2 mb-3">
-                                        <Star className="w-4 h-4 text-secondary-dark fill-secondary-dark" />
-                                        <span className="text-sm font-medium text-secondary-dark">202{item + 3}</span>
-                                    </div>
-                                    <h3 className="text-xl font-bold font-display mb-2 group-hover:text-primary transition-colors">
-                                        Excellence in Education {item}
+                                <div className="p-6 bg-white flex-grow">
+                                    <h3 className="text-xl font-bold font-display text-foreground mb-3 leading-tight group-hover:text-primary transition-colors">
+                                        {item.title}
                                     </h3>
-                                    <p className="text-muted-foreground text-sm">
-                                        Awarded for our outstanding contribution to underprivileged child education.
+                                    <p className="text-muted-foreground text-sm line-clamp-2">
+                                        {item.description}
                                     </p>
                                 </div>
-                            </div>
+                            </motion.div>
                         ))}
                     </div>
 

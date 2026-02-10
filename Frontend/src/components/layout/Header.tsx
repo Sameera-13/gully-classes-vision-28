@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Heart, ChevronDown, User, Briefcase, Phone, Target, Users, Scale, Landmark, FileText, Award } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
-import logo from "@/assets/logo-main.png";
+import logo from "@/assets/gully_classes_logo.png";
 import empowerLogo from "@/assets/empower-logo.png";
 import gullyStrayCareLogo from "@/assets/gully_stray_care_logo_v2.jpg";
 
@@ -31,7 +31,7 @@ export function Header() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 shadow-md`}
+      className={`sticky top-0 left-0 right-0 z-50 transition-all duration-300 shadow-md`}
     >
       {/* Top Section: Logo */}
       <div className="bg-white py-2 border-b border-gray-100">
@@ -45,7 +45,7 @@ export function Header() {
               />
             </div>
             <div className="block">
-              <h1 className="text-xl font-bold font-display text-primary whitespace-nowrap">
+              <h1 className="text-base sm:text-lg md:text-xl font-bold font-display text-primary whitespace-nowrap">
                 Gully Classes Foundation
               </h1>
             </div>

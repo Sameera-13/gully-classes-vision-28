@@ -6,7 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Lock, Mail, Loader2 } from "lucide-react";
 import { toast } from "sonner";
-import logo from "@/assets/logo-main.png";
+import logo from "@/assets/gully_classes_logo.png";
 
 export default function Login() {
     const [email, setEmail] = useState("");

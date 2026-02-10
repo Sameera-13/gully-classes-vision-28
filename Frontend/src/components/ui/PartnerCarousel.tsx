@@ -18,6 +18,9 @@ import plasticfreeLogo from "@/assets/plasticfree.png";
 import earthdayLogo from "@/assets/earthday.png";
 import plasticFishermanLogo from "@/assets/plasticfisherman-logo.png";
 import tataMumbaiMarathonLogo from "@/assets/tata-mumbai-marathon-logo.png";
+import bhumiLogo from "@/assets/bhumi-logo.png";
+import shumeiLogo from "@/assets/shumei-logo.png";
+import bmcLogo from "@/assets/bmc-logo.jpg";
 
 const partners = [
   { name: "Firstsource", logo: firstsourceLogo },
@@ -38,17 +41,20 @@ const partners = [
   { name: "Plasticfree", logo: plasticfreeLogo },
   { name: "EarthDay.org", logo: earthdayLogo },
   { name: "Plastic Fisherman", logo: plasticFishermanLogo },
+  { name: "Bhumi", logo: bhumiLogo },
+  { name: "Shumei India", logo: shumeiLogo },
+  { name: "BMC", logo: bmcLogo },
 ];
 
 export function PartnerCarousel() {
   return (
     <div className="relative overflow-hidden py-8">
       <motion.div
-        className="flex gap-16 items-center"
+        className="flex gap-16 items-center w-max pr-16"
         animate={{ x: ["0%", "-50%"] }}
         transition={{
           x: {
-            duration: 20,
+            duration: 40,
             repeat: Infinity,
             repeatType: "loop",
             ease: "linear",
@@ -58,7 +64,7 @@ export function PartnerCarousel() {
         {[...partners, ...partners].map((partner, index) => (
           <div
             key={`${partner.name}-${index}`}
-            className="flex-shrink-0 h-16 w-32 flex items-center justify-center partner-logo"
+            className="flex-shrink-0 h-20 w-40 flex items-center justify-center partner-logo transition-all duration-300"
           >
             <img
               src={partner.logo}

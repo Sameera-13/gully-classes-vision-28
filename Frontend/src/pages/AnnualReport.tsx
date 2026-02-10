@@ -10,6 +10,9 @@ import {
   Users,
   BookOpen,
   PieChart,
+  Eye,
+  BarChart3,
+  BookText,
 } from "lucide-react";
 
 import aboutTeam from "@/assets/about-team.jpg";
@@ -18,17 +21,23 @@ const reports = [
   {
     year: "2023-24",
     title: "Annual Report 2023-24",
+    description: "Detailed report of our impact reaching 15,000+ children and expansion to new locations.",
     downloadLink: "#",
+    color: "bg-primary/5"
   },
   {
     year: "2022-23",
     title: "Annual Report 2022-23",
+    description: "Milestones in our digital learning initiative and community development programs.",
     downloadLink: "#",
+    color: "bg-secondary/5"
   },
   {
     year: "2021-22",
     title: "Annual Report 2021-22",
+    description: "Our efforts in maintaining continuous education during challenging times.",
     downloadLink: "#",
+    color: "bg-accent/5"
   },
 ];
 
@@ -173,7 +182,7 @@ export default function AnnualReport() {
             description="Access our detailed annual reports for complete transparency."
           />
 
-          <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+          <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
             {reports.map((report, index) => (
               <motion.div
                 key={report.year}
@@ -181,19 +190,59 @@ export default function AnnualReport() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="card-elevated p-6 text-center group"
+                className="bg-card rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 flex flex-col group border border-gray-100"
               >
-                <div className="w-16 h-16 mx-auto mb-4 bg-primary/10 rounded-xl flex items-center justify-center group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
-                  <FileText className="w-8 h-8 text-primary group-hover:text-primary-foreground" />
-                </div>
-                <h3 className="text-xl font-bold font-display text-foreground mb-4">
-                  {report.title}
-                </h3>
+                {/* Stylized Report Thumbnail */}
+                <div className={`relative h-56 ${report.color} border-b overflow-hidden flex flex-col items-center pt-8 px-6`}>
+                  <div className="w-full flex flex-col space-y-3 opacity-70 group-hover:opacity-100 transition-opacity">
+                    <div className="flex justify-between items-start w-full">
+                      <BookText className="w-8 h-8 text-primary/30" />
+                      <div className="h-6 w-16 bg-white/80 rounded shadow-sm" />
+                    </div>
+                    <div className="h-4 w-3/4 bg-white/80 rounded" />
+                    <div className="h-3 w-1/2 bg-white/60 rounded" />
+                    <div className="mt-6 flex gap-2">
+                      <div className="h-12 w-1/3 bg-white/40 rounded shadow-inner" />
+                      <div className="h-12 w-2/3 bg-white/40 rounded shadow-inner" />
+                    </div>
+                    <div className="flex gap-2">
+                      <div className="h-8 w-1/2 bg-white/30 rounded" />
+                      <div className="h-8 w-1/2 bg-white/30 rounded" />
+                    </div>
+                  </div>
 
-                <Button className="w-full btn-primary gap-2">
-                  <Download className="w-4 h-4" />
-                  Download PDF
-                </Button>
+                  <div className="absolute top-4 left-4 bg-secondary text-secondary-dark px-3 py-1 rounded-full text-[10px] font-bold shadow-sm flex items-center gap-1.5 z-10">
+                    <FileText className="w-3 h-3" />
+                    {report.year}
+                  </div>
+                </div>
+
+                {/* Content */}
+                <div className="p-6 flex flex-col flex-grow bg-white">
+                  <h3 className="text-xl font-bold font-display text-foreground mb-3 leading-tight min-h-[56px] flex items-center">
+                    {report.title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground mb-6 line-clamp-2">
+                    {report.description}
+                  </p>
+
+                  {/* Actions */}
+                  <div className="grid grid-cols-2 gap-3 mt-auto">
+                    <Button
+                      variant="outline"
+                      className="border-primary/30 text-primary-dark hover:bg-primary/5 rounded-xl gap-2 h-11"
+                    >
+                      <Eye className="w-4 h-4" />
+                      Read
+                    </Button>
+                    <a href={report.downloadLink} className="block">
+                      <Button className="w-full btn-secondary rounded-xl gap-2 h-11">
+                        <Download className="w-4 h-4" />
+                        Download
+                      </Button>
+                    </a>
+                  </div>
+                </div>
               </motion.div>
             ))}
           </div>

@@ -27,7 +27,7 @@ export function InitiativeCard({
       transition={{ duration: 0.5, delay: index * 0.1 }}
       className="card-elevated group overflow-hidden"
     >
-      <div className="relative h-48 overflow-hidden">
+      <div className="relative aspect-video overflow-hidden">
         <img
           src={image}
           alt={title}

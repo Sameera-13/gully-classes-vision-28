@@ -423,7 +423,7 @@ export default function Donate() {
                 </div>
                 <h3 className="text-2xl font-bold font-display text-foreground">Monthly Donors</h3>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div className="grid grid-cols-2 gap-4 md:gap-6">
                 {monthlyDonors.map((donor, index) => (
                   <motion.div
                     key={index}
@@ -454,7 +454,7 @@ export default function Donate() {
                 </div>
                 <h3 className="text-2xl font-bold font-display text-foreground">Regular Donors</h3>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div className="grid grid-cols-2 gap-4 md:gap-6">
                 {oneTimeDonors.map((donor, index) => (
                   <motion.div
                     key={index}

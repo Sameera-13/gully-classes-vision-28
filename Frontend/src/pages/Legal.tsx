@@ -1,8 +1,11 @@
+import { motion } from "framer-motion";
 import { Layout } from "@/components/layout/Layout";
 import { PageHero } from "@/components/ui/PageHero";
-import aboutTeam from "@/assets/about-team.jpg";
 import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { Eye, Download, FileText, ShieldCheck } from "lucide-react";
+import aboutTeam from "@/assets/about-team.jpg";
 
 export default function Legal() {
     const [selectedDoc, setSelectedDoc] = useState<{ title: string; type: string; url: string } | null>(null);
@@ -48,33 +51,81 @@ export default function Legal() {
                             <p className="text-muted-foreground mb-6">
                                 Transparency is key to our values. You can view and download our legal documents below.
                             </p>
-                            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 mt-12">
                                 {[
-                                    { title: "Certificate of Incorporation", type: "pdf", url: "/legal/CERTIFICATE OF INCORPORATION.PDF" },
-                                    { title: "12A Certificate", type: "pdf", url: "/legal/12A Gully Classes Foundation (1).pdf" },
-                                    { title: "80G Certificate", type: "pdf", url: "/legal/80G Gully Classes Foundation (1).pdf" },
-                                    { title: "CSR Certificate", type: "pdf", url: "/legal/CSR.pdf" },
-                                    { title: "PAN Card", type: "image", url: "/legal/PAN CARD .jpg" },
-                                    { title: "Darpan Certificate", type: "pdf", url: "/legal/Darpan_Certificate_GCF.pdf" },
-                                    { title: "Licence", type: "pdf", url: "/legal/Licence_of_gcf.pdf" },
+                                    { title: "Certificate of Incorporation", type: "pdf", url: "/legal/CERTIFICATE OF INCORPORATION.PDF", year: "GOVERNMENT OF INDIA" },
+                                    { title: "12A Certificate", type: "pdf", url: "/legal/12A Gully Classes Foundation (1).pdf", year: "INCOME TAX DEPT" },
+                                    { title: "80G Certificate", type: "pdf", url: "/legal/80G Gully Classes Foundation (1).pdf", year: "INCOME TAX DEPT" },
+                                    { title: "CSR Certificate", type: "pdf", url: "/legal/CSR.pdf", year: "MCA COMPLIANT" },
+                                    { title: "PAN Card", type: "image", url: "/legal/PAN CARD .jpg", year: "GOVERNMENT OF INDIA" },
+                                    { title: "Darpan Certificate", type: "pdf", url: "/legal/Darpan_Certificate_GCF.pdf", year: "NITI AAYOG" },
+                                    { title: "Licence", type: "pdf", url: "/legal/Licence_of_gcf.pdf", year: "OFFICIAL" },
                                 ].map((doc, index) => (
-                                    <button
+                                    <motion.div
                                         key={index}
-                                        onClick={() => setSelectedDoc(doc)}
-                                        className="flex items-center p-4 border rounded-lg hover:border-primary hover:bg-primary/5 transition-colors group w-full text-left"
+                                        initial={{ opacity: 0, y: 30 }}
+                                        whileInView={{ opacity: 1, y: 0 }}
+                                        viewport={{ once: true }}
+                                        transition={{ delay: index * 0.1 }}
+                                        className="bg-card rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 flex flex-col group border border-gray-100"
                                     >
-                                        <div className="p-2 bg-primary/10 rounded-full mr-3 group-hover:bg-primary/20">
-                                            {doc.type === 'pdf' ? (
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-primary"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" /><polyline points="14 2 14 8 20 8" /></svg>
-                                            ) : (
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-primary"><rect x="3" y="3" width="18" height="18" rx="2" ry="2" /><circle cx="8.5" cy="8.5" r="1.5" /><polyline points="21 15 16 10 5 21" /></svg>
-                                            )}
+                                        {/* Stylized Document Thumbnail */}
+                                        <div className="relative h-56 bg-white border-b overflow-hidden flex flex-col items-center pt-8 px-6">
+                                            {/* Mockup Header of Document */}
+                                            <div className="w-full flex flex-col items-center space-y-3 opacity-60 group-hover:opacity-100 transition-opacity">
+                                                <div className="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center">
+                                                    <ShieldCheck className="w-8 h-8 text-primary/40" />
+                                                </div>
+                                                <div className="h-2 w-3/4 bg-gray-100 rounded" />
+                                                <div className="h-2 w-1/2 bg-gray-100 rounded" />
+                                                <div className="mt-4 w-full border-t border-dashed border-gray-200" />
+                                                <div className="pt-2 flex flex-col items-center w-full">
+                                                    <div className="h-1.5 w-full bg-gray-50 rounded mb-1" />
+                                                    <div className="h-1.5 w-full bg-gray-50 rounded mb-1" />
+                                                    <div className="h-1.5 w-3/4 bg-gray-50 rounded" />
+                                                </div>
+                                            </div>
+
+                                            <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 bg-secondary text-secondary-dark rounded-full text-[10px] font-bold shadow-sm z-10">
+                                                <FileText className="w-3 h-3" />
+                                                {doc.year}
+                                            </div>
                                         </div>
-                                        <div>
-                                            <p className="font-semibold text-foreground">{doc.title}</p>
-                                            <p className="text-xs text-muted-foreground">{doc.type === 'pdf' ? 'PDF Document' : 'Image Document'}</p>
+
+                                        {/* Content */}
+                                        <div className="p-6 flex flex-col flex-grow bg-white">
+                                            <h3 className="text-xl font-bold font-display text-foreground mb-3 leading-tight min-h-[56px] flex items-center">
+                                                {doc.title}
+                                            </h3>
+                                            <p className="text-sm text-muted-foreground mb-6 line-clamp-2">
+                                                Official {doc.title} for Gully Classes Foundation registration and compliance.
+                                            </p>
+
+                                            {/* Actions */}
+                                            <div className="grid grid-cols-2 gap-3 mt-auto">
+                                                <Button
+                                                    variant="outline"
+                                                    onClick={() => setSelectedDoc(doc)}
+                                                    className="border-primary/30 text-primary-dark hover:bg-primary/5 rounded-xl gap-2 h-11 transition-all"
+                                                >
+                                                    <Eye className="w-4 h-4" />
+                                                    Read
+                                                </Button>
+                                                <a
+                                                    href={doc.url}
+                                                    download={doc.title}
+                                                    className="block"
+                                                >
+                                                    <Button
+                                                        className="w-full btn-secondary rounded-xl gap-2 h-11 shadow-sm active:scale-95 transition-all"
+                                                    >
+                                                        <Download className="w-4 h-4" />
+                                                        Download
+                                                    </Button>
+                                                </a>
+                                            </div>
                                         </div>
-                                    </button>
+                                    </motion.div>
                                 ))}
                             </div>
                         </div>

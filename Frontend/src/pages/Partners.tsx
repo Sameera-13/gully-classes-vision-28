@@ -146,7 +146,7 @@ export default function Partners() {
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.1 }}
-                    className="card-elevated p-6 flex flex-col items-center justify-center text-center group hover:border-primary/20"
+                    className="card-elevated p-4 md:p-6 flex flex-col items-center justify-center text-center group hover:border-primary/20"
                   >
                     {partner.logo ? (
                       <img

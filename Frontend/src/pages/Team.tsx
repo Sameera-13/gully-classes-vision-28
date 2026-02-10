@@ -489,7 +489,7 @@ export default function Team() {
                         title="Our Esteemed Donors"
                         description="We are deeply grateful for the generosity that fuels our work."
                     />
-                    <div className="grid md:grid-cols-3 lg:grid-cols-4 gap-6 justify-center">
+                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 justify-center">
                         {donors.map((member, index) => (
                             <motion.div
                                 key={member.name}

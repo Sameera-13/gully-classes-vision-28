@@ -37,7 +37,7 @@ export const ProgramCard = ({ program, index }: ProgramProps) => {
                             className={`w-full object-cover aspect-[4/3] transform group-hover:scale-105 transition-transform duration-700 ${program.imageClassName || ""}`}
                         />
                     </div>
-                    <div className="absolute -bottom-4 -right-4 w-24 h-24 bg-secondary rounded-xl -z-10 group-hover:rotate-6 transition-transform duration-300" />
+                    <div className="absolute -bottom-2 -right-2 md:-bottom-4 md:-right-4 w-16 h-16 md:w-24 md:h-24 bg-secondary rounded-xl -z-10 group-hover:rotate-6 transition-transform duration-300" />
                 </div>
             </div>
 
