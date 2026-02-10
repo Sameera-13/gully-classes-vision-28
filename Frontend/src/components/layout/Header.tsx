@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 import logo from "@/assets/logo-main.png";
 import empowerLogo from "@/assets/empower-logo.png";
+import gullyStrayCareLogo from "@/assets/gully_stray_care_logo_v2.jpg";
 
 const navigation = [
   { name: "Home", href: "/" },
@@ -61,6 +62,20 @@ export function Header() {
                 src={empowerLogo}
                 alt="Empower"
                 className="h-8 w-auto object-contain"
+              />
+            </a>
+
+            {/* Gully Stray Care Logo */}
+            <a
+              href="https://gullystraycare.org"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center ml-4 hover:opacity-80 transition-opacity"
+            >
+              <img
+                src={gullyStrayCareLogo}
+                alt="Gully Stray Care"
+                className="h-12 w-12 object-cover rounded-full shadow-sm"
               />
             </a>
             <Link to="/donate">
