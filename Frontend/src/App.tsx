@@ -19,6 +19,10 @@ import MediaCoverage from "./pages/MediaCoverage";
 import AnnualReport from "./pages/AnnualReport";
 import Awards from "./pages/Awards";
 import NotFound from "./pages/NotFound";
+import Login from "./pages/admin/Login";
+import AdminLayout from "./components/layout/AdminLayout";
+import Dashboard from "./pages/admin/Dashboard";
+import InternshipApplications from "./pages/admin/Internships";
 
 const queryClient = new QueryClient();
 
@@ -43,8 +47,14 @@ const App = () => (
           <Route path="/get-involved" element={<GetInvolved />} />
           <Route path="/volunteer" element={<GetInvolved />} />
           <Route path="/internship" element={<Internship />} />
-          <Route path="/donate" element={<Donate />} />
-          <Route path="/contact" element={<Contact />} />
+          {/* Admin Routes */}
+          <Route path="/admin/login" element={<Login />} />
+          <Route path="/admin" element={<AdminLayout />}>
+            <Route index element={<Dashboard />} />
+            <Route path="dashboard" element={<Dashboard />} />
+            <Route path="internships" element={<InternshipApplications />} />
+          </Route>
+
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

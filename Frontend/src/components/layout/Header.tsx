@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Heart, ChevronDown, User, Briefcase, Phone } from "lucide-react";
+import { Menu, X, Heart, ChevronDown, User, Briefcase, Phone, Target, Users, Scale, Landmark, FileText, Award } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 import logo from "@/assets/logo-main.png";
@@ -85,6 +85,14 @@ export function Header() {
                 Donate Now
               </Button>
             </Link>
+
+            {/* Admin Entry Point */}
+            <Link to="/admin/login">
+              <Button variant="ghost" className="gap-2 py-2 px-4 h-auto text-sm font-medium hover:bg-primary/5">
+                <User className="w-4 h-4" />
+                Admin
+              </Button>
+            </Link>
           </div>
 
           {/* Mobile Menu Button */}
@@ -117,38 +125,44 @@ export function Header() {
                         <div className="bg-white rounded-b-lg shadow-xl border-x border-b border-gray-100 overflow-hidden py-2">
                           <Link
                             to="/about"
-                            className="block px-4 py-2 text-sm text-gray-700 hover:bg-primary/5 hover:text-primary transition-colors"
+                            className="block px-4 py-2 text-sm text-gray-700 hover:bg-primary/5 hover:text-primary transition-colors flex items-center gap-2"
                           >
+                            <Target className="w-4 h-4" />
                             Vision & Mission
                           </Link>
                           <Link
                             to="/team"
-                            className="block px-4 py-2 text-sm text-gray-700 hover:bg-primary/5 hover:text-primary transition-colors"
+                            className="block px-4 py-2 text-sm text-gray-700 hover:bg-primary/5 hover:text-primary transition-colors flex items-center gap-2"
                           >
+                            <Users className="w-4 h-4" />
                             Our Team
                           </Link>
                           <Link
                             to="/legal"
-                            className="block px-4 py-2 text-sm text-gray-700 hover:bg-primary/5 hover:text-primary transition-colors"
+                            className="block px-4 py-2 text-sm text-gray-700 hover:bg-primary/5 hover:text-primary transition-colors flex items-center gap-2"
                           >
+                            <Scale className="w-4 h-4" />
                             Legal
                           </Link>
                           <Link
                             to="/finance"
-                            className="block px-4 py-2 text-sm text-gray-700 hover:bg-primary/5 hover:text-primary transition-colors"
+                            className="block px-4 py-2 text-sm text-gray-700 hover:bg-primary/5 hover:text-primary transition-colors flex items-center gap-2"
                           >
+                            <Landmark className="w-4 h-4" />
                             Financial
                           </Link>
                           <Link
                             to="/annual-report"
-                            className="block px-4 py-2 text-sm text-gray-700 hover:bg-primary/5 hover:text-primary transition-colors"
+                            className="block px-4 py-2 text-sm text-gray-700 hover:bg-primary/5 hover:text-primary transition-colors flex items-center gap-2"
                           >
+                            <FileText className="w-4 h-4" />
                             Annual Reports
                           </Link>
                           <Link
                             to="/awards"
-                            className="block px-4 py-2 text-sm text-gray-700 hover:bg-primary/5 hover:text-primary transition-colors"
+                            className="block px-4 py-2 text-sm text-gray-700 hover:bg-primary/5 hover:text-primary transition-colors flex items-center gap-2"
                           >
+                            <Award className="w-4 h-4" />
                             Awards & Recognitions
                           </Link>
                         </div>
@@ -250,56 +264,62 @@ export function Header() {
                             <div className="pl-6 space-y-1 pb-1">
                               <Link
                                 to="/about"
-                                className={`block px-4 py-2 text-sm rounded-lg transition-colors ${location.pathname === "/about"
+                                className={`block px-4 py-2 text-sm rounded-lg transition-colors flex items-center gap-2 ${location.pathname === "/about"
                                   ? "bg-white text-primary"
                                   : "text-white/80 hover:bg-white/10"
                                   }`}
                               >
+                                <Target className="w-4 h-4" />
                                 Vision & Mission
                               </Link>
                               <Link
                                 to="/team"
-                                className={`block px-4 py-2 text-sm rounded-lg transition-colors ${location.pathname === "/team"
+                                className={`block px-4 py-2 text-sm rounded-lg transition-colors flex items-center gap-2 ${location.pathname === "/team"
                                   ? "bg-white text-primary"
                                   : "text-white/80 hover:bg-white/10"
                                   }`}
                               >
+                                <Users className="w-4 h-4" />
                                 Our Team
                               </Link>
                               <Link
                                 to="/legal"
-                                className={`block px-4 py-2 text-sm rounded-lg transition-colors ${location.pathname === "/legal"
+                                className={`block px-4 py-2 text-sm rounded-lg transition-colors flex items-center gap-2 ${location.pathname === "/legal"
                                   ? "bg-white text-primary"
                                   : "text-white/80 hover:bg-white/10"
                                   }`}
                               >
+                                <Scale className="w-4 h-4" />
                                 Legal
                               </Link>
                               <Link
                                 to="/finance"
-                                className={`block px-4 py-2 text-sm rounded-lg transition-colors ${location.pathname === "/finance"
+                                className={`block px-4 py-2 text-sm rounded-lg transition-colors flex items-center gap-2 ${location.pathname === "/finance"
                                   ? "bg-white text-primary"
                                   : "text-white/80 hover:bg-white/10"
                                   }`}
                               >
+                                <Landmark className="w-4 h-4" />
                                 Financial
                               </Link>
                               <Link
                                 to="/annual-report"
-                                className={`block px-4 py-2 text-sm rounded-lg transition-colors ${location.pathname === "/annual-report"
+                                className={`block px-4 py-2 text-sm rounded-lg transition-colors flex items-center gap-2 ${location.pathname === "/annual-report"
                                   ? "bg-white text-primary"
                                   : "text-white/80 hover:bg-white/10"
                                   }`}
                               >
+                                <FileText className="w-4 h-4" />
                                 Annual Reports
                               </Link>
                               <Link
                                 to="/awards"
-                                className={`block px-4 py-2 text-sm rounded-lg transition-colors ${location.pathname === "/awards"
+                                className={`block px-4 py-2 text-sm rounded-lg transition-colors flex items-center gap-2 ${location.pathname === "/awards"
                                   ? "bg-white text-primary"
                                   : "text-white/80 hover:bg-white/10"
                                   }`}
                               >
+                                <Award className="w-4 h-4" />
                                 Awards & Recognitions
                               </Link>
                             </div>
