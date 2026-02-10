@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Heart, ChevronDown } from "lucide-react";
+import { Menu, X, Heart, ChevronDown, User, Briefcase, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 import logo from "@/assets/logo-main.png";
@@ -15,17 +15,18 @@ const navigation = [
   { name: "Media Coverage", href: "/media-coverage" },
   { name: "Gallery", href: "/gallery" },
   { name: "Get Involved", href: "/get-involved" },
-  { name: "Contact Us", href: "/contact" },
 ];
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [mobileAboutOpen, setMobileAboutOpen] = useState(false);
+  const [mobileGetInvolvedOpen, setMobileGetInvolvedOpen] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
     setIsOpen(false);
     setMobileAboutOpen(false);
+    setMobileGetInvolvedOpen(false);
   }, [location]);
 
   return (
@@ -156,6 +157,45 @@ export function Header() {
                   );
                 }
 
+                if (item.name === "Get Involved") {
+                  return (
+                    <div key={item.name} className="relative group">
+                      <button
+                        className="flex items-center gap-1 px-5 py-3 text-sm font-medium text-white/90 hover:text-white hover:bg-white/10 transition-all duration-200"
+                      >
+                        {item.name}
+                        <ChevronDown className="w-4 h-4" />
+                      </button>
+                      {/* Dropdown */}
+                      <div className="absolute top-full left-0 pt-0 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 min-w-[200px] z-50">
+                        <div className="bg-white rounded-b-lg shadow-xl border-x border-b border-gray-100 overflow-hidden py-2">
+                          <Link
+                            to="/volunteer"
+                            className="block px-4 py-2 text-sm text-gray-700 hover:bg-primary/5 hover:text-primary transition-colors flex items-center gap-2"
+                          >
+                            <User className="w-4 h-4" />
+                            Volunteer with Us
+                          </Link>
+                          <Link
+                            to="/internship"
+                            className="block px-4 py-2 text-sm text-gray-700 hover:bg-primary/5 hover:text-primary transition-colors flex items-center gap-2"
+                          >
+                            <Briefcase className="w-4 h-4" />
+                            Internship
+                          </Link>
+                          <Link
+                            to="/contact"
+                            className="block px-4 py-2 text-sm text-gray-700 hover:bg-primary/5 hover:text-primary transition-colors flex items-center gap-2"
+                          >
+                            <Phone className="w-4 h-4" />
+                            Contact Us
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                }
+
                 return (
                   <Link
                     key={item.name}
@@ -261,6 +301,64 @@ export function Header() {
                                   }`}
                               >
                                 Awards & Recognitions
+                              </Link>
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  );
+                }
+
+                if (item.name === "Get Involved") {
+                  return (
+                    <div key={item.name} className="space-y-1">
+                      <button
+                        onClick={() => setMobileGetInvolvedOpen(!mobileGetInvolvedOpen)}
+                        className="flex items-center justify-between w-full px-4 py-2 font-medium text-white transition-colors hover:bg-white/10 rounded-lg"
+                      >
+                        {item.name}
+                        <ChevronDown
+                          className={`w-4 h-4 transition-transform duration-200 ${mobileGetInvolvedOpen ? "rotate-180" : ""
+                            }`}
+                        />
+                      </button>
+                      <AnimatePresence>
+                        {mobileGetInvolvedOpen && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.2 }}
+                            className="overflow-hidden"
+                          >
+                            <div className="pl-6 space-y-1 pb-1">
+                              <Link
+                                to="/volunteer"
+                                className={`block px-4 py-2 text-sm rounded-lg transition-colors ${location.pathname === "/volunteer"
+                                  ? "bg-white text-primary"
+                                  : "text-white/80 hover:bg-white/10"
+                                  }`}
+                              >
+                                Volunteer with Us
+                              </Link>
+                              <Link
+                                to="/internship"
+                                className={`block px-4 py-2 text-sm rounded-lg transition-colors ${location.pathname === "/internship"
+                                  ? "bg-white text-primary"
+                                  : "text-white/80 hover:bg-white/10"
+                                  }`}
+                              >
+                                Internship
+                              </Link>
+                              <Link
+                                to="/contact"
+                                className={`block px-4 py-2 text-sm rounded-lg transition-colors ${location.pathname === "/contact"
+                                  ? "bg-white text-primary"
+                                  : "text-white/80 hover:bg-white/10"
+                                  }`}
+                              >
+                                Contact Us
                               </Link>
                             </div>
                           </motion.div>

@@ -9,6 +9,7 @@ import OurWork from "./pages/OurWork";
 import Partners from "./pages/Partners";
 import Gallery from "./pages/Gallery";
 import GetInvolved from "./pages/GetInvolved";
+import Internship from "./pages/Internship";
 import Donate from "./pages/Donate";
 import Contact from "./pages/Contact";
 import Team from "./pages/Team";
@@ -40,6 +41,8 @@ const App = () => (
           <Route path="/annual-report" element={<AnnualReport />} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/get-involved" element={<GetInvolved />} />
+          <Route path="/volunteer" element={<GetInvolved />} />
+          <Route path="/internship" element={<Internship />} />
           <Route path="/donate" element={<Donate />} />
           <Route path="/contact" element={<Contact />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
