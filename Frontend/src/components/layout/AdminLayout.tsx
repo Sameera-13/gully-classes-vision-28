@@ -33,9 +33,9 @@ export default function AdminLayout() {
 
     const navItems = [
         { name: "Dashboard", path: "/admin/dashboard", icon: LayoutDashboard },
-        { name: "Internship Applications", path: "/admin/internships", icon: Users },
+        { name: "Internship Applications", path: "/admin/internships", icon: FileText },
+        { name: "Team Management", path: "/admin/team", icon: Users },
         // { name: "Donations", path: "/admin/donations", icon: Heart }, // Future
-        // { name: "Contact Messages", path: "/admin/messages", icon: MessageSquare }, // Future
     ];
 
     return (
