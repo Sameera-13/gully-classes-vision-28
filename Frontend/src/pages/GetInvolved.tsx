@@ -71,10 +71,41 @@ const volunteerBenefits = [
   "Flexible scheduling",
 ];
 
+import { supabase } from "@/lib/supabase";
+import { useState } from "react";
+
+// ... existing imports
+
 export default function GetInvolved() {
-  const handleSubmit = (e: React.FormEvent) => {
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    toast.success("Thank you for your interest! We'll get back to you soon.");
+    setLoading(true);
+
+    const formData = new FormData(e.target as HTMLFormElement);
+    const data = {
+      first_name: formData.get("first_name"),
+      last_name: formData.get("last_name"),
+      email: formData.get("email"),
+      phone: formData.get("phone"),
+      interest: formData.get("interest"),
+      message: formData.get("message"),
+    };
+
+    try {
+      const { error } = await supabase.from("volunteers").insert([data]);
+
+      if (error) throw error;
+
+      toast.success("Thank you for your interest! We'll get back to you soon.");
+      (e.target as HTMLFormElement).reset();
+    } catch (error: any) {
+      console.error("Error submitting form:", error);
+      toast.error(error.message || "Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -177,17 +208,18 @@ export default function GetInvolved() {
                 <div className="grid md:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <Label htmlFor="firstName">First Name</Label>
-                    <Input id="firstName" placeholder="John" required />
+                    <Input id="firstName" name="first_name" placeholder="John" required />
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="lastName">Last Name</Label>
-                    <Input id="lastName" placeholder="Doe" required />
+                    <Input id="lastName" name="last_name" placeholder="Doe" required />
                   </div>
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="email">Email</Label>
                   <Input
                     id="email"
+                    name="email"
                     type="email"
                     placeholder="john@example.com"
                     required
@@ -195,11 +227,11 @@ export default function GetInvolved() {
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="phone">Phone Number</Label>
-                  <Input id="phone" type="tel" placeholder="+91 98765 43210" required />
+                  <Input id="phone" name="phone" type="tel" placeholder="+91 98765 43210" required />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="interest">Area of Interest</Label>
-                  <Select>
+                  <Select name="interest">
                     <SelectTrigger>
                       <SelectValue placeholder="Select an area" />
                     </SelectTrigger>
@@ -216,12 +248,13 @@ export default function GetInvolved() {
                   <Label htmlFor="message">Tell us about yourself</Label>
                   <Textarea
                     id="message"
+                    name="message"
                     placeholder="Share your skills, experience, and why you want to volunteer..."
                     rows={4}
                   />
                 </div>
-                <Button type="submit" className="w-full btn-primary">
-                  Submit Application
+                <Button type="submit" className="w-full btn-primary" disabled={loading}>
+                  {loading ? "Submitting..." : "Submit Application"}
                 </Button>
               </form>
             </motion.div>

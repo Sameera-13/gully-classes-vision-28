@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
+import { supabase } from "@/lib/supabase";
 
 import educationProgram from "@/assets/education-class.jpg";
 import aboutTeam from "@/assets/about-team.jpg"; // Using as placeholder for donors
@@ -122,20 +123,13 @@ export default function Donate() {
     try {
       if (paymentFrequency === "Monthly") {
         // Handle Subscription Flow
-        const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/payment/subscription`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({ amount }),
+        const { data, error } = await supabase.functions.invoke('razorpay', {
+          body: { action: 'create_subscription', amount }
         });
 
-        if (!response.ok) {
-          const errorData = await response.json().catch(() => ({}));
-          throw new Error(errorData.error || `Subscription server error: ${response.status}`);
-        }
+        if (error) throw error;
 
-        const data = await response.json();
+
 
         const options = {
           key: data.key_id,
@@ -143,8 +137,28 @@ export default function Donate() {
           name: "Gully Classes Foundation",
           description: "Monthly Donation",
           image: "https://www.gcfindia.in/logo.png",
-          handler: function (response: any) {
-            toast.success(`Subscription Successful! Payment ID: ${response.razorpay_payment_id}`);
+          handler: async function (response: any) {
+            try {
+              const verifyParams = {
+                action: 'verify_payment',
+                razorpay_order_id: response.razorpay_order_id || data.subscription_id, // Subscription ID acts as Order ID here
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature
+              };
+
+              const { data: verifyData, error: verifyError } = await supabase.functions.invoke('razorpay', {
+                body: verifyParams
+              });
+
+              if (verifyError || verifyData?.status !== 'success') {
+                throw new Error('Payment verification failed');
+              }
+
+              toast.success(`Subscription Successful! Payment ID: ${response.razorpay_payment_id}`);
+            } catch (err) {
+              console.error(err);
+              toast.error('Payment verification failed');
+            }
           },
           prefill: {
             name: "Donor Name",
@@ -161,20 +175,13 @@ export default function Donate() {
 
       } else {
         // Handle One-time Payment Flow
-        const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/payment/order`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({ amount }),
+        const { data: order, error } = await supabase.functions.invoke('razorpay', {
+          body: { action: 'create_order', amount }
         });
 
-        if (!response.ok) {
-          const errorData = await response.json().catch(() => ({}));
-          throw new Error(errorData.error || `Server error: ${response.status} ${response.statusText}`);
-        }
+        if (error) throw error;
 
-        const order = await response.json();
+
 
         const options = {
           key: import.meta.env.VITE_RAZORPAY_KEY_ID,
@@ -184,8 +191,26 @@ export default function Donate() {
           description: "Donation for Education",
           image: "https://www.gcfindia.in/logo.png",
           order_id: order.id,
-          handler: function (response: any) {
-            toast.success(`Payment Successful! Payment ID: ${response.razorpay_payment_id}`);
+          handler: async function (response: any) {
+            try {
+              const { data: verifyData, error: verifyError } = await supabase.functions.invoke('razorpay', {
+                body: {
+                  action: 'verify_payment',
+                  razorpay_order_id: response.razorpay_order_id,
+                  razorpay_payment_id: response.razorpay_payment_id,
+                  razorpay_signature: response.razorpay_signature
+                }
+              });
+
+              if (verifyError || verifyData?.status !== 'success') {
+                throw new Error('Payment verification failed');
+              }
+
+              toast.success(`Payment Successful! Payment ID: ${response.razorpay_payment_id}`);
+            } catch (err) {
+              console.error(err);
+              toast.error('Payment verification failed');
+            }
           },
           prefill: {
             name: "Donor Name",
