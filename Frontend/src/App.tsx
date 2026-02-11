@@ -1,3 +1,4 @@
+
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -14,7 +15,7 @@ import Donate from "./pages/Donate";
 import Contact from "./pages/Contact";
 import Team from "./pages/Team";
 import Finance from "./pages/Finance";
-import Legal from "./pages/Legal"; // Keeping order
+import Legal from "./pages/Legal";
 import MediaCoverage from "./pages/MediaCoverage";
 import AnnualReport from "./pages/AnnualReport";
 import Awards from "./pages/Awards";
@@ -24,6 +25,9 @@ import AdminLayout from "./components/layout/AdminLayout";
 import Dashboard from "./pages/admin/Dashboard";
 import InternshipApplications from "./pages/admin/Internships";
 import TeamManagement from "./pages/admin/TeamManagement";
+import EventManagement from "./pages/admin/EventManagement";
+import GalleryManagement from "./pages/admin/GalleryManagement";
+import Messages from "./pages/admin/Messages";
 
 const queryClient = new QueryClient();
 
@@ -48,6 +52,7 @@ const App = () => (
           <Route path="/get-involved" element={<GetInvolved />} />
           <Route path="/volunteer" element={<GetInvolved />} />
           <Route path="/internship" element={<Internship />} />
+
           {/* Admin Routes */}
           <Route path="/admin/login" element={<Login />} />
           <Route path="/admin" element={<AdminLayout />}>
@@ -55,6 +60,10 @@ const App = () => (
             <Route path="dashboard" element={<Dashboard />} />
             <Route path="internships" element={<InternshipApplications />} />
             <Route path="team" element={<TeamManagement />} />
+            <Route path="volunteers" element={<TeamManagement />} />
+            <Route path="events" element={<EventManagement />} />
+            <Route path="gallery" element={<GalleryManagement />} />
+            <Route path="messages" element={<Messages />} />
           </Route>
 
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

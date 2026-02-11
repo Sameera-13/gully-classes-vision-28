@@ -1,0 +1,122 @@
+
+import { supabase } from "@/lib/supabase";
+
+export interface Event {
+    id: string;
+    created_at?: string;
+    title: string;
+    date: string;
+    location: string;
+    description: string;
+    image_url?: string;
+    status: 'upcoming' | 'completed';
+}
+
+export interface GalleryItem {
+    id: string;
+    created_at?: string;
+    image_url: string;
+    caption: string;
+    category: string;
+}
+
+export interface Message {
+    id: string;
+    created_at: string;
+    name: string;
+    email: string;
+    subject: string;
+    message: string;
+    read: boolean;
+}
+
+export const contentService = {
+    // --- EVENTS ---
+    async getEvents() {
+        const { data, error } = await supabase
+            .from('events')
+            .select('*')
+            .order('date', { ascending: true });
+        if (error) throw error;
+        return data as Event[];
+    },
+
+    async addEvent(event: Omit<Event, 'id' | 'created_at'>) {
+        const { data, error } = await supabase
+            .from('events')
+            .insert(event)
+            .select()
+            .single();
+        if (error) throw error;
+        return data as Event;
+    },
+
+    async deleteEvent(id: string) {
+        const { error } = await supabase.from('events').delete().eq('id', id);
+        if (error) throw error;
+    },
+
+    // --- GALLERY ---
+    async getGalleryItems() {
+        const { data, error } = await supabase
+            .from('gallery_items')
+            .select('*')
+            .order('created_at', { ascending: false });
+        if (error) throw error;
+        return data as GalleryItem[];
+    },
+
+    async addGalleryItem(item: Omit<GalleryItem, 'id' | 'created_at'>) {
+        const { data, error } = await supabase
+            .from('gallery_items')
+            .insert(item)
+            .select()
+            .single();
+        if (error) throw error;
+        return data as GalleryItem;
+    },
+
+    async deleteGalleryItem(id: string) {
+        const { error } = await supabase.from('gallery_items').delete().eq('id', id);
+        if (error) throw error;
+    },
+
+    // --- MESSAGES ---
+    async getMessages() {
+        const { data, error } = await supabase
+            .from('messages')
+            .select('*')
+            .order('created_at', { ascending: false });
+        if (error) throw error;
+        return data as Message[];
+    },
+
+    async markMessageRead(id: string, read: boolean) {
+        const { error } = await supabase
+            .from('messages')
+            .update({ read })
+            .eq('id', id);
+        if (error) throw error;
+    },
+
+    async deleteMessage(id: string) {
+        const { error } = await supabase.from('messages').delete().eq('id', id);
+        if (error) throw error;
+    },
+
+    // --- SHARED ---
+    async uploadImage(file: File, bucket: string = 'app-content') {
+        const fileExt = file.name.split('.').pop();
+        const fileName = `${Math.random()}.${fileExt}`;
+        const filePath = `${fileName}`;
+
+        const { error: uploadError } = await supabase.storage
+            .from(bucket)
+            .upload(filePath, file);
+
+        if (uploadError) throw uploadError;
+
+        const { data } = supabase.storage.from(bucket).getPublicUrl(filePath);
+        return data.publicUrl;
+    }
+};

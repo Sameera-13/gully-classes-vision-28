@@ -1,141 +1,247 @@
+
 import { useEffect, useState } from "react";
 import { Outlet, useNavigate, useLocation, Link } from "react-router-dom";
 import {
     LayoutDashboard,
-    FileText,
     Users,
+    Calendar,
+    Image as ImageIcon,
+    MessageSquare,
     LogOut,
     Menu,
-    X
+    X,
+    Loader2
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Toaster } from "sonner";
-import logo from "@/assets/gully_classes_logo.png";
+import { supabase } from "@/lib/supabase";
 
 export default function AdminLayout() {
     const navigate = useNavigate();
     const location = useLocation();
     const [sidebarOpen, setSidebarOpen] = useState(true);
     const [mobileOpen, setMobileOpen] = useState(false);
+    const [verifying, setVerifying] = useState(true);
+    const [userEmail, setUserEmail] = useState("");
 
-    // Mock auth check for now
     useEffect(() => {
-        const session = localStorage.getItem("admin_session");
-        if (!session && location.pathname !== "/admin/login") {
-            navigate("/admin/login");
-        }
-    }, [navigate, location]);
+        checkAuth();
+    }, [location.pathname]);
 
-    const handleLogout = () => {
+    const checkAuth = async () => {
+        try {
+            const { data: { session } } = await supabase.auth.getSession();
+
+            if (session) {
+                setUserEmail(session.user.email || "");
+
+                // Verify Role
+                const { data: profile, error } = await supabase
+                    .from('profiles')
+                    .select('role')
+                    .eq('id', session.user.id)
+                    .single();
+
+                if (error || profile?.role !== 'admin') {
+                    console.log("Not an admin or error fetching profile:", error);
+                    await supabase.auth.signOut();
+                    localStorage.removeItem("admin_session");
+                    navigate("/admin/login");
+                }
+            } else {
+                const legacySession = localStorage.getItem("admin_session");
+                if (!legacySession) {
+                    navigate("/admin/login");
+                } else {
+                    localStorage.removeItem("admin_session");
+                    navigate("/admin/login");
+                }
+            }
+        } catch (error) {
+            console.error("Auth check failed", error);
+            navigate("/admin/login");
+        } finally {
+            setVerifying(false);
+        }
+    };
+
+    const handleLogout = async () => {
+        await supabase.auth.signOut();
         localStorage.removeItem("admin_session");
         navigate("/admin/login");
     };
 
     const navItems = [
         { name: "Dashboard", path: "/admin/dashboard", icon: LayoutDashboard },
-        { name: "Internship Applications", path: "/admin/internships", icon: FileText },
-        { name: "Team Management", path: "/admin/team", icon: Users },
-        // { name: "Donations", path: "/admin/donations", icon: Heart }, // Future
+        { name: "Volunteers", path: "/admin/volunteers", icon: Users },
+        { name: "Events", path: "/admin/events", icon: Calendar },
+        { name: "Gallery", path: "/admin/gallery", icon: ImageIcon },
+        { name: "Messages", path: "/admin/messages", icon: MessageSquare },
+        { name: "Internship Apps", path: "/admin/internships", icon: FileText },
     ];
 
+    // Helper due to missing import in navItems
+    function FileText(props: any) {
+        return (
+            <svg
+                {...props}
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+            >
+                <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" x2="8" y1="13" y2="13" />
+                <line x1="16" x2="8" y1="17" y2="17" />
+                <line x1="10" x2="8" y1="9" y2="9" />
+            </svg>
+        )
+    }
+
+    if (verifying) {
+        return (
+            <div className="min-h-screen flex items-center justify-center bg-gray-50">
+                <Loader2 className="w-8 h-8 animate-spin text-primary" />
+            </div>
+        );
+    }
+
+    const SidebarContent = () => (
+        <div className="flex flex-col h-full text-white">
+            {/* Logo Area */}
+            <div className="h-20 flex items-center px-6 border-b border-white/10">
+                <div className="w-10 h-10 bg-yellow-500 rounded flex items-center justify-center text-white font-bold text-xl mr-3">
+                    A
+                </div>
+                <div>
+                    <h1 className="font-bold text-lg">AdminPanel</h1>
+                    <p className="text-xs text-gray-400 truncate w-32">{userEmail}</p>
+                </div>
+            </div>
+
+            {/* Navigation */}
+            <div className="flex-1 py-6 px-4 space-y-2 overflow-y-auto">
+                {navItems.map((item) => {
+                    const isActive = location.pathname.startsWith(item.path);
+                    return (
+                        <Link
+                            key={item.path}
+                            to={item.path}
+                            className={`
+                                flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200
+                                ${isActive
+                                    ? "bg-yellow-500 text-white shadow-lg shadow-yellow-500/20 font-medium translate-x-1"
+                                    : "text-gray-400 hover:text-white hover:bg-white/5"}
+                            `}
+                        >
+                            <item.icon className={`w-5 h-5 ${isActive ? "text-white" : "text-current"}`} />
+                            <span>{item.name}</span>
+                            {isActive && (
+                                <div className="ml-auto w-1.5 h-1.5 rounded-full bg-white opacity-50" />
+                            )}
+                        </Link>
+                    )
+                })}
+            </div>
+
+            {/* Bottom Actions */}
+            <div className="p-4 border-t border-white/10 space-y-2">
+                <a href="/" target="_blank" className="flex items-center gap-3 px-4 py-3 text-gray-400 hover:text-white hover:bg-white/5 rounded-lg transition-colors">
+                    <LayoutDashboard className="w-5 h-5" />
+                    <span>View Site</span>
+                </a>
+                <button
+                    onClick={handleLogout}
+                    className="w-full flex items-center gap-3 px-4 py-3 text-red-400 hover:text-red-300 hover:bg-red-400/10 rounded-lg transition-colors"
+                >
+                    <LogOut className="w-5 h-5" />
+                    <span>Sign Out</span>
+                </button>
+            </div>
+        </div>
+    );
+
     return (
-        <div className="min-h-screen bg-gray-50 flex">
+        <div className="min-h-screen bg-gray-50 flex font-sans">
             <Toaster />
 
             {/* Mobile Sidebar Overlay */}
             {mobileOpen && (
                 <div
-                    className="fixed inset-0 bg-black/50 z-40 lg:hidden"
+                    className="fixed inset-0 bg-black/50 z-40 lg:hidden backdrop-blur-sm"
                     onClick={() => setMobileOpen(false)}
                 />
             )}
 
-            {/* Sidebar */}
+            {/* Sidebar Desktop */}
             <aside
                 className={`
                     fixed lg:static inset-y-0 left-0 z-50
-                    w-64 bg-white border-r border-gray-200 transform transition-transform duration-200 ease-in-out
+                    bg-[#1e1e2d] shadow-xl transform transition-transform duration-300 ease-in-out
                     ${mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}
-                    ${sidebarOpen ? "lg:w-64" : "lg:w-20"}
+                    ${sidebarOpen ? "lg:w-72" : "lg:w-20 overflow-hidden"}
                 `}
             >
-                <div className="h-16 flex items-center justify-between px-4 border-b border-gray-100">
-                    <div className="flex items-center gap-3 overflow-hidden">
-                        <img src={logo} alt="Logo" className="w-8 h-8 rounded-full" />
-                        <span className={`font-bold text-primary truncate transition-opacity ${!sidebarOpen && "lg:opacity-0"}`}>
-                            Admin Panel
-                        </span>
+                {sidebarOpen ? (
+                    <SidebarContent />
+                ) : (
+                    // Collapsed state (simplified)
+                    <div className="flex flex-col h-full items-center py-6 text-white bg-[#1e1e2d]">
+                        <div className="w-10 h-10 bg-yellow-500 rounded flex items-center justify-center text-white font-bold text-xl mb-8">A</div>
+                        <div className="space-y-4">
+                            {navItems.map((item) => (
+                                <Link key={item.path} to={item.path} title={item.name} className={`p-3 rounded-lg block transition-colors ${location.pathname.startsWith(item.path) ? "bg-yellow-500 text-white" : "text-gray-400 hover:bg-white/10"}`}>
+                                    <item.icon className="w-6 h-6" />
+                                </Link>
+                            ))}
+                        </div>
+                        <div className="mt-auto">
+                            <button onClick={handleLogout} className="p-3 text-red-400 hover:bg-white/10 rounded-lg">
+                                <LogOut className="w-6 h-6" />
+                            </button>
+                        </div>
                     </div>
-                    <button
-                        onClick={() => setMobileOpen(false)}
-                        className="lg:hidden text-gray-500"
-                    >
-                        <X className="w-5 h-5" />
-                    </button>
-                </div>
-
-                <div className="p-4 space-y-2">
-                    {navItems.map((item) => (
-                        <Link
-                            key={item.path}
-                            to={item.path}
-                            className={`
-                                flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors
-                                ${location.pathname === item.path
-                                    ? "bg-primary text-white"
-                                    : "text-gray-600 hover:bg-gray-100"}
-                            `}
-                        >
-                            <item.icon className="w-5 h-5 flex-shrink-0" />
-                            <span className={`whitespace-nowrap transition-opacity ${!sidebarOpen && "lg:opacity-0"}`}>
-                                {item.name}
-                            </span>
-                        </Link>
-                    ))}
-                </div>
-
-                <div className="absolute bottom-4 left-0 right-0 px-4">
-                    <Button
-                        variant="ghost"
-                        className={`w-full justify-start text-red-600 hover:text-red-700 hover:bg-red-50 ${!sidebarOpen && "justify-center px-0"}`}
-                        onClick={handleLogout}
-                    >
-                        <LogOut className="w-5 h-5" />
-                        <span className={`ml-3 transition-opacity ${!sidebarOpen && "lg:hidden"}`}>
-                            Logout
-                        </span>
-                    </Button>
-                </div>
+                )}
             </aside>
 
             {/* Main Content */}
-            <main className="flex-1 flex flex-col min-h-screen overflow-hidden">
-                <header className="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-4 lg:px-8">
-                    <button
-                        onClick={() => setMobileOpen(true)}
-                        className="lg:hidden p-2 text-gray-600"
-                    >
-                        <Menu className="w-6 h-6" />
-                    </button>
-                    <button
-                        onClick={() => setSidebarOpen(!sidebarOpen)}
-                        className="hidden lg:block p-2 text-gray-400 hover:text-gray-600"
-                    >
-                        <Menu className="w-5 h-5" />
-                    </button>
-
+            <main className="flex-1 flex flex-col min-h-screen overflow-hidden bg-gray-50/50">
+                <header className="h-20 bg-white border-b border-gray-100 flex items-center justify-between px-6 lg:px-10 shadow-sm z-10 sticky top-0">
                     <div className="flex items-center gap-4">
-                        <div className="text-sm text-right hidden sm:block">
-                            <div className="font-medium text-gray-900">Admin User</div>
-                            <div className="text-xs text-gray-500">admin@gullyclasses.org</div>
+                        <button
+                            onClick={() => setMobileOpen(true)}
+                            className="lg:hidden p-2 text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
+                        >
+                            <Menu className="w-6 h-6" />
+                        </button>
+                        <button
+                            onClick={() => setSidebarOpen(!sidebarOpen)}
+                            className="hidden lg:block p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
+                        >
+                            <Menu className="w-5 h-5" />
+                        </button>
+                    </div>
+
+                    <div className="flex items-center gap-6">
+                        <div className="text-right hidden sm:block">
+                            <div className="text-sm font-semibold text-gray-900">Admin User</div>
+                            <div className="text-xs text-gray-500">{userEmail}</div>
                         </div>
-                        <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary font-bold">
-                            A
+                        <div className="w-10 h-10 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full flex items-center justify-center text-white font-bold text-lg shadow-md">
+                            {userEmail.charAt(0).toUpperCase()}
                         </div>
                     </div>
                 </header>
 
-                <div className="flex-1 overflow-auto p-4 lg:p-8">
+                <div className="flex-1 overflow-auto p-6 lg:p-10 relative">
+                    {/* Background Pattern */}
+                    <div className="absolute inset-0 bg-grid-slate-100 [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))] -z-10 pointer-events-none" />
                     <Outlet />
                 </div>
             </main>

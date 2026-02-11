@@ -1,4 +1,5 @@
-import { useState } from "react";
+
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Layout } from "@/components/layout/Layout";
 import { PageHero } from "@/components/ui/PageHero";
@@ -10,210 +11,15 @@ import {
     Facebook,
     Heart
 } from "lucide-react";
+import { teamService, TeamMember } from "@/services/teamService";
 
 import aboutTeam from "@/assets/about-team.jpg";
-import founder from "@/assets/founder-aligned-v3.png";
-import director from "@/assets/majid-khan-final.png";
-import volunteerMira from "@/assets/volunteer-mira-aligned.jpg";
-import razaAnsari from "@/assets/raza-ansari.jpg";
-import sajidKhan from "@/assets/sajid-khan.jpg";
+// Keep donor images for now as they are not in DB yet
+import aboutTeamPlaceholder from "@/assets/about-team.jpg";
 import vinodTilwani from "@/assets/vinod-tilwani-final-white.png";
-import gurudattRao from "@/assets/gurudatt-rao.png";
-import abdulHakimNagori from "@/assets/abdul-hakim-final-v4.png";
-import abdulKareem from "@/assets/abdul-kareem-advisory.png";
-import conenRaza from "@/assets/conen-raza-final.png";
-import sobanNagori from "@/assets/soban-nagori-final-v4.png";
-import abuTalhaBaliwala from "@/assets/abu-talha-baliwala.png";
-import junaidIdrisi from "@/assets/junaid-idrisi.png";
-import arfatIdrisi from "@/assets/arfat-idrisi.png";
-import vikasChinchkar from "@/assets/vikas-chinchkar.png";
-import kishorJaiswar from "@/assets/kishor-jaiswar.png";
-import razaNagori from "@/assets/raza-nagori.png";
-import ziyaSayyed from "@/assets/ziya-sayyed.png";
-import veerpatSharma from "@/assets/veerpat-sharma.png";
 import abdulRabRehmani from "@/assets/abdul-rab-rehmani.png";
-import jubairNagori from "@/assets/jubair-nagori.png";
-import uzairShaikh from "@/assets/uzair-shaikh.png";
 
-const directors = [
-    {
-        name: "Abdul Munaf",
-        role: "Founder & Director",
-        image: founder,
-        bio: "Visionary leader dedicated to transforming education in urban slums.",
-        social: {
-            linkedin: "https://in.linkedin.com/in/thisismunnu",
-            twitter: "https://x.com/thisismunnu",
-            instagram: "https://www.instagram.com/thisismunnu",
-            facebook: "https://www.facebook.com/khan.hayaan.1",
-        },
-    },
-    {
-        name: "Majid Khan",
-        role: "Director",
-        image: director,
-        bio: "Passionate about empowering communities through education and social welfare.",
-        social: {
-            linkedin: "https://www.linkedin.com/in/majid-niyazuddin-khan-2a05b6219/",
-            instagram: "#",
-            twitter: "#",
-            facebook: "#",
-        },
-    },
-];
-
-const advisoryBoard = [
-    {
-        name: "Vinod Tilwani",
-        role: "Advisory",
-        image: vinodTilwani,
-        bio: "Chartered Accountant providing expert financial guidance and strategic advisory.",
-        social: { linkedin: "https://www.linkedin.com/in/vinodtilwani/" },
-    },
-    {
-        name: "Gurudatt Rao",
-        role: "Advisory",
-        image: gurudattRao,
-        bio: "IIT Bombay & Ohio State University Alumni",
-        social: { linkedin: "https://www.linkedin.com/in/gurudattrao/" },
-    },
-    {
-        name: "Abdul Kareem",
-        role: "Advisory",
-        image: abdulKareem,
-        bio: "Chartered Accountant providing financial oversight and guidance.",
-        social: { linkedin: "https://www.linkedin.com/in/ca-abdul-kareem-8050524b/" },
-    },
-];
-
-import coreTeamNew from "@/assets/core-team-new.jpg";
-import coreTeamNew2 from "@/assets/core-team-new-2.jpg";
-
-const coreTeam = [
-    {
-        name: "Mira Sayyed",
-        role: "Core Team Member",
-        image: volunteerMira,
-        bio: "Dedicated volunteer supporting our community initiatives.",
-        social: { instagram: "#" },
-    },
-    {
-        name: "Raza Ansari",
-        role: "Core Team Member",
-        image: razaAnsari,
-        bio: "Supporting digital literacy programs and technical infrastructure.",
-        social: { instagram: "#" },
-    },
-    {
-        name: "Sajid Khan",
-        role: "Core Team Member",
-        image: sajidKhan,
-        bio: "Dedicated to mentoring students and organizing extracurricular events.",
-        social: { instagram: "#" },
-    },
-    {
-        name: "Junaid Idrisi",
-        role: "Core Team Member",
-        image: junaidIdrisi,
-        bio: "Dedicated core team member engaged in driving impactful initiatives.",
-        social: { instagram: "#" },
-    },
-    {
-        name: "Arfat Idrisi",
-        role: "Core Team Member",
-        image: arfatIdrisi,
-        bio: "Committed core team member contributing to organization growth.",
-        social: { instagram: "#" },
-    },
-    {
-        name: "Vikas Chinchkar",
-        role: "Core Team Member",
-        image: vikasChinchkar,
-        bio: "Passionate core team member dedicated to social service.",
-        social: { instagram: "#" },
-    },
-    {
-        name: "Kishor Jaiswar",
-        role: "Core Team Member",
-        image: kishorJaiswar,
-        bio: "Dedicated core team member engaged in community development.",
-        social: { instagram: "#" },
-    },
-    {
-        name: "Ziya Sayyed",
-        role: "Core Team Member",
-        image: ziyaSayyed,
-        bio: "Dedicated core team member engaged in community development.",
-        social: { instagram: "#" },
-    },
-    {
-        name: "Veerpat Sharma",
-        role: "Core Team Member",
-        image: veerpatSharma,
-        bio: "Dedicated core team member engaged in community development.",
-        social: { instagram: "#" },
-    },
-    {
-        name: "Uzair Shaikh",
-        role: "Core Team Member",
-        image: uzairShaikh,
-        bio: "Dedicated core team member engaged in community initiatives.",
-        social: { instagram: "#" },
-    },
-];
-
-const volunteers = [
-    // Volunteers can be added here
-];
-
-const rajasthanTeam = [
-    {
-        name: "Abdul Hakim Nagori",
-        role: "Core Team Member",
-        image: abdulHakimNagori,
-        bio: "Dedicated core team member leading initiatives in Rajasthan.",
-        social: { instagram: "#" },
-    },
-    {
-        name: "Conen Raza",
-        role: "Core Team Member",
-        image: conenRaza,
-        bio: "Supporting our mission and operations in Rajasthan.",
-        social: { instagram: "#" },
-    },
-    {
-        name: "Soban Nagori",
-        role: "Core Team Member",
-        image: sobanNagori,
-        bio: "Contributing to the growth and impact of the foundation in Rajasthan.",
-        social: { instagram: "#" },
-    },
-    {
-        name: "Abu Talha Baliwala",
-        role: "Core Team Member",
-        image: abuTalhaBaliwala,
-        bio: "Dedicated core team member engaged in community development.",
-        social: { instagram: "#" },
-    },
-    {
-        name: "Raza Nagori",
-        role: "Core Team Member",
-        image: razaNagori,
-        bio: "Dedicated core team member contributing to our mission in Rajasthan.",
-        social: { instagram: "#" },
-    },
-];
-
-const youngTeam = [
-    {
-        name: "Jubair Nagori",
-        role: "Young Team Member",
-        image: jubairNagori,
-        bio: "Energetic and dedicated member contributing to our youth initiatives.",
-        social: { instagram: "#" },
-    },
-];
-
+// Donors are currently hardcoded
 const donors = [
     {
         name: "Abdul Rab Rehmani",
@@ -232,20 +38,20 @@ const donors = [
     {
         name: "Kind Contributor",
         role: "Silver Donor",
-        image: aboutTeam, // Placeholder
+        image: aboutTeamPlaceholder,
         bio: "Supporting our daily operations and student needs.",
         social: {},
     },
     {
         name: "Community Partner",
         role: "Partner",
-        image: aboutTeam, // Placeholder
+        image: aboutTeamPlaceholder,
         bio: "Standing with us to build a better future.",
         social: {},
     },
 ];
 
-const TeamMemberCard = ({ member, index, variant = "default" }: { member: any, index: number, variant?: "default" | "compact" }) => (
+const TeamMemberCard = ({ member, index, variant = "default" }: { member: TeamMember, index: number, variant?: "default" | "compact" }) => (
     <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -254,30 +60,37 @@ const TeamMemberCard = ({ member, index, variant = "default" }: { member: any, i
         className={`group bg-card rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow border border-border/50 ${variant === "default" ? "" : "w-full"}`}
     >
         <div className="relative overflow-hidden aspect-[4/5] bg-muted">
-            <img
-                src={member.image}
-                alt={member.name}
-                className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 ${(member.name === "Mira Sayyed" || member.name === "Raza Ansari" || member.name === "Sajid Khan" || member.name === "Majid Khan") ? "object-top" : "object-center"}`}
-            />
+            {member.image_url ? (
+                <img
+                    src={member.image_url}
+                    alt={member.name}
+                    className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-105`}
+                />
+            ) : (
+                <div className="w-full h-full flex items-center justify-center bg-gray-200 text-gray-400">
+                    No Image
+                </div>
+            )}
+
             {/* Social Overlay */}
             <div className="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4 z-20">
-                {member.social?.linkedin && (
-                    <a href={member.social.linkedin} target="_blank" rel="noopener noreferrer" className="bg-white/10 p-2 rounded-full hover:bg-white/20 text-white transition-colors">
+                {member.social_linkedin && (
+                    <a href={member.social_linkedin} target="_blank" rel="noopener noreferrer" className="bg-white/10 p-2 rounded-full hover:bg-white/20 text-white transition-colors">
                         <Linkedin className="w-5 h-5" />
                     </a>
                 )}
-                {member.social?.twitter && (
-                    <a href={member.social.twitter} target="_blank" rel="noopener noreferrer" className="bg-white/10 p-2 rounded-full hover:bg-white/20 text-white transition-colors">
+                {member.social_twitter && (
+                    <a href={member.social_twitter} target="_blank" rel="noopener noreferrer" className="bg-white/10 p-2 rounded-full hover:bg-white/20 text-white transition-colors">
                         <Twitter className="w-5 h-5" />
                     </a>
                 )}
-                {member.social?.instagram && (
-                    <a href={member.social.instagram} target="_blank" rel="noopener noreferrer" className="bg-white/10 p-2 rounded-full hover:bg-white/20 text-white transition-colors">
+                {member.social_instagram && (
+                    <a href={member.social_instagram} target="_blank" rel="noopener noreferrer" className="bg-white/10 p-2 rounded-full hover:bg-white/20 text-white transition-colors">
                         <Instagram className="w-5 h-5" />
                     </a>
                 )}
-                {member.social?.facebook && (
-                    <a href={member.social.facebook} target="_blank" rel="noopener noreferrer" className="bg-white/10 p-2 rounded-full hover:bg-white/20 text-white transition-colors">
+                {member.social_facebook && (
+                    <a href={member.social_facebook} target="_blank" rel="noopener noreferrer" className="bg-white/10 p-2 rounded-full hover:bg-white/20 text-white transition-colors">
                         <Facebook className="w-5 h-5" />
                     </a>
                 )}
@@ -298,6 +111,37 @@ const TeamMemberCard = ({ member, index, variant = "default" }: { member: any, i
 
 export default function Team() {
     const [activeTeam, setActiveTeam] = useState<"mumbai" | "rajasthan" | "young">("mumbai");
+    const [teamMembers, setTeamMembers] = useState<TeamMember[]>([]);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        const fetchMembers = async () => {
+            try {
+                const data = await teamService.getAllMembers();
+                // Ensure we have an array
+                setTeamMembers(data || []);
+            } catch (error) {
+                console.error("Failed to fetch team members", error);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchMembers();
+    }, []);
+
+    // Filter members based on category and region
+    const directors = teamMembers.filter(m => m.category === 'director');
+    const advisoryBoard = teamMembers.filter(m => m.category === 'advisory');
+    const coreTeam = teamMembers.filter(m => m.category === 'core' && m.region === 'mumbai');
+    // Assuming 'volunteer' category defaults to Mumbai unless specified otherwise, but strict check is safer:
+    const volunteers = teamMembers.filter(m => m.category === 'volunteer' && m.region === 'mumbai');
+
+    // For Rajasthan, we typically show the core team there
+    const rajasthanTeam = teamMembers.filter(m => m.region === 'rajasthan');
+
+    // For Young Team
+    const youngTeam = teamMembers.filter(m => m.category === 'young' || m.region === 'young');
 
     return (
         <Layout>
@@ -347,140 +191,178 @@ export default function Team() {
                     </div>
                 </div>
 
-                <AnimatePresence mode="wait">
-                    {activeTeam === "mumbai" ? (
-                        <motion.div
-                            key="mumbai"
-                            initial={{ opacity: 0, x: -20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            exit={{ opacity: 0, x: 20 }}
-                            transition={{ duration: 0.3 }}
-                        >
-                            {/* --- MUMBAI TEAM CONTENT --- */}
+                {loading ? (
+                    <div className="min-h-[50vh] flex items-center justify-center">
+                        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+                    </div>
+                ) : (
+                    <AnimatePresence mode="wait">
+                        {activeTeam === "mumbai" ? (
+                            <motion.div
+                                key="mumbai"
+                                initial={{ opacity: 0, x: -20 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                exit={{ opacity: 0, x: 20 }}
+                                transition={{ duration: 0.3 }}
+                            >
+                                {/* --- MUMBAI TEAM CONTENT --- */}
 
-                            {/* 1. Founder & Director Section */}
-                            <section className="py-12 container mx-auto px-4">
-                                <SectionTitle
-                                    subtitle="Leadership"
-                                    title="Founder & Directors"
-                                    description="Guiding our vision and ensuring we stay true to our mission."
-                                />
-                                <div className="flex flex-wrap justify-center gap-8">
-                                    {directors.map((member, index) => (
-                                        <div key={member.name} className="w-full md:w-[45%] lg:w-[30%]">
-                                            <TeamMemberCard member={member} index={index} />
+                                {/* 1. Founder & Director Section */}
+                                <section className="py-12 container mx-auto px-4">
+                                    <SectionTitle
+                                        subtitle="Leadership"
+                                        title="Founder & Directors"
+                                        description="Guiding our vision and ensuring we stay true to our mission."
+                                    />
+                                    {directors.length > 0 ? (
+                                        <div className="flex flex-wrap justify-center gap-8">
+                                            {directors.map((member, index) => (
+                                                <div key={member.id || index} className="w-full md:w-[45%] lg:w-[30%]">
+                                                    <TeamMemberCard member={member} index={index} />
+                                                </div>
+                                            ))}
                                         </div>
-                                    ))}
-                                </div>
-                            </section>
+                                    ) : (
+                                        <div className="text-center py-8 text-muted-foreground">
+                                            No directors info available.
+                                        </div>
+                                    )}
+                                </section>
 
-                            {/* 2. Advisory Board Section */}
-                            <section className="py-12 bg-muted/30">
-                                <div className="container mx-auto px-4">
-                                    <SectionTitle
-                                        subtitle="Guidance"
-                                        title="Mumbai Advisory Board"
-                                        description="Providing expert counsel and strategic direction."
-                                    />
-                                    <div className="flex flex-wrap justify-center gap-8">
-                                        {advisoryBoard.map((member, index) => (
-                                            <div key={member.name} className="w-full md:w-80">
-                                                <TeamMemberCard member={member} index={index} variant="compact" />
+                                {/* 2. Advisory Board Section */}
+                                <section className="py-12 bg-muted/30">
+                                    <div className="container mx-auto px-4">
+                                        <SectionTitle
+                                            subtitle="Guidance"
+                                            title="Mumbai Advisory Board"
+                                            description="Providing expert counsel and strategic direction."
+                                        />
+                                        {advisoryBoard.length > 0 ? (
+                                            <div className="flex flex-wrap justify-center gap-8">
+                                                {advisoryBoard.map((member, index) => (
+                                                    <div key={member.id || index} className="w-full md:w-80">
+                                                        <TeamMemberCard member={member} index={index} variant="compact" />
+                                                    </div>
+                                                ))}
                                             </div>
-                                        ))}
+                                        ) : (
+                                            <div className="text-center py-8 text-muted-foreground">
+                                                No advisory board info available.
+                                            </div>
+                                        )}
                                     </div>
-                                </div>
-                            </section>
+                                </section>
 
-                            {/* 3. Core Team Section */}
-                            <section className="py-12 container mx-auto px-4">
-                                <SectionTitle
-                                    subtitle="Execution"
-                                    title="Core Team"
-                                    description="The driving force behind our daily operations and impact in Mumbai."
-                                />
-                                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 justify-center">
-                                    {coreTeam.map((member, index) => (
-                                        <TeamMemberCard key={member.name} member={member} index={index} variant="compact" />
-                                    ))}
-                                </div>
-                            </section>
-
-                            {/* 4. Team (Volunteers) Section */}
-                            <section className="py-12 bg-muted/30">
-                                <div className="container mx-auto px-4">
+                                {/* 3. Core Team Section */}
+                                <section className="py-12 container mx-auto px-4">
                                     <SectionTitle
-                                        subtitle="Support"
-                                        title="Dedicated Volunteers"
-                                        description="Passionate volunteers making a real difference on the ground."
+                                        subtitle="Execution"
+                                        title="Core Team"
+                                        description="The driving force behind our daily operations and impact in Mumbai."
                                     />
-                                    <div className="grid md:grid-cols-3 lg:grid-cols-4 gap-6 justify-center">
-                                        {volunteers.map((member, index) => (
-                                            <TeamMemberCard key={member.name} member={member} index={index} />
-                                        ))}
-                                    </div>
-                                </div>
-                            </section>
-                        </motion.div>
-                    ) : activeTeam === "rajasthan" ? (
-                        <motion.div
-                            key="rajasthan"
-                            initial={{ opacity: 0, x: 20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            exit={{ opacity: 0, x: -20 }}
-                            transition={{ duration: 0.3 }}
-                            className="min-h-[50vh]"
-                        >
-                            {/* --- RAJASTHAN TEAM CONTENT --- */}
+                                    {coreTeam.length > 0 ? (
+                                        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 justify-center">
+                                            {coreTeam.map((member, index) => (
+                                                <TeamMemberCard key={member.id || index} member={member} index={index} variant="compact" />
+                                            ))}
+                                        </div>
+                                    ) : (
+                                        <div className="text-center py-8 text-muted-foreground">
+                                            No core team info available.
+                                        </div>
+                                    )}
+                                </section>
 
-                            <section className="py-12 container mx-auto px-4">
-                                <SectionTitle
-                                    subtitle="Execution"
-                                    title="Rajasthan Core Team"
-                                    description="Driving our mission forward in Rajasthan."
-                                />
-                                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 justify-center">
-                                    {rajasthanTeam.map((member, index) => (
-                                        <TeamMemberCard key={member.name} member={member} index={index} variant="compact" />
-                                    ))}
-                                </div>
-                            </section>
-                        </motion.div>
-
-                    ) : (
-                        <motion.div
-                            key="young"
-                            initial={{ opacity: 0, x: 20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            exit={{ opacity: 0, x: -20 }}
-                            transition={{ duration: 0.3 }}
-                            className="min-h-[50vh]"
-                        >
-                            {/* --- YOUNG TEAM CONTENT --- */}
-
-                            <section className="py-12 container mx-auto px-4">
-                                <SectionTitle
-                                    subtitle="Future Leaders"
-                                    title="Young Team"
-                                    description="The energetic youth driving change and innovation."
-                                />
-                                {youngTeam.length > 0 ? (
-                                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 justify-center">
-                                        {youngTeam.map((member, index) => (
-                                            <TeamMemberCard key={member.name} member={member} index={index} variant="compact" />
-                                        ))}
+                                {/* 4. Team (Volunteers) Section */}
+                                <section className="py-12 bg-muted/30">
+                                    <div className="container mx-auto px-4">
+                                        <SectionTitle
+                                            subtitle="Support"
+                                            title="Dedicated Volunteers"
+                                            description="Passionate volunteers making a real difference on the ground."
+                                        />
+                                        {volunteers.length > 0 ? (
+                                            <div className="grid md:grid-cols-3 lg:grid-cols-4 gap-6 justify-center">
+                                                {volunteers.map((member, index) => (
+                                                    <TeamMemberCard key={member.id || index} member={member} index={index} />
+                                                ))}
+                                            </div>
+                                        ) : (
+                                            <div className="text-center py-8 text-muted-foreground">
+                                                No volunteer info available.
+                                            </div>
+                                        )}
                                     </div>
-                                ) : (
-                                    <div className="text-center py-12">
-                                        <p className="text-muted-foreground text-lg italic">
-                                            Meet our Young Team soon! We are updating the profiles.
-                                        </p>
-                                    </div>
-                                )}
-                            </section>
-                        </motion.div>
-                    )}
-                </AnimatePresence>
+                                </section>
+                            </motion.div>
+                        ) : activeTeam === "rajasthan" ? (
+                            <motion.div
+                                key="rajasthan"
+                                initial={{ opacity: 0, x: 20 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                exit={{ opacity: 0, x: -20 }}
+                                transition={{ duration: 0.3 }}
+                                className="min-h-[50vh]"
+                            >
+                                {/* --- RAJASTHAN TEAM CONTENT --- */}
+
+                                <section className="py-12 container mx-auto px-4">
+                                    <SectionTitle
+                                        subtitle="Execution"
+                                        title="Rajasthan Core Team"
+                                        description="Driving our mission forward in Rajasthan."
+                                    />
+                                    {rajasthanTeam.length > 0 ? (
+                                        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 justify-center">
+                                            {rajasthanTeam.map((member, index) => (
+                                                <TeamMemberCard key={member.id || index} member={member} index={index} variant="compact" />
+                                            ))}
+                                        </div>
+                                    ) : (
+                                        <div className="text-center py-12">
+                                            <p className="text-muted-foreground text-lg italic">
+                                                No team members found for Rajasthan.
+                                            </p>
+                                        </div>
+                                    )}
+                                </section>
+                            </motion.div>
+
+                        ) : (
+                            <motion.div
+                                key="young"
+                                initial={{ opacity: 0, x: 20 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                exit={{ opacity: 0, x: -20 }}
+                                transition={{ duration: 0.3 }}
+                                className="min-h-[50vh]"
+                            >
+                                {/* --- YOUNG TEAM CONTENT --- */}
+
+                                <section className="py-12 container mx-auto px-4">
+                                    <SectionTitle
+                                        subtitle="Future Leaders"
+                                        title="Young Team"
+                                        description="The energetic youth driving change and innovation."
+                                    />
+                                    {youngTeam.length > 0 ? (
+                                        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 justify-center">
+                                            {youngTeam.map((member, index) => (
+                                                <TeamMemberCard key={member.id || index} member={member} index={index} variant="compact" />
+                                            ))}
+                                        </div>
+                                    ) : (
+                                        <div className="text-center py-12">
+                                            <p className="text-muted-foreground text-lg italic">
+                                                Meet our Young Team soon! We are updating the profiles.
+                                            </p>
+                                        </div>
+                                    )}
+                                </section>
+                            </motion.div>
+                        )}
+                    </AnimatePresence>
+                )}
 
                 {/* 5. Donors Section - Visible for both */}
                 <section className="py-20 container mx-auto px-4 border-t border-border">
