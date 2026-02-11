@@ -1,8 +1,10 @@
-import { useState } from "react";
+
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Layout } from "@/components/layout/Layout";
 import { PageHero } from "@/components/ui/PageHero";
-import { X } from "lucide-react";
+import { X, Loader2 } from "lucide-react";
+import { contentService } from "@/services/contentService";
 
 import gallery1 from "@/assets/gallery-1.jpg";
 import gallery3 from "@/assets/gallery-3.jpg";
@@ -29,14 +31,14 @@ import diyaPainting from "@/assets/diya-painting-empowerment.jpg";
 const categories = ["All", "Education", "Women Empowerment", "Animal", "Events", "Awareness", "Community"];
 
 interface GalleryItem {
+  id?: string;
   src: string;
   category: string;
   title: string;
   description?: string;
 }
 
-const galleryItems: GalleryItem[] = [
-
+const hardcodedGalleryItems: GalleryItem[] = [
   {
     src: galleryGroup,
     category: "Community",
@@ -55,7 +57,6 @@ const galleryItems: GalleryItem[] = [
     title: "Beach Cleanup Drive",
     description: "A cleanliness drive conducted to remove waste, protect marine life, and promote environmental awareness."
   },
-
   {
     src: bookDistributionGroupNew,
     category: "Events",
@@ -104,17 +105,45 @@ const galleryItems: GalleryItem[] = [
     title: "Diya Painting Activity",
     description: "Women from the community painting Diyas (earthen lamps) as part of our livelihood and skill development program."
   },
-
 ];
 
 export default function Gallery() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const [items, setItems] = useState<GalleryItem[]>(hardcodedGalleryItems);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchGallery = async () => {
+      try {
+        const data = await contentService.getGalleryItems();
+        if (data) {
+          const mappedItems: GalleryItem[] = data.map((item) => ({
+            id: item.id,
+            src: item.image_url,
+            category: item.category || "General", // Default category if missing
+            title: item.caption || "Gallery Image",
+            description: "" // Description is optional and might be empty
+          }));
+
+          // Combine fetched items (newest) with hardcoded items (older)
+          setItems([...mappedItems, ...hardcodedGalleryItems]);
+        }
+      } catch (error) {
+        console.error("Failed to fetch gallery items:", error);
+        // Fallback to hardcoded items on error is already handled by initial state
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchGallery();
+  }, []);
 
   const filteredItems =
     activeCategory === "All"
-      ? galleryItems
-      : galleryItems.filter((item) => item.category === activeCategory);
+      ? items
+      : items.filter((item) => item.category === activeCategory || (activeCategory === "All")); // simplistic filter
 
   return (
     <Layout>
@@ -148,40 +177,48 @@ export default function Gallery() {
       {/* Gallery Grid */}
       <section className="py-16 bg-background">
         <div className="container mx-auto px-4">
-          <motion.div
-            layout
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-          >
-            <AnimatePresence mode="popLayout">
-              {filteredItems.map((item, index) => (
-                <motion.div
-                  key={`${item.src}-${index}`}
-                  layout
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                  transition={{ duration: 0.3 }}
-                  className="gallery-item aspect-[4/3] group"
-                  onClick={() => setSelectedImage(item.src)}
-                >
-                  <img
-                    src={item.src}
-                    alt={item.title}
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute bottom-0 left-0 right-0 p-4 z-20 opacity-0 translate-y-4 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
-                    <span className="inline-block px-2 py-1 bg-secondary text-secondary-foreground text-xs font-semibold rounded mb-2">
-                      {item.category}
-                    </span>
-                    <h3 className="text-white font-semibold">{item.title}</h3>
-                    {item.description && (
-                      <p className="text-white/90 text-sm mt-2">{item.description}</p>
-                    )}
-                  </div>
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </motion.div>
+          {loading ? (
+            <div className="flex justify-center py-20">
+              <Loader2 className="w-8 h-8 animate-spin text-primary" />
+            </div>
+          ) : (
+            <motion.div
+              layout
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+            >
+              <AnimatePresence mode="popLayout">
+                {filteredItems.map((item, index) => (
+                  <motion.div
+                    key={`${item.id || item.src}-${index}`}
+                    layout
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.9 }}
+                    transition={{ duration: 0.3 }}
+                    className="gallery-item aspect-[4/3] group relative overflow-hidden rounded-lg cursor-pointer shadow-md hover:shadow-xl transition-shadow"
+                    onClick={() => setSelectedImage(item.src)}
+                  >
+                    <img
+                      src={item.src}
+                      alt={item.title}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+
+                    <div className="absolute bottom-0 left-0 right-0 p-6 z-20 opacity-0 translate-y-4 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0 text-left">
+                      <span className="inline-block px-2 py-1 bg-yellow-500 text-white text-xs font-bold uppercase tracking-wider rounded mb-2">
+                        {item.category}
+                      </span>
+                      <h3 className="text-white font-bold text-lg leading-tight">{item.title}</h3>
+                      {item.description && (
+                        <p className="text-gray-200 text-sm mt-2 line-clamp-2">{item.description}</p>
+                      )}
+                    </div>
+                  </motion.div>
+                ))}
+              </AnimatePresence>
+            </motion.div>
+          )}
         </div>
       </section>
 
@@ -192,12 +229,12 @@ export default function Gallery() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-4 backdrop-blur-sm"
             onClick={() => setSelectedImage(null)}
           >
             <button
               onClick={() => setSelectedImage(null)}
-              className="absolute top-6 right-6 w-12 h-12 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-white transition-colors"
+              className="absolute top-6 right-6 w-12 h-12 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-white transition-colors z-50"
             >
               <X className="w-6 h-6" />
             </button>
@@ -207,7 +244,7 @@ export default function Gallery() {
               exit={{ scale: 0.9, opacity: 0 }}
               src={selectedImage}
               alt="Gallery"
-              className="max-w-full max-h-[85vh] object-contain rounded-lg"
+              className="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             />
           </motion.div>
