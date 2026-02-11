@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Toaster } from "sonner";
-import logo from "@/assets/gully_classes_logo.png";
+import logo from "@/assets/gully-classes-logo-new.jpg";
 
 export default function AdminLayout() {
     const navigate = useNavigate();
