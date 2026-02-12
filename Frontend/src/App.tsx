@@ -57,6 +57,7 @@ const App = () => (
           <Route path="/get-involved" element={<GetInvolved />} />
           <Route path="/volunteer" element={<GetInvolved />} />
           <Route path="/internship" element={<Internship />} />
+          <Route path="/donate" element={<Donate />} />
 
           {/* Admin Routes */}
           <Route path="/admin/login" element={<Login />} />
