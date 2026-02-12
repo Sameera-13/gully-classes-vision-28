@@ -119,9 +119,6 @@ export default function Donate() {
       return;
     }
 
-    // Serverless functions are relative to the site root
-    const API_BASE = "";
-
     try {
       if (paymentFrequency === "Monthly") {
         // Handle Subscription Flow (Note: Subscriptions might need a different API flow if not standard order)
@@ -134,7 +131,7 @@ export default function Donate() {
 
       } else {
         // Handle One-time Payment Flow
-        const response = await fetch(`${API_BASE}/api/create-order`, {
+        const response = await fetch("/api/create-order", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -158,7 +155,7 @@ export default function Donate() {
           order_id: order.id,
           handler: async function (response: any) {
             try {
-              const verifyResponse = await fetch(`${API_BASE}/api/verify-payment`, {
+              const verifyResponse = await fetch("/api/verify-payment", {
                 method: "POST",
                 headers: {
                   "Content-Type": "application/json",
