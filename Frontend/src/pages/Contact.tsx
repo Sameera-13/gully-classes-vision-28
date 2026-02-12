@@ -18,8 +18,42 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
+import { useState } from "react";
+import { supabase } from "@/lib/supabase";
+import { toast } from "sonner";
+
 // Contact page component
 export default function Contact() {
+    const [loading, setLoading] = useState(false);
+
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        setLoading(true);
+
+        const formData = new FormData(e.currentTarget);
+        const data = {
+            name: `${formData.get("firstName")} ${formData.get("lastName")}`,
+            email: formData.get("email") as string,
+            subject: formData.get("subject") as string,
+            message: formData.get("message") as string,
+            // Phone is not in the messages table schema yet, or we can append it to message
+        };
+
+        try {
+            const { error } = await supabase.from("messages").insert([data]);
+
+            if (error) throw error;
+
+            toast.success("Message sent successfully! We'll get back to you soon.");
+            (e.target as HTMLFormElement).reset();
+        } catch (error: any) {
+            console.error("Error sending message:", error);
+            toast.error("Failed to send message. Please try again.");
+        } finally {
+            setLoading(false);
+        }
+    };
+
     return (
         <Layout>
             <PageHero
@@ -107,44 +141,47 @@ export default function Contact() {
                             <Card className="h-full border-none shadow-lg">
                                 <CardContent className="p-8">
                                     <h3 className="text-2xl font-bold mb-6">Send us a Message</h3>
-                                    <form className="space-y-6">
+                                    <form onSubmit={handleSubmit} className="space-y-6">
                                         <div className="grid md:grid-cols-2 gap-6">
                                             <div className="space-y-2">
                                                 <label className="text-sm font-medium">First Name</label>
-                                                <Input placeholder="John" />
+                                                <Input name="firstName" placeholder="John" required disabled={loading} />
                                             </div>
                                             <div className="space-y-2">
                                                 <label className="text-sm font-medium">Last Name</label>
-                                                <Input placeholder="Doe" />
+                                                <Input name="lastName" placeholder="Doe" required disabled={loading} />
                                             </div>
                                         </div>
 
                                         <div className="grid md:grid-cols-2 gap-6">
                                             <div className="space-y-2">
                                                 <label className="text-sm font-medium">Email</label>
-                                                <Input type="email" placeholder="john@example.com" />
+                                                <Input name="email" type="email" placeholder="john@example.com" required disabled={loading} />
                                             </div>
                                             <div className="space-y-2">
                                                 <label className="text-sm font-medium">Phone</label>
-                                                <Input placeholder="+91 98765 43210" />
+                                                <Input name="phone" placeholder="+91 98765 43210" disabled={loading} />
                                             </div>
                                         </div>
 
                                         <div className="space-y-2">
                                             <label className="text-sm font-medium">Subject</label>
-                                            <Input placeholder="How can we help?" />
+                                            <Input name="subject" placeholder="How can we help?" required disabled={loading} />
                                         </div>
 
                                         <div className="space-y-2">
                                             <label className="text-sm font-medium">Message</label>
                                             <Textarea
+                                                name="message"
                                                 placeholder="Type your message here..."
                                                 className="min-h-[150px]"
+                                                required
+                                                disabled={loading}
                                             />
                                         </div>
 
-                                        <Button className="w-full md:w-auto btn-primary">
-                                            Send Message
+                                        <Button type="submit" className="w-full md:w-auto btn-primary" disabled={loading}>
+                                            {loading ? "Sending..." : "Send Message"}
                                         </Button>
                                     </form>
                                 </CardContent>

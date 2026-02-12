@@ -17,7 +17,7 @@ export default function EventManagement() {
     const [isAdding, setAdding] = useState(false);
     const [formData, setFormData] = useState({
         title: "",
-        date: "",
+        date: new Date().toISOString().slice(0, 16), // Default to current time for datetime-local
         location: "",
         description: "",
         image_url: ""
@@ -58,9 +58,12 @@ export default function EventManagement() {
                 imageUrl = await contentService.uploadImage(selectedImage);
             }
 
+            // Safe date conversion
+            const eventDate = formData.date ? new Date(formData.date).toISOString() : new Date().toISOString();
+
             await contentService.addEvent({
                 title: formData.title,
-                date: new Date(formData.date).toISOString(), // Ensure ISO format
+                date: eventDate,
                 location: formData.location,
                 description: formData.description,
                 image_url: imageUrl,
@@ -69,7 +72,13 @@ export default function EventManagement() {
 
             toast.success("Event created successfully!");
             setAdding(false);
-            setFormData({ title: "", date: "", location: "", description: "", image_url: "" });
+            setFormData({
+                title: "",
+                date: new Date().toISOString().slice(0, 16), // Reset to current time
+                location: "",
+                description: "",
+                image_url: ""
+            });
             setSelectedImage(null);
             loadEvents();
         } catch (error) {
