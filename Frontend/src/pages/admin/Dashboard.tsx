@@ -10,7 +10,8 @@ export default function Dashboard() {
         volunteers: 0,
         activeEvents: 0,
         galleryItems: 0,
-        totalEvents: 0
+        totalEvents: 0,
+        donations: 0
     });
     const [recentVolunteers, setRecentVolunteers] = useState<any[]>([]);
     const [upcomingEvents, setUpcomingEvents] = useState<any[]>([]);
@@ -26,7 +27,7 @@ export default function Dashboard() {
 
             // 1. Fetch Counts
             const { count: volunteersCount } = await supabase
-                .from('team_members')
+                .from('volunteers')
                 .select('*', { count: 'exact', head: true });
 
             const { count: galleryCount } = await supabase
@@ -42,9 +43,13 @@ export default function Dashboard() {
                 .select('*', { count: 'exact', head: true })
                 .eq('status', 'upcoming');
 
+            const { count: donationsCount } = await supabase
+                .from('donations')
+                .select('*', { count: 'exact', head: true });
+
             // 2. Fetch Recent Volunteers (Limit 5)
             const { data: recentVols } = await supabase
-                .from('team_members')
+                .from('volunteers')
                 .select('*')
                 .order('created_at', { ascending: false })
                 .limit(5);
@@ -61,7 +66,8 @@ export default function Dashboard() {
                 volunteers: volunteersCount || 0,
                 activeEvents: activeEventsCount || 0,
                 galleryItems: galleryCount || 0,
-                totalEvents: totalEventsCount || 0
+                totalEvents: totalEventsCount || 0,
+                donations: donationsCount || 0
             });
             setRecentVolunteers(recentVols || []);
             setUpcomingEvents(upEvents || []);
@@ -137,14 +143,16 @@ export default function Dashboard() {
                 <Card className="border-none shadow-md hover:shadow-lg transition-shadow bg-white">
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                         <CardTitle className="text-sm font-medium text-muted-foreground">
-                            Total Events
+                            Total Donations
                         </CardTitle>
-                        <div className="h-10 w-10 bg-orange-100 text-orange-600 rounded-lg flex items-center justify-center">
+                        <div className="h-10 w-10 bg-green-100 text-green-600 rounded-lg flex items-center justify-center">
                             <TrendingUp className="h-5 w-5" />
                         </div>
                     </CardHeader>
                     <CardContent>
-                        <div className="text-3xl font-bold text-gray-900">{stats.totalEvents}</div>
+                        <div className="text-3xl font-bold text-gray-900">
+                            {stats.donations}
+                        </div>
                     </CardContent>
                 </Card>
             </div>
@@ -166,19 +174,18 @@ export default function Dashboard() {
                                     <div key={volunteer.id} className="flex items-center justify-between bg-gray-50/50 p-3 rounded-lg hover:bg-gray-100 transition-colors">
                                         <div className="flex items-center space-x-4">
                                             <div className="w-10 h-10 rounded-full bg-gray-200 overflow-hidden flex items-center justify-center text-gray-500 font-bold shrink-0">
-                                                {volunteer.image_url ? (
-                                                    <img src={volunteer.image_url} alt={volunteer.name} className="w-full h-full object-cover" />
-                                                ) : (
-                                                    (volunteer.name?.charAt(0) || "?").toUpperCase()
-                                                )}
+                                                {(volunteer.first_name?.charAt(0) || "?").toUpperCase()}
                                             </div>
                                             <div>
-                                                <p className="text-sm font-medium leading-none text-gray-900">{volunteer.name}</p>
-                                                <p className="text-xs text-muted-foreground mt-1">{volunteer.role} • {volunteer.region}</p>
+                                                <p className="text-sm font-medium leading-none text-gray-900">{volunteer.first_name} {volunteer.last_name}</p>
+                                                <p className="text-xs text-muted-foreground mt-1">{volunteer.interest}</p>
                                             </div>
                                         </div>
-                                        <div className="px-2 py-1 rounded-full bg-green-100 text-green-700 text-xs font-semibold">
-                                            active
+                                        <div className={`px-2 py-1 rounded-full text-xs font-semibold ${volunteer.status === 'approved' ? 'bg-green-100 text-green-700' :
+                                            volunteer.status === 'rejected' ? 'bg-red-100 text-red-700' :
+                                                'bg-yellow-100 text-yellow-700'
+                                            }`}>
+                                            {volunteer.status}
                                         </div>
                                     </div>
                                 ))

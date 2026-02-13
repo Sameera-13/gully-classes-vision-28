@@ -1,7 +1,7 @@
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { CheckCircle, ArrowRight, ChevronDown, ChevronUp } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 interface ProgramProps {
     program: {
@@ -13,12 +13,13 @@ interface ProgramProps {
         summary?: string;
         features: string[];
         imageClassName?: string;
+        slug?: string;
     };
     index: number;
 }
 
 export const ProgramCard = ({ program, index }: ProgramProps) => {
-    const [isOpen, setIsOpen] = useState(false);
+
 
     return (
         <motion.div
@@ -58,49 +59,13 @@ export const ProgramCard = ({ program, index }: ProgramProps) => {
                     )}
                 </div>
 
-                {/* Expandable Content */}
-                <AnimatePresence>
-                    {isOpen && (
-                        <motion.div
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: "auto", opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.3 }}
-                            className="overflow-hidden"
-                        >
-                            <div className="pt-4 border-t border-gray-100 mt-4">
-                                {program.content ? (
-                                    program.content
-                                ) : (
-                                    <ul className="grid grid-cols-2 gap-3 mt-4">
-                                        {program.features.map((feature) => (
-                                            <li key={feature} className="flex items-center gap-2">
-                                                <CheckCircle className="w-5 h-5 text-secondary-dark flex-shrink-0" />
-                                                <span className="text-muted-foreground">{feature}</span>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                )}
-                            </div>
-                        </motion.div>
-                    )}
-                </AnimatePresence>
-
-                <Button
-                    onClick={() => setIsOpen(!isOpen)}
-                    className={`mt-6 ${isOpen ? "bg-muted text-foreground hover:bg-muted/80" : "btn-primary"}`}
-                    variant={isOpen ? "secondary" : "default"}
-                >
-                    {isOpen ? (
-                        <>
-                            Show Less <ChevronUp className="ml-2 w-4 h-4" />
-                        </>
-                    ) : (
-                        <>
-                            View Details <ChevronDown className="ml-2 w-4 h-4" />
-                        </>
-                    )}
-                </Button>
+                <Link to={`/programs/${program.slug}`}>
+                    <Button
+                        className="mt-6 btn-primary group"
+                    >
+                        View Details <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    </Button>
+                </Link>
             </div>
         </motion.div>
     );

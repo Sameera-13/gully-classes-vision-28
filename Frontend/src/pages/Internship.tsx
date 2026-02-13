@@ -57,10 +57,40 @@ const internshipBenefits = [
     "Networking Opportunities",
 ];
 
+import { useState } from "react";
+import { supabase } from "@/lib/supabase";
+
 export default function Internship() {
-    const handleSubmit = (e: React.FormEvent) => {
+    const [loading, setLoading] = useState(false);
+
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        toast.success("Application submitted successfully! We will contact you shortly.");
+        setLoading(true);
+
+        const formData = new FormData(e.currentTarget);
+        const data = {
+            first_name: formData.get("firstName"),
+            last_name: formData.get("lastName"),
+            email: formData.get("email"),
+            phone: formData.get("phone"),
+            college: formData.get("college"),
+            role: formData.get("role"), // Select needs 'name' prop
+            cover_letter: formData.get("coverLetter"),
+        };
+
+        try {
+            const { error } = await supabase.from("internships").insert([data]);
+
+            if (error) throw error;
+
+            toast.success("Application submitted successfully! We will contact you shortly.");
+            (e.target as HTMLFormElement).reset();
+        } catch (error: any) {
+            console.error("Error submitting application:", error);
+            toast.error("Failed to submit. Please try again.");
+        } finally {
+            setLoading(false);
+        }
     };
 
     return (
@@ -170,32 +200,32 @@ export default function Internship() {
                                 <div className="grid md:grid-cols-2 gap-5">
                                     <div className="space-y-2">
                                         <Label htmlFor="firstName">First Name</Label>
-                                        <Input id="firstName" placeholder="Jane" required />
+                                        <Input name="firstName" placeholder="Jane" required disabled={loading} />
                                     </div>
                                     <div className="space-y-2">
                                         <Label htmlFor="lastName">Last Name</Label>
-                                        <Input id="lastName" placeholder="Smith" required />
+                                        <Input name="lastName" placeholder="Smith" required disabled={loading} />
                                     </div>
                                 </div>
 
                                 <div className="space-y-2">
                                     <Label htmlFor="email">Email Address</Label>
-                                    <Input id="email" type="email" placeholder="jane@college.edu" required />
+                                    <Input name="email" type="email" placeholder="jane@college.edu" required disabled={loading} />
                                 </div>
 
                                 <div className="space-y-2">
                                     <Label htmlFor="phone">Phone Number</Label>
-                                    <Input id="phone" type="tel" placeholder="+91 98765 43210" required />
+                                    <Input name="phone" type="tel" placeholder="+91 98765 43210" required disabled={loading} />
                                 </div>
 
                                 <div className="space-y-2">
                                     <Label htmlFor="college">College / University</Label>
-                                    <Input id="college" placeholder="Mumbai University" required />
+                                    <Input name="college" placeholder="Mumbai University" required disabled={loading} />
                                 </div>
 
                                 <div className="space-y-2">
                                     <Label htmlFor="role">Preferred Role</Label>
-                                    <Select>
+                                    <Select name="role" required>
                                         <SelectTrigger>
                                             <SelectValue placeholder="Select a role" />
                                         </SelectTrigger>
@@ -211,15 +241,16 @@ export default function Internship() {
                                 <div className="space-y-2">
                                     <Label htmlFor="coverLetter">Why do you want to intern with us?</Label>
                                     <Textarea
-                                        id="coverLetter"
+                                        name="coverLetter"
                                         placeholder="Tell us about your motivation and what you hope to learn..."
                                         rows={5}
                                         required
+                                        disabled={loading}
                                     />
                                 </div>
 
-                                <Button type="submit" className="w-full btn-primary py-6 text-lg">
-                                    Submit Application
+                                <Button type="submit" className="w-full btn-primary py-6 text-lg" disabled={loading}>
+                                    {loading ? "Submitting..." : "Submit Application"}
                                 </Button>
                             </form>
                         </motion.div>

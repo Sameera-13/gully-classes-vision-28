@@ -25,9 +25,9 @@ export function PageHero({
             <img
               src={backgroundImage}
               alt=""
-              className="absolute inset-0 w-full h-full object-cover opacity-20"
+              className="absolute inset-0 w-full h-full object-cover opacity-50"
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-primary/90 via-primary/80 to-primary" />
+            <div className="absolute inset-0 bg-gradient-to-b from-primary/90 via-primary/80 to-primary/90" />
           </>
         )}
       </div>

@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Lock, Mail, Loader2, UserPlus, LogIn } from "lucide-react";
 import { toast } from "sonner";
-import logo from "@/assets/gully_classes_logo.png";
+import logo from "@/assets/gully-classes-logo-new.jpg";
 import { supabase } from "@/lib/supabase";
 
 export default function Login() {
@@ -79,8 +79,8 @@ export default function Login() {
         <div className="min-h-screen flex items-center justify-center bg-gray-100 p-4">
             <Card className="w-full max-w-md shadow-lg border-t-4 border-primary">
                 <CardHeader className="text-center space-y-4 pb-8">
-                    <div className="w-20 h-20 bg-white rounded-full shadow-sm mx-auto p-3 border border-gray-100">
-                        <img src={logo} alt="Logo" className="w-full h-full object-contain" />
+                    <div className="w-32 h-32 bg-white rounded-full shadow-sm mx-auto p-2 flex items-center justify-center">
+                        <img src={logo} alt="Logo" className="w-full h-full object-contain rounded-full" />
                     </div>
                 </CardHeader>
                 <CardContent>

@@ -10,10 +10,13 @@ import {
     LogOut,
     Menu,
     X,
-    Loader2
+    Loader2,
+    Banknote,
+    UserCircle
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Toaster } from "sonner";
+import logo from "@/assets/gully-classes-logo-new.jpg";
 import { supabase } from "@/lib/supabase";
 
 export default function AdminLayout() {
@@ -73,6 +76,8 @@ export default function AdminLayout() {
 
     const navItems = [
         { name: "Dashboard", path: "/admin/dashboard", icon: LayoutDashboard },
+        { name: "Users", path: "/admin/users", icon: UserCircle },
+        { name: "Donations", path: "/admin/donations", icon: Banknote },
         { name: "Volunteers", path: "/admin/volunteers", icon: Users },
         { name: "Events", path: "/admin/events", icon: Calendar },
         { name: "Gallery", path: "/admin/gallery", icon: ImageIcon },

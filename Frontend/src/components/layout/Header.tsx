@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Heart, ChevronDown, User, Briefcase, Phone, Target, Users, Scale, Landmark, FileText, Award } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
-import logo from "@/assets/gully_classes_logo.png";
+import logo from "@/assets/gully-classes-logo-new.jpg";
 import empowerLogo from "@/assets/empower-logo.png";
 import gullyStrayCareLogo from "@/assets/gully_stray_care_logo_v2.jpg";
 

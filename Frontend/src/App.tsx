@@ -28,6 +28,10 @@ import TeamManagement from "./pages/admin/TeamManagement";
 import EventManagement from "./pages/admin/EventManagement";
 import GalleryManagement from "./pages/admin/GalleryManagement";
 import Messages from "./pages/admin/Messages";
+import ProgramDetail from "./pages/ProgramDetail";
+import Volunteers from "./pages/admin/Volunteers";
+import Users from "./pages/admin/Users";
+import Donations from "./pages/admin/Donations";
 
 const queryClient = new QueryClient();
 
@@ -45,6 +49,7 @@ const App = () => (
           <Route path="/finance" element={<Finance />} />
           <Route path="/legal" element={<Legal />} />
           <Route path="/our-work" element={<OurWork />} />
+          <Route path="/programs/:slug" element={<ProgramDetail />} />
           <Route path="/partners" element={<Partners />} />
           <Route path="/media-coverage" element={<MediaCoverage />} />
           <Route path="/annual-report" element={<AnnualReport />} />
@@ -52,15 +57,20 @@ const App = () => (
           <Route path="/get-involved" element={<GetInvolved />} />
           <Route path="/volunteer" element={<GetInvolved />} />
           <Route path="/internship" element={<Internship />} />
+          <Route path="/donate" element={<Donate />} />
 
           {/* Admin Routes */}
           <Route path="/admin/login" element={<Login />} />
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<Dashboard />} />
             <Route path="dashboard" element={<Dashboard />} />
+            <Route path="users" element={<Users />} />
+            <Route path="donations" element={<Donations />} />
             <Route path="internships" element={<InternshipApplications />} />
             <Route path="team" element={<TeamManagement />} />
-            <Route path="volunteers" element={<TeamManagement />} />
+            <Route path="team" element={<TeamManagement />} />
+            <Route path="volunteers" element={<Volunteers />} />
+            <Route path="events" element={<EventManagement />} />
             <Route path="events" element={<EventManagement />} />
             <Route path="gallery" element={<GalleryManagement />} />
             <Route path="messages" element={<Messages />} />
