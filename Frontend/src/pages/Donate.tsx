@@ -420,10 +420,10 @@ export default function Donate() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.1 }}
-                    className="bg-background p-6 rounded-xl shadow-sm border border-border/50 flex flex-col items-center text-center gap-4"
+                    className="group bg-background p-6 rounded-xl shadow-sm border border-border/50 flex flex-col items-center text-center gap-4 hover:shadow-md transition-all"
                   >
-                    <div className="w-40 h-40 rounded-full overflow-hidden border-4 border-primary/10">
-                      <img src={donor.image} alt={donor.name} className="w-full h-full object-cover" />
+                    <div className="w-40 h-40 rounded-full overflow-hidden border-4 border-primary/20 group-hover:border-primary transition-colors duration-300">
+                      <img src={donor.image} alt={donor.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                     </div>
                     <div>
                       <h4 className="font-bold text-foreground text-lg">{donor.name}</h4>
@@ -451,10 +451,10 @@ export default function Donate() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.1 }}
-                    className="bg-background p-6 rounded-xl shadow-sm border border-border/50 flex flex-col items-center text-center gap-4"
+                    className="group bg-background p-6 rounded-xl shadow-sm border border-border/50 flex flex-col items-center text-center gap-4 hover:shadow-md transition-all"
                   >
-                    <div className="w-40 h-40 rounded-full overflow-hidden border-4 border-primary/10">
-                      <img src={donor.image} alt={donor.name} className="w-full h-full object-cover" />
+                    <div className="w-40 h-40 rounded-full overflow-hidden border-4 border-primary/20 group-hover:border-primary transition-colors duration-300">
+                      <img src={donor.image} alt={donor.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                     </div>
                     <div>
                       <h4 className="font-bold text-foreground text-lg">{donor.name}</h4>

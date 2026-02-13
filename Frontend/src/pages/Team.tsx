@@ -32,6 +32,7 @@ import kishorJaiswar from "@/assets/kishor-jaiswar.png";
 import arfatIdrisi from "@/assets/arfat-idrisi.png";
 import junaidIdrisi from "@/assets/junaid-idrisi.png";
 import razaAnsari from "@/assets/raza-ansari.jpg";
+import conenRaza from "@/assets/conen-raza-final.png";
 
 // Donors are currently hardcoded
 const donors = [
@@ -362,12 +363,12 @@ export default function Team() {
     );
 
     // Manually add Raza Nagori if not present
-    const razaExists = rajasthanTeam.find(d => d.name.includes('Raza'));
+    const razaExists = rajasthanTeam.find(d => d.name.includes('Raza Nagori'));
     if (!razaExists) {
         rajasthanTeam.push({
             id: 'raza-nagori-manual',
             name: 'Raza Nagori',
-            role: 'Rajasthan Team Member',
+            role: 'Core Team Member',
             category: 'rajasthan',
             team_type: 'Rajasthan',
             region: 'rajasthan',
@@ -378,8 +379,8 @@ export default function Team() {
         } as TeamMember);
     } else {
         rajasthanTeam = rajasthanTeam.map(d => {
-            if (d.name.includes('Raza')) {
-                return { ...d, photo_url: undefined, image_url: razaNagori };
+            if (d.name.includes('Raza Nagori')) {
+                return { ...d, photo_url: undefined, image_url: razaNagori, role: 'Core Team Member' };
             }
             return d;
         });
@@ -404,6 +405,30 @@ export default function Team() {
         rajasthanTeam = rajasthanTeam.map(d => {
             if (d.name.includes('Soban')) {
                 return { ...d, photo_url: undefined, image_url: sobanNagori };
+            }
+            return d;
+        });
+    }
+
+    // Manually add Conen Raza if not present
+    const conenExists = rajasthanTeam.find(d => d.name.includes('Conen'));
+    if (!conenExists) {
+        rajasthanTeam.push({
+            id: 'conen-raza-manual',
+            name: 'Conen Raza',
+            role: 'Core Team Member',
+            category: 'rajasthan',
+            team_type: 'Rajasthan',
+            region: 'rajasthan',
+            image_url: conenRaza,
+            bio: 'Dedicated contribution to our core initiatives in Rajasthan.',
+            social_linkedin: '',
+            display_order: 3
+        } as TeamMember);
+    } else {
+        rajasthanTeam = rajasthanTeam.map(d => {
+            if (d.name.includes('Conen')) {
+                return { ...d, photo_url: undefined, image_url: conenRaza };
             }
             return d;
         });
