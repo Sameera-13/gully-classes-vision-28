@@ -11,13 +11,27 @@ import {
     Facebook,
     Heart
 } from "lucide-react";
-import { teamService, TeamMember } from "@/services/teamService";
+import { teamService, TeamMember, getImageUrl } from "@/services/teamService";
 
 import aboutTeam from "@/assets/about-team.jpg";
 // Keep donor images for now as they are not in DB yet
 import aboutTeamPlaceholder from "@/assets/about-team.jpg";
 import vinodTilwani from "@/assets/vinod-tilwani-final-white.png";
 import abdulRabRehmani from "@/assets/abdul-rab-rehmani.png";
+import founder from "@/assets/abdul-munaf.jpg";
+// Placeholder for Majid Khan until the file is available
+import majidKhan from "@/assets/majid-khan-cropped.png";
+import gurudattRao from "@/assets/gurudatt-rao.png";
+import razaNagori from "@/assets/raza-nagori.png";
+import sobanNagori from "@/assets/soban-nagori-final-v4.png";
+import sajidKhan from "@/assets/sajid-khan.jpg";
+import miraSayyed from "@/assets/volunteer-mira-aligned.jpg";
+import ziyaSayyed from "@/assets/ziya-sayyed.png";
+import veerpatSharma from "@/assets/veerpat-sharma.png";
+import kishorJaiswar from "@/assets/kishor-jaiswar.png";
+import arfatIdrisi from "@/assets/arfat-idrisi.png";
+import junaidIdrisi from "@/assets/junaid-idrisi.png";
+import razaAnsari from "@/assets/raza-ansari.jpg";
 
 // Donors are currently hardcoded
 const donors = [
@@ -60,11 +74,12 @@ const TeamMemberCard = ({ member, index, variant = "default" }: { member: TeamMe
         className={`group bg-card rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow border border-border/50 ${variant === "default" ? "" : "w-full"}`}
     >
         <div className="relative overflow-hidden aspect-[4/5] bg-muted">
-            {member.image_url ? (
+            {(member.photo_url || member.image_url) ? (
                 <img
-                    src={member.image_url}
+                    src={getImageUrl(member.photo_url || member.image_url)}
                     alt={member.name}
-                    className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-105`}
+                    loading="lazy"
+                    className={`w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105`}
                 />
             ) : (
                 <div className="w-full h-full flex items-center justify-center bg-gray-200 text-gray-400">
@@ -110,7 +125,7 @@ const TeamMemberCard = ({ member, index, variant = "default" }: { member: TeamMe
 );
 
 export default function Team() {
-    const [activeTeam, setActiveTeam] = useState<"mumbai" | "rajasthan" | "young">("mumbai");
+    const [activeTeam, setActiveTeam] = useState<"mumbai" | "rajasthan" | "young" | "advisory">("mumbai");
     const [teamMembers, setTeamMembers] = useState<TeamMember[]>([]);
     const [loading, setLoading] = useState(true);
 
@@ -130,18 +145,272 @@ export default function Team() {
         fetchMembers();
     }, []);
 
-    // Filter members based on category and region
-    const directors = teamMembers.filter(m => m.category === 'director');
-    const advisoryBoard = teamMembers.filter(m => m.category === 'advisory');
-    const coreTeam = teamMembers.filter(m => m.category === 'core' && m.region === 'mumbai');
-    // Assuming 'volunteer' category defaults to Mumbai unless specified otherwise, but strict check is safer:
-    const volunteers = teamMembers.filter(m => m.category === 'volunteer' && m.region === 'mumbai');
+    // --- FILTERING LOGIC ---
+    // Sort array just in case database sort didn't work (though it should)
+    const sortedMembers = [...teamMembers].sort((a, b) => (a.display_order || 0) - (b.display_order || 0));
 
-    // For Rajasthan, we typically show the core team there
-    const rajasthanTeam = teamMembers.filter(m => m.region === 'rajasthan');
+    // 1. MUMBAI TEAM
+    const mumbaiTeam = sortedMembers.filter(m =>
+        (m.team_type === 'Mumbai' || m.region === 'mumbai') &&
+        !m.name.includes('Soban') &&
+        !m.name.includes('Raza')
+    );
 
-    // For Young Team
-    const youngTeam = teamMembers.filter(m => m.category === 'young' || m.region === 'young');
+    // Sub-groups within Mumbai
+    let directors = mumbaiTeam.filter(m => m.category === 'director').map(d => {
+        if (d.name === 'Abdul Munaf' || d.name.includes('Munaf')) {
+            return { ...d, photo_url: undefined, image_url: founder };
+        }
+        return d;
+    });
+
+    // Manually add Majid Khan if not present (or override if he is)
+    const majidExists = directors.find(d => d.name.includes('Majid'));
+    if (!majidExists) {
+        directors.push({
+            id: 'majid-khan-manual',
+            name: 'Majid Khan',
+            role: 'Director',
+            category: 'director',
+            region: 'mumbai',
+            image_url: majidKhan,
+            bio: 'Dedicated to driving our mission forward with strategic leadership.',
+            social_linkedin: '',
+            social_twitter: '',
+            social_instagram: '',
+            social_facebook: '',
+            display_order: 2 // After Abdul Munaf
+        } as TeamMember);
+    } else {
+        // If he exists in DB, ensure consistent image
+        directors = directors.map(d => {
+            if (d.name.includes('Majid')) {
+                return { ...d, photo_url: undefined, image_url: majidKhan, role: 'Director' };
+            }
+            return d;
+        });
+    }
+
+    // Sort directors: Founder first
+    directors.sort((a, b) => {
+        if (a.name.includes('Munaf')) return -1;
+        if (b.name.includes('Munaf')) return 1;
+        return 0;
+    });
+
+    let mumbaiCore = mumbaiTeam.filter(m =>
+        m.category === 'core' &&
+        !m.name.includes('Majid') &&
+        !m.name.includes('Gurudatt') &&
+        !m.name.includes('Sajid') &&
+        !m.name.includes('Mira') &&
+        !m.name.includes('Ziya')
+    );
+
+    // Manually add new Core Members (Sajid, Mira, Ziya)
+    mumbaiCore.push(
+        {
+            id: 'sajid-khan-manual',
+            name: 'Sajid Khan',
+            role: 'Core Team Member',
+            category: 'core',
+            image_url: sajidKhan,
+            bio: 'Dedicated core team member driving operations.',
+            social_linkedin: '',
+            display_order: 10
+        } as TeamMember,
+        {
+            id: 'mira-sayyed-manual',
+            name: 'Sayyed Mira',
+            role: 'Core Team Member',
+            category: 'core',
+            image_url: miraSayyed,
+            bio: 'Committed to social impact and community development.',
+            social_linkedin: '',
+            display_order: 11
+        } as TeamMember,
+        {
+            id: 'ziya-sayyed-manual',
+            name: 'Ziya Sayyed',
+            role: 'Core Team Member',
+            category: 'core',
+            image_url: ziyaSayyed,
+            bio: 'Passionate about education and youth empowerment.',
+            social_linkedin: '',
+            display_order: 12
+        } as TeamMember,
+        {
+            id: 'veerpat-sharma-manual',
+            name: 'Veerpat Sharma',
+            role: 'Core Team Member',
+            category: 'core',
+            image_url: veerpatSharma,
+            bio: 'Dedicated team member supporting our initiatives.',
+            social_linkedin: '',
+            display_order: 13
+        } as TeamMember,
+        {
+            id: 'kishor-jaiswar-manual',
+            name: 'Kishor Jaiswar',
+            role: 'Core Team Member',
+            category: 'core',
+            image_url: kishorJaiswar,
+            bio: 'Committed to community service and development.',
+            social_linkedin: '',
+            display_order: 14
+        } as TeamMember,
+        {
+            id: 'arfat-idrisi-manual',
+            name: 'Arfat Idrisi',
+            role: 'Core Team Member',
+            category: 'core',
+            image_url: arfatIdrisi,
+            bio: 'Driving change through dedicated effort.',
+            social_linkedin: '',
+            display_order: 15
+        } as TeamMember,
+        {
+            id: 'junaid-idrisi-manual',
+            name: 'Junaid Idrisi',
+            role: 'Core Team Member',
+            category: 'core',
+            image_url: junaidIdrisi,
+            bio: 'Supporting our mission with passion and energy.',
+            social_linkedin: '',
+            display_order: 16
+        } as TeamMember,
+        {
+            id: 'raza-ansari-manual',
+            name: 'Raza Ansari',
+            role: 'Core Team Member',
+            category: 'core',
+            image_url: razaAnsari,
+            bio: 'Dedicated contribution to our core initiatives.',
+            social_linkedin: '',
+            display_order: 17
+        } as TeamMember
+    );
+
+    const mumbaiVolunteers = mumbaiTeam.filter(m =>
+        m.category === 'volunteer' &&
+        !m.name.includes('Sajid') &&
+        !m.name.includes('Mira') &&
+        !m.name.includes('Ziya') &&
+        !m.name.includes('Raza Ansari')
+    );
+
+    // 2. ADVISORY TEAM (Grouped separately as requested)
+    let advisoryBoard = sortedMembers.filter(m => m.team_type === 'Advisory' || m.category === 'advisory')
+        .filter(m => !m.name.includes('Pradeep Kaur')); // Remove Dr. Pradeep Kaur
+
+    // Manually add Gurudatt Rao if not present
+    const gurudattExists = advisoryBoard.find(d => d.name.includes('Gurudatt'));
+    if (!gurudattExists) {
+        advisoryBoard.push({
+            id: 'gurudatt-rao-manual',
+            name: 'Gurudatt Rao',
+            role: 'Advisory Board Member',
+            category: 'advisory',
+            team_type: 'Advisory',
+            image_url: gurudattRao,
+            bio: 'Providing expert guidance and strategic advice to help us achieve our mission.',
+            social_linkedin: '',
+            display_order: 1
+        } as TeamMember);
+    } else {
+        // Update image if he exists
+        advisoryBoard = advisoryBoard.map(d => {
+            if (d.name.includes('Gurudatt')) {
+                return { ...d, photo_url: undefined, image_url: gurudattRao };
+            }
+            return d;
+        });
+    }
+
+    // Manually add Vinod Tilwani if not present
+    const vinodExists = advisoryBoard.find(d => d.name.includes('Vinod') || d.name.includes('Tilwani'));
+    if (!vinodExists) {
+        advisoryBoard.push({
+            id: 'vinod-tilwani-manual',
+            name: 'CA Vinod Tilwani',
+            role: 'Advisory Board Member',
+            category: 'advisory',
+            team_type: 'Advisory',
+            image_url: vinodTilwani,
+            bio: 'Supporting our mission with financial expertise and guidance.',
+            social_linkedin: 'https://www.linkedin.com/in/vinodtilwani/',
+            display_order: 2
+        } as TeamMember);
+    } else {
+        // Update image if he exists
+        advisoryBoard = advisoryBoard.map(d => {
+            if (d.name.includes('Vinod') || d.name.includes('Tilwani')) {
+                return { ...d, photo_url: undefined, image_url: vinodTilwani, role: 'Advisory Board Member' };
+            }
+            return d;
+        });
+    }
+
+    // 3. RAJASTHAN TEAM
+    let rajasthanTeam = sortedMembers.filter(m =>
+        (m.team_type === 'Rajasthan' || m.region === 'rajasthan') &&
+        !m.name.includes('Veerpat') &&
+        !m.name.includes('Kishor') &&
+        !m.name.includes('Arfat') &&
+        !m.name.includes('Junaid') &&
+        !m.name.includes('Juned')
+    );
+
+    // Manually add Raza Nagori if not present
+    const razaExists = rajasthanTeam.find(d => d.name.includes('Raza'));
+    if (!razaExists) {
+        rajasthanTeam.push({
+            id: 'raza-nagori-manual',
+            name: 'Raza Nagori',
+            role: 'Rajasthan Team Member',
+            category: 'rajasthan',
+            team_type: 'Rajasthan',
+            region: 'rajasthan',
+            image_url: razaNagori,
+            bio: 'Dedicated to expanding our educational initiatives in Rajasthan.',
+            social_linkedin: '',
+            display_order: 1
+        } as TeamMember);
+    } else {
+        rajasthanTeam = rajasthanTeam.map(d => {
+            if (d.name.includes('Raza')) {
+                return { ...d, photo_url: undefined, image_url: razaNagori };
+            }
+            return d;
+        });
+    }
+
+    // Manually add Soban Nagori if not present
+    const sobanExists = rajasthanTeam.find(d => d.name.includes('Soban'));
+    if (!sobanExists) {
+        rajasthanTeam.push({
+            id: 'soban-nagori-manual',
+            name: 'Soban Nagori',
+            role: 'Rajasthan Team Member',
+            category: 'rajasthan',
+            team_type: 'Rajasthan',
+            region: 'rajasthan',
+            image_url: sobanNagori,
+            bio: 'Passionate about bringing positive change to communities in Rajasthan.',
+            social_linkedin: '',
+            display_order: 2
+        } as TeamMember);
+    } else {
+        rajasthanTeam = rajasthanTeam.map(d => {
+            if (d.name.includes('Soban')) {
+                return { ...d, photo_url: undefined, image_url: sobanNagori };
+            }
+            return d;
+        });
+    }
+
+    // 4. YOUNG TEAM
+    const youngTeam = sortedMembers.filter(m => m.category === 'young');
 
     return (
         <Layout>
@@ -167,6 +436,15 @@ export default function Team() {
                                         }`}
                                 >
                                     Mumbai Team
+                                </button>
+                                <button
+                                    onClick={() => setActiveTeam("advisory")}
+                                    className={`px-8 py-2 rounded-full text-sm font-bold transition-all ${activeTeam === "advisory"
+                                        ? "bg-white text-primary shadow-sm"
+                                        : "text-muted-foreground hover:text-foreground"
+                                        }`}
+                                >
+                                    Advisory Board
                                 </button>
                                 <button
                                     onClick={() => setActiveTeam("rajasthan")}
@@ -229,29 +507,8 @@ export default function Team() {
                                     )}
                                 </section>
 
-                                {/* 2. Advisory Board Section */}
-                                <section className="py-12 bg-muted/30">
-                                    <div className="container mx-auto px-4">
-                                        <SectionTitle
-                                            subtitle="Guidance"
-                                            title="Mumbai Advisory Board"
-                                            description="Providing expert counsel and strategic direction."
-                                        />
-                                        {advisoryBoard.length > 0 ? (
-                                            <div className="flex flex-wrap justify-center gap-8">
-                                                {advisoryBoard.map((member, index) => (
-                                                    <div key={member.id || index} className="w-full md:w-80">
-                                                        <TeamMemberCard member={member} index={index} variant="compact" />
-                                                    </div>
-                                                ))}
-                                            </div>
-                                        ) : (
-                                            <div className="text-center py-8 text-muted-foreground">
-                                                No advisory board info available.
-                                            </div>
-                                        )}
-                                    </div>
-                                </section>
+                                {/* Advisory Section Removed from Mumbai Tab */}
+
 
                                 {/* 3. Core Team Section */}
                                 <section className="py-12 container mx-auto px-4">
@@ -260,9 +517,9 @@ export default function Team() {
                                         title="Core Team"
                                         description="The driving force behind our daily operations and impact in Mumbai."
                                     />
-                                    {coreTeam.length > 0 ? (
+                                    {mumbaiCore.length > 0 ? (
                                         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 justify-center">
-                                            {coreTeam.map((member, index) => (
+                                            {mumbaiCore.map((member, index) => (
                                                 <TeamMemberCard key={member.id || index} member={member} index={index} variant="compact" />
                                             ))}
                                         </div>
@@ -281,15 +538,47 @@ export default function Team() {
                                             title="Dedicated Volunteers"
                                             description="Passionate volunteers making a real difference on the ground."
                                         />
-                                        {volunteers.length > 0 ? (
+                                        {mumbaiVolunteers.length > 0 ? (
                                             <div className="grid md:grid-cols-3 lg:grid-cols-4 gap-6 justify-center">
-                                                {volunteers.map((member, index) => (
+                                                {mumbaiVolunteers.map((member, index) => (
                                                     <TeamMemberCard key={member.id || index} member={member} index={index} />
                                                 ))}
                                             </div>
                                         ) : (
                                             <div className="text-center py-8 text-muted-foreground">
                                                 No volunteer info available.
+                                            </div>
+                                        )}
+                                    </div>
+                                </section>
+                            </motion.div>
+                        ) : activeTeam === "advisory" ? (
+                            <motion.div
+                                key="advisory"
+                                initial={{ opacity: 0, x: 20 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                exit={{ opacity: 0, x: -20 }}
+                                transition={{ duration: 0.3 }}
+                                className="min-h-[50vh]"
+                            >
+                                <section className="py-12 bg-muted/30">
+                                    <div className="container mx-auto px-4">
+                                        <SectionTitle
+                                            subtitle="Guidance"
+                                            title="Advisory Board"
+                                            description="Providing expert counsel and strategic direction."
+                                        />
+                                        {advisoryBoard.length > 0 ? (
+                                            <div className="flex flex-wrap justify-center gap-8">
+                                                {advisoryBoard.map((member, index) => (
+                                                    <div key={member.id || index} className="w-full md:w-80">
+                                                        <TeamMemberCard member={member} index={index} variant="compact" />
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        ) : (
+                                            <div className="text-center py-8 text-muted-foreground">
+                                                No advisory board info available.
                                             </div>
                                         )}
                                     </div>

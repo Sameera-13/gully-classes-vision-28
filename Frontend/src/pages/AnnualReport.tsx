@@ -21,7 +21,7 @@ const reports = [
   {
     year: "2023-24",
     title: "Annual Report 2023-24",
-    description: "Detailed report of our impact reaching 15,000+ children and expansion to new locations.",
+    description: "Detailed report of our impact and expansion to new locations.",
     downloadLink: "#",
     color: "bg-primary/5"
   },
@@ -49,12 +49,7 @@ const fundAllocation = [
 ];
 
 const impactMetrics = [
-  {
-    icon: BookOpen,
-    metric: "15,000+",
-    label: "Children Educated",
-    growth: "+25% YoY",
-  },
+
   {
     icon: Users,
     metric: "500+",
@@ -94,7 +89,7 @@ export default function AnnualReport() {
             description="Key performance indicators showcasing our growth and impact."
           />
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {impactMetrics.map((item, index) => (
               <motion.div
                 key={item.label}

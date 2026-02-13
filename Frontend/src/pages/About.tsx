@@ -14,7 +14,8 @@ import {
 } from "lucide-react";
 
 import aboutTeam from "@/assets/about-team.jpg";
-import founder from "@/assets/founder-final.png";
+import founder from "@/assets/abdul-munaf.jpg";
+import majidKhan from "@/assets/majid-khan-cropped.png";
 import miraSayyed from "@/assets/volunteer-mira-aligned.jpg";
 
 const values = [
@@ -69,14 +70,9 @@ const timeline = [
     year: "2023",
     title: "Pan-India Presence",
     description:
-      "Expanded to 5 states with 25+ learning centers serving 15,000+ children.",
+      "Expanded to 5 states with 25+ learning centers serving thousands of children.",
   },
-  {
-    year: "2023",
-    title: "Pan-India Presence",
-    description:
-      "Expanded to 5 states with 25+ learning centers serving 15,000+ children.",
-  },
+
 ];
 
 
@@ -196,7 +192,7 @@ export default function About() {
                   <img
                     src={founder}
                     alt="Abdul Munaf"
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover object-top"
                   />
                 </div>
               </div>
@@ -215,7 +211,34 @@ export default function About() {
               </p>
             </motion.div>
 
-            {/* Mira Sayyed Card removed as per request */}
+            {/* Majid Khan Card */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="card-elevated p-8 text-center flex flex-col items-center h-full"
+            >
+              <div className="relative mb-6">
+                <div className="w-48 h-48 rounded-full overflow-hidden border-4 border-primary shadow-lg mx-auto">
+                  <img
+                    src={majidKhan}
+                    alt="Majid Khan"
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+              </div>
+              <h3 className="text-2xl font-bold font-display text-foreground mb-2">
+                Majid Khan
+              </h3>
+              <p className="text-primary font-medium mb-4">Director</p>
+              <blockquote className="text-muted-foreground text-sm italic mb-4 flex-grow">
+                "Leadership is about empowering others to see their potential. We are building a foundation of strength, integrity, and compassion."
+              </blockquote>
+              <p className="text-muted-foreground text-sm">
+                As a Director, Majid Khan brings strategic vision and operational excellence to ensure our initiatives reach their full potential.
+              </p>
+            </motion.div>
           </div>
         </div>
       </section>
