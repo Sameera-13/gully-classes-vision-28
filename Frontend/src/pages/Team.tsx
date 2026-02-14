@@ -14,8 +14,7 @@ import {
 import { teamService, TeamMember, getImageUrl } from "@/services/teamService";
 
 import aboutTeam from "@/assets/about-team.jpg";
-// Keep donor images for now as they are not in DB yet
-import aboutTeamPlaceholder from "@/assets/about-team.jpg";
+
 import vinodTilwani from "@/assets/vinod-tilwani-final-white.png";
 import abdulRabRehmani from "@/assets/abdul-rab-rehmani.png";
 import founder from "@/assets/abdul-munaf.jpg";
@@ -49,20 +48,6 @@ const donors = [
         image: vinodTilwani,
         bio: "Supporting our daily operations and student needs.",
         social: { linkedin: "https://www.linkedin.com/in/vinodtilwani/" },
-    },
-    {
-        name: "Kind Contributor",
-        role: "Silver Donor",
-        image: aboutTeamPlaceholder,
-        bio: "Supporting our daily operations and student needs.",
-        social: {},
-    },
-    {
-        name: "Community Partner",
-        role: "Partner",
-        image: aboutTeamPlaceholder,
-        bio: "Standing with us to build a better future.",
-        social: {},
     },
 ];
 
