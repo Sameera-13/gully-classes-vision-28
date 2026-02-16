@@ -30,7 +30,7 @@ export const FloatingDonateButton = () => {
                     transition={{ duration: 0.3 }}
                     className="fixed bottom-8 right-8 z-50"
                 >
-                    <Link to="/donate">
+                    <Link to="/donate?type=zakat">
                         <Button
                             size="lg"
                             className="bg-emerald-600 hover:bg-emerald-700 text-white rounded-full px-8 py-6 text-xl font-bold font-display shadow-2xl hover:shadow-emerald-500/30 transition-all duration-300 transform hover:-translate-y-1 flex items-center gap-2 border-2 border-white/10"

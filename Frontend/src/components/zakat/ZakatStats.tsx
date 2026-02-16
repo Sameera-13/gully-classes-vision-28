@@ -72,7 +72,7 @@ const Counter = ({ value, duration = 2 }: { value: number, duration?: number }) 
 
 export const ZakatStats = () => {
     return (
-        <section className="py-12 bg-white relative z-20 -mt-10">
+        <section id="zakat-impact" className="py-12 bg-white relative z-20 -mt-10">
             <div className="container px-4 mx-auto">
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
                     {stats.map((stat, index) => (
