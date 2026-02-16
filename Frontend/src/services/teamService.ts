@@ -5,8 +5,10 @@ export interface TeamMember {
     id?: string;
     name: string;
     role: string;
+    team_type?: string;
     category: 'director' | 'advisory' | 'core' | 'volunteer' | 'young';
     region: 'mumbai' | 'rajasthan';
+    photo_url?: string;
     image_url: string;
     bio: string;
     social_linkedin?: string;
@@ -14,14 +16,27 @@ export interface TeamMember {
     social_instagram?: string;
     social_facebook?: string;
     order?: number;
+    display_order?: number;
 }
+
+export const getImageUrl = (url: string | undefined, width: number = 300) => {
+    if (!url) return '';
+    // If it's a Supabase Storage URL, we can use transformations if enabled
+    // But basic resizing is done via query params usually for CDN
+    // Supabase standard transformation: /object/public/bucket/file?width=300
+    // Check if it looks like a supabase url
+    if (url.includes('supabase.co/storage/v1/object/public')) {
+        return `${url}?width=${width}&resize=cover&quality=80`;
+    }
+    return url;
+};
 
 export const teamService = {
     async getAllMembers() {
         const { data, error } = await supabase
             .from('team_members')
             .select('*')
-            .order('order', { ascending: true });
+            .order('display_order', { ascending: true });
 
         if (error) throw error;
         return data as TeamMember[];

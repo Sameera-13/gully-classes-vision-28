@@ -85,6 +85,7 @@ export default function TeamManagement() {
                 region: formData.region as any,
                 bio: formData.bio,
                 image_url: imageUrl,
+                photo_url: imageUrl,
                 social_linkedin: formData.linkedin,
                 social_instagram: formData.instagram,
                 social_twitter: formData.twitter,
