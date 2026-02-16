@@ -186,7 +186,7 @@ export default function Donate() {
       }
 
       const options = {
-        key: import.meta.env.VITE_RAZORPAY_KEY_ID || "rzp_test_mock_key", // Fallback key if env missing
+        key: import.meta.env.VITE_RAZORPAY_KEY_ID || "rzp_live_S6xObEt2lXhm57", // Use Live Key as fallback if env missing
         amount: order.amount,
         currency: order.currency,
         name: "Gully Classes Foundation",
