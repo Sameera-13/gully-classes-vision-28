@@ -73,14 +73,13 @@ const trustBadges = [
 import drPradeepKaur from "@/assets/dr-pradeep-kaur-white.png";
 import abdulRabRehmani from "@/assets/abdul-rab-rehmani.png";
 import vinodTilwani from "@/assets/vinod-tilwani-final-white.png";
+import gayatriShinde from "@/assets/gayatri-shinde-aligned.png";
+import gayatriShindeFinal from "@/assets/gayatri-shinde-final.png";
 
 // Placeholder Data for Donors
 const oneTimeDonors: any[] = [
-  { name: "Dr. Pardeep Kaur", amount: "", image: gayatriShinde, story: "Committed to making a difference." },
+  { name: "Dr. Pardeep Kaur", amount: "", image: drPradeepKaur, story: "Committed to making a difference." },
 ];
-
-import gayatriShinde from "@/assets/gayatri-shinde-aligned.png";
-import gayatriShindeFinal from "@/assets/gayatri-shinde-final.png";
 
 const monthlyDonors = [
   { name: "Abdul Rab Rehmani", amount: "", image: abdulRabRehmani, story: "Helping us reach more children." },
@@ -166,6 +165,7 @@ export default function Donate() {
             notes: {
               frequency: paymentFrequency.toLowerCase(),
               type: "donation",
+              image: logo,
               ...donorDetails
             }
           }),
@@ -183,6 +183,55 @@ export default function Donate() {
         };
         toast.info("Using Test Mode (Backend unavailable)");
       }
+
+      const options = {
+        key: import.meta.env.VITE_RAZORPAY_KEY_ID || "rzp_test_mock_key", // Fallback key if env missing
+        amount: order.amount,
+        currency: order.currency,
+        name: "Gully Classes Foundation",
+        description: isZakat ? "Zakat Donation" : (paymentFrequency === "Monthly" ? "Monthly Subscription" : "Donation for Education"),
+        image: logo,
+        order_id: order.id.startsWith("order_mock") ? undefined : order.id, // Don't pass mock ID to Razorpay
+        handler: async function (response: any) {
+          try {
+            // Only verify if not a mock order
+            if (!order.id.startsWith("order_mock_")) {
+              const verifyResponse = await fetch("/api/verify-payment", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  razorpay_order_id: response.razorpay_order_id,
+                  razorpay_payment_id: response.razorpay_payment_id,
+                  razorpay_signature: response.razorpay_signature,
+                }),
+              });
+
+              if (!verifyResponse.ok) throw new Error("Payment verification failed");
+            }
+
+            // Custom Success Message
+            const successMsg = isZakat
+              ? `Zakat Received! Payment ID: ${response.razorpay_payment_id}`
+              : `Payment Successful! Payment ID: ${response.razorpay_payment_id}`;
+
+            toast.success(successMsg);
+          } catch (err) {
+            console.error(err);
+            toast.error("Payment verification failed");
+          }
+        },
+        prefill: {
+          name: donorDetails.fullName || "Donor Name",
+          email: donorDetails.email || "donor@example.com",
+          contact: donorDetails.phone || "9999999999",
+        },
+        theme: {
+          color: "#3399cc",
+        },
+      };
+
+      const paymentObject = new (window as any).Razorpay(options);
+      paymentObject.open();
 
 
 
