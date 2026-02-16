@@ -26,6 +26,7 @@ import heroBanner from "@/assets/hero-banner.jpg";
 import heroGroup from "@/assets/hero-group-photo.jpg";
 import heroRiver from "@/assets/hero-river-cleanup.jpg";
 import womenEmpowerment from "@/assets/women-empowerment-new.jpg";
+import educationGroup from "@/assets/education-group.jpg";
 
 // Restoring missing imports for other sections
 import aboutStudent from "@/assets/education-class.jpg";
@@ -42,7 +43,7 @@ const heroSlides = [
   },
   {
     id: 2,
-    image: heroBanner,
+    image: educationGroup,
     title: "Empowering Minds",
     highlight: "Through Quality Education",
     description: "Providing free, quality education to underprivileged children, bridging the gap and opening doors to a world of opportunities."
@@ -132,7 +133,7 @@ export default function Index() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 1 }}
-              className="relative w-full h-auto lg:absolute lg:inset-0 lg:h-full"
+              className="relative w-full h-full lg:absolute lg:inset-0 lg:h-full"
             >
               <div className="relative w-full h-full bg-gray-900">
                 <img
