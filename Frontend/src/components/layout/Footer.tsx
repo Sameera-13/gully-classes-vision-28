@@ -172,13 +172,6 @@ export function Footer() {
                     >
                       info@gcfindia.in
                     </a>
-                    <span>/</span>
-                    <a
-                      href="mailto:gullyclasses@gmail.com"
-                      className="hover:text-secondary transition-colors"
-                    >
-                      gullyclasses@gmail.com
-                    </a>
                   </div>
                 </li>
               </ul>

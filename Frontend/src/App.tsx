@@ -11,6 +11,7 @@ import Partners from "./pages/Partners";
 import Gallery from "./pages/Gallery";
 import GetInvolved from "./pages/GetInvolved";
 import Internship from "./pages/Internship";
+import Zakat from "./pages/Zakat";
 import Donate from "./pages/Donate";
 import Contact from "./pages/Contact";
 import Team from "./pages/Team";
@@ -58,6 +59,8 @@ const App = () => (
           <Route path="/volunteer" element={<GetInvolved />} />
           <Route path="/internship" element={<Internship />} />
           <Route path="/donate" element={<Donate />} />
+          <Route path="/zakat" element={<Zakat />} />
+          <Route path="/contact" element={<Contact />} />
 
           {/* Admin Routes */}
           <Route path="/admin/login" element={<Login />} />

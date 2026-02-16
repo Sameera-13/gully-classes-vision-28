@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Heart, ChevronDown, User, Briefcase, Phone, Target, Users, Scale, Landmark, FileText, Award } from "lucide-react";
+import { Menu, X, Heart, ChevronDown, User, Briefcase, Phone, Target, Users, Scale, Landmark, FileText, Award, HandCoins } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 import logo from "@/assets/gully-classes-logo-new.jpg";
@@ -79,6 +79,12 @@ export function Header() {
                 className="h-12 w-12 object-cover rounded-full shadow-sm"
               />
             </a>
+            <Link to="/zakat">
+              <Button className="gap-2 py-2 px-6 h-auto text-sm shadow-md hover:shadow-lg transition-all duration-300 bg-emerald-600 hover:bg-emerald-700 text-white border-none">
+                <HandCoins className="w-4 h-4" />
+                Zakat
+              </Button>
+            </Link>
             <Link to="/donate">
               <Button className="btn-secondary btn-hero gap-2 py-2 px-6 h-auto text-sm shadow-md hover:shadow-lg transition-all duration-300">
                 <Heart className="w-4 h-4 fill-current" />
@@ -86,13 +92,8 @@ export function Header() {
               </Button>
             </Link>
 
-            {/* Admin Entry Point */}
-            <Link to="/admin/login">
-              <Button variant="ghost" className="gap-2 py-2 px-4 h-auto text-sm font-medium hover:bg-primary/5">
-                <User className="w-4 h-4" />
-                Admin
-              </Button>
-            </Link>
+
+
           </div>
 
           {/* Mobile Menu Button */}
