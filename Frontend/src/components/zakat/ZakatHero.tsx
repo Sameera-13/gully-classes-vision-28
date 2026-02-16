@@ -1,0 +1,69 @@
+
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { ArrowRight, Heart } from "lucide-react";
+
+import { IslamicPatternBackground } from "./IslamicPatternBackground";
+import { Link } from "react-router-dom";
+
+export const ZakatHero = () => {
+    return (
+        <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-slate-900">
+            <IslamicPatternBackground />
+
+            <div className="container relative z-10 px-4 pt-20 pb-16 text-center">
+                <motion.div
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.8, ease: "easeOut" }}
+                    className="max-w-4xl mx-auto"
+                >
+                    <motion.div
+                        initial={{ opacity: 0, scale: 0.9 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ delay: 0.2, duration: 0.5 }}
+                        className="inline-flex items-center gap-2 px-6 py-2.5 mb-8 text-sm font-medium tracking-widest text-emerald-100 uppercase bg-emerald-900/30 rounded-full border border-emerald-500/30 backdrop-blur-md shadow-lg"
+                    >
+                        <span className="font-arabic text-xl leading-none pt-1 drop-shadow-md">بسم الله الرحمن الرحيم</span>
+                    </motion.div>
+
+                    <h1 className="mb-8 text-5xl md:text-7xl font-bold tracking-tight text-white font-display leading-[1.1] drop-shadow-xl">
+                        Zakat That <br />
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-200 to-teal-100 relative inline-block filter drop-shadow-lg">
+                            Builds Futures
+                            {/* Decorative underline */}
+                            <svg className="absolute w-full h-3 -bottom-1 left-0 text-emerald-500 opacity-60" viewBox="0 0 200 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M2.00025 6.99997C2.00025 6.99997 59.5471 -0.575084 120.359 3.0002C181.17 6.57548 214.359 8.99997 214.359 8.99997" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+                            </svg>
+                        </span>
+                    </h1>
+
+                    <p className="max-w-2xl mx-auto mb-12 text-xl md:text-2xl text-slate-100 leading-relaxed font-light drop-shadow-md">
+                        Support education, women empowerment, and community development through your Zakat.
+                        <span className="block mt-4 text-emerald-300 font-medium tracking-wide text-lg">100% Transparent. 100% Impact.</span>
+                    </p>
+
+                    <div className="flex flex-col sm:flex-row gap-5 justify-center items-center">
+                        <Link to="/donate?type=zakat">
+                            <Button
+                                size="lg"
+                                className="bg-emerald-600 hover:bg-emerald-700 text-white rounded-full px-10 py-7 text-lg font-bold shadow-[0_0_40px_-5px_rgba(5,150,105,0.4)] hover:shadow-[0_0_60px_-10px_rgba(5,150,105,0.6)] border border-emerald-500/50 transition-all duration-300 transform hover:-translate-y-1"
+                            >
+                                Donate Zakat <Heart className="w-5 h-5 ml-2 fill-white" />
+                            </Button>
+                        </Link>
+                        <a href="#zakat-impact">
+                            <Button
+                                variant="outline"
+                                size="lg"
+                                className="text-white border-white/20 bg-white/5 hover:bg-white/10 hover:border-emerald-400 hover:text-emerald-200 rounded-full px-8 py-7 text-lg font-medium backdrop-blur-sm transition-all duration-300"
+                            >
+                                View Impact <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
+                            </Button>
+                        </a>
+                    </div>
+                </motion.div>
+            </div>
+        </section>
+    );
+};

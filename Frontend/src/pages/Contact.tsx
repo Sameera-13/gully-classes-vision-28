@@ -31,12 +31,16 @@ export default function Contact() {
         setLoading(true);
 
         const formData = new FormData(e.currentTarget);
+
+        const phone = formData.get("phone") as string;
+        const baseMessage = formData.get("message") as string;
+        const fullMessage = phone ? `${baseMessage}\n\nPhone: ${phone}` : baseMessage;
+
         const data = {
             name: `${formData.get("firstName")} ${formData.get("lastName")}`,
             email: formData.get("email") as string,
             subject: formData.get("subject") as string,
-            message: formData.get("message") as string,
-            // Phone is not in the messages table schema yet, or we can append it to message
+            message: fullMessage,
         };
 
         try {
@@ -112,8 +116,6 @@ export default function Contact() {
                                         <h3 className="font-semibold text-lg mb-2">Email Address</h3>
                                         <p className="text-muted-foreground">
                                             info@gcfindia.in
-                                            <br />
-                                            gullyclasses@gmail.com
                                         </p>
                                     </div>
                                 </CardContent>
@@ -160,7 +162,7 @@ export default function Contact() {
                                             </div>
                                             <div className="space-y-2">
                                                 <label className="text-sm font-medium">Phone</label>
-                                                <Input name="phone" placeholder="+91 98765 43210" disabled={loading} />
+                                                <Input name="phone" placeholder="+91 9323263322" disabled={loading} />
                                             </div>
                                         </div>
 

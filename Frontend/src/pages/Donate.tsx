@@ -88,7 +88,16 @@ const monthlyDonors = [
 ];
 
 
+import { useSearchParams } from "react-router-dom";
+
+// ... existing imports ...
+
 export default function Donate() {
+  const [searchParams] = useSearchParams();
+  const rawType = searchParams.get("type");
+  // Normalize type: treat 'zakat' (case-insensitive) as Zakat, everything else as standard Donation
+  const isZakat = rawType?.toLowerCase() === "zakat";
+
   const [selectedAmount, setSelectedAmount] = useState<number | null>(1000);
   const [customAmount, setCustomAmount] = useState("");
   const [paymentFrequency, setPaymentFrequency] = useState("Monthly");
@@ -175,35 +184,7 @@ export default function Donate() {
         toast.info("Using Test Mode (Backend unavailable)");
       }
 
-      const options = {
-        key: import.meta.env.VITE_RAZORPAY_KEY_ID || "rzp_test_mock_key", // Fallback key if env missing
-        amount: order.amount,
-        currency: order.currency,
-        name: "Gully Classes Foundation",
-        description: paymentFrequency === "Monthly" ? "Monthly Subscription" : "Donation for Education",
-        image: "https://www.gcfindia.in/logo.png",
-        order_id: order.id.startsWith("order_mock") ? undefined : order.id, // Don't pass mock ID to Razorpay
-        handler: async function (response: any) {
-          try {
-            // Mock verify for testing
-            toast.success(`Payment Successful! (Test ID: ${response.razorpay_payment_id})`);
-          } catch (err) {
-            console.error(err);
-            toast.error("Payment verification failed");
-          }
-        },
-        prefill: {
-          name: donorDetails.fullName || "Donor Name",
-          email: donorDetails.email || "donor@example.com",
-          contact: donorDetails.phone || "9999999999",
-        },
-        theme: {
-          color: "#3399cc",
-        },
-      };
 
-      const paymentObject = new (window as any).Razorpay(options);
-      paymentObject.open();
 
     } catch (error: any) {
       console.error("Payment Error:", error);
@@ -214,9 +195,12 @@ export default function Donate() {
   return (
     <Layout>
       <PageHero
-        title="Donate Now"
-        subtitle="Transform a Life"
-        description="Your contribution can change a child's future. Every rupee counts towards building a brighter tomorrow."
+        title={isZakat ? "Donate Zakat" : "Donate Now"}
+        subtitle={isZakat ? "Purify Your Wealth" : "Transform a Life"}
+        description={isZakat
+          ? "Your Zakat has the power to transform lives. We ensure 100% of your Zakat reaches the most deserving categories."
+          : "Your contribution can change a child's future. Every rupee counts towards building a brighter tomorrow."
+        }
         backgroundImage={educationProgram}
       />
 
