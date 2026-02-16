@@ -70,6 +70,7 @@ const trustBadges = [
   "CSR Compliant",
 ];
 
+import logo from "@/assets/gully-classes-logo-new.jpg";
 import drPradeepKaur from "@/assets/dr-pradeep-kaur-white.png";
 import abdulRabRehmani from "@/assets/abdul-rab-rehmani.png";
 import vinodTilwani from "@/assets/vinod-tilwani-final-white.png";
