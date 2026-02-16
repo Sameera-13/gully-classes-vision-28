@@ -296,4 +296,18 @@
   .shadow-elevated {
     box-shadow: var(--shadow-lg);
   }
+
+  /* Consistent Spacing Utilities */
+  .section-padding {
+    @apply py-[40px] md:py-[60px] lg:py-[80px];
+  }
+
+  .container-tight {
+    @apply container mx-auto px-4 max-w-[1240px];
+  }
+
+  /* Grid Utilities */
+  .grid-responsive {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8;
+  }
 }

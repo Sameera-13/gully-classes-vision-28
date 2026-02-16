@@ -49,10 +49,10 @@ const socialLinks = [
 
 export function Footer() {
   return (
-    <footer className="bg-primary text-primary-foreground">
-      {/* Newsletter Section */}
+    <footer className="bg-primary text-primary-foreground font-sans">
+      {/* Newsletter Section - kept as is but with container-tight */}
       <div className="bg-secondary py-12">
-        <div className="container mx-auto px-4">
+        <div className="container-tight">
           <div className="max-w-4xl mx-auto text-center">
             <h3 className="text-2xl md:text-3xl font-bold font-display text-secondary-foreground mb-4">
               Stay Updated With Our Impact
@@ -76,106 +76,110 @@ export function Footer() {
       </div>
 
       {/* Main Footer */}
-      <div className="py-16">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
-            {/* About */}
-            <div className="lg:col-span-1">
-              <Link to="/" className="flex flex-col items-start gap-3 mb-6">
-                <div className="w-16 h-16 rounded-full overflow-hidden flex items-center justify-center bg-white">
-                  <img src={logo} alt="Gully Classes Foundation" className="w-full h-full object-cover" />
+      <div className="py-[40px] md:py-[70px]">
+        <div className="container-tight">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
+
+            {/* Column 1: Brand & Social */}
+            <div className="flex flex-col items-center md:items-start text-center md:text-left space-y-6">
+              <Link to="/" className="flex flex-col items-center md:items-start gap-4">
+                <div className="w-16 h-16 rounded-full overflow-hidden bg-white shadow-md p-0.5">
+                  <img src={logo} alt="Gully Classes Foundation" className="w-full h-full object-cover rounded-full" />
                 </div>
                 <div>
                   <h2 className="text-xl font-bold font-display leading-tight">Gully Classes Foundation</h2>
                 </div>
               </Link>
-              <p className="text-primary-foreground/80 mb-6 leading-relaxed">
+              <p className="text-primary-foreground/80 leading-relaxed max-w-xs mx-auto md:mx-0">
                 Empowering underprivileged children through quality education and creating pathways to a brighter future.
               </p>
-              <div className="flex gap-3">
+
+              {/* Social Icons - Clean Row */}
+              <div className="flex items-center gap-4 mt-2">
                 {socialLinks.map((social) => (
                   <a
                     key={social.label}
                     href={social.href}
                     aria-label={social.label}
-                    className="w-10 h-10 bg-white/10 hover:bg-secondary hover:text-secondary-foreground rounded-lg flex items-center justify-center transition-all duration-300"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-9 h-9 bg-white/10 hover:bg-secondary hover:text-secondary-foreground rounded-full flex items-center justify-center transition-all duration-300 hover:scale-105"
                   >
-                    <social.icon className="w-5 h-5" />
+                    <social.icon className="w-4 h-4" />
                   </a>
                 ))}
               </div>
             </div>
 
-            {/* Quick Links */}
-            <div>
-              <h3 className="text-lg font-semibold mb-6 font-display">Quick Links</h3>
-              <ul className="space-y-3">
+            {/* Column 2: Quick Links */}
+            <div className="flex flex-col items-start pl-4 md:pl-0 border-l border-white/10 md:border-none">
+              <h3 className="text-lg font-bold font-display mb-6 text-white">Quick Links</h3>
+              <ul className="space-y-3 w-full">
                 {quickLinks.map((link) => (
                   <li key={link.name}>
                     <Link
                       to={link.href}
-                      className="text-primary-foreground/80 hover:text-secondary transition-colors flex items-center gap-2 group"
+                      className="text-primary-foreground/80 hover:text-secondary transition-colors inline-flex items-center gap-2 group w-full"
                     >
-                      <ArrowRight className="w-4 h-4 opacity-0 -ml-6 group-hover:opacity-100 group-hover:ml-0 transition-all" />
-                      {link.name}
+                      <span className="w-1.5 h-1.5 rounded-full bg-secondary opacity-0 group-hover:opacity-100 transition-opacity" />
+                      <span className="group-hover:translate-x-1 transition-transform duration-300">{link.name}</span>
                     </Link>
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* Get Involved */}
-            <div>
-              <h3 className="text-lg font-semibold mb-6 font-display">Get Involved</h3>
-              <ul className="space-y-3">
+            {/* Column 3: Get Involved */}
+            <div className="flex flex-col items-start pl-4 md:pl-0 border-l border-white/10 md:border-none">
+              <h3 className="text-lg font-bold font-display mb-6 text-white">Get Involved</h3>
+              <ul className="space-y-3 w-full">
                 {getInvolved.map((link) => (
                   <li key={link.name}>
                     <Link
                       to={link.href}
-                      className="text-primary-foreground/80 hover:text-secondary transition-colors flex items-center gap-2 group"
+                      className="text-primary-foreground/80 hover:text-secondary transition-colors inline-flex items-center gap-2 group w-full"
                     >
-                      <ArrowRight className="w-4 h-4 opacity-0 -ml-6 group-hover:opacity-100 group-hover:ml-0 transition-all" />
-                      {link.name}
+                      <span className="w-1.5 h-1.5 rounded-full bg-secondary opacity-0 group-hover:opacity-100 transition-opacity" />
+                      <span className="group-hover:translate-x-1 transition-transform duration-300">{link.name}</span>
                     </Link>
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* Contact Info */}
-            <div>
-              <h3 className="text-lg font-semibold mb-6 font-display">Contact Us</h3>
-              <ul className="space-y-4">
-                <li className="flex items-start gap-3">
-                  <MapPin className="w-5 h-5 text-secondary mt-0.5 flex-shrink-0" />
-                  <span className="text-primary-foreground/80">
-                    Gully Classes Foundation, Akbarlala Compound, Azad Nagar, Ghatkopar west, Mumbai 400086
+            {/* Column 4: Contact Info */}
+            <div className="flex flex-col items-start pl-4 md:pl-0 border-l border-white/10 md:border-none">
+              <h3 className="text-lg font-bold font-display mb-6 text-white">Contact Us</h3>
+              <ul className="space-y-5 w-full">
+                <li className="flex items-start gap-4">
+                  <MapPin className="w-5 h-5 text-secondary shrink-0 mt-1" />
+                  <span className="text-primary-foreground/80 text-sm leading-relaxed">
+                    Gully Classes Foundation,<br />
+                    Akbarlala Compound, Azad Nagar,<br />
+                    Ghatkopar West, Mumbai 400086
                   </span>
                 </li>
-                <li className="flex items-center gap-3">
-                  <Phone className="w-5 h-5 text-secondary flex-shrink-0" />
-                  <div className="flex flex-wrap gap-1 text-primary-foreground/80">
-                    <a
-                      href="tel:+919323263322"
-                      className="hover:text-secondary transition-colors"
-                    >
-                      +91 9323263322
-                    </a>
-                  </div>
+                <li className="flex items-center gap-4">
+                  <Phone className="w-5 h-5 text-secondary shrink-0" />
+                  <a
+                    href="tel:+919323263322"
+                    className="text-primary-foreground/80 hover:text-secondary transition-colors text-sm"
+                  >
+                    +91 93232 63322
+                  </a>
                 </li>
-                <li className="flex items-center gap-3">
-                  <Mail className="w-5 h-5 text-secondary flex-shrink-0" />
-                  <div className="flex flex-wrap gap-1 text-primary-foreground/80">
+                <li className="flex items-start gap-4">
+                  <Mail className="w-5 h-5 text-secondary shrink-0 mt-1" />
+                  <div className="flex flex-col gap-1">
                     <a
                       href="mailto:info@gcfindia.in"
-                      className="hover:text-secondary transition-colors"
+                      className="text-primary-foreground/80 hover:text-secondary transition-colors text-sm"
                     >
                       info@gcfindia.in
                     </a>
-                    <span>/</span>
                     <a
                       href="mailto:gullyclasses@gmail.com"
-                      className="hover:text-secondary transition-colors"
+                      className="text-primary-foreground/80 hover:text-secondary transition-colors text-sm"
                     >
                       gullyclasses@gmail.com
                     </a>
@@ -183,20 +187,22 @@ export function Footer() {
                 </li>
               </ul>
             </div>
+
           </div>
         </div>
       </div>
 
       {/* Bottom Bar */}
-      <div className="border-t border-white/10 py-6">
-        <div className="container mx-auto px-4">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-primary-foreground/70">
-            <p className="flex items-center gap-1">
-              © 2024 Gully Classes Foundation. Made with <Heart className="w-4 h-4 text-yellow-400 fill-yellow-400" /> for education.
+      <div className="border-t border-white/10 bg-primary-dark/20">
+        <div className="container-tight py-6">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-xs md:text-sm text-primary-foreground/60">
+            <p className="text-center md:text-left">
+              © {new Date().getFullYear()} Gully Classes Foundation. All rights reserved.
             </p>
-            <div className="flex gap-6">
+            <div className="flex flex-wrap justify-center gap-6">
               <Link to="#" className="hover:text-secondary transition-colors">Privacy Policy</Link>
               <Link to="#" className="hover:text-secondary transition-colors">Terms of Service</Link>
+              <Link to="#" className="hover:text-secondary transition-colors">Cookie Policy</Link>
             </div>
           </div>
         </div>

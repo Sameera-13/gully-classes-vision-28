@@ -2,6 +2,7 @@ import express from "express";
 import Razorpay from "razorpay";
 import cors from "cors";
 import dotenv from "dotenv";
+import nodemailer from "nodemailer";
 
 // Load environment variables from .env file
 dotenv.config();
@@ -124,6 +125,42 @@ app.post("/api/payment/verify", async (req, res) => {
     } catch (error) {
         console.error("Payment verification failed:", error);
         res.status(500).json({ status: "error", message: error.message });
+    }
+});
+
+// Email sending endpoint
+app.post("/api/send-email", async (req, res) => {
+    try {
+        const nodemailer = await import("nodemailer");
+        const { to, subject, text, html } = req.body;
+
+        if (!to || !subject || !text) {
+            return res.status(400).json({ error: "Missing required fields" });
+        }
+
+        const transporter = nodemailer.createTransport({
+            service: "gmail", // Or your SMTP service
+            auth: {
+                user: process.env.EMAIL_USER,
+                pass: process.env.EMAIL_PASS,
+            },
+        });
+
+        const mailOptions = {
+            from: process.env.EMAIL_USER,
+            to,
+            subject,
+            text,
+            html,
+        };
+
+        const info = await transporter.sendMail(mailOptions);
+        console.log("Email sent: " + info.response);
+        res.json({ message: "Email sent successfully", info });
+
+    } catch (error) {
+        console.error("Error sending email:", error);
+        res.status(500).json({ error: "Failed to send email", details: error.message });
     }
 });
 

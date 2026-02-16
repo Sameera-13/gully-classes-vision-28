@@ -34,10 +34,10 @@ export function Header() {
       className={`sticky top-0 left-0 right-0 z-50 transition-all duration-300 shadow-md`}
     >
       {/* Top Section: Logo */}
-      <div className="bg-white py-2 border-b border-gray-100">
-        <div className="container mx-auto px-4 flex items-center justify-between">
+      <div className="bg-white py-3 md:py-4 border-b border-gray-100">
+        <div className="w-full px-4 md:px-8 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3 group">
-            <div className="w-12 h-12 rounded-full overflow-hidden shadow-sm transition-transform group-hover:scale-105 border border-gray-200">
+            <div className="w-12 h-12 md:w-14 md:h-14 rounded-full overflow-hidden shadow-sm transition-transform group-hover:scale-105 border border-gray-200">
               <img
                 src={logo}
                 alt="Gully Classes Foundation"
@@ -45,14 +45,14 @@ export function Header() {
               />
             </div>
             <div className="block">
-              <h1 className="text-base sm:text-lg md:text-xl font-bold font-display text-primary whitespace-nowrap">
+              <h1 className="text-lg md:text-xl lg:text-2xl font-bold font-display text-primary whitespace-nowrap">
                 Gully Classes Foundation
               </h1>
             </div>
           </Link>
 
           {/* CTA Buttons - Moved here */}
-          <div className="hidden lg:flex items-center gap-6">
+          <div className="hidden lg:flex items-center gap-4">
             <a
               href="https://empowerstop.com"
               target="_blank"
@@ -62,7 +62,7 @@ export function Header() {
               <img
                 src={empowerLogo}
                 alt="Empower"
-                className="h-8 w-auto object-contain"
+                className="h-7 w-auto object-contain"
               />
             </a>
 
@@ -71,28 +71,22 @@ export function Header() {
               href="https://gullystraycare.org"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center ml-4 hover:opacity-80 transition-opacity"
+              className="flex items-center hover:opacity-80 transition-opacity"
             >
               <img
                 src={gullyStrayCareLogo}
                 alt="Gully Stray Care"
-                className="h-12 w-12 object-cover rounded-full shadow-sm"
+                className="h-10 w-10 object-cover rounded-full shadow-sm"
               />
             </a>
             <Link to="/donate">
-              <Button className="btn-secondary btn-hero gap-2 py-2 px-6 h-auto text-sm shadow-md hover:shadow-lg transition-all duration-300">
+              <Button className="btn-secondary btn-hero gap-2 px-5 h-9 text-sm shadow-md hover:shadow-lg transition-all duration-300">
                 <Heart className="w-4 h-4 fill-current" />
                 Donate Now
               </Button>
             </Link>
 
-            {/* Admin Entry Point */}
-            <Link to="/admin/login">
-              <Button variant="ghost" className="gap-2 py-2 px-4 h-auto text-sm font-medium hover:bg-primary/5">
-                <User className="w-4 h-4" />
-                Admin
-              </Button>
-            </Link>
+            {/* Admin Entry Point Removed */}
           </div>
 
           {/* Mobile Menu Button */}
@@ -107,15 +101,15 @@ export function Header() {
 
       {/* Bottom Section: Navigation (Desktop) */}
       <div className="hidden lg:block bg-primary">
-        <div className="container mx-auto px-4">
-          <nav className="flex items-center justify-center py-0">
-            <div className="flex items-center gap-1">
+        <div className="w-full px-4 md:px-8">
+          <nav className="flex items-center justify-center">
+            <div className="flex items-center">
               {navigation.map((item) => {
                 if (item.name === "About Us") {
                   return (
                     <div key={item.name} className="relative group">
                       <button
-                        className="flex items-center gap-1 px-5 py-3 text-sm font-medium text-white/90 hover:text-white hover:bg-white/10 transition-all duration-200"
+                        className="flex items-center gap-1 px-4 py-2.5 text-sm font-medium text-white/90 hover:text-white hover:bg-white/10 transition-all duration-200"
                       >
                         {item.name}
                         <ChevronDown className="w-4 h-4" />
@@ -175,7 +169,7 @@ export function Header() {
                   return (
                     <div key={item.name} className="relative group">
                       <button
-                        className="flex items-center gap-1 px-5 py-3 text-sm font-medium text-white/90 hover:text-white hover:bg-white/10 transition-all duration-200"
+                        className="flex items-center gap-1 px-4 py-2.5 text-sm font-medium text-white/90 hover:text-white hover:bg-white/10 transition-all duration-200"
                       >
                         {item.name}
                         <ChevronDown className="w-4 h-4" />
@@ -214,7 +208,7 @@ export function Header() {
                   <Link
                     key={item.name}
                     to={item.href}
-                    className={`px-5 py-3 text-sm font-medium transition-all duration-200 ${location.pathname === item.href
+                    className={`px-4 py-2.5 text-sm font-medium transition-all duration-200 ${location.pathname === item.href
                       ? "bg-white/10 text-white"
                       : "text-white/90 hover:text-white hover:bg-white/10"
                       }`}

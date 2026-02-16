@@ -175,8 +175,8 @@ export default function Gallery() {
       </section>
 
       {/* Gallery Grid */}
-      <section className="py-16 bg-background">
-        <div className="container mx-auto px-4">
+      <section className="section-padding bg-background">
+        <div className="container-tight">
           {loading ? (
             <div className="flex justify-center py-20">
               <Loader2 className="w-8 h-8 animate-spin text-primary" />
@@ -184,7 +184,7 @@ export default function Gallery() {
           ) : (
             <motion.div
               layout
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
             >
               <AnimatePresence mode="popLayout">
                 {filteredItems.map((item, index) => (
@@ -195,18 +195,18 @@ export default function Gallery() {
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.9 }}
                     transition={{ duration: 0.3 }}
-                    className="gallery-item aspect-[4/3] group relative overflow-hidden rounded-lg cursor-pointer shadow-md hover:shadow-xl transition-shadow"
+                    className="gallery-item aspect-[4/3] group relative overflow-hidden rounded-xl cursor-pointer shadow-md hover:shadow-xl transition-all duration-300"
                     onClick={() => setSelectedImage(item.src)}
                   >
                     <img
                       src={item.src}
                       alt={item.title}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
                     <div className="absolute bottom-0 left-0 right-0 p-6 z-20 opacity-0 translate-y-4 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0 text-left">
-                      <span className="inline-block px-2 py-1 bg-yellow-500 text-white text-xs font-bold uppercase tracking-wider rounded mb-2">
+                      <span className="inline-block px-2 py-1 bg-secondary text-secondary-foreground text-xs font-bold uppercase tracking-wider rounded mb-2">
                         {item.category}
                       </span>
                       <h3 className="text-white font-bold text-lg leading-tight">{item.title}</h3>

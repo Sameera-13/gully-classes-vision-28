@@ -88,8 +88,8 @@ export default function About() {
       />
 
       {/* Mission & Vision */}
-      <section className="py-20 bg-background">
-        <div className="container mx-auto px-4">
+      <section className="section-padding bg-background">
+        <div className="container-tight">
           <div className="grid md:grid-cols-2 gap-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -136,8 +136,8 @@ export default function About() {
       </section>
 
       {/* Our Values */}
-      <section className="py-20 section-gradient">
-        <div className="container mx-auto px-4">
+      <section className="section-padding section-gradient">
+        <div className="container-tight">
           <SectionTitle
             subtitle="What We Stand For"
             title="Our Core Values"
@@ -168,8 +168,8 @@ export default function About() {
       </section>
 
       {/* Leadership Section */}
-      <section className="py-20 bg-background">
-        <div className="container mx-auto px-4">
+      <section className="section-padding bg-background">
+        <div className="container-tight">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <span className="inline-block px-4 py-1.5 bg-secondary/20 text-secondary-dark rounded-full text-sm font-semibold mb-4">
               Our Leadership
@@ -244,8 +244,8 @@ export default function About() {
       </section>
 
       {/* Timeline */}
-      <section className="py-20 section-gradient">
-        <div className="container mx-auto px-4">
+      <section className="section-padding section-gradient">
+        <div className="container-tight">
           <SectionTitle
             subtitle="Our Journey"
             title="Milestones"

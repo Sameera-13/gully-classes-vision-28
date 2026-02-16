@@ -496,7 +496,7 @@ export default function Team() {
                                 {/* --- MUMBAI TEAM CONTENT --- */}
 
                                 {/* 1. Founder & Director Section */}
-                                <section className="py-12 container mx-auto px-4">
+                                <section className="section-padding container-tight">
                                     <SectionTitle
                                         subtitle="Leadership"
                                         title="Founder & Directors"
@@ -521,7 +521,7 @@ export default function Team() {
 
 
                                 {/* 3. Core Team Section */}
-                                <section className="py-12 container mx-auto px-4">
+                                <section className="section-padding container-tight">
                                     <SectionTitle
                                         subtitle="Execution"
                                         title="Core Team"
@@ -541,8 +541,8 @@ export default function Team() {
                                 </section>
 
                                 {/* 4. Team (Volunteers) Section */}
-                                <section className="py-12 bg-muted/30">
-                                    <div className="container mx-auto px-4">
+                                <section className="section-padding bg-muted/30">
+                                    <div className="container-tight">
                                         <SectionTitle
                                             subtitle="Support"
                                             title="Dedicated Volunteers"
@@ -605,7 +605,7 @@ export default function Team() {
                             >
                                 {/* --- RAJASTHAN TEAM CONTENT --- */}
 
-                                <section className="py-12 container mx-auto px-4">
+                                <section className="section-padding container-tight">
                                     <SectionTitle
                                         subtitle="Execution"
                                         title="Rajasthan Core Team"
@@ -638,7 +638,7 @@ export default function Team() {
                             >
                                 {/* --- YOUNG TEAM CONTENT --- */}
 
-                                <section className="py-12 container mx-auto px-4">
+                                <section className="section-padding container-tight">
                                     <SectionTitle
                                         subtitle="Future Leaders"
                                         title="Young Team"
@@ -664,7 +664,7 @@ export default function Team() {
                 )}
 
                 {/* 5. Donors Section - Visible for both */}
-                <section className="py-20 container mx-auto px-4 border-t border-border">
+                <section className="section-padding container-tight border-t border-border">
                     <SectionTitle
                         subtitle="Gratitude"
                         title="Our Esteemed Donors"
