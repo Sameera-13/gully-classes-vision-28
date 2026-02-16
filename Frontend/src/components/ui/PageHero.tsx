@@ -6,6 +6,7 @@ interface PageHeroProps {
   subtitle?: string;
   description?: string;
   backgroundImage?: string;
+  gradientClass?: string;
   children?: ReactNode;
 }
 
@@ -14,6 +15,7 @@ export function PageHero({
   subtitle,
   description,
   backgroundImage,
+  gradientClass = "bg-gradient-to-b from-primary/90 via-primary/80 to-primary/90",
   children,
 }: PageHeroProps) {
   return (
@@ -27,7 +29,7 @@ export function PageHero({
               alt=""
               className="absolute inset-0 w-full h-full object-cover opacity-50"
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-primary/90 via-primary/80 to-primary/90" />
+            <div className={`absolute inset-0 ${gradientClass}`} />
           </>
         )}
       </div>
