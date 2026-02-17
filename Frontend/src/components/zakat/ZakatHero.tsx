@@ -39,7 +39,7 @@ export const ZakatHero = () => {
                     </h1>
 
                     <p className="max-w-2xl mx-auto mb-12 text-xl md:text-2xl text-slate-100 leading-relaxed font-light drop-shadow-md">
-                        Support education, women empowerment, and community development through your Zakat.
+                        Support education and community development through your Zakat.
                         <span className="block mt-4 text-emerald-300 font-medium tracking-wide text-lg">100% Transparent. 100% Impact.</span>
                     </p>
 
