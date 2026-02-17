@@ -49,7 +49,7 @@ export const ZakatHero = () => {
                                 size="lg"
                                 className="bg-emerald-600 hover:bg-emerald-700 text-white rounded-full px-10 py-7 text-lg font-bold shadow-[0_0_40px_-5px_rgba(5,150,105,0.4)] hover:shadow-[0_0_60px_-10px_rgba(5,150,105,0.6)] border border-emerald-500/50 transition-all duration-300 transform hover:-translate-y-1"
                             >
-                                Donate Zakat <Heart className="w-5 h-5 ml-2 fill-white" />
+                                Donate زكاة <Heart className="w-5 h-5 ml-2 fill-white" />
                             </Button>
                         </Link>
                         <a href="#zakat-impact">
