@@ -20,6 +20,26 @@ create table if not exists public.donations (
 -- Safely add columns if they don't exist (Idempotent updates)
 do $$
 begin
+    if not exists (select 1 from information_schema.columns where table_name = 'donations' and column_name = 'payment_id') then
+        alter table public.donations add column payment_id text;
+    end if;
+
+    if not exists (select 1 from information_schema.columns where table_name = 'donations' and column_name = 'order_id') then
+        alter table public.donations add column order_id text;
+    end if;
+
+    if not exists (select 1 from information_schema.columns where table_name = 'donations' and column_name = 'payment_method') then
+        alter table public.donations add column payment_method text;
+    end if;
+
+    if not exists (select 1 from information_schema.columns where table_name = 'donations' and column_name = 'donor_name') then
+        alter table public.donations add column donor_name text;
+    end if;
+
+    if not exists (select 1 from information_schema.columns where table_name = 'donations' and column_name = 'donor_email') then
+        alter table public.donations add column donor_email text;
+    end if;
+
     if not exists (select 1 from information_schema.columns where table_name = 'donations' and column_name = 'is_zakat') then
         alter table public.donations add column is_zakat boolean default false;
     end if;
@@ -39,6 +59,9 @@ begin
     if not exists (select 1 from information_schema.columns where table_name = 'donations' and column_name = 'donor_pan') then
         alter table public.donations add column donor_pan text;
     end if;
+
+    -- Refresh schema cache
+    NOTIFY pgrst, 'reload config';
 end $$;
 
 -- Enable Row Level Security (RLS)

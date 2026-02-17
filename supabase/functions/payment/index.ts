@@ -168,15 +168,25 @@ Deno.serve(async (req) => {
 
                     if (error) {
                         console.error("Supabase DB Insert Error:", error);
-                        // We still return success to the user as payment succeeded
+                        return new Response(JSON.stringify({
+                            status: "success_but_db_failed",
+                            message: "Payment received but DB save failed",
+                            db_error: error
+                        }), {
+                            headers: { ...corsHeaders, "Content-Type": "application/json" },
+                        });
                     } else {
                         console.log("DB Insert Success");
+                        return new Response(JSON.stringify({ status: "success" }), {
+                            headers: { ...corsHeaders, "Content-Type": "application/json" },
+                        });
                     }
+                } else {
+                    // Should not happen, but return success anyway if payment verified
+                    return new Response(JSON.stringify({ status: "success" }), {
+                        headers: { ...corsHeaders, "Content-Type": "application/json" },
+                    });
                 }
-
-                return new Response(JSON.stringify({ status: "success" }), {
-                    headers: { ...corsHeaders, "Content-Type": "application/json" },
-                });
             } else {
                 console.error(`Signature Mismatch: Expected ${expectedSignature}, Got ${razorpay_signature}`);
                 return new Response(JSON.stringify({ status: "failure", message: "Invalid Signature" }), {
@@ -184,7 +194,7 @@ Deno.serve(async (req) => {
                     headers: { ...corsHeaders, "Content-Type": "application/json" },
                 });
             }
-        }
+        } // Closing verify-payment block
 
         throw new Error(`Unknown action: ${action}`);
 
