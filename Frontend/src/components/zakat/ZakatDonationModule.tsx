@@ -3,6 +3,8 @@ import { Button } from "@/components/ui/button";
 import { CreditCard, Smartphone, Banknote, ShieldCheck, Lock } from "lucide-react";
 import { toast } from "sonner";
 import { motion } from "framer-motion";
+import { getApiUrl } from "@/lib/api";
+import { supabase } from "@/lib/supabase";
 
 const PRESET_AMOUNTS = [500, 1000, 2500, 5000];
 
@@ -35,17 +37,20 @@ export const ZakatDonationModule = () => {
             return;
         }
 
+
+
+        // ...
+
         try {
-            const response = await fetch("/api/create-order", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ amount: donationAmount }),
+            const { data: order, error: orderError } = await supabase.functions.invoke('payment', {
+                body: {
+                    action: 'create-order',
+                    amount: donationAmount
+                }
             });
 
-            const order = await response.json();
-
-            if (!response.ok) {
-                throw new Error(order.error || "Failed to create order");
+            if (orderError || !order) {
+                throw new Error(orderError?.message || "Failed to create order");
             }
 
             const options = {
@@ -58,19 +63,19 @@ export const ZakatDonationModule = () => {
                 order_id: order.id,
                 handler: async function (response: any) {
                     try {
-                        const verifyResponse = await fetch("/api/verify-payment", {
-                            method: "POST",
-                            headers: { "Content-Type": "application/json" },
-                            body: JSON.stringify({
+                        const { data: verifyData, error: verifyError } = await supabase.functions.invoke('payment', {
+                            body: {
+                                action: 'verify-payment',
                                 razorpay_order_id: response.razorpay_order_id,
                                 razorpay_payment_id: response.razorpay_payment_id,
                                 razorpay_signature: response.razorpay_signature,
-                            }),
+                                amount: donationAmount,
+                                is_zakat: true
+                            }
                         });
 
-                        const verifyData = await verifyResponse.json();
 
-                        if (!verifyResponse.ok || verifyData.status !== "success") {
+                        if (verifyError || verifyData?.status !== "success") {
                             throw new Error("Payment verification failed");
                         }
 

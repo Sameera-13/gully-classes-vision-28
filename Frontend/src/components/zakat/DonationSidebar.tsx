@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Heart, Lock, ShieldCheck, Smartphone, CreditCard, Banknote } from "lucide-react";
 import { toast } from "sonner";
+import { getApiUrl } from "@/lib/api";
+import { supabase } from "@/lib/supabase";
 
 interface DonationSidebarProps {
     selectedAmount: number | null;
@@ -44,17 +46,20 @@ export const DonationSidebar = ({ selectedAmount, onAmountChange }: DonationSide
             return;
         }
 
+
+
+        // ...
+
         try {
-            const response = await fetch("/api/create-order", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ amount }),
+            const { data: order, error: orderError } = await supabase.functions.invoke('payment', {
+                body: {
+                    action: 'create-order',
+                    amount: amount
+                }
             });
 
-            const order = await response.json();
-
-            if (!response.ok) {
-                throw new Error(order.error || "Failed to create order");
+            if (orderError || !order) {
+                throw new Error(orderError?.message || "Failed to create order");
             }
 
             const options = {
@@ -67,19 +72,19 @@ export const DonationSidebar = ({ selectedAmount, onAmountChange }: DonationSide
                 order_id: order.id,
                 handler: async function (response: any) {
                     try {
-                        const verifyResponse = await fetch("/api/verify-payment", {
-                            method: "POST",
-                            headers: { "Content-Type": "application/json" },
-                            body: JSON.stringify({
+                        const { data: verifyData, error: verifyError } = await supabase.functions.invoke('payment', {
+                            body: {
+                                action: 'verify-payment',
                                 razorpay_order_id: response.razorpay_order_id,
                                 razorpay_payment_id: response.razorpay_payment_id,
                                 razorpay_signature: response.razorpay_signature,
-                            }),
+                                amount: amount,
+                                is_zakat: true
+                            }
                         });
 
-                        const verifyData = await verifyResponse.json();
 
-                        if (!verifyResponse.ok || verifyData.status !== "success") {
+                        if (verifyError || verifyData?.status !== "success") {
                             throw new Error("Payment verification failed");
                         }
 
