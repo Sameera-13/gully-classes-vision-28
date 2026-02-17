@@ -96,6 +96,40 @@ export const ZakatStats = () => {
                         </motion.div>
                     ))}
                 </div>
+
+                <motion.div
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.4, duration: 0.6 }}
+                    className="mt-16 max-w-4xl mx-auto text-center"
+                >
+                    <div className="relative bg-white rounded-3xl p-8 md:p-12 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.08)] border border-emerald-100 overflow-hidden group hover:shadow-emerald-900/5 transition-all duration-500">
+                        {/* Decorative Background Elements */}
+                        <div className="absolute top-0 left-0 w-32 h-32 bg-emerald-50 rounded-br-full opacity-50 group-hover:scale-110 transition-transform duration-700"></div>
+                        <div className="absolute bottom-0 right-0 w-32 h-32 bg-amber-50 rounded-tl-full opacity-50 group-hover:scale-110 transition-transform duration-700"></div>
+
+                        <div className="relative z-10">
+                            <span className="inline-block py-1 px-3 rounded-full bg-emerald-50 text-emerald-600 text-xs font-bold tracking-wider uppercase mb-6 border border-emerald-100">
+                                Divine Wisdom
+                            </span>
+
+                            <h3 className="text-3xl md:text-5xl font-arabic text-slate-800 mb-6 leading-relaxed dir-rtl" style={{ direction: 'rtl' }}>
+                                خُذْ مِنْ أَمْوَالِهِمْ صَدَقَةً تُطَهِّرُهُمْ وَتُزَكِّيهِم بِهَا
+                            </h3>
+
+                            <div className="w-16 h-1 bg-gradient-to-r from-emerald-200 via-emerald-400 to-emerald-200 mx-auto rounded-full mb-6 opacity-60"></div>
+
+                            <p className="text-lg md:text-xl text-slate-600 font-display italic leading-relaxed max-w-2xl mx-auto">
+                                "Take charity from their wealth to purify and cleanse them by it."
+                            </p>
+
+                            <p className="text-sm text-slate-400 mt-4 font-medium uppercase tracking-widest">
+                                Surah At-Tawbah [9:103]
+                            </p>
+                        </div>
+                    </div>
+                </motion.div>
             </div>
         </section>
     );
