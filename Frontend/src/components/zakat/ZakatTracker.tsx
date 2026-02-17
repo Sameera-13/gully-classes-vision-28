@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { Users, TrendingUp, ChevronRight, User } from "lucide-react";
 
@@ -237,9 +238,9 @@ export const ZakatTracker = () => {
                         <div className="bg-emerald-600 p-4 text-center">
                             <p className="text-white/90 text-sm font-medium flex items-center justify-center gap-2">
                                 Your Zakat has the power to change lives.
-                                <button className="text-white font-bold underline decoration-white/30 underline-offset-4 hover:text-white hover:decoration-white transition-all flex items-center">
+                                <Link to="/donate?type=zakat" className="text-white font-bold underline decoration-white/30 underline-offset-4 hover:text-white hover:decoration-white transition-all flex items-center">
                                     Donate Now <ChevronRight className="w-4 h-4" />
-                                </button>
+                                </Link>
                             </p>
                         </div>
                     </motion.div>
