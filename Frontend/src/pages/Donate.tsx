@@ -18,16 +18,13 @@ import {
   Smartphone,
   Star,
   Award,
-<<<<<<< HEAD
   Briefcase,
-  GraduationCap
-=======
+  GraduationCap,
   User,
   Mail,
   Phone,
   MapPin,
   FileText
->>>>>>> 5296ffee2122b01f621fbf36e37517faa85023da
 } from "lucide-react";
 
 import {
@@ -211,17 +208,15 @@ export default function Donate() {
     }
 
     try {
-<<<<<<< HEAD
       if (paymentFrequency === "Monthly") {
         toast.error("Subscription flow requires specific backend setup. Using One-time for now.");
         return;
-      } else {
-        // Handle One-time Payment Flow
-=======
+      }
+
+      // Handle One-time Payment Flow
       let order;
 
       try {
->>>>>>> 5296ffee2122b01f621fbf36e37517faa85023da
         const response = await fetch("/api/create-order", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -273,19 +268,7 @@ export default function Donate() {
 
               if (!verifyResponse.ok) throw new Error("Payment verification failed");
             }
-<<<<<<< HEAD
-          },
-          prefill: {
-            name: "Donor Name",
-            email: "donor@example.com",
-            contact: "9999999999",
-          },
-          theme: {
-            color: isZakat ? "#059669" : "#3399cc",
-          },
-        };
-=======
->>>>>>> 5296ffee2122b01f621fbf36e37517faa85023da
+
 
             // Custom Success Message
             const successMsg = isZakat
@@ -304,7 +287,7 @@ export default function Donate() {
           contact: donorDetails.phone || "9999999999",
         },
         theme: {
-          color: "#3399cc",
+          color: isZakat ? "#059669" : "#3399cc",
         },
       };
 
@@ -351,24 +334,14 @@ export default function Donate() {
               </h2>
 
               {/* Payment Frequency */}
-<<<<<<< HEAD
               <div className={`flex p-1 rounded-xl mb-6 ${isZakat ? 'bg-emerald-50' : 'bg-secondary/10'}`}>
-=======
-              <div className="flex p-1.5 bg-secondary/10 rounded-xl mb-8">
->>>>>>> 5296ffee2122b01f621fbf36e37517faa85023da
                 {["Monthly", "One-time"].map((frequency) => (
                   <button
                     key={frequency}
                     onClick={() => setPaymentFrequency(frequency as any)}
-<<<<<<< HEAD
                     className={`flex-1 py-2 text-sm font-medium rounded-lg transition-all ${paymentFrequency === frequency
                       ? `${isZakat ? 'bg-emerald-600' : 'bg-primary'} text-white shadow-sm`
                       : "text-muted-foreground hover:text-foreground"
-=======
-                    className={`flex-1 py-3 text-sm font-semibold rounded-lg transition-all duration-300 ${paymentFrequency === frequency
-                      ? "bg-white text-primary shadow-sm ring-1 ring-black/5"
-                      : "text-muted-foreground hover:text-foreground hover:bg-white/50"
->>>>>>> 5296ffee2122b01f621fbf36e37517faa85023da
                       }`}
                   >
                     {frequency}
@@ -385,21 +358,12 @@ export default function Donate() {
                       setSelectedAmount(item.amount);
                       setCustomAmount("");
                     }}
-<<<<<<< HEAD
                     className={`p-4 rounded-xl border-2 text-left transition-all ${selectedAmount === item.amount
                       ? `${themeBorder} ${themeBgLight}`
                       : "border-border hover:border-border/80"
                       }`}
                   >
                     <span className={`text-2xl font-bold font-display ${themePrimaryText}`}>
-=======
-                    className={`p-3 rounded-xl border-2 text-center transition-all duration-200 relative overflow-hidden group ${selectedAmount === item.amount
-                      ? "border-primary bg-primary/5 text-primary"
-                      : "border-border hover:border-primary/30 text-muted-foreground"
-                      }`}
-                  >
-                    <span className="text-lg font-bold font-display block">
->>>>>>> 5296ffee2122b01f621fbf36e37517faa85023da
                       ₹{item.amount.toLocaleString()}
                     </span>
                     {selectedAmount === item.amount && (
@@ -429,11 +393,7 @@ export default function Donate() {
                       setSelectedAmount(null);
                     }}
                     placeholder="Enter amount"
-<<<<<<< HEAD
                     className={`w-full pl-8 pr-4 py-3 border rounded-xl outline-none focus:ring-2 ${isZakat ? 'focus:ring-emerald-600 focus:border-emerald-600' : 'focus:ring-primary focus:border-primary'}`}
-=======
-                    className="w-full pl-8 pr-4 py-3 bg-muted/20 border-2 border-transparent hover:border-border focus:border-primary rounded-xl outline-none transition-all font-semibold text-lg"
->>>>>>> 5296ffee2122b01f621fbf36e37517faa85023da
                   />
                 </div>
               </div>
@@ -528,7 +488,6 @@ export default function Donate() {
                     <button
                       key={method.id}
                       onClick={() => setPaymentMethod(method.id)}
-<<<<<<< HEAD
                       className={`flex-1 py-3 px-4 rounded-xl border-2 flex items-center justify-center gap-2 transition-colors ${paymentMethod === method.id
                         ? `${themeBorder} ${themeBgLight}`
                         : "border-border hover:border-border/80"
@@ -542,15 +501,6 @@ export default function Donate() {
                       >
                         {method.id}
                       </span>
-=======
-                      className={`flex-1 py-3 px-2 rounded-xl border flex items-center justify-center gap-2 transition-all duration-300 ${paymentMethod === method.id
-                        ? "border-primary bg-primary/5 text-primary shadow-sm ring-1 ring-primary/20"
-                        : "border-border hover:border-primary/30 text-muted-foreground hover:bg-muted/30"
-                        }`}
-                    >
-                      <method.icon className="w-4 h-4" />
-                      <span className="font-semibold text-sm">{method.id}</span>
->>>>>>> 5296ffee2122b01f621fbf36e37517faa85023da
                     </button>
                   ))}
                 </div>
@@ -558,11 +508,7 @@ export default function Donate() {
 
               <Button
                 onClick={handleDonate}
-<<<<<<< HEAD
                 className={`w-full btn-hero gap-2 ${isZakat ? 'bg-emerald-600 hover:bg-emerald-700' : 'btn-secondary'}`}
-=======
-                className="w-full btn-secondary btn-hero gap-2 shadow-xl shadow-secondary/20 hover:shadow-secondary/30 transform hover:-translate-y-1"
->>>>>>> 5296ffee2122b01f621fbf36e37517faa85023da
               >
                 <Heart className="w-5 h-5 fill-white text-white" />
                 <span>Donate ₹{customAmount || selectedAmount?.toLocaleString() || "0"}</span>
@@ -589,7 +535,6 @@ export default function Donate() {
               viewport={{ once: true }}
               className="lg:col-span-5 lg:sticky lg:top-32"
             >
-<<<<<<< HEAD
               {!isZakat && (
                 <>
                   <span className="inline-block px-4 py-1.5 rounded-full text-sm font-semibold mb-4 bg-secondary/20 text-secondary-dark">
@@ -627,21 +572,6 @@ export default function Donate() {
                 </div>
               ) : (
                 <div className="space-y-6">
-=======
-              <div className="bg-gradient-to-br from-primary/5 to-transparent p-6 rounded-3xl border border-primary/10">
-                <span className="inline-block px-4 py-1.5 bg-secondary text-secondary-foreground rounded-full text-xs font-bold uppercase tracking-wider mb-6 shadow-sm">
-                  Where Your Money Goes
-                </span>
-                <h2 className="text-3xl md:text-4xl font-bold font-display text-foreground mb-6">
-                  Transparent Fund Allocation
-                </h2>
-                <p className="text-muted-foreground mb-8 text-lg leading-relaxed">
-                  We believe in complete transparency. Here's exactly how your
-                  donation creates impact:
-                </p>
-
-                <div className="space-y-8">
->>>>>>> 5296ffee2122b01f621fbf36e37517faa85023da
                   {impactBreakdown.map((item, index) => (
                     <motion.div
                       key={item.label}
@@ -656,11 +586,7 @@ export default function Donate() {
                       </div>
                       <div className="flex-1">
                         <div className="flex items-center justify-between mb-2">
-<<<<<<< HEAD
                           <h4 className="font-semibold text-foreground">
-=======
-                          <h4 className="font-semibold text-foreground text-lg">
->>>>>>> 5296ffee2122b01f621fbf36e37517faa85023da
                             {item.label}
                           </h4>
                           <span className="text-primary font-bold">
@@ -683,34 +609,15 @@ export default function Donate() {
                     </motion.div>
                   ))}
                 </div>
-<<<<<<< HEAD
               )}
-
-=======
-              </div>
->>>>>>> 5296ffee2122b01f621fbf36e37517faa85023da
             </motion.div>
           </div >
         </div >
       </section >
 
       {/* --- IMPACT MAKERS / DONORS SECTION --- */}
-<<<<<<< HEAD
-      < section className={isZakat ? "hidden" : "py-20 bg-muted/30"} >
-        {/* ... content ... */}
-      </section >
-
-      {/* Why Donate */}
-      < section className={isZakat ? "hidden" : "py-20 section-gradient"} >
-        {/* ... content ... */}
-      </section >
-
-      {/* Other Ways to Help */}
-      < section className={`py-20 ${isZakat ? 'bg-emerald-900' : 'bg-gradient-hero'}`
-      }>
-        <div className="container mx-auto px-4 text-center">
-=======
-      <section className="py-12 md:py-20 bg-muted/30">
+      {/* --- IMPACT MAKERS / DONORS SECTION --- */}
+      <section className={isZakat ? "hidden" : "py-12 md:py-20 bg-muted/30"}>
         <div className="container-tight">
           <SectionTitle
             subtitle="Community"
@@ -785,7 +692,7 @@ export default function Donate() {
       </section>
 
       {/* Why Donate */}
-      <section className="py-12 md:py-20 section-gradient">
+      <section className={isZakat ? "hidden" : "py-12 md:py-20 section-gradient"}>
         <div className="container-tight">
           <div className="max-w-4xl mx-auto">
             <motion.div
@@ -830,9 +737,8 @@ export default function Donate() {
       </section>
 
       {/* Other Ways to Help */}
-      <section className="py-12 md:py-20 bg-gradient-hero">
+      <section className={`py-12 md:py-20 ${isZakat ? 'bg-emerald-900' : 'bg-gradient-hero'}`}>
         <div className="container-tight text-center">
->>>>>>> 5296ffee2122b01f621fbf36e37517faa85023da
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
