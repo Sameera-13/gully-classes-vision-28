@@ -15,7 +15,8 @@ import {
   Smartphone,
   Star,
   Award,
-  Briefcase // Added Briefcase
+  Briefcase,
+  GraduationCap
 } from "lucide-react";
 
 import {
@@ -477,65 +478,50 @@ export default function Donate() {
                   ))}
                 </div>
               )}
-              <div className="h-2 bg-muted rounded-full overflow-hidden">
-                <motion.div
-                  initial={{ width: 0 }}
-                  whileInView={{ width: `${item.percentage}%` }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 1, delay: 0.5 + index * 0.1 }}
-                  className={`h-full rounded-full ${isZakat ? 'bg-emerald-500' : 'bg-gradient-primary'}`}
-                />
-              </div>
-              <p className="text-sm text-muted-foreground mt-1">
-                {item.description}
-              </p>
-          </div>
-        </motion.div>
-                ))}
-      </div>
-    </motion.div>
+
+            </motion.div>
           </div >
         </div >
       </section >
 
-    {/* --- IMPACT MAKERS / DONORS SECTION --- */ }
-    < section className = { isZakat? "hidden": "py-20 bg-muted/30" } >
-      {/* ... content ... */ }
-    </section >
+      {/* --- IMPACT MAKERS / DONORS SECTION --- */}
+      < section className={isZakat ? "hidden" : "py-20 bg-muted/30"} >
+        {/* ... content ... */}
+      </section >
 
-    {/* Why Donate */ }
-    < section className = { isZakat? "hidden": "py-20 section-gradient" } >
-      {/* ... content ... */ }
-    </section >
+      {/* Why Donate */}
+      < section className={isZakat ? "hidden" : "py-20 section-gradient"} >
+        {/* ... content ... */}
+      </section >
 
-    {/* Other Ways to Help */ }
-    < section className = {`py-20 ${isZakat ? 'bg-emerald-900' : 'bg-gradient-hero'}`
-}>
-  <div className="container mx-auto px-4 text-center">
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-    >
-      <h2 className="text-3xl md:text-4xl font-bold font-display text-white mb-6">
-        Can't Donate Right Now?
-      </h2>
-      <p className="text-xl text-white/80 mb-8 max-w-2xl mx-auto">
-        There are many ways to support our mission. Share our story,
-        volunteer your time, or help us find partners.
-      </p>
-      <div className="flex flex-wrap justify-center gap-4">
-        <Button className={`btn-hero ${isZakat ? 'bg-white text-emerald-900 hover:bg-emerald-50' : 'btn-secondary'}`}>
-          Volunteer Instead
-        </Button>
-        <Button
-          className={`btn-hero text-white border-2 ${isZakat ? 'bg-emerald-800 border-emerald-600 hover:bg-emerald-700' : 'bg-primary border-primary hover:bg-primary/90'}`}
-        >
-          Share Our Story
-        </Button>
-      </div>
-    </motion.div>
-  </div>
+      {/* Other Ways to Help */}
+      < section className={`py-20 ${isZakat ? 'bg-emerald-900' : 'bg-gradient-hero'}`
+      }>
+        <div className="container mx-auto px-4 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            <h2 className="text-3xl md:text-4xl font-bold font-display text-white mb-6">
+              Can't Donate Right Now?
+            </h2>
+            <p className="text-xl text-white/80 mb-8 max-w-2xl mx-auto">
+              There are many ways to support our mission. Share our story,
+              volunteer your time, or help us find partners.
+            </p>
+            <div className="flex flex-wrap justify-center gap-4">
+              <Button className={`btn-hero ${isZakat ? 'bg-white text-emerald-900 hover:bg-emerald-50' : 'btn-secondary'}`}>
+                Volunteer Instead
+              </Button>
+              <Button
+                className={`btn-hero text-white border-2 ${isZakat ? 'bg-emerald-800 border-emerald-600 hover:bg-emerald-700' : 'bg-primary border-primary hover:bg-primary/90'}`}
+              >
+                Share Our Story
+              </Button>
+            </div>
+          </motion.div>
+        </div>
       </section >
     </Layout >
   );

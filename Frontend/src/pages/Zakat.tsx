@@ -1,5 +1,6 @@
 import { Layout } from "@/components/layout/Layout";
 import { ZakatHero } from "@/components/zakat/ZakatHero";
+import { ZakatTracker } from "@/components/zakat/ZakatTracker";
 import { ZakatStats } from "@/components/zakat/ZakatStats";
 import { ZakatCauses } from "@/components/zakat/ZakatCauses";
 
@@ -23,6 +24,7 @@ const Zakat = () => {
             <Layout>
                 <ZakatHero />
                 <ZakatStats />
+                <ZakatTracker />
                 <ZakatCauses />
 
                 <ZakatJourney />
