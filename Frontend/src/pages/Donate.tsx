@@ -736,34 +736,58 @@ export default function Donate() {
         </div>
       </section>
 
-      {/* Other Ways to Help */}
-      <section className={`py-12 md:py-20 ${isZakat ? 'bg-emerald-900' : 'bg-gradient-hero'}`}>
+      {/* Bank Details Section */}
+      <section className={`py-12 md:py-20 ${isZakat ? 'bg-emerald-900' : 'bg-gradient-hero'} text-white`}>
         <div className="container-tight text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
+            className="max-w-4xl mx-auto"
           >
-            <h2 className="text-3xl md:text-4xl font-bold font-display text-white mb-6">
-              Can't Donate Right Now?
+            <h2 className="text-3xl md:text-4xl font-bold font-display mb-4">
+              Direct Bank Transfer
             </h2>
-            <p className="text-xl text-white/80 mb-8 max-w-2xl mx-auto">
-              There are many ways to support our mission. Share our story,
-              volunteer your time, or help us find partners.
+            <p className="text-xl opacity-90 mb-10">
+              Prefer a direct transfer? You can donate directly to our bank account.
             </p>
-            <div className="flex flex-wrap justify-center gap-4">
-              <Button className={`btn-hero ${isZakat ? 'bg-white text-emerald-900 hover:bg-emerald-50' : 'btn-secondary'}`}>
-                Volunteer Instead
-              </Button>
-              <Button
-                className={`btn-hero text-white border-2 ${isZakat ? 'bg-emerald-800 border-emerald-600 hover:bg-emerald-700' : 'bg-primary border-primary hover:bg-primary/90'}`}
-              >
-                Share Our Story
-              </Button>
+
+            <div className="bg-white/10 backdrop-blur-md rounded-3xl p-8 border border-white/20 text-left md:text-center shadow-xl">
+              <div className="grid md:grid-cols-2 gap-6 items-center">
+                <div className="space-y-4">
+                  <div className="p-5 bg-black/20 rounded-2xl border border-white/10 hover:bg-black/30 transition-colors">
+                    <p className="text-xs uppercase tracking-widest opacity-70 mb-1 font-semibold">Account Name</p>
+                    <p className="text-lg md:text-xl font-bold font-display text-white">Gully Classes Foundation</p>
+                  </div>
+                  <div className="p-5 bg-black/20 rounded-2xl border border-white/10 hover:bg-black/30 transition-colors">
+                    <p className="text-xs uppercase tracking-widest opacity-70 mb-1 font-semibold">Bank Name</p>
+                    <p className="text-lg md:text-xl font-bold font-display text-white">Yes Bank</p>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <div className="p-5 bg-black/20 rounded-2xl border border-white/10 hover:bg-black/30 transition-colors">
+                    <p className="text-xs uppercase tracking-widest opacity-70 mb-1 font-semibold">Account Number</p>
+                    <p className="text-xl md:text-2xl font-bold font-mono tracking-wide text-white">045994600000259</p>
+                  </div>
+                  <div className="p-5 bg-black/20 rounded-2xl border border-white/10 hover:bg-black/30 transition-colors">
+                    <p className="text-xs uppercase tracking-widest opacity-70 mb-1 font-semibold">IFSC Code</p>
+                    <p className="text-xl md:text-2xl font-bold font-mono tracking-wide text-white">YESB0000459</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-8 pt-6 border-t border-white/10 text-center">
+                <p className="text-sm opacity-80 flex flex-col md:flex-row items-center justify-center gap-2">
+                  <span>For 80G receipt, please share transaction details at:</span>
+                  <a href="mailto:info@gcfindia.in" className="font-bold underline decoration-white/30 hover:decoration-white transition-all">info@gcfindia.in</a>
+                </p>
+              </div>
             </div>
+
           </motion.div>
         </div>
-      </section >
+      </section>
     </Layout >
   );
 }
