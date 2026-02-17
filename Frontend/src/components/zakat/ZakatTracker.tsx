@@ -4,41 +4,85 @@ import { Users, TrendingUp, ChevronRight, User } from "lucide-react";
 
 // Mock data for initial render until Supabase integration is fully live
 // In a real app, replace with Supabase subscription
-const INITIAL_DONATIONS = [
-    { id: 1, name: "Anonymous", amount: 5000, time: "2 mins ago", isAnonymous: true },
-    { id: 2, name: "Fatima S.", amount: 1200, time: "15 mins ago", isAnonymous: false },
-    { id: 3, name: "Mohammed A.", amount: 10000, time: "1 hour ago", isAnonymous: false },
-    { id: 4, name: "Anonymous", amount: 2500, time: "3 hours ago", isAnonymous: true },
-    { id: 5, name: "Zara Khan", amount: 500, time: "5 hours ago", isAnonymous: false },
-];
+import { supabase } from "@/lib/supabase";
+import { formatDistanceToNow } from "date-fns";
 
 const TARGET_AMOUNT = 1000000; // 10 Lakhs Goal
 
 export const ZakatTracker = () => {
-    const [totalRaised, setTotalRaised] = useState(452000);
-    const [donorCount, setDonorCount] = useState(145);
-    const [recentDonations, setRecentDonations] = useState(INITIAL_DONATIONS);
+    const [totalRaised, setTotalRaised] = useState(0);
+    const [donorCount, setDonorCount] = useState(0);
+    const [recentDonations, setRecentDonations] = useState<any[]>([]);
 
-    // Simulated live updates
     useEffect(() => {
-        const interval = setInterval(() => {
-            // Simulate a new donation coming in occasionally
-            if (Math.random() > 0.7) {
-                const newDonation = {
-                    id: Date.now(),
-                    name: Math.random() > 0.5 ? "Anonymous" : "New Donor",
-                    amount: Math.floor(Math.random() * 5000) + 100,
-                    time: "Just now",
-                    isAnonymous: Math.random() > 0.5
-                };
+        const fetchZakatData = async () => {
+            // 1. Get Total Amount & Donor Count
+            const { data: allDonations, error: statsError } = await supabase
+                .from('donations')
+                .select('amount', { count: 'exact' })
+                .eq('donation_type', 'zakat');
 
-                setRecentDonations(prev => [newDonation, ...prev.slice(0, 4)]);
-                setTotalRaised(prev => prev + newDonation.amount);
-                setDonorCount(prev => prev + 1);
+            if (!statsError && allDonations) {
+                const total = allDonations.reduce((sum, d) => sum + (d.amount || 0), 0);
+                setTotalRaised(total);
+                setDonorCount(allDonations.length);
             }
-        }, 8000);
 
-        return () => clearInterval(interval);
+            // 2. Get Recent Visible Donations
+            const { data: recent, error: recentError } = await supabase
+                .from('donations')
+                .select('*')
+                .eq('donation_type', 'zakat')
+                .eq('visibility', 'visible')
+                .order('created_at', { ascending: false })
+                .limit(5);
+
+            if (!recentError && recent) {
+                setRecentDonations(recent.map(d => ({
+                    id: d.id,
+                    name: d.is_anonymous ? "Anonymous" : d.donor_name || d.name || "Donor",
+                    amount: d.amount,
+                    time: d.created_at ? formatDistanceToNow(new Date(d.created_at), { addSuffix: true }) : "Just now",
+                    isAnonymous: d.is_anonymous
+                })));
+            }
+        };
+
+        fetchZakatData();
+
+        // 3. Realtime Subscription
+        const subscription = supabase
+            .channel('zakat-updates')
+            .on(
+                'postgres_changes',
+                {
+                    event: 'INSERT',
+                    schema: 'public',
+                    table: 'donations',
+                    filter: 'donation_type=eq.zakat'
+                },
+                (payload) => {
+                    const newDonation = payload.new;
+                    setTotalRaised(prev => prev + (newDonation.amount || 0));
+                    setDonorCount(prev => prev + 1);
+
+                    if (newDonation.visibility === 'visible') {
+                        const formattedDonation = {
+                            id: newDonation.id,
+                            name: newDonation.is_anonymous ? "Anonymous" : newDonation.donor_name || newDonation.name || "Donor",
+                            amount: newDonation.amount,
+                            time: "Just now",
+                            isAnonymous: newDonation.is_anonymous
+                        };
+                        setRecentDonations(prev => [formattedDonation, ...prev.slice(0, 4)]);
+                    }
+                }
+            )
+            .subscribe();
+
+        return () => {
+            subscription.unsubscribe();
+        };
     }, []);
 
     const percentage = Math.min(Math.round((totalRaised / TARGET_AMOUNT) * 100), 100);
