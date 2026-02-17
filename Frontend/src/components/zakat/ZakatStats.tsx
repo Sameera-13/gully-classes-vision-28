@@ -110,9 +110,7 @@ export const ZakatStats = () => {
                         <div className="absolute bottom-0 right-0 w-32 h-32 bg-amber-50 rounded-tl-full opacity-50 group-hover:scale-110 transition-transform duration-700"></div>
 
                         <div className="relative z-10">
-                            <span className="inline-block py-1 px-3 rounded-full bg-emerald-50 text-emerald-600 text-xs font-bold tracking-wider uppercase mb-6 border border-emerald-100">
-                                Divine Wisdom
-                            </span>
+
 
                             <h3 className="text-3xl md:text-5xl font-arabic text-slate-800 mb-6 leading-relaxed dir-rtl" style={{ direction: 'rtl' }}>
                                 خُذْ مِنْ أَمْوَالِهِمْ صَدَقَةً تُطَهِّرُهُمْ وَتُزَكِّيهِم بِهَا
