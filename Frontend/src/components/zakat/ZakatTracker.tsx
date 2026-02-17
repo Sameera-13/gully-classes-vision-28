@@ -35,7 +35,7 @@ export const ZakatTracker = () => {
                 .select('*')
                 .eq('status', 'success')
                 .order('created_at', { ascending: false })
-                .limit(50); // Increased to show more history
+                .limit(1000); // Increased to show all recent history
 
             if (!recentError && recent) {
                 setRecentDonations(recent.map(d => ({
