@@ -22,6 +22,7 @@ interface Donation {
     currency: string;
     status: string;
     payment_method: string;
+    is_zakat: boolean;
 }
 
 export default function Donations() {
@@ -30,6 +31,24 @@ export default function Donations() {
 
     useEffect(() => {
         fetchDonations();
+
+        // Realtime subscription
+        const channel = supabase
+            .channel("admin-donations")
+            .on(
+                "postgres_changes",
+                { event: "INSERT", schema: "public", table: "donations" },
+                (payload) => {
+                    const newDonation = payload.new as Donation;
+                    setDonations((prev) => [newDonation, ...prev]);
+                    toast.info(`New Donation Received: ₹${newDonation.amount}`);
+                }
+            )
+            .subscribe();
+
+        return () => {
+            supabase.removeChannel(channel);
+        };
     }, []);
 
     const fetchDonations = async () => {
@@ -84,6 +103,7 @@ export default function Donations() {
                                     <TableRow>
                                         <TableHead>Donor</TableHead>
                                         <TableHead>Amount</TableHead>
+                                        <TableHead>Type</TableHead>
                                         <TableHead>Status</TableHead>
                                         <TableHead>Method</TableHead>
                                         <TableHead>Date</TableHead>
@@ -102,6 +122,13 @@ export default function Donations() {
                                             </TableCell>
                                             <TableCell className="font-bold text-primary">
                                                 ₹{donation.amount}
+                                            </TableCell>
+                                            <TableCell>
+                                                {donation.is_zakat ? (
+                                                    <Badge variant="outline" className="border-emerald-500 text-emerald-600 bg-emerald-50">Zakat</Badge>
+                                                ) : (
+                                                    <Badge variant="outline" className="border-blue-500 text-blue-600 bg-blue-50">General</Badge>
+                                                )}
                                             </TableCell>
                                             <TableCell>
                                                 <Badge

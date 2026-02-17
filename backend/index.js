@@ -3,6 +3,7 @@ import Razorpay from "razorpay";
 import cors from "cors";
 import dotenv from "dotenv";
 import nodemailer from "nodemailer";
+import { createClient } from "@supabase/supabase-js";
 
 // Load environment variables from .env file
 dotenv.config();
@@ -16,11 +17,17 @@ app.use(cors());
 // Check for required environment variables
 const keyId = process.env.VITE_RAZORPAY_KEY_ID || process.env.RAZORPAY_KEY_ID;
 const keySecret = process.env.RAZORPAY_KEY_SECRET;
+const supabaseUrl = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
+const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.VITE_SUPABASE_ANON_KEY;
 
 if (!keyId || !keySecret) {
     console.error("CRITICAL ERROR: Razorpay API keys are missing.");
     console.error("Please create a .env file in the backend directory with RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET.");
     process.exit(1);
+}
+
+if (!supabaseUrl || !supabaseKey) {
+    console.warn("WARNING: Supabase URL or Key is missing. Donations will not be saved to database.");
 }
 
 // Initialize Razorpay
@@ -29,13 +36,27 @@ const razorpay = new Razorpay({
     key_secret: keySecret,
 });
 
+// Initialize Supabase
+const supabase = (supabaseUrl && supabaseKey) ? createClient(supabaseUrl, supabaseKey) : null;
+
 console.log("Razorpay initialized with Key ID:", keyId);
 
+// Helper to save donation to Supabase
+async function saveDonationRecord(data) {
+    if (!supabase) return;
+    try {
+        const { error } = await supabase.from('donations').insert([data]);
+        if (error) console.error("Error saving donation to Supabase:", error);
+        else console.log("Donation saved to Supabase:", data.payment_id || data.order_id);
+    } catch (err) {
+        console.error("Exception saving donation:", err);
+    }
+}
 
 // Route to create a one-time order
 app.post("/api/payment/order", async (req, res) => {
     try {
-        const { amount } = req.body;
+        const { amount, notes } = req.body;
 
         if (!amount) {
             return res.status(400).json({ error: "Amount is required" });
@@ -45,9 +66,14 @@ app.post("/api/payment/order", async (req, res) => {
             amount: amount * 100, // Amount in paise
             currency: "INR",
             receipt: `receipt_${Date.now()}`,
+            notes: notes || {}
         };
 
         const order = await razorpay.orders.create(options);
+
+        // Optionally perform an initial save or log
+        console.log("Order created:", order.id);
+
         res.json(order);
     } catch (error) {
         console.error("Error creating order:", error);
@@ -61,14 +87,14 @@ app.post("/api/payment/order", async (req, res) => {
 // Route to create a monthly subscription
 app.post("/api/payment/subscription", async (req, res) => {
     try {
-        const { amount } = req.body;
+        const { amount, notes } = req.body;
 
         if (!amount) {
             return res.status(400).json({ error: "Amount is required" });
         }
 
-        // 1. Create a Plan (In production, you would handle this more dynamically or cache plans)
-        // Note: Creating a plan every time is not ideal for production but works for checking functionality.
+        // 1. Create a Plan 
+        // Note: In production you should check if a plan for this amount already exists to avoid clutter
         const planOptions = {
             period: "monthly",
             interval: 1,
@@ -85,16 +111,18 @@ app.post("/api/payment/subscription", async (req, res) => {
         // 2. Create a Subscription for that Plan
         const subscriptionOptions = {
             plan_id: plan.id,
-            total_count: 120, // Max cycles (e.g., 10 years)
+            total_count: 120, // 10 years
             quantity: 1,
             customer_notify: 1,
+            notes: notes || {}
         };
 
         const subscription = await razorpay.subscriptions.create(subscriptionOptions);
 
         res.json({
             subscription_id: subscription.id,
-            key_id: keyId
+            key_id: keyId,
+            plan_id: plan.id
         });
 
     } catch (error) {
@@ -106,21 +134,61 @@ app.post("/api/payment/subscription", async (req, res) => {
     }
 });
 
-// Route to verify payment
+// Route to verify payment (One-time and Subscription First Charge)
 app.post("/api/payment/verify", async (req, res) => {
     try {
         const crypto = await import("crypto");
-        const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = req.body;
+        const {
+            razorpay_order_id,
+            razorpay_payment_id,
+            razorpay_signature,
+            razorpay_subscription_id,
+            amount, // Optional, passed from frontend for record keeping
+            donor_details, // Passed from frontend
+            is_zakat
+        } = req.body;
 
-        const body = razorpay_order_id + "|" + razorpay_payment_id;
-        const expectedSignature = crypto.createHmac("sha256", keySecret)
-            .update(body.toString())
-            .digest("hex");
+        let expectedSignature;
+
+        if (razorpay_subscription_id) {
+            // Subscription verification
+            const body = razorpay_payment_id + "|" + razorpay_subscription_id;
+            expectedSignature = crypto.createHmac("sha256", keySecret)
+                .update(body.toString())
+                .digest("hex");
+        } else {
+            // One-time order verification
+            const body = razorpay_order_id + "|" + razorpay_payment_id;
+            expectedSignature = crypto.createHmac("sha256", keySecret)
+                .update(body.toString())
+                .digest("hex");
+        }
 
         if (expectedSignature === razorpay_signature) {
+            // Save to Supabase
+            if (supabase && donor_details) {
+                const donationData = {
+                    payment_id: razorpay_payment_id,
+                    order_id: razorpay_order_id || razorpay_subscription_id,
+                    amount: amount,
+                    currency: "INR",
+                    status: "success",
+                    payment_method: razorpay_subscription_id ? "subscription" : "one-time",
+                    donor_name: donor_details.fullName,
+                    donor_email: donor_details.email,
+                    donor_phone: donor_details.phone,
+                    donor_address: donor_details.address || "",
+                    donor_pan: donor_details.pan || "",
+                    is_zakat: !!is_zakat,
+                    created_at: new Date().toISOString()
+                };
+
+                await saveDonationRecord(donationData);
+            }
+
             res.json({ status: "success" });
         } else {
-            res.status(400).json({ status: "failure" });
+            res.status(400).json({ status: "failure", message: "Invalid Signature" });
         }
     } catch (error) {
         console.error("Payment verification failed:", error);
@@ -139,7 +207,7 @@ app.post("/api/send-email", async (req, res) => {
         }
 
         const transporter = nodemailer.createTransport({
-            service: "gmail", // Or your SMTP service
+            service: "gmail",
             auth: {
                 user: process.env.EMAIL_USER,
                 pass: process.env.EMAIL_PASS,

@@ -21,7 +21,8 @@ export const ZakatTracker = () => {
             const { data: allDonations, error: statsError } = await supabase
                 .from('donations')
                 .select('amount', { count: 'exact' })
-                .eq('donation_type', 'zakat');
+                .eq('is_zakat', true)
+                .eq('status', 'success');
 
             if (!statsError && allDonations) {
                 const total = allDonations.reduce((sum, d) => sum + (d.amount || 0), 0);
@@ -33,18 +34,18 @@ export const ZakatTracker = () => {
             const { data: recent, error: recentError } = await supabase
                 .from('donations')
                 .select('*')
-                .eq('donation_type', 'zakat')
-                .eq('visibility', 'visible')
+                .eq('is_zakat', true)
+                .eq('status', 'success')
                 .order('created_at', { ascending: false })
                 .limit(5);
 
             if (!recentError && recent) {
                 setRecentDonations(recent.map(d => ({
                     id: d.id,
-                    name: d.is_anonymous ? "Anonymous" : d.donor_name || d.name || "Donor",
+                    name: d.donor_name || "Anonymous",
                     amount: d.amount,
                     time: d.created_at ? formatDistanceToNow(new Date(d.created_at), { addSuffix: true }) : "Just now",
-                    isAnonymous: d.is_anonymous
+                    isAnonymous: !d.donor_name
                 })));
             }
         };
@@ -60,20 +61,21 @@ export const ZakatTracker = () => {
                     event: 'INSERT',
                     schema: 'public',
                     table: 'donations',
-                    filter: 'donation_type=eq.zakat'
+                    filter: 'is_zakat=eq.true'
                 },
                 (payload) => {
                     const newDonation = payload.new;
-                    setTotalRaised(prev => prev + (newDonation.amount || 0));
-                    setDonorCount(prev => prev + 1);
+                    // Only process successful donations (though usually we only insert success from backend)
+                    if (newDonation.status === 'success') {
+                        setTotalRaised(prev => prev + (newDonation.amount || 0));
+                        setDonorCount(prev => prev + 1);
 
-                    if (newDonation.visibility === 'visible') {
                         const formattedDonation = {
                             id: newDonation.id,
-                            name: newDonation.is_anonymous ? "Anonymous" : newDonation.donor_name || newDonation.name || "Donor",
+                            name: newDonation.donor_name || "Anonymous",
                             amount: newDonation.amount,
                             time: "Just now",
-                            isAnonymous: newDonation.is_anonymous
+                            isAnonymous: !newDonation.donor_name
                         };
                         setRecentDonations(prev => [formattedDonation, ...prev.slice(0, 4)]);
                     }
@@ -82,7 +84,7 @@ export const ZakatTracker = () => {
             .subscribe();
 
         return () => {
-            subscription.unsubscribe();
+            supabase.removeChannel(subscription);
         };
     }, []);
 

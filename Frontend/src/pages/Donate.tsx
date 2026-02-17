@@ -187,6 +187,11 @@ export default function Donate() {
     });
   };
 
+  // ... inside Donate component
+  import { LiveDonationTicker } from "@/components/ui/LiveDonationTicker";
+
+  // ... existing code
+
   const handleDonate = async () => {
     const amount = customAmount || selectedAmount;
 
@@ -208,77 +213,99 @@ export default function Donate() {
     }
 
     try {
-      if (paymentFrequency === "Monthly") {
-        toast.error("Subscription flow requires specific backend setup. Using One-time for now.");
-        return;
-      }
-
-      // Handle One-time Payment Flow
       let order;
+      let subscriptionId;
 
-      try {
-        const response = await fetch("/api/create-order", {
+      if (paymentFrequency === "Monthly") {
+        // Subscription Flow
+        const response = await fetch("/api/payment/subscription", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             amount,
             notes: {
-              frequency: paymentFrequency.toLowerCase(),
-              type: "donation",
-              image: logo,
+              type: "subscription",
+              is_zakat: isZakat,
               ...donorDetails
             }
           }),
         });
 
-        if (!response.ok) throw new Error("Backend API not found");
+        if (!response.ok) {
+          const err = await response.json();
+          throw new Error(err.error || "Failed to create subscription");
+        }
+
+        const data = await response.json();
+        subscriptionId = data.subscription_id;
+
+      } else {
+        // One-time Payment Flow
+        const response = await fetch("/api/payment/order", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            amount,
+            notes: {
+              frequency: "one-time", // Fixed: explicit string
+              type: "donation",
+              is_zakat: isZakat,
+              ...donorDetails
+            }
+          }),
+        });
+
+        if (!response.ok) {
+          const err = await response.json();
+          throw new Error(err.error || "Failed to create order");
+        }
+
         order = await response.json();
-      } catch (apiError) {
-        console.warn("Backend API not available, using mock mode for testing.", apiError);
-        // Mock Order for Frontend-only testing
-        order = {
-          id: "order_mock_" + Date.now(),
-          amount: amount * 100, // Convert to paisa
-          currency: "INR"
-        };
-        toast.info("Using Test Mode (Backend unavailable)");
       }
 
       const options = {
-        key: import.meta.env.VITE_RAZORPAY_KEY_ID || "rzp_live_S6xObEt2lXhm57", // Use Live Key as fallback if env missing
-        amount: order.amount,
-        currency: order.currency,
+        key: import.meta.env.VITE_RAZORPAY_KEY_ID || "rzp_test_YourTestKeyHere", // Fallback for safety
+        amount: order?.amount, // Only for one-time
+        currency: order?.currency || "INR",
         name: "Gully Classes Foundation",
         description: isZakat ? "Zakat Donation" : (paymentFrequency === "Monthly" ? "Monthly Subscription" : "Donation for Education"),
         image: logo,
-        order_id: order.id.startsWith("order_mock") ? undefined : order.id, // Don't pass mock ID to Razorpay
+        order_id: order?.id, // Only for one-time
+        subscription_id: subscriptionId, // Only for subscription
         handler: async function (response: any) {
           try {
-            // Only verify if not a mock order
-            if (!order.id.startsWith("order_mock_")) {
-              const verifyResponse = await fetch("/api/verify-payment", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                  razorpay_order_id: response.razorpay_order_id,
-                  razorpay_payment_id: response.razorpay_payment_id,
-                  razorpay_signature: response.razorpay_signature,
-                }),
-              });
+            const verifyPayload = {
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_order_id: response.razorpay_order_id,
+              razorpay_signature: response.razorpay_signature,
+              razorpay_subscription_id: response.razorpay_subscription_id,
+              amount: amount,
+              donor_details: donorDetails,
+              is_zakat: isZakat
+            };
 
-              if (!verifyResponse.ok) throw new Error("Payment verification failed");
-            }
+            const verifyResponse = await fetch("/api/payment/verify", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(verifyPayload),
+            });
 
+            if (!verifyResponse.ok) throw new Error("Payment verification failed");
 
             // Custom Success Message
             const successMsg = isZakat
-              ? `Zakat Received! Payment ID: ${response.razorpay_payment_id}`
-              : `Payment Successful! Payment ID: ${response.razorpay_payment_id}`;
+              ? `JazakAllah Khair! Zakat Received. Payment ID: ${response.razorpay_payment_id}`
+              : `Thank you! Payment Successful. ID: ${response.razorpay_payment_id}`;
 
             toast.success(successMsg);
+
+            // Clear form
+            setCustomAmount("");
+            setSelectedAmount(null);
+
           } catch (err) {
             console.error(err);
-            toast.error("Payment verification failed");
+            toast.error("Payment verification failed, but payment may have been deducted. Please contact support.");
           }
         },
         prefill: {
@@ -289,12 +316,15 @@ export default function Donate() {
         theme: {
           color: isZakat ? "#059669" : "#3399cc",
         },
+        modal: {
+          ondismiss: function () {
+            toast.info("Payment Cancelled");
+          }
+        }
       };
 
       const paymentObject = new (window as any).Razorpay(options);
       paymentObject.open();
-
-
 
     } catch (error: any) {
       console.error("Payment Error:", error);
@@ -304,6 +334,7 @@ export default function Donate() {
 
   return (
     <Layout>
+      <LiveDonationTicker />
       <PageHero
         title={isZakat ? "Donate Zakat" : "Donate Now"}
         subtitle={isZakat ? "Purify Your Wealth" : "Transform a Life"}
