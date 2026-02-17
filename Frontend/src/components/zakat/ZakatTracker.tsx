@@ -35,7 +35,7 @@ export const ZakatTracker = () => {
                 .select('*')
                 .eq('status', 'success')
                 .order('created_at', { ascending: false })
-                .limit(5);
+                .limit(50); // Increased to show more history
 
             if (!recentError && recent) {
                 setRecentDonations(recent.map(d => ({
@@ -59,11 +59,9 @@ export const ZakatTracker = () => {
                     event: 'INSERT',
                     schema: 'public',
                     table: 'donations',
-                    // filter: 'is_zakat=eq.true' // Removed to show ALL donations
                 },
                 (payload) => {
                     const newDonation = payload.new;
-                    // Only process successful donations (though usually we only insert success from backend)
                     if (newDonation.status === 'success') {
                         setTotalRaised(prev => prev + (newDonation.amount || 0));
                         setDonorCount(prev => prev + 1);
@@ -75,7 +73,7 @@ export const ZakatTracker = () => {
                             time: "Just now",
                             isAnonymous: !newDonation.donor_name
                         };
-                        setRecentDonations(prev => [formattedDonation, ...prev.slice(0, 4)]);
+                        setRecentDonations(prev => [formattedDonation, ...prev]);
                     }
                 }
             )
@@ -200,42 +198,52 @@ export const ZakatTracker = () => {
                                 {/* Right Side: Recent Donations Feed */}
                                 <div className="md:col-span-5 relative">
                                     <div className="absolute inset-0 bg-slate-50 rounded-2xl transform rotate-3 scale-[0.98] z-0"></div>
-                                    <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm relative z-10 h-full flex flex-col">
-                                        <div className="flex items-center justify-between mb-6 pb-4 border-b border-slate-50">
+                                    <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm relative z-10 h-[400px] flex flex-col">
+                                        <div className="flex items-center justify-between mb-4 pb-4 border-b border-slate-50 z-20 bg-white">
                                             <h3 className="font-bold text-slate-800 text-lg flex items-center gap-2">
                                                 Recent Contributions
                                             </h3>
                                         </div>
 
-                                        <div className="space-y-4 flex-grow overflow-hidden">
-                                            {recentDonations.slice(0, 4).map((donation) => (
-                                                <motion.div
-                                                    key={donation.id}
-                                                    initial={{ opacity: 0, x: 10 }}
-                                                    whileInView={{ opacity: 1, x: 0 }}
-                                                    viewport={{ once: true }}
-                                                    className="flex items-center justify-between group"
-                                                >
-                                                    <div className="flex items-center gap-3">
-                                                        <div className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold border ${donation.isAnonymous ? 'bg-slate-50 text-slate-400 border-slate-100' : 'bg-emerald-50 text-emerald-700 border-emerald-100'}`}>
-                                                            {donation.isAnonymous ? <User className="w-4 h-4" /> : (donation.name.charAt(0) || "D")}
+                                        <div className="flex-grow overflow-hidden relative mask-image-gradient-to-b">
+                                            <motion.div
+                                                animate={{ y: [0, -1000] }} // Adjust based on content height estimates or calculate dynamically if possible. simpler to just loop a long list
+                                                transition={{
+                                                    repeat: Infinity,
+                                                    duration: Math.max(20, recentDonations.length * 2), // Adjust speed based on length
+                                                    ease: "linear",
+                                                    repeatType: "loop"
+                                                }}
+                                                className="space-y-4"
+                                            >
+                                                {/* Render List Duplicate for smooth loop if needed, for now just rendering all */}
+                                                {[...recentDonations, ...recentDonations].map((donation, index) => (
+                                                    <div
+                                                        key={`${donation.id}-${index}`}
+                                                        className="flex items-center justify-between group p-2 rounded-lg hover:bg-slate-50 transition-colors"
+                                                    >
+                                                        <div className="flex items-center gap-3">
+                                                            <div className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold border ${donation.isAnonymous ? 'bg-slate-50 text-slate-400 border-slate-100' : 'bg-emerald-50 text-emerald-700 border-emerald-100'}`}>
+                                                                {donation.isAnonymous ? <User className="w-4 h-4" /> : (donation.name.charAt(0) || "D")}
+                                                            </div>
+                                                            <div>
+                                                                <div className="font-semibold text-slate-700 text-sm group-hover:text-emerald-700 transition-colors">
+                                                                    {donation.name}
+                                                                </div>
+                                                                <div className="text-xs text-slate-400">
+                                                                    {donation.time}
+                                                                </div>
+                                                            </div>
                                                         </div>
-                                                        <div>
-                                                            <div className="font-semibold text-slate-700 text-sm group-hover:text-emerald-700 transition-colors">
-                                                                {donation.name}
-                                                            </div>
-                                                            <div className="text-xs text-slate-400">
-                                                                {donation.time}
-                                                            </div>
+                                                        <div className="font-bold text-slate-800 text-sm bg-slate-50 px-2 py-1 rounded-md border border-slate-100 group-hover:border-emerald-200 transition-colors">
+                                                            ₹{donation.amount.toLocaleString()}
                                                         </div>
                                                     </div>
-                                                    <div className="font-bold text-slate-800 text-sm bg-slate-50 px-2 py-1 rounded-md border border-slate-100 group-hover:border-emerald-200 transition-colors">
-                                                        ₹{donation.amount.toLocaleString()}
-                                                    </div>
-                                                </motion.div>
-                                            ))}
+                                                ))}
+                                            </motion.div>
+
                                             {recentDonations.length === 0 && (
-                                                <div className="text-center py-8 text-slate-400 italic text-sm">
+                                                <div className="text-center py-8 text-slate-400 italic text-sm absolute inset-0 flex items-center justify-center">
                                                     Be the first to donate today.
                                                 </div>
                                             )}
