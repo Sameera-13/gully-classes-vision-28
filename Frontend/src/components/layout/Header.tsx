@@ -404,7 +404,7 @@ export function Header() {
               <Link to="/zakat" className="block pt-4">
                 <Button className="w-full gap-2 bg-emerald-600 hover:bg-emerald-700 text-white border-none shadow-md">
                   <HeartHandshake className="w-4 h-4" />
-                  Pay Zakat
+                  Zakat
                 </Button>
               </Link>
               <Link to="/donate" className="block pt-2">
