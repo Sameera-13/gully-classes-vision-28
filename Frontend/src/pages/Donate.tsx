@@ -356,19 +356,9 @@ export default function Donate() {
               </h2>
 
               {/* Payment Frequency */}
-              <div className={`flex p-1 rounded-xl mb-6 ${isZakat ? 'bg-emerald-50' : 'bg-secondary/10'}`}>
-                {["One-time"].map((frequency) => (
-                  <button
-                    key={frequency}
-                    onClick={() => setPaymentFrequency(frequency as any)}
-                    className={`flex-1 py-2 text-sm font-medium rounded-lg transition-all ${paymentFrequency === frequency
-                      ? `${isZakat ? 'bg-emerald-600' : 'bg-primary'} text-white shadow-sm`
-                      : "text-muted-foreground hover:text-foreground"
-                      }`}
-                  >
-                    {frequency}
-                  </button>
-                ))}
+              {/* Payment Frequency - Hidden for now */}
+              <div className="hidden">
+                {/* ... removed ... */}
               </div>
 
               {/* Amount Selection */}
