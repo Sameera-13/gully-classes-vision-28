@@ -23,6 +23,9 @@ export const ZakatFooterCTA = () => {
                             Donate Zakat Now <Heart className="w-6 h-6 ml-2 fill-current" />
                         </Button>
                     </Link>
+                    <div className="mt-8 pt-4 border-t border-slate-100 text-xs text-slate-300">
+                        Deployment ID: v-20260217-1736
+                    </div>
                 </div>
             </div>
         </section>
