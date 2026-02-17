@@ -53,7 +53,7 @@ export const ZakatDonationModule = () => {
                 amount: order.amount,
                 currency: order.currency,
                 name: "Gully Classes Foundation",
-                description: "Zakat Donation",
+                description: "زكاة Donation",
                 image: "https://www.gcfindia.in/logo.png",
                 order_id: order.id,
                 handler: async function (response: any) {
@@ -74,7 +74,7 @@ export const ZakatDonationModule = () => {
                             throw new Error("Payment verification failed");
                         }
 
-                        toast.success(`Zakat Received! JazakAllah Khair.`, {
+                        toast.success(`زكاة Received! JazakAllah Khair.`, {
                             description: `Payment ID: ${response.razorpay_payment_id}`
                         });
                         setAmount(2500);
@@ -110,10 +110,10 @@ export const ZakatDonationModule = () => {
                         <div className="p-8 md:p-12">
                             <div className="text-center mb-10">
                                 <h2 className="text-3xl font-bold font-display text-slate-900 mb-2">
-                                    Fulfill Your Zakat Obligation
+                                    Fulfill Your زكاة Obligation
                                 </h2>
                                 <p className="text-slate-500">
-                                    Calculate and donate your Zakat securely to reach those who need it most.
+                                    Calculate and donate your زكاة securely to reach those who need it most.
                                 </p>
                             </div>
 
@@ -129,8 +129,8 @@ export const ZakatDonationModule = () => {
                                                 key={preset}
                                                 onClick={() => setAmount(preset)}
                                                 className={`py-4 px-4 rounded-xl border-2 text-lg font-bold transition-all duration-200 ${amount === preset
-                                                        ? "border-emerald-500 bg-emerald-50 text-emerald-700 shadow-sm"
-                                                        : "border-slate-100 bg-white text-slate-600 hover:border-emerald-200"
+                                                    ? "border-emerald-500 bg-emerald-50 text-emerald-700 shadow-sm"
+                                                    : "border-slate-100 bg-white text-slate-600 hover:border-emerald-200"
                                                     }`}
                                             >
                                                 ₹{preset.toLocaleString()}
@@ -164,8 +164,8 @@ export const ZakatDonationModule = () => {
                                                     key={m.id}
                                                     onClick={() => setPaymentMethod(m.id)}
                                                     className={`flex flex-col items-center justify-center p-3 rounded-xl border transition-all ${paymentMethod === m.id
-                                                            ? "border-emerald-500 bg-emerald-50 text-emerald-700"
-                                                            : "border-slate-100 hover:border-emerald-200 text-slate-400 hover:text-emerald-600"
+                                                        ? "border-emerald-500 bg-emerald-50 text-emerald-700"
+                                                        : "border-slate-100 hover:border-emerald-200 text-slate-400 hover:text-emerald-600"
                                                         }`}
                                                 >
                                                     <m.icon size={20} className="mb-1.5" />
