@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Heart, ChevronDown, User, Briefcase, Phone, Target, Users, Scale, Landmark, FileText, Award, HandCoins } from "lucide-react";
+import { Menu, X, Heart, ChevronDown, User, Briefcase, Phone, Target, Users, Scale, Landmark, FileText, Award, HeartHandshake } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 import logo from "@/assets/gully-classes-logo-new.jpg";
@@ -81,7 +81,7 @@ export function Header() {
             </a>
             <Link to="/zakat">
               <Button className="gap-2 py-2 px-6 h-auto text-sm shadow-md hover:shadow-lg transition-all duration-300 bg-emerald-600 hover:bg-emerald-700 text-white border-none">
-                <HandCoins className="w-4 h-4" />
+                <HeartHandshake className="w-4 h-4" />
                 Zakat
               </Button>
             </Link>

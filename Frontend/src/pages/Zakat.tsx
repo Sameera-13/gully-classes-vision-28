@@ -1,3 +1,4 @@
+import { Layout } from "@/components/layout/Layout";
 import { ZakatHero } from "@/components/zakat/ZakatHero";
 import { ZakatStats } from "@/components/zakat/ZakatStats";
 import { ZakatCauses } from "@/components/zakat/ZakatCauses";
@@ -19,17 +20,19 @@ const Zakat = () => {
             exit={{ opacity: 0 }}
             className="min-h-screen bg-slate-50 font-sans selection:bg-emerald-100 selection:text-emerald-900"
         >
-            <ZakatHero />
-            <ZakatStats />
-            <ZakatCauses />
+            <Layout>
+                <ZakatHero />
+                <ZakatStats />
+                <ZakatCauses />
 
-            <ZakatJourney />
-            <TransparencySection />
-            <ZakatTrust />
-            <ZakatFAQ />
-            <ZakatSupport />
-            <ZakatFooterCTA />
-            <FloatingDonateButton />
+                <ZakatJourney />
+                <TransparencySection />
+                <ZakatTrust />
+                <ZakatFAQ />
+                <ZakatSupport />
+                <ZakatFooterCTA />
+                <FloatingDonateButton />
+            </Layout>
         </motion.div>
     );
 };
