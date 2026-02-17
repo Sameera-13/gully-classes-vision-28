@@ -26,6 +26,7 @@ import heroBanner from "@/assets/hero-banner.jpg";
 import heroGroup from "@/assets/hero-group-photo.jpg";
 import heroRiver from "@/assets/hero-river-cleanup.jpg";
 import womenEmpowerment from "@/assets/women-empowerment-new.jpg";
+import educationGroup from "@/assets/education-group.jpg";
 
 // Restoring missing imports for other sections
 import aboutStudent from "@/assets/education-class.jpg";
@@ -42,7 +43,7 @@ const heroSlides = [
   },
   {
     id: 2,
-    image: heroBanner,
+    image: educationGroup,
     title: "Empowering Minds",
     highlight: "Through Quality Education",
     description: "Providing free, quality education to underprivileged children, bridging the gap and opening doors to a world of opportunities."
@@ -123,8 +124,7 @@ export default function Index() {
   return (
     <Layout>
       {/* Hero Section */}
-      {/* Hero Section */}
-      <section className="relative h-auto lg:h-[750px] block overflow-hidden bg-gray-900 border-b border-white/10">
+      <section className="relative h-[85vh] lg:h-[90vh] block overflow-hidden bg-gray-900 border-b border-white/10">
         <div className="relative w-full h-full lg:absolute lg:inset-0">
           <AnimatePresence mode="wait">
             <motion.div
@@ -133,45 +133,25 @@ export default function Index() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 1 }}
-              className="relative w-full h-auto lg:absolute lg:inset-0 lg:h-full"
+              className="relative w-full h-full lg:absolute lg:inset-0 lg:h-full"
             >
-              {/* Background Image - Natural Height on Mobile, Cover on Desktop */}
-              <div className="relative w-full h-auto lg:absolute lg:inset-0 lg:h-full bg-gray-900">
+              <div className="relative w-full h-full bg-gray-900">
                 <img
                   src={heroSlides[currentSlide].image}
                   alt={heroSlides[currentSlide].title}
-                  className="w-full h-auto block lg:w-full lg:h-full lg:object-cover lg:object-center transition-transform duration-700"
+                  className="w-full h-full object-cover object-center transition-transform duration-700"
                 />
-                {/* Gradient Overlay */}
-                <div className="absolute inset-0 bg-black/40 lg:bg-gradient-to-r lg:from-black/80 lg:via-black/50 lg:to-transparent" />
+                <div className="absolute inset-0 bg-black/30 lg:bg-gradient-to-r lg:from-black/80 lg:via-black/50 lg:to-transparent" />
               </div>
             </motion.div>
           </AnimatePresence>
         </div>
 
-        {/* Decorative Elements */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none z-10">
-          <motion.div
-            animate={{
-              scale: [1, 1.2, 1],
-              opacity: [0.3, 0.5, 0.3]
-            }}
-            transition={{ duration: 8, repeat: Infinity }}
-            className="absolute top-10 right-10 md:top-20 md:right-20 w-64 h-64 md:w-96 md:h-96 bg-secondary/20 rounded-full blur-3xl"
-          />
-          <motion.div
-            animate={{
-              scale: [1.2, 1, 1.2],
-              opacity: [0.3, 0.5, 0.3]
-            }}
-            transition={{ duration: 8, repeat: Infinity, delay: 4 }}
-            className="absolute bottom-10 left-10 md:bottom-20 md:left-20 w-48 h-48 md:w-64 md:h-64 bg-white/10 rounded-full blur-3xl"
-          />
-        </div>
 
-        {/* Content Container - Absolute Overlay, Left Aligned, Vertically Centered */}
-        <div className="absolute inset-0 container mx-auto px-5 flex flex-col justify-center items-start z-20 pointer-events-none">
-          <div className="max-w-[90%] lg:max-w-3xl pointer-events-auto w-full text-left">
+
+        {/* Content Container */}
+        <div className="absolute inset-0 container-tight flex flex-col justify-center items-start z-20 pointer-events-none px-5 md:px-0">
+          <div className="max-w-full lg:max-w-3xl pointer-events-auto w-full text-left">
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentSlide}
@@ -180,35 +160,35 @@ export default function Index() {
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.5 }}
               >
-                <div className="mb-3 lg:mb-6 flex justify-start">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-black/40 backdrop-blur-md rounded-full text-[10px] lg:text-sm font-semibold text-white border border-white/20 shadow-lg">
-                    <span className="w-1.5 h-1.5 lg:w-2 lg:h-2 bg-secondary rounded-full animate-pulse" />
+                <div className="mb-4 lg:mb-8 flex justify-start">
+                  <span className="inline-flex items-center gap-2 px-4 py-1.5 bg-black/40 backdrop-blur-md rounded-full text-xs lg:text-sm font-semibold text-white border border-white/20 shadow-lg">
+                    <span className="w-2 h-2 bg-secondary rounded-full animate-pulse" />
                     Transforming Lives Through Education
                   </span>
                 </div>
 
-                <h1 className="text-[20px] md:text-5xl lg:text-7xl font-bold font-display text-white mb-2 lg:mb-6 leading-tight drop-shadow-2xl text-left">
+                <h1 className="text-[32px] md:text-5xl lg:text-7xl font-bold font-display text-white mb-5 lg:mb-6 leading-tight drop-shadow-2xl text-left">
                   {heroSlides[currentSlide].title}
-                  <span className="block text-secondary drop-shadow-md mt-1 lg:mt-2">{heroSlides[currentSlide].highlight}</span>
+                  <span className="block text-secondary drop-shadow-md mt-2">{heroSlides[currentSlide].highlight}</span>
                 </h1>
 
-                <p className="text-[12px] md:text-2xl text-white/95 mb-4 lg:mb-8 max-w-2xl drop-shadow-lg leading-relaxed font-medium text-left">
+                <p className="text-base md:text-xl text-white/95 mb-8 md:mb-8 max-w-2xl drop-shadow-lg leading-relaxed font-medium text-left">
                   {heroSlides[currentSlide].description}
                 </p>
 
-                <div className="flex flex-row gap-2 lg:gap-4 w-full sm:w-auto items-start justify-start">
-                  <Link to="/donate" className="w-auto">
-                    <Button className="btn-hero min-w-[110px] lg:min-w-[180px] w-auto bg-primary text-white border-2 border-primary hover:bg-transparent hover:border-white hover:text-white transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-xl hover:shadow-2xl group gap-1.5 text-xs lg:text-lg px-4 py-2 lg:px-8 lg:py-6 h-auto">
-                      <Heart className="w-3.5 h-3.5 lg:w-6 lg:h-6 fill-white text-white group-hover:fill-transparent transition-colors" />
+                <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto items-stretch sm:items-start justify-start mb-12 md:mb-0">
+                  <Link to="/donate" className="w-full sm:w-auto">
+                    <Button className="w-full sm:w-auto btn-hero bg-primary text-white border-2 border-primary hover:bg-transparent hover:border-white hover:text-white transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-xl hover:shadow-2xl group gap-2 text-base lg:text-lg px-6 py-3 min-h-[48px] h-auto">
+                      <Heart className="w-5 h-5 fill-white text-white group-hover:fill-transparent transition-colors" />
                       Donate Now
                     </Button>
                   </Link>
-                  <Link to="/get-involved" className="w-auto">
+                  <Link to="/get-involved" className="w-full sm:w-auto">
                     <Button
-                      className="btn-hero min-w-[110px] lg:min-w-[180px] w-auto bg-white/10 text-white border-2 border-white/80 hover:bg-white hover:text-primary transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-xl hover:shadow-2xl group backdrop-blur-sm text-xs lg:text-lg px-4 py-2 lg:px-8 lg:py-6 h-auto"
+                      className="w-full sm:w-auto btn-hero bg-white/10 text-white border-2 border-white/80 hover:bg-white hover:text-primary transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-xl hover:shadow-2xl group backdrop-blur-sm text-base lg:text-lg px-6 py-3 min-h-[48px] h-auto"
                     >
                       Become a Partner
-                      <ArrowRight className="w-3.5 h-3.5 lg:w-6 lg:h-6 ml-2 group-hover:translate-x-1 transition-transform" />
+                      <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
                     </Button>
                   </Link>
                 </div>
@@ -233,50 +213,48 @@ export default function Index() {
         </div>
       </section>
 
-
-
       {/* Impact Counter Section */}
-      <section className="py-20 bg-background relative overflow-hidden">
-        <div className="container mx-auto px-4">
+      <section className="section-padding bg-background relative overflow-hidden">
+        <div className="container-tight">
           <SectionTitle
             subtitle="Driving Positive Social Impact"
             title="Making a Difference Every Day"
             description="Delivering measurable change through education, women empowerment, animal welfare, environmental action, and poverty relief initiatives."
           />
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8 mt-12">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 mt-12 md:mt-16">
             <AnimatedCounter
               end={100000}
               suffix="+"
               label="Children Educated"
-              icon={<BookOpen className="w-7 h-7" />}
+              icon={<BookOpen className="w-8 h-8" />}
             />
             <AnimatedCounter
               end={500}
               suffix="+"
               label="Active Volunteers"
-              icon={<Users className="w-7 h-7" />}
+              icon={<Users className="w-8 h-8" />}
             />
             <AnimatedCounter
               end={5}
               suffix="+"
               label="Learning Centers"
-              icon={<GraduationCap className="w-7 h-7" />}
+              icon={<GraduationCap className="w-8 h-8" />}
             />
             <AnimatedCounter
               end={50}
               suffix="+"
               label="Corporate Partners"
-              icon={<Handshake className="w-7 h-7" />}
+              icon={<Handshake className="w-8 h-8" />}
             />
           </div>
         </div>
       </section>
 
       {/* About Section */}
-      <section className="py-20 section-gradient">
-        <div className="container mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+      <section className="section-padding section-gradient">
+        <div className="container-tight">
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -291,8 +269,8 @@ export default function Index() {
                   className="rounded-2xl shadow-xl w-full"
                 />
               </div>
-              <div className="absolute -bottom-4 -right-4 md:-bottom-6 md:-right-6 w-32 h-32 md:w-48 md:h-48 bg-secondary rounded-2xl -z-10" />
-              <div className="absolute -top-4 -left-4 md:-top-6 md:-left-6 w-24 h-24 md:w-32 md:h-32 bg-primary/20 rounded-2xl -z-10" />
+              <div className="absolute -bottom-6 -right-6 w-32 h-32 md:w-48 md:h-48 bg-secondary rounded-2xl -z-10" />
+              <div className="absolute -top-6 -left-6 w-24 h-24 md:w-32 md:h-32 bg-primary/20 rounded-2xl -z-10" />
             </motion.div>
 
             <motion.div
@@ -308,7 +286,7 @@ export default function Index() {
                 Lighting the Path to
                 <span className="text-primary"> Education</span>
               </h2>
-              <p className="text-muted-foreground text-lg mb-6 leading-relaxed">
+              <p className="text-muted-foreground text-lg mb-8 leading-relaxed">
                 Founded in 2015, Gully Classes Foundation started with a simple
                 mission: to ensure every child, regardless of their background,
                 has access to quality education. What began as a small initiative
@@ -317,22 +295,22 @@ export default function Index() {
               </p>
               <div className="grid grid-cols-2 gap-6 mb-8">
                 <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <Target className="w-5 h-5 text-primary" />
+                  <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <Target className="w-6 h-6 text-primary" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-foreground">Our Mission</h4>
+                    <h4 className="font-semibold text-foreground text-lg">Our Mission</h4>
                     <p className="text-sm text-muted-foreground">
                       Quality education for all
                     </p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 bg-secondary/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <Lightbulb className="w-5 h-5 text-secondary-dark" />
+                  <div className="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <Lightbulb className="w-6 h-6 text-secondary-dark" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-foreground">Our Vision</h4>
+                    <h4 className="font-semibold text-foreground text-lg">Our Vision</h4>
                     <p className="text-sm text-muted-foreground">
                       Empowered communities
                     </p>
@@ -340,9 +318,9 @@ export default function Index() {
                 </div>
               </div>
               <Link to="/about">
-                <Button className="btn-primary gap-2">
+                <Button className="btn-primary gap-2 h-12 px-8 text-base">
                   Learn More About Us
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-5 h-5" />
                 </Button>
               </Link>
             </motion.div>
@@ -351,15 +329,15 @@ export default function Index() {
       </section>
 
       {/* Initiatives Section */}
-      <section className="py-20 bg-background">
-        <div className="container mx-auto px-4">
+      <section className="section-padding bg-background">
+        <div className="container-tight">
           <SectionTitle
             subtitle="Our Work"
             title="Key Initiatives"
             description="Explore our programs designed to create lasting impact in the communities we serve."
           />
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
             {initiatives.map((initiative, index) => (
               <InitiativeCard key={initiative.title} {...initiative} index={index} />
             ))}
@@ -369,12 +347,12 @@ export default function Index() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mt-12"
+            className="text-center mt-12 md:mt-16"
           >
             <Link to="/our-work">
-              <Button variant="outline" className="btn-outline gap-2">
+              <Button variant="outline" className="btn-outline gap-2 h-12 px-8 text-base">
                 View All Programs
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-5 h-5" />
               </Button>
             </Link>
           </motion.div>
@@ -382,40 +360,40 @@ export default function Index() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-gradient-hero relative overflow-hidden">
+      <section className="section-padding bg-gradient-hero relative overflow-hidden">
         <div className="absolute inset-0">
           <div className="absolute top-0 right-0 w-96 h-96 bg-secondary/20 rounded-full blur-3xl" />
           <div className="absolute bottom-0 left-0 w-64 h-64 bg-white/10 rounded-full blur-3xl" />
         </div>
 
-        <div className="container mx-auto px-4 relative">
+        <div className="container-tight relative">
           <div className="max-w-4xl mx-auto text-center">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold font-display text-white mb-6">
+              <h2 className="text-3xl md:text-5xl font-bold font-display text-white mb-6">
                 Join Us in Creating Change
               </h2>
-              <p className="text-xl text-white/80 mb-10 max-w-2xl mx-auto">
+              <p className="text-xl text-white/90 mb-10 max-w-2xl mx-auto leading-relaxed">
                 Your support can transform a child's life. Whether you donate,
                 volunteer, or partner with us, every contribution counts.
               </p>
 
               <div className="flex flex-wrap justify-center gap-4">
                 <Link to="/donate">
-                  <Button className="btn-hero bg-primary text-white border-2 border-primary hover:bg-white hover:text-primary transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-md hover:shadow-xl group gap-2">
-                    <Heart className="w-5 h-5 fill-white text-white group-hover:text-primary group-hover:fill-primary transition-colors" />
+                  <Button className="btn-hero bg-primary text-white border-2 border-primary hover:bg-white hover:text-primary transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-md hover:shadow-xl group gap-2 h-14 px-8 text-lg">
+                    <Heart className="w-6 h-6 fill-white text-white group-hover:text-primary group-hover:fill-primary transition-colors" />
                     Donate Now
                   </Button>
                 </Link>
                 <Link to="/get-involved">
                   <Button
-                    className="btn-hero bg-primary text-white border-2 border-primary hover:bg-white hover:text-primary transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-md hover:shadow-xl group"
+                    className="btn-hero bg-primary text-white border-2 border-primary hover:bg-white hover:text-primary transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-md hover:shadow-xl group h-14 px-8 text-lg"
                   >
                     Get Involved
-                    <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight className="w-6 h-6 ml-2 group-hover:translate-x-1 transition-transform" />
                   </Button>
                 </Link>
               </div>
@@ -425,26 +403,28 @@ export default function Index() {
       </section>
 
       {/* Partners Section */}
-      <section className="py-20 bg-background">
-        <div className="container mx-auto px-4">
+      <section className="section-padding bg-background">
+        <div className="container-tight">
           <SectionTitle
             subtitle="Trusted by Our Partners"
             title="Building meaningful change through strong collaborations."
             description="We proudly work with organizations that support education, child development, and community upliftment."
           />
 
-          <PartnerCarousel />
+          <div className="mt-12">
+            <PartnerCarousel />
+          </div>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mt-8"
+            className="text-center mt-12"
           >
             <Link to="/partners">
-              <Button variant="outline" className="btn-outline gap-2">
+              <Button variant="outline" className="btn-outline gap-2 h-12 px-8 text-base">
                 View All Partners
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-5 h-5" />
               </Button>
             </Link>
           </motion.div>
@@ -452,15 +432,15 @@ export default function Index() {
       </section>
 
       {/* Testimonials Section */}
-      <section className="py-20 section-gradient">
-        <div className="container mx-auto px-4">
+      <section className="section-padding section-gradient">
+        <div className="container-tight">
           <SectionTitle
             subtitle="Testimonials"
             title="Voices of Impact"
             description="Hear from the people whose lives have been touched by our work."
           />
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
             {testimonials.map((testimonial, index) => (
               <motion.div
                 key={testimonial.name}
@@ -468,22 +448,22 @@ export default function Index() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="card-elevated p-8"
+                className="card-elevated p-8 flex flex-col h-full"
               >
                 <Quote className="w-10 h-10 text-secondary mb-4" />
-                <p className="text-muted-foreground mb-6 italic">
+                <p className="text-muted-foreground mb-6 italic flex-grow text-lg leading-relaxed">
                   "{testimonial.quote}"
                 </p>
                 <div className="flex items-center gap-1 mb-4">
                   {[...Array(testimonial.rating)].map((_, i) => (
                     <Star
                       key={i}
-                      className="w-4 h-4 fill-secondary text-secondary"
+                      className="w-5 h-5 fill-secondary text-secondary"
                     />
                   ))}
                 </div>
                 <div>
-                  <h4 className="font-semibold text-foreground">
+                  <h4 className="font-semibold text-foreground text-lg">
                     {testimonial.name}
                   </h4>
                   <p className="text-sm text-muted-foreground">
@@ -497,8 +477,8 @@ export default function Index() {
       </section>
 
       {/* Trust Indicators */}
-      <section className="py-16 bg-background">
-        <div className="container mx-auto px-4">
+      <section className="py-16 bg-background border-t border-border/50">
+        <div className="container-tight">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             {[
               { icon: Shield, label: "100% Transparent", desc: "Full accountability" },
@@ -512,18 +492,18 @@ export default function Index() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="flex flex-col items-center"
+                className="flex flex-col items-center p-4 bg-muted/30 rounded-xl"
               >
-                <div className="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-3">
-                  <item.icon className="w-7 h-7 text-primary" />
+                <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-4 transition-transform hover:scale-110 duration-300">
+                  <item.icon className="w-8 h-8 text-primary" />
                 </div>
-                <h4 className="font-semibold text-foreground">{item.label}</h4>
+                <h4 className="font-bold text-foreground text-lg mb-1">{item.label}</h4>
                 <p className="text-sm text-muted-foreground">{item.desc}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
-    </Layout >
+    </Layout>
   );
 }

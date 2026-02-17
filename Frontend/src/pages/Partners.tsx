@@ -121,8 +121,8 @@ export default function Partners() {
       />
 
       {/* Partner Categories */}
-      <section className="py-20 bg-background">
-        <div className="container mx-auto px-4">
+      <section className="section-padding bg-background">
+        <div className="container-tight">
           {partnerCategories.map((category, categoryIndex) => (
             <motion.div
               key={category.title}
@@ -171,8 +171,8 @@ export default function Partners() {
       </section>
 
       {/* Why Partner Section */}
-      <section className="py-20 section-gradient">
-        <div className="container mx-auto px-4">
+      <section className="section-padding section-gradient">
+        <div className="container-tight">
           <SectionTitle
             subtitle="Partnership Benefits"
             title="Why Partner With Us"
@@ -203,8 +203,8 @@ export default function Partners() {
       </section>
 
       {/* Become a Partner CTA */}
-      <section className="py-20 bg-gradient-hero">
-        <div className="container mx-auto px-4 text-center">
+      <section className="section-padding bg-gradient-hero">
+        <div className="container-tight text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}

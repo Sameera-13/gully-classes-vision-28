@@ -3,6 +3,9 @@ import { Layout } from "@/components/layout/Layout";
 import { PageHero } from "@/components/ui/PageHero";
 import { Button } from "@/components/ui/button";
 import { SectionTitle } from "@/components/ui/SectionTitle";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";  // assuming you have this or use simple textarea
 import {
   Heart,
   BookOpen,
@@ -15,8 +18,16 @@ import {
   Smartphone,
   Star,
   Award,
+<<<<<<< HEAD
   Briefcase,
   GraduationCap
+=======
+  User,
+  Mail,
+  Phone,
+  MapPin,
+  FileText
+>>>>>>> 5296ffee2122b01f621fbf36e37517faa85023da
 } from "lucide-react";
 
 import {
@@ -104,17 +115,17 @@ const trustBadges = [
   "CSR Compliant",
 ];
 
+import logo from "@/assets/gully-classes-logo-new.jpg";
 import drPradeepKaur from "@/assets/dr-pradeep-kaur-white.png";
 import abdulRabRehmani from "@/assets/abdul-rab-rehmani.png";
 import vinodTilwani from "@/assets/vinod-tilwani-final-white.png";
+import gayatriShinde from "@/assets/gayatri-shinde-aligned.png";
+import gayatriShindeFinal from "@/assets/gayatri-shinde-final.png";
 
 // Placeholder Data for Donors
 const oneTimeDonors: any[] = [
-  { name: "Dr. Pardeep Kaur", amount: "", image: gayatriShinde, story: "Committed to making a difference." },
+  { name: "Dr. Pardeep Kaur", amount: "", image: drPradeepKaur, story: "Committed to making a difference." },
 ];
-
-import gayatriShinde from "@/assets/gayatri-shinde-aligned.png";
-import gayatriShindeFinal from "@/assets/gayatri-shinde-final.png";
 
 const monthlyDonors = [
   { name: "Abdul Rab Rehmani", amount: "", image: abdulRabRehmani, story: "Helping us reach more children." },
@@ -136,7 +147,23 @@ export default function Donate() {
   const [selectedAmount, setSelectedAmount] = useState<number | null>(1000);
   const [customAmount, setCustomAmount] = useState("");
   const [paymentFrequency, setPaymentFrequency] = useState("Monthly");
-  const [paymentMethod, setPaymentMethod] = useState("Card");
+  const [paymentMethod, setPaymentMethod] = useState("UPI");
+
+  const [donorDetails, setDonorDetails] = useState({
+    fullName: "",
+    email: "",
+    phone: "",
+    address: "",
+    pan: ""
+  });
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setDonorDetails(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
 
   // Theme Constants
   const themePrimary = isZakat ? "emerald-600" : "primary";
@@ -171,6 +198,11 @@ export default function Donate() {
       return;
     }
 
+    if (!donorDetails.fullName || !donorDetails.email || !donorDetails.phone) {
+      toast.error("Please fill in your basic details (Name, Email, Phone)");
+      return;
+    }
+
     const res = await loadRazorpayScript();
 
     if (!res) {
@@ -179,40 +211,59 @@ export default function Donate() {
     }
 
     try {
+<<<<<<< HEAD
       if (paymentFrequency === "Monthly") {
         toast.error("Subscription flow requires specific backend setup. Using One-time for now.");
         return;
       } else {
         // Handle One-time Payment Flow
+=======
+      let order;
+
+      try {
+>>>>>>> 5296ffee2122b01f621fbf36e37517faa85023da
         const response = await fetch("/api/create-order", {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({ amount }),
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            amount,
+            notes: {
+              frequency: paymentFrequency.toLowerCase(),
+              type: "donation",
+              image: logo,
+              ...donorDetails
+            }
+          }),
         });
 
-        const order = await response.json();
+        if (!response.ok) throw new Error("Backend API not found");
+        order = await response.json();
+      } catch (apiError) {
+        console.warn("Backend API not available, using mock mode for testing.", apiError);
+        // Mock Order for Frontend-only testing
+        order = {
+          id: "order_mock_" + Date.now(),
+          amount: amount * 100, // Convert to paisa
+          currency: "INR"
+        };
+        toast.info("Using Test Mode (Backend unavailable)");
+      }
 
-        if (!response.ok) {
-          throw new Error(order.error || "Failed to create order");
-        }
-
-        const options = {
-          key: import.meta.env.VITE_RAZORPAY_KEY_ID,
-          amount: order.amount,
-          currency: order.currency,
-          name: "Gully Classes Foundation",
-          description: isZakat ? "Zakat Donation" : "Donation for Education",
-          image: "https://www.gcfindia.in/logo.png",
-          order_id: order.id,
-          handler: async function (response: any) {
-            try {
+      const options = {
+        key: import.meta.env.VITE_RAZORPAY_KEY_ID || "rzp_live_S6xObEt2lXhm57", // Use Live Key as fallback if env missing
+        amount: order.amount,
+        currency: order.currency,
+        name: "Gully Classes Foundation",
+        description: isZakat ? "Zakat Donation" : (paymentFrequency === "Monthly" ? "Monthly Subscription" : "Donation for Education"),
+        image: logo,
+        order_id: order.id.startsWith("order_mock") ? undefined : order.id, // Don't pass mock ID to Razorpay
+        handler: async function (response: any) {
+          try {
+            // Only verify if not a mock order
+            if (!order.id.startsWith("order_mock_")) {
               const verifyResponse = await fetch("/api/verify-payment", {
                 method: "POST",
-                headers: {
-                  "Content-Type": "application/json",
-                },
+                headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
                   razorpay_order_id: response.razorpay_order_id,
                   razorpay_payment_id: response.razorpay_payment_id,
@@ -220,22 +271,9 @@ export default function Donate() {
                 }),
               });
 
-              const verifyData = await verifyResponse.json();
-
-              if (!verifyResponse.ok || verifyData.status !== "success") {
-                throw new Error("Payment verification failed");
-              }
-
-              // Custom Success Message
-              const successMsg = isZakat
-                ? `Zakat Received! Payment ID: ${response.razorpay_payment_id}`
-                : `Payment Successful! Payment ID: ${response.razorpay_payment_id}`;
-
-              toast.success(successMsg);
-            } catch (err) {
-              console.error(err);
-              toast.error("Payment verification failed");
+              if (!verifyResponse.ok) throw new Error("Payment verification failed");
             }
+<<<<<<< HEAD
           },
           prefill: {
             name: "Donor Name",
@@ -246,10 +284,35 @@ export default function Donate() {
             color: isZakat ? "#059669" : "#3399cc",
           },
         };
+=======
+>>>>>>> 5296ffee2122b01f621fbf36e37517faa85023da
 
-        const paymentObject = new (window as any).Razorpay(options);
-        paymentObject.open();
-      }
+            // Custom Success Message
+            const successMsg = isZakat
+              ? `Zakat Received! Payment ID: ${response.razorpay_payment_id}`
+              : `Payment Successful! Payment ID: ${response.razorpay_payment_id}`;
+
+            toast.success(successMsg);
+          } catch (err) {
+            console.error(err);
+            toast.error("Payment verification failed");
+          }
+        },
+        prefill: {
+          name: donorDetails.fullName || "Donor Name",
+          email: donorDetails.email || "donor@example.com",
+          contact: donorDetails.phone || "9999999999",
+        },
+        theme: {
+          color: "#3399cc",
+        },
+      };
+
+      const paymentObject = new (window as any).Razorpay(options);
+      paymentObject.open();
+
+
+
     } catch (error: any) {
       console.error("Payment Error:", error);
       toast.error(`Payment Error: ${error.message || "Unknown error occurred"}`);
@@ -270,29 +333,42 @@ export default function Donate() {
       />
 
       {/* Donation Section */}
-      <section className="py-20 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-12">
-            {/* Donation Form */}
+      <section className="py-12 md:py-16 bg-background relative overflow-hidden">
+        {/* Decorative background blur */}
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-3xl pointer-events-none -translate-y-1/2 translate-x-1/2" />
+
+        <div className="container px-4 md:px-6 max-w-[1240px] mx-auto relative z-10">
+          <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            {/* Donation Form - Takes 7 cols */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="card-elevated p-8"
+              className="lg:col-span-7 card-elevated p-6 md:p-8 border border-border/40 shadow-xl"
             >
               <h2 className="text-2xl font-bold font-display text-foreground mb-6">
                 Choose Your Impact
               </h2>
 
               {/* Payment Frequency */}
+<<<<<<< HEAD
               <div className={`flex p-1 rounded-xl mb-6 ${isZakat ? 'bg-emerald-50' : 'bg-secondary/10'}`}>
+=======
+              <div className="flex p-1.5 bg-secondary/10 rounded-xl mb-8">
+>>>>>>> 5296ffee2122b01f621fbf36e37517faa85023da
                 {["Monthly", "One-time"].map((frequency) => (
                   <button
                     key={frequency}
                     onClick={() => setPaymentFrequency(frequency as any)}
+<<<<<<< HEAD
                     className={`flex-1 py-2 text-sm font-medium rounded-lg transition-all ${paymentFrequency === frequency
                       ? `${isZakat ? 'bg-emerald-600' : 'bg-primary'} text-white shadow-sm`
                       : "text-muted-foreground hover:text-foreground"
+=======
+                    className={`flex-1 py-3 text-sm font-semibold rounded-lg transition-all duration-300 ${paymentFrequency === frequency
+                      ? "bg-white text-primary shadow-sm ring-1 ring-black/5"
+                      : "text-muted-foreground hover:text-foreground hover:bg-white/50"
+>>>>>>> 5296ffee2122b01f621fbf36e37517faa85023da
                       }`}
                   >
                     {frequency}
@@ -301,7 +377,7 @@ export default function Donate() {
               </div>
 
               {/* Amount Selection */}
-              <div className="grid grid-cols-2 gap-4 mb-6">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
                 {donationAmounts.map((item) => (
                   <button
                     key={item.amount}
@@ -309,25 +385,40 @@ export default function Donate() {
                       setSelectedAmount(item.amount);
                       setCustomAmount("");
                     }}
+<<<<<<< HEAD
                     className={`p-4 rounded-xl border-2 text-left transition-all ${selectedAmount === item.amount
                       ? `${themeBorder} ${themeBgLight}`
                       : "border-border hover:border-border/80"
                       }`}
                   >
                     <span className={`text-2xl font-bold font-display ${themePrimaryText}`}>
+=======
+                    className={`p-3 rounded-xl border-2 text-center transition-all duration-200 relative overflow-hidden group ${selectedAmount === item.amount
+                      ? "border-primary bg-primary/5 text-primary"
+                      : "border-border hover:border-primary/30 text-muted-foreground"
+                      }`}
+                  >
+                    <span className="text-lg font-bold font-display block">
+>>>>>>> 5296ffee2122b01f621fbf36e37517faa85023da
                       ₹{item.amount.toLocaleString()}
                     </span>
+                    {selectedAmount === item.amount && (
+                      <motion.div
+                        layoutId="activeAmount"
+                        className="absolute inset-0 bg-primary/5 -z-10"
+                      />
+                    )}
                   </button>
                 ))}
               </div>
 
               {/* Custom Amount */}
-              <div className="mb-6">
-                <label className="block text-sm font-medium text-foreground mb-2">
+              <div className="mb-8">
+                <label className="block text-sm font-semibold text-foreground mb-2">
                   Or enter custom amount {paymentFrequency === "Monthly" ? "(Monthly)" : ""}
                 </label>
-                <div className="relative">
-                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground">
+                <div className="relative group">
+                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground font-semibold group-focus-within:text-primary transition-colors">
                     ₹
                   </span>
                   <input
@@ -338,25 +429,106 @@ export default function Donate() {
                       setSelectedAmount(null);
                     }}
                     placeholder="Enter amount"
+<<<<<<< HEAD
                     className={`w-full pl-8 pr-4 py-3 border rounded-xl outline-none focus:ring-2 ${isZakat ? 'focus:ring-emerald-600 focus:border-emerald-600' : 'focus:ring-primary focus:border-primary'}`}
+=======
+                    className="w-full pl-8 pr-4 py-3 bg-muted/20 border-2 border-transparent hover:border-border focus:border-primary rounded-xl outline-none transition-all font-semibold text-lg"
+>>>>>>> 5296ffee2122b01f621fbf36e37517faa85023da
                   />
                 </div>
               </div>
 
+              {/* Donor Details Form (80G) */}
+              <div className="mb-8 bg-muted/30 p-5 rounded-2xl border border-border/50">
+                <div className="flex items-center gap-2 mb-4 text-primary">
+                  <FileText className="w-5 h-5" />
+                  <h3 className="font-bold">Donor Details (for 80G Receipt)</h3>
+                </div>
+                <div className="grid md:grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label className="text-xs uppercase tracking-wider text-muted-foreground font-semibold">Full Name *</Label>
+                    <div className="relative">
+                      <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                      <input
+                        name="fullName"
+                        value={donorDetails.fullName}
+                        onChange={handleInputChange}
+                        placeholder="Your Name"
+                        className="w-full pl-9 pr-4 py-2.5 rounded-lg border border-border bg-white focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all text-sm"
+                      />
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <Label className="text-xs uppercase tracking-wider text-muted-foreground font-semibold">Email *</Label>
+                    <div className="relative">
+                      <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                      <input
+                        name="email"
+                        value={donorDetails.email}
+                        onChange={handleInputChange}
+                        placeholder="name@example.com"
+                        className="w-full pl-9 pr-4 py-2.5 rounded-lg border border-border bg-white focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all text-sm"
+                      />
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <Label className="text-xs uppercase tracking-wider text-muted-foreground font-semibold">Phone *</Label>
+                    <div className="relative">
+                      <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                      <input
+                        name="phone"
+                        value={donorDetails.phone}
+                        onChange={handleInputChange}
+                        placeholder="+91 98765 43210"
+                        className="w-full pl-9 pr-4 py-2.5 rounded-lg border border-border bg-white focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all text-sm"
+                      />
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <Label className="text-xs uppercase tracking-wider text-muted-foreground font-semibold">PAN Card (Optional)</Label>
+                    <div className="relative">
+                      <CreditCard className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                      <input
+                        name="pan"
+                        value={donorDetails.pan}
+                        onChange={handleInputChange}
+                        placeholder="ABCDE1234F"
+                        className="w-full pl-9 pr-4 py-2.5 rounded-lg border border-border bg-white focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all text-sm uppercase"
+                      />
+                    </div>
+                  </div>
+                  <div className="space-y-2 md:col-span-2">
+                    <Label className="text-xs uppercase tracking-wider text-muted-foreground font-semibold">Address *</Label>
+                    <div className="relative">
+                      <MapPin className="absolute left-3 top-3 w-4 h-4 text-muted-foreground" />
+                      <textarea
+                        name="address"
+                        value={donorDetails.address}
+                        onChange={handleInputChange}
+                        placeholder="Your full address for tax receipt..."
+                        rows={2}
+                        className="w-full pl-9 pr-4 py-2.5 rounded-lg border border-border bg-white focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all text-sm resize-none"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
               {/* Payment Options */}
-              <div className="mb-6">
-                <label className="block text-sm font-medium text-foreground mb-3">
+              <div className="mb-8">
+                <label className="block text-xs uppercase tracking-wider text-muted-foreground font-semibold mb-3">
                   Payment Method
                 </label>
                 <div className="flex gap-3">
                   {[
-                    { id: "Card", icon: CreditCard },
                     { id: "UPI", icon: Smartphone },
+                    { id: "Card", icon: CreditCard },
                     { id: "Bank", icon: Banknote },
                   ].map((method) => (
                     <button
                       key={method.id}
                       onClick={() => setPaymentMethod(method.id)}
+<<<<<<< HEAD
                       className={`flex-1 py-3 px-4 rounded-xl border-2 flex items-center justify-center gap-2 transition-colors ${paymentMethod === method.id
                         ? `${themeBorder} ${themeBgLight}`
                         : "border-border hover:border-border/80"
@@ -370,6 +542,15 @@ export default function Donate() {
                       >
                         {method.id}
                       </span>
+=======
+                      className={`flex-1 py-3 px-2 rounded-xl border flex items-center justify-center gap-2 transition-all duration-300 ${paymentMethod === method.id
+                        ? "border-primary bg-primary/5 text-primary shadow-sm ring-1 ring-primary/20"
+                        : "border-border hover:border-primary/30 text-muted-foreground hover:bg-muted/30"
+                        }`}
+                    >
+                      <method.icon className="w-4 h-4" />
+                      <span className="font-semibold text-sm">{method.id}</span>
+>>>>>>> 5296ffee2122b01f621fbf36e37517faa85023da
                     </button>
                   ))}
                 </div>
@@ -377,10 +558,14 @@ export default function Donate() {
 
               <Button
                 onClick={handleDonate}
+<<<<<<< HEAD
                 className={`w-full btn-hero gap-2 ${isZakat ? 'bg-emerald-600 hover:bg-emerald-700' : 'btn-secondary'}`}
+=======
+                className="w-full btn-secondary btn-hero gap-2 shadow-xl shadow-secondary/20 hover:shadow-secondary/30 transform hover:-translate-y-1"
+>>>>>>> 5296ffee2122b01f621fbf36e37517faa85023da
               >
                 <Heart className="w-5 h-5 fill-white text-white" />
-                Donate ₹{customAmount || selectedAmount?.toLocaleString() || "0"}
+                <span>Donate ₹{customAmount || selectedAmount?.toLocaleString() || "0"}</span>
               </Button>
 
               {/* Trust Badges */}
@@ -397,12 +582,14 @@ export default function Donate() {
               </div>
             </motion.div>
 
-            {/* Impact Breakdown */}
+            {/* Impact Breakdown - Takes 5 cols */}
             <motion.div
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
+              className="lg:col-span-5 lg:sticky lg:top-32"
             >
+<<<<<<< HEAD
               {!isZakat && (
                 <>
                   <span className="inline-block px-4 py-1.5 rounded-full text-sm font-semibold mb-4 bg-secondary/20 text-secondary-dark">
@@ -440,6 +627,21 @@ export default function Donate() {
                 </div>
               ) : (
                 <div className="space-y-6">
+=======
+              <div className="bg-gradient-to-br from-primary/5 to-transparent p-6 rounded-3xl border border-primary/10">
+                <span className="inline-block px-4 py-1.5 bg-secondary text-secondary-foreground rounded-full text-xs font-bold uppercase tracking-wider mb-6 shadow-sm">
+                  Where Your Money Goes
+                </span>
+                <h2 className="text-3xl md:text-4xl font-bold font-display text-foreground mb-6">
+                  Transparent Fund Allocation
+                </h2>
+                <p className="text-muted-foreground mb-8 text-lg leading-relaxed">
+                  We believe in complete transparency. Here's exactly how your
+                  donation creates impact:
+                </p>
+
+                <div className="space-y-8">
+>>>>>>> 5296ffee2122b01f621fbf36e37517faa85023da
                   {impactBreakdown.map((item, index) => (
                     <motion.div
                       key={item.label}
@@ -454,7 +656,11 @@ export default function Donate() {
                       </div>
                       <div className="flex-1">
                         <div className="flex items-center justify-between mb-2">
+<<<<<<< HEAD
                           <h4 className="font-semibold text-foreground">
+=======
+                          <h4 className="font-semibold text-foreground text-lg">
+>>>>>>> 5296ffee2122b01f621fbf36e37517faa85023da
                             {item.label}
                           </h4>
                           <span className="text-primary font-bold">
@@ -477,14 +683,19 @@ export default function Donate() {
                     </motion.div>
                   ))}
                 </div>
+<<<<<<< HEAD
               )}
 
+=======
+              </div>
+>>>>>>> 5296ffee2122b01f621fbf36e37517faa85023da
             </motion.div>
           </div >
         </div >
       </section >
 
       {/* --- IMPACT MAKERS / DONORS SECTION --- */}
+<<<<<<< HEAD
       < section className={isZakat ? "hidden" : "py-20 bg-muted/30"} >
         {/* ... content ... */}
       </section >
@@ -498,6 +709,130 @@ export default function Donate() {
       < section className={`py-20 ${isZakat ? 'bg-emerald-900' : 'bg-gradient-hero'}`
       }>
         <div className="container mx-auto px-4 text-center">
+=======
+      <section className="py-12 md:py-20 bg-muted/30">
+        <div className="container-tight">
+          <SectionTitle
+            subtitle="Community"
+            title="Our Impact Makers"
+            description="We are deeply grateful for the changemakers who support our mission."
+          />
+
+          <div className="grid md:grid-cols-2 gap-12 mt-12">
+            {/* Monthly Donors */}
+            <div>
+              <div className="flex items-center gap-3 mb-8">
+                <div className="p-3 bg-secondary/10 rounded-full">
+                  <Award className="w-6 h-6 text-secondary-dark" />
+                </div>
+                <h3 className="text-2xl font-bold font-display text-foreground">Monthly Donors</h3>
+              </div>
+              <div className="grid grid-cols-2 gap-4 md:gap-6">
+                {monthlyDonors.map((donor, index) => (
+                  <motion.div
+                    key={index}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.1 }}
+                    className="group bg-background p-6 rounded-xl shadow-sm border border-border/50 flex flex-col items-center text-center gap-4 hover:shadow-md transition-all"
+                  >
+                    <div className="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-primary/20 group-hover:border-primary transition-colors duration-300">
+                      <img src={donor.image} alt={donor.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-foreground text-lg">{donor.name}</h4>
+                      {donor.amount && <p className="text-primary font-bold text-md mb-2">{donor.amount}</p>}
+                      <p className="text-muted-foreground text-sm italic">"{donor.story}"</p>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+
+            {/* One-Time Donors */}
+            <div>
+              <div className="flex items-center gap-3 mb-8">
+                <div className="p-3 bg-primary/10 rounded-full">
+                  <Heart className="w-6 h-6 text-primary" />
+                </div>
+                <h3 className="text-2xl font-bold font-display text-foreground">Regular Donors</h3>
+              </div>
+              <div className="grid grid-cols-2 gap-4 md:gap-6">
+                {oneTimeDonors.map((donor, index) => (
+                  <motion.div
+                    key={index}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.1 }}
+                    className="group bg-background p-6 rounded-xl shadow-sm border border-border/50 flex flex-col items-center text-center gap-4 hover:shadow-md transition-all"
+                  >
+                    <div className="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-primary/20 group-hover:border-primary transition-colors duration-300">
+                      <img src={donor.image} alt={donor.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-foreground text-lg">{donor.name}</h4>
+                      {donor.amount && <p className="text-primary font-bold text-md mb-2">{donor.amount}</p>}
+                      <p className="text-muted-foreground text-sm italic">"{donor.story}"</p>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Why Donate */}
+      <section className="py-12 md:py-20 section-gradient">
+        <div className="container-tight">
+          <div className="max-w-4xl mx-auto">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-center mb-12"
+            >
+              <h2 className="text-3xl md:text-4xl font-bold font-display text-foreground mb-4">
+                Why Donate to Gully Classes?
+              </h2>
+              <p className="text-muted-foreground text-lg">
+                Your support directly impacts children's lives and creates
+                generational change.
+              </p>
+            </motion.div>
+
+            <div className="grid md:grid-cols-2 gap-6">
+              {[
+                "Every rupee is tracked and accounted for",
+                "Regular impact updates and reports",
+                "Visit our centers and meet the children",
+                "Tax benefits under Section 80G",
+                "100% of donations go to programs",
+                "Transparent financial statements",
+              ].map((item, index) => (
+                <motion.div
+                  key={item}
+                  initial={{ opacity: 0, x: index % 2 === 0 ? -20 : 20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  className="flex items-center gap-3 bg-white p-4 rounded-xl shadow-sm"
+                >
+                  <CheckCircle className="w-6 h-6 text-secondary-dark flex-shrink-0" />
+                  <span className="text-foreground">{item}</span>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Other Ways to Help */}
+      <section className="py-12 md:py-20 bg-gradient-hero">
+        <div className="container-tight text-center">
+>>>>>>> 5296ffee2122b01f621fbf36e37517faa85023da
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
