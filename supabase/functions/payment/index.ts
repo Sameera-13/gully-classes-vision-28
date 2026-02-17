@@ -1,31 +1,59 @@
-import { serve } from "https://deno.land/std@0.168.0/http/server.ts"
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.7.1";
-import { crypto } from "https://deno.land/std@0.177.0/crypto/mod.ts";
+// Setup: npm install @supabase/supabase-js
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const corsHeaders = {
     'Access-Control-Allow-Origin': '*',
     'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
-const RAZORPAY_KEY = Deno.env.get("RAZORPAY_KEY_ID") ?? "";
-const RAZORPAY_SECRET = Deno.env.get("RAZORPAY_KEY_SECRET") ?? "";
-const RAZORPAY_AUTH = btoa(`${RAZORPAY_KEY}:${RAZORPAY_SECRET}`);
-
-serve(async (req) => {
+Deno.serve(async (req) => {
+    // 1. Handle CORS Preflight
     if (req.method === 'OPTIONS') {
         return new Response('ok', { headers: corsHeaders });
     }
 
     try {
-        const { action, ...payload } = await req.json();
+        const timestamp = new Date().toISOString();
+        console.log(`[${timestamp}] Request Received: ${req.method} ${req.url}`);
 
-        const supabase = createClient(
-            Deno.env.get("SUPABASE_URL") ?? "",
-            Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? ""
-        );
+        // 2. Load and Validate Environment Variables
+        const RAZORPAY_KEY = Deno.env.get("RAZORPAY_KEY_ID");
+        const RAZORPAY_SECRET = Deno.env.get("RAZORPAY_KEY_SECRET");
+        const SUPABASE_URL = Deno.env.get("SUPABASE_URL");
+        const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
 
+        const missingVars = [];
+        if (!RAZORPAY_KEY) missingVars.push("RAZORPAY_KEY_ID");
+        if (!RAZORPAY_SECRET) missingVars.push("RAZORPAY_KEY_SECRET");
+        if (!SUPABASE_URL) missingVars.push("SUPABASE_URL");
+        if (!SUPABASE_SERVICE_ROLE_KEY) missingVars.push("SUPABASE_SERVICE_ROLE_KEY");
+
+        if (missingVars.length > 0) {
+            const errorMsg = `Server Configuration Error: Missing Secrets: ${missingVars.join(", ")}`;
+            console.error(errorMsg);
+            throw new Error(errorMsg);
+        }
+
+        // 3. Parse Request Body
+        let body;
+        try {
+            body = await req.json();
+        } catch (e) {
+            console.error("Failed to parse JSON body:", e);
+            throw new Error("Invalid JSON body");
+        }
+
+        const { action, ...payload } = body;
+        console.log(`[${timestamp}] Action: ${action}`);
+
+        // 4. Initialize Clients
+        const RAZORPAY_AUTH = btoa(`${RAZORPAY_KEY}:${RAZORPAY_SECRET}`);
+        const supabase = createClient(SUPABASE_URL!, SUPABASE_SERVICE_ROLE_KEY!);
+
+        // 5. Build Handlers
         if (action === "create-order") {
             const { amount } = payload;
+            console.log(`Creating Order: ${amount}`);
 
             const resp = await fetch("https://api.razorpay.com/v1/orders", {
                 method: "POST",
@@ -34,22 +62,27 @@ serve(async (req) => {
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                    amount: amount * 100, // paisa
+                    amount: Math.round(amount * 100), // Ensure integer paisa
                     currency: "INR",
                     receipt: "receipt_" + Math.random().toString(36).substring(7),
+                    payment_capture: 1
                 })
             });
 
-            const order = await resp.json();
-            if (!resp.ok) throw new Error(order.error?.description || "Failed to create order");
+            const data = await resp.json();
+            if (!resp.ok) {
+                console.error("Razorpay API Error (Order):", JSON.stringify(data));
+                throw new Error(data.error?.description || "Failed to create order");
+            }
 
-            return new Response(JSON.stringify(order), {
+            return new Response(JSON.stringify(data), {
                 headers: { ...corsHeaders, "Content-Type": "application/json" },
             });
         }
 
         if (action === "create-subscription") {
             const { plan_id, total_count, quantity, customer_notify, notes } = payload;
+            console.log("Creating Subscription...");
 
             const resp = await fetch("https://api.razorpay.com/v1/subscriptions", {
                 method: "POST",
@@ -66,15 +99,19 @@ serve(async (req) => {
                 })
             });
 
-            const subscription = await resp.json();
-            if (!resp.ok) throw new Error(subscription.error?.description || "Failed to create subscription");
+            const data = await resp.json();
+            if (!resp.ok) {
+                console.error("Razorpay API Error (Subscription):", JSON.stringify(data));
+                throw new Error(data.error?.description || "Failed to create subscription");
+            }
 
-            return new Response(JSON.stringify(subscription), {
+            return new Response(JSON.stringify(data), {
                 headers: { ...corsHeaders, "Content-Type": "application/json" },
             });
         }
 
         if (action === "verify-payment") {
+            console.log("Verifying Payment Signature...");
             const {
                 razorpay_order_id,
                 razorpay_payment_id,
@@ -85,13 +122,9 @@ serve(async (req) => {
                 is_zakat
             } = payload;
 
-            // Verify Signature
-            let body = "";
-            if (razorpay_subscription_id) {
-                body = razorpay_payment_id + "|" + razorpay_subscription_id;
-            } else {
-                body = razorpay_order_id + "|" + razorpay_payment_id;
-            }
+            const body = razorpay_subscription_id
+                ? `${razorpay_payment_id}|${razorpay_subscription_id}`
+                : `${razorpay_order_id}|${razorpay_payment_id}`;
 
             const encoder = new TextEncoder();
             const keyData = encoder.encode(RAZORPAY_SECRET);
@@ -107,14 +140,17 @@ serve(async (req) => {
                 key,
                 encoder.encode(body)
             );
+
+            // Convert buffer to hex string
             const expectedSignature = Array.from(new Uint8Array(signature))
                 .map((b) => b.toString(16).padStart(2, "0"))
                 .join("");
 
             if (expectedSignature === razorpay_signature) {
-                // Save to Supabase
+                console.log("Signature Valid. Inserting into DB...");
+
                 if (donor_details) {
-                    const donationData = {
+                    const { error } = await supabase.from('donations').insert({
                         payment_id: razorpay_payment_id,
                         order_id: razorpay_order_id || razorpay_subscription_id,
                         amount: amount,
@@ -127,24 +163,22 @@ serve(async (req) => {
                         donor_address: donor_details.address || "",
                         donor_pan: donor_details.pan || "",
                         is_zakat: !!is_zakat,
-                        // created_at is auto
-                        notes: donor_details // save full details in notes just in case
-                    };
+                        notes: donor_details
+                    });
 
-                    const { error } = await supabase.from('donations').insert(donationData);
                     if (error) {
-                        console.error("Supabase Insert Error:", error);
-                        // We don't fail the request if DB insert fails, but it's bad. 
-                        // Ideally we should maybe return error or retry. 
-                        // For now, let's just log it. 
-                        // Actually, if we fail to save, we should probably tell the frontend.
-                        throw error;
+                        console.error("Supabase DB Insert Error:", error);
+                        // We still return success to the user as payment succeeded
+                    } else {
+                        console.log("DB Insert Success");
                     }
                 }
+
                 return new Response(JSON.stringify({ status: "success" }), {
                     headers: { ...corsHeaders, "Content-Type": "application/json" },
                 });
             } else {
+                console.error(`Signature Mismatch: Expected ${expectedSignature}, Got ${razorpay_signature}`);
                 return new Response(JSON.stringify({ status: "failure", message: "Invalid Signature" }), {
                     status: 400,
                     headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -152,15 +186,13 @@ serve(async (req) => {
             }
         }
 
-        return new Response(JSON.stringify({ error: "Invalid action" }), {
-            status: 400,
-            headers: { ...corsHeaders, "Content-Type": "application/json" },
-        });
+        throw new Error(`Unknown action: ${action}`);
 
-    } catch (error) {
+    } catch (error: any) {
+        console.error("Global Handler Error:", error.message);
         return new Response(JSON.stringify({ error: error.message }), {
             status: 500,
             headers: { ...corsHeaders, "Content-Type": "application/json" },
         });
     }
-})
+});

@@ -148,7 +148,7 @@ export default function Donate() {
 
   const [selectedAmount, setSelectedAmount] = useState<number | null>(1000);
   const [customAmount, setCustomAmount] = useState("");
-  const [paymentFrequency, setPaymentFrequency] = useState("Monthly");
+  const [paymentFrequency, setPaymentFrequency] = useState("One-time");
   const [paymentMethod, setPaymentMethod] = useState("UPI");
 
   const [donorDetails, setDonorDetails] = useState({
@@ -357,7 +357,7 @@ export default function Donate() {
 
               {/* Payment Frequency */}
               <div className={`flex p-1 rounded-xl mb-6 ${isZakat ? 'bg-emerald-50' : 'bg-secondary/10'}`}>
-                {["Monthly", "One-time"].map((frequency) => (
+                {["One-time"].map((frequency) => (
                   <button
                     key={frequency}
                     onClick={() => setPaymentFrequency(frequency as any)}
