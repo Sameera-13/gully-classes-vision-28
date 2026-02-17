@@ -9,7 +9,7 @@ const allocations = [
 
 export const TransparencySection = () => {
     return (
-        <section className="py-24 bg-slate-50 border-y border-slate-100">
+        <section id="transparency" className="py-24 bg-slate-50 border-y border-slate-100">
             <div className="container px-4 mx-auto">
                 <div className="grid lg:grid-cols-2 gap-16 items-center">
 
