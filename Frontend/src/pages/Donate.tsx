@@ -38,39 +38,37 @@ import {
 } from "@/components/ui/accordion";
 import { LiveDonationTicker } from "@/components/ui/LiveDonationTicker";
 
-const zakatAccordionData = [
 
-const zakatAccordionData = [
-  {
-    id: "item-1",
+{
+  id: "item-1",
     title: "Higher Education Scholarships",
-    icon: GraduationCap,
-    content: "Providing financial aid to deserving students pursuing professional degrees in Medicine, Engineering, and other fields to empower the next generation."
-  },
-  {
-    id: "item-2",
+      icon: GraduationCap,
+        content: "Providing financial aid to deserving students pursuing professional degrees in Medicine, Engineering, and other fields to empower the next generation."
+},
+{
+  id: "item-2",
     title: "Orphans & Poor Basic Education",
-    icon: BookOpen,
-    content: "Supporting the basic education of orphans and children from impoverished families, covering school fees, books, and uniforms."
-  },
-  {
-    id: "item-3",
+      icon: BookOpen,
+        content: "Supporting the basic education of orphans and children from impoverished families, covering school fees, books, and uniforms."
+},
+{
+  id: "item-3",
     title: "Self-Employment Support",
-    icon: Briefcase,
-    content: "Empowering individuals with tools, equipment, or small capital to start their own businesses and become financially independent."
-  },
-  {
-    id: "item-4",
+      icon: Briefcase,
+        content: "Empowering individuals with tools, equipment, or small capital to start their own businesses and become financially independent."
+},
+{
+  id: "item-4",
     title: "Ulema Livelihood Assistance",
-    icon: Users,
-    content: "Providing support to scholars and religious teachers who dedicate their lives to serving the community but lack sufficient income."
-  },
-  {
-    id: "item-5",
+      icon: Users,
+        content: "Providing support to scholars and religious teachers who dedicate their lives to serving the community but lack sufficient income."
+},
+{
+  id: "item-5",
     title: "Feeding the Poor & Needy",
-    icon: Heart,
-    content: "Distributing food packs and essential rations to the most vulnerable families, ensuring no one goes to sleep hungry."
-  }
+      icon: Heart,
+        content: "Distributing food packs and essential rations to the most vulnerable families, ensuring no one goes to sleep hungry."
+}
 ];
 import { useState } from "react";
 import { toast } from "sonner";
