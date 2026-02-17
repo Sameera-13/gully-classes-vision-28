@@ -21,7 +21,6 @@ export const ZakatTracker = () => {
             const { data: allDonations, error: statsError } = await supabase
                 .from('donations')
                 .select('amount', { count: 'exact' })
-                .eq('is_zakat', true)
                 .eq('status', 'success');
 
             if (!statsError && allDonations) {
@@ -34,7 +33,6 @@ export const ZakatTracker = () => {
             const { data: recent, error: recentError } = await supabase
                 .from('donations')
                 .select('*')
-                .eq('is_zakat', true)
                 .eq('status', 'success')
                 .order('created_at', { ascending: false })
                 .limit(5);
@@ -61,7 +59,7 @@ export const ZakatTracker = () => {
                     event: 'INSERT',
                     schema: 'public',
                     table: 'donations',
-                    filter: 'is_zakat=eq.true'
+                    // filter: 'is_zakat=eq.true' // Removed to show ALL donations
                 },
                 (payload) => {
                     const newDonation = payload.new;
@@ -113,7 +111,7 @@ export const ZakatTracker = () => {
                                 Tracking Our Collective Good
                             </h2>
                             <p className="text-slate-600 font-medium text-lg max-w-2xl mx-auto leading-relaxed">
-                                See how your Zakat contributes to a larger wave of change. Every rupee counts.
+                                See how your contribution contributes to a larger wave of change. Every rupee counts.
                             </p>
                         </motion.div>
                     </div>
