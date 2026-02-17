@@ -17,28 +17,28 @@ export const ZakatSupport = () => {
                     </p>
 
                     <div className="grid md:grid-cols-3 gap-6">
-                        <a href="https://wa.me/919999999999" target="_blank" rel="noopener noreferrer" className="bg-emerald-900/50 hover:bg-emerald-800 p-6 rounded-2xl border border-emerald-700/50 transition-all group flex flex-col items-center">
+                        <a href="https://wa.me/919323263322" target="_blank" rel="noopener noreferrer" className="bg-emerald-900/50 hover:bg-emerald-800 p-6 rounded-2xl border border-emerald-700/50 transition-all group flex flex-col items-center">
                             <div className="w-12 h-12 bg-emerald-500/20 rounded-full flex items-center justify-center text-emerald-400 mb-4 group-hover:scale-110 transition-transform">
                                 <MessageCircle className="w-6 h-6" />
                             </div>
                             <h3 className="font-semibold mb-1">WhatsApp Us</h3>
-                            <span className="text-sm text-emerald-200">+91 99999 99999</span>
+                            <span className="text-sm text-emerald-200">+91 93232 63322</span>
                         </a>
 
-                        <a href="mailto:support@gcfindia.in" className="bg-emerald-900/50 hover:bg-emerald-800 p-6 rounded-2xl border border-emerald-700/50 transition-all group flex flex-col items-center">
+                        <a href="mailto:info@gcfindia.in" className="bg-emerald-900/50 hover:bg-emerald-800 p-6 rounded-2xl border border-emerald-700/50 transition-all group flex flex-col items-center">
                             <div className="w-12 h-12 bg-emerald-500/20 rounded-full flex items-center justify-center text-emerald-400 mb-4 group-hover:scale-110 transition-transform">
                                 <Mail className="w-6 h-6" />
                             </div>
                             <h3 className="font-semibold mb-1">Email Support</h3>
-                            <span className="text-sm text-emerald-200">support@gcfindia.in</span>
+                            <span className="text-sm text-emerald-200">info@gcfindia.in</span>
                         </a>
 
-                        <a href="tel:+919999999999" className="bg-emerald-900/50 hover:bg-emerald-800 p-6 rounded-2xl border border-emerald-700/50 transition-all group flex flex-col items-center">
+                        <a href="tel:+919323263322" className="bg-emerald-900/50 hover:bg-emerald-800 p-6 rounded-2xl border border-emerald-700/50 transition-all group flex flex-col items-center">
                             <div className="w-12 h-12 bg-emerald-500/20 rounded-full flex items-center justify-center text-emerald-400 mb-4 group-hover:scale-110 transition-transform">
                                 <Phone className="w-6 h-6" />
                             </div>
                             <h3 className="font-semibold mb-1">Call Us</h3>
-                            <span className="text-sm text-emerald-200">+91 99999 99999</span>
+                            <span className="text-sm text-emerald-200">+91 93232 63322</span>
                         </a>
                     </div>
                 </div>
