@@ -21,7 +21,7 @@ export const LiveDonationTicker = () => {
                 .from("donations")
                 .select("id, donor_name, amount, created_at, is_zakat")
                 .order("created_at", { ascending: false })
-                .limit(10);
+                .limit(50);
 
             if (data) setDonations(data);
         };
@@ -36,7 +36,7 @@ export const LiveDonationTicker = () => {
                 { event: "INSERT", schema: "public", table: "donations" },
                 (payload) => {
                     const newDonation = payload.new as Donation;
-                    setDonations((prev) => [newDonation, ...prev].slice(0, 10));
+                    setDonations((prev) => [newDonation, ...prev].slice(0, 50));
                 }
             )
             .subscribe();
@@ -60,17 +60,18 @@ export const LiveDonationTicker = () => {
                 </div>
                 <div className="flex-1 overflow-hidden relative">
                     <motion.div
-                        className="flex gap-8 items-center whitespace-nowrap"
-                        animate={{ x: ["100%", "-100%"] }} // Simple ticker loop
+                        className="flex gap-8 items-center whitespace-nowrap pr-8"
+                        animate={{ x: ["0%", "-50%"] }} // Proper seamless loop
                         transition={{
                             repeat: Infinity,
                             ease: "linear",
-                            duration: 20, // Adjust speed based on content length
+                            duration: Math.max(20, donations.length * 5), // Slower speed
                             repeatType: "loop"
                         }}
-                        style={{ width: "max-content" }}
+                        style={{ width: "fit-content" }}
                     >
-                        {donations.map((d, i) => (
+                        {/* Duplicate for seamless loop */}
+                        {[...donations, ...donations].map((d, i) => (
                             <div key={`${d.id}-${i}`} className="flex items-center gap-2 text-sm">
                                 <Heart className={`w-3 h-3 ${d.is_zakat ? 'text-emerald-500 fill-emerald-500' : 'text-pink-500 fill-pink-500'}`} />
                                 <span className="font-semibold text-white/90">{d.donor_name || "Anonymous"}</span>

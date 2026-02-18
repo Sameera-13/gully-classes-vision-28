@@ -189,7 +189,7 @@ export const ZakatTracker = () => {
                                             </motion.div>
                                         </div>
                                         <div className="flex justify-between text-xs font-medium text-slate-400">
-                                            <span>₹0</span>
+                                            <span>₹{totalRaised.toLocaleString()}</span>
                                             <span>Goal: ₹{TARGET_AMOUNT.toLocaleString()}</span>
                                         </div>
                                     </div>
@@ -207,16 +207,16 @@ export const ZakatTracker = () => {
 
                                         <div className="flex-grow overflow-hidden relative mask-image-gradient-to-b">
                                             <motion.div
-                                                animate={{ y: [0, -1000] }} // Adjust based on content height estimates or calculate dynamically if possible. simpler to just loop a long list
+                                                animate={{ y: ["0%", "-50%"] }}
                                                 transition={{
                                                     repeat: Infinity,
-                                                    duration: Math.max(20, recentDonations.length * 2), // Adjust speed based on length
+                                                    duration: Math.max(20, recentDonations.length * 3), // Slower speed
                                                     ease: "linear",
                                                     repeatType: "loop"
                                                 }}
                                                 className="space-y-4"
                                             >
-                                                {/* Render List Duplicate for smooth loop if needed, for now just rendering all */}
+                                                {/* Render List Duplicated for smooth loop */}
                                                 {[...recentDonations, ...recentDonations].map((donation, index) => (
                                                     <div
                                                         key={`${donation.id}-${index}`}
