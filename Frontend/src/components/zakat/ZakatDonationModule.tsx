@@ -11,6 +11,7 @@ const PRESET_AMOUNTS = [500, 1000, 2500, 5000];
 export const ZakatDonationModule = () => {
     const [amount, setAmount] = useState<number | string>(2500);
     const [paymentMethod, setPaymentMethod] = useState("Card");
+    const [donorDetails, setDonorDetails] = useState({ name: "", email: "", phone: "" });
 
     const loadRazorpayScript = () => {
         return new Promise((resolve) => {
@@ -27,6 +28,11 @@ export const ZakatDonationModule = () => {
 
         if (!donationAmount || isNaN(donationAmount) || donationAmount <= 0) {
             toast.error("Please enter a valid amount");
+            return;
+        }
+
+        if (!donorDetails.name || !donorDetails.email || !donorDetails.phone) {
+            toast.error("Please fill in your details (Name, Email, Phone)");
             return;
         }
 
@@ -70,7 +76,12 @@ export const ZakatDonationModule = () => {
                                 razorpay_payment_id: response.razorpay_payment_id,
                                 razorpay_signature: response.razorpay_signature,
                                 amount: donationAmount,
-                                is_zakat: true
+                                is_zakat: true,
+                                donor_details: {
+                                    fullName: donorDetails.name,
+                                    email: donorDetails.email,
+                                    phone: donorDetails.phone
+                                }
                             }
                         });
 
@@ -180,7 +191,31 @@ export const ZakatDonationModule = () => {
                                         </div>
                                     </div>
 
-                                    <div className="space-y-4">
+                                    <div className="space-y-3">
+                                        <input
+                                            type="text"
+                                            placeholder="Full Name *"
+                                            value={donorDetails.name}
+                                            onChange={(e) => setDonorDetails({ ...donorDetails, name: e.target.value })}
+                                            className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-0 text-sm outline-none"
+                                        />
+                                        <input
+                                            type="email"
+                                            placeholder="Email Address *"
+                                            value={donorDetails.email}
+                                            onChange={(e) => setDonorDetails({ ...donorDetails, email: e.target.value })}
+                                            className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-0 text-sm outline-none"
+                                        />
+                                        <input
+                                            type="tel"
+                                            placeholder="Phone Number *"
+                                            value={donorDetails.phone}
+                                            onChange={(e) => setDonorDetails({ ...donorDetails, phone: e.target.value })}
+                                            className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-0 text-sm outline-none"
+                                        />
+                                    </div>
+
+                                    <div className="space-y-4 pt-2">
                                         <Button
                                             onClick={handleDonate}
                                             className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-8 text-xl shadow-xl hover:shadow-emerald-500/20 transition-all rounded-xl"

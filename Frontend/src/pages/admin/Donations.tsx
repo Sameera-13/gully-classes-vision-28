@@ -85,6 +85,7 @@ export default function Donations() {
                 <p className="text-muted-foreground">
                     View details of all received donations.
                 </p>
+
             </div>
 
             <Card>

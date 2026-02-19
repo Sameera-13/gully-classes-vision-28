@@ -6,7 +6,7 @@ export interface TeamMember {
     name: string;
     role: string;
     team_type?: string;
-    category: 'director' | 'advisory' | 'core' | 'volunteer' | 'young';
+    category: 'director' | 'advisory' | 'core' | 'volunteer' | 'young' | 'rajasthan';
     region: 'mumbai' | 'rajasthan';
     photo_url?: string;
     image_url: string;
