@@ -32,6 +32,7 @@ import arfatIdrisi from "@/assets/arfat-idrisi.png";
 import junaidIdrisi from "@/assets/junaid-idrisi.png";
 import razaAnsari from "@/assets/raza-ansari.jpg";
 import conenRaza from "@/assets/conen-raza-final.png";
+import ashishPandey from "@/assets/ashish-pandey.jpg";
 
 // Donors are currently hardcoded
 const donors = [
@@ -332,6 +333,30 @@ export default function Team() {
         advisoryBoard = advisoryBoard.map(d => {
             if (d.name.includes('Vinod') || d.name.includes('Tilwani')) {
                 return { ...d, photo_url: undefined, image_url: vinodTilwani, role: 'Advisory Board Member' };
+            }
+            return d;
+        });
+    }
+
+    // Manually add Ashish Pandey if not present
+    const ashishExists = advisoryBoard.find(d => d.name.includes('Ashish') || d.name.includes('Pandey'));
+    if (!ashishExists) {
+        advisoryBoard.push({
+            id: 'ashish-pandey-manual',
+            name: 'Ashish Pandey',
+            role: 'Advocate',
+            category: 'advisory',
+            team_type: 'Advisory',
+            image_url: ashishPandey,
+            bio: 'Expert legal counsel and advocate supporting our mission with integrity and guidance.',
+            social_linkedin: '',
+            display_order: 3
+        } as TeamMember);
+    } else {
+        // Update image if he exists
+        advisoryBoard = advisoryBoard.map(d => {
+            if (d.name.includes('Ashish') || d.name.includes('Pandey')) {
+                return { ...d, photo_url: undefined, image_url: ashishPandey, role: 'Advocate' };
             }
             return d;
         });
