@@ -4,6 +4,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { HelmetProvider } from "react-helmet-async";
 import Index from "./pages/Index";
 import About from "./pages/About";
 import OurWork from "./pages/OurWork";
@@ -37,54 +38,56 @@ import Donations from "./pages/admin/Donations";
 const queryClient = new QueryClient();
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/team" element={<Team />} />
-          <Route path="/awards" element={<Awards />} />
-          <Route path="/finance" element={<Finance />} />
-          <Route path="/legal" element={<Legal />} />
-          <Route path="/our-work" element={<OurWork />} />
-          <Route path="/programs/:slug" element={<ProgramDetail />} />
-          <Route path="/partners" element={<Partners />} />
-          <Route path="/media-coverage" element={<MediaCoverage />} />
-          <Route path="/annual-report" element={<AnnualReport />} />
-          <Route path="/gallery" element={<Gallery />} />
-          <Route path="/get-involved" element={<GetInvolved />} />
-          <Route path="/volunteer" element={<GetInvolved />} />
-          <Route path="/internship" element={<Internship />} />
-          <Route path="/donate" element={<Donate />} />
-          <Route path="/zakat" element={<Zakat />} />
-          <Route path="/contact" element={<Contact />} />
+  <HelmetProvider>
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+          <Routes>
+            <Route path="/" element={<Index />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/team" element={<Team />} />
+            <Route path="/awards" element={<Awards />} />
+            <Route path="/finance" element={<Finance />} />
+            <Route path="/legal" element={<Legal />} />
+            <Route path="/our-work" element={<OurWork />} />
+            <Route path="/programs/:slug" element={<ProgramDetail />} />
+            <Route path="/partners" element={<Partners />} />
+            <Route path="/media-coverage" element={<MediaCoverage />} />
+            <Route path="/annual-report" element={<AnnualReport />} />
+            <Route path="/gallery" element={<Gallery />} />
+            <Route path="/get-involved" element={<GetInvolved />} />
+            <Route path="/volunteer" element={<GetInvolved />} />
+            <Route path="/internship" element={<Internship />} />
+            <Route path="/donate" element={<Donate />} />
+            <Route path="/zakat" element={<Zakat />} />
+            <Route path="/contact" element={<Contact />} />
 
-          {/* Admin Routes */}
-          <Route path="/admin/login" element={<Login />} />
-          <Route path="/admin" element={<AdminLayout />}>
-            <Route index element={<Dashboard />} />
-            <Route path="dashboard" element={<Dashboard />} />
-            <Route path="users" element={<Users />} />
-            <Route path="donations" element={<Donations />} />
-            <Route path="internships" element={<InternshipApplications />} />
-            <Route path="team" element={<TeamManagement />} />
-            <Route path="team" element={<TeamManagement />} />
-            <Route path="volunteers" element={<Volunteers />} />
-            <Route path="events" element={<EventManagement />} />
-            <Route path="events" element={<EventManagement />} />
-            <Route path="gallery" element={<GalleryManagement />} />
-            <Route path="messages" element={<Messages />} />
-          </Route>
+            {/* Admin Routes */}
+            <Route path="/admin/login" element={<Login />} />
+            <Route path="/admin" element={<AdminLayout />}>
+              <Route index element={<Dashboard />} />
+              <Route path="dashboard" element={<Dashboard />} />
+              <Route path="users" element={<Users />} />
+              <Route path="donations" element={<Donations />} />
+              <Route path="internships" element={<InternshipApplications />} />
+              <Route path="team" element={<TeamManagement />} />
+              <Route path="team" element={<TeamManagement />} />
+              <Route path="volunteers" element={<Volunteers />} />
+              <Route path="events" element={<EventManagement />} />
+              <Route path="events" element={<EventManagement />} />
+              <Route path="gallery" element={<GalleryManagement />} />
+              <Route path="messages" element={<Messages />} />
+            </Route>
 
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
+            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </BrowserRouter>
+      </TooltipProvider>
+    </QueryClientProvider>
+  </HelmetProvider>
 );
 
 export default App;

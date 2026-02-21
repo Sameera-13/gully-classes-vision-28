@@ -52,64 +52,77 @@ const donors = [
     },
 ];
 
-const TeamMemberCard = ({ member, index, variant = "default" }: { member: TeamMember, index: number, variant?: "default" | "compact" }) => (
-    <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ delay: index * 0.1 }}
-        className={`group bg-card rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow border border-border/50 ${variant === "default" ? "" : "w-full"}`}
-    >
-        <div className="relative overflow-hidden aspect-[4/5] bg-muted">
-            {(member.photo_url || member.image_url) ? (
-                <img
-                    src={getImageUrl(member.photo_url || member.image_url)}
-                    alt={member.name}
-                    loading="lazy"
-                    className={`w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105`}
-                />
-            ) : (
-                <div className="w-full h-full flex items-center justify-center bg-gray-200 text-gray-400">
-                    No Image
+const TeamMemberCard = ({ member, index, variant = "default" }: { member: TeamMember, index: number, variant?: "default" | "compact" }) => {
+    // Custom crop for Ashish Pandey to ensure professional shoulder-up look
+    const isAshishPandey = member.name.includes('Ashish') || member.name.includes('Pandey');
+
+    return (
+        <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: index * 0.1 }}
+            className={`group bg-card rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow border border-border/50 ${variant === "default" ? "" : "w-full"}`}
+        >
+            <div className={`relative overflow-hidden aspect-[4/5] ${isAshishPandey ? 'bg-white' : 'bg-muted'}`}>
+                {(member.photo_url || member.image_url) ? (
+                    <img
+                        src={getImageUrl(member.photo_url || member.image_url)}
+                        alt={member.name}
+                        loading="lazy"
+                        className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 ${isAshishPandey
+                            ? 'object-[center_10%] scale-[2.2] brightness-[1.08] contrast-[1.05]'
+                            : 'object-top'
+                            }`}
+                    />
+                ) : (
+                    <div className="w-full h-full flex items-center justify-center bg-gray-200 text-gray-400">
+                        No Image
+                    </div>
+                )}
+
+                {/* Professional Overlay for Ashish Pandey to ensure solid white background and centered focus */}
+                {isAshishPandey && (
+                    <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_40%,transparent_55%,white_95%)] z-10" />
+                )}
+
+                {/* Social Overlay */}
+                <div className="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4 z-20">
+                    {member.social_linkedin && (
+                        <a href={member.social_linkedin} target="_blank" rel="noopener noreferrer" className="bg-white/10 p-2 rounded-full hover:bg-white/20 text-white transition-colors">
+                            <Linkedin className="w-5 h-5" />
+                        </a>
+                    )}
+                    {member.social_twitter && (
+                        <a href={member.social_twitter} target="_blank" rel="noopener noreferrer" className="bg-white/10 p-2 rounded-full hover:bg-white/20 text-white transition-colors">
+                            <Twitter className="w-5 h-5" />
+                        </a>
+                    )}
+                    {member.social_instagram && (
+                        <a href={member.social_instagram} target="_blank" rel="noopener noreferrer" className="bg-white/10 p-2 rounded-full hover:bg-white/20 text-white transition-colors">
+                            <Instagram className="w-5 h-5" />
+                        </a>
+                    )}
+                    {member.social_facebook && (
+                        <a href={member.social_facebook} target="_blank" rel="noopener noreferrer" className="bg-white/10 p-2 rounded-full hover:bg-white/20 text-white transition-colors">
+                            <Facebook className="w-5 h-5" />
+                        </a>
+                    )}
                 </div>
-            )}
-
-            {/* Social Overlay */}
-            <div className="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4 z-20">
-                {member.social_linkedin && (
-                    <a href={member.social_linkedin} target="_blank" rel="noopener noreferrer" className="bg-white/10 p-2 rounded-full hover:bg-white/20 text-white transition-colors">
-                        <Linkedin className="w-5 h-5" />
-                    </a>
-                )}
-                {member.social_twitter && (
-                    <a href={member.social_twitter} target="_blank" rel="noopener noreferrer" className="bg-white/10 p-2 rounded-full hover:bg-white/20 text-white transition-colors">
-                        <Twitter className="w-5 h-5" />
-                    </a>
-                )}
-                {member.social_instagram && (
-                    <a href={member.social_instagram} target="_blank" rel="noopener noreferrer" className="bg-white/10 p-2 rounded-full hover:bg-white/20 text-white transition-colors">
-                        <Instagram className="w-5 h-5" />
-                    </a>
-                )}
-                {member.social_facebook && (
-                    <a href={member.social_facebook} target="_blank" rel="noopener noreferrer" className="bg-white/10 p-2 rounded-full hover:bg-white/20 text-white transition-colors">
-                        <Facebook className="w-5 h-5" />
-                    </a>
-                )}
             </div>
-        </div>
 
-        <div className="p-5 text-center">
-            <h3 className="text-xl font-bold font-display text-foreground mb-1">
-                {member.name}
-            </h3>
-            <p className="text-primary text-sm font-medium mb-3">{member.role}</p>
-            <p className="text-muted-foreground text-sm leading-relaxed line-clamp-3">
-                {member.bio}
-            </p>
-        </div>
-    </motion.div>
-);
+            <div className="p-5 text-center">
+                <h3 className="text-xl font-bold font-display text-foreground mb-1">
+                    {member.name}
+                </h3>
+                <p className="text-primary text-sm font-medium mb-3">{member.role}</p>
+                <p className="text-muted-foreground text-sm leading-relaxed line-clamp-3">
+                    {member.bio}
+                </p>
+            </div>
+        </motion.div>
+    );
+};
 
 export default function Team() {
     const [activeTeam, setActiveTeam] = useState<"mumbai" | "rajasthan" | "young" | "advisory">("mumbai");
@@ -353,7 +366,7 @@ export default function Team() {
             display_order: 3
         } as TeamMember);
     } else {
-        // Update image if he exists
+        // Update image if he exists in DB
         advisoryBoard = advisoryBoard.map(d => {
             if (d.name.includes('Ashish') || d.name.includes('Pandey')) {
                 return { ...d, photo_url: undefined, image_url: ashishPandey, role: 'Advocate' };
@@ -361,6 +374,7 @@ export default function Team() {
             return d;
         });
     }
+
 
     // 3. RAJASTHAN TEAM
     let rajasthanTeam = sortedMembers.filter(m =>

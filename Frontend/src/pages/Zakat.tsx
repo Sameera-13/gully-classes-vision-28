@@ -11,9 +11,64 @@ import { ZakatFAQ } from "@/components/zakat/ZakatFAQ";
 import { ZakatSupport } from "@/components/zakat/ZakatSupport";
 import { ZakatFooterCTA } from "@/components/zakat/ZakatFooterCTA";
 import { FloatingDonateButton } from "@/components/zakat/FloatingDonateButton";
+import { ZakatSEOContent } from "@/components/zakat/ZakatSEOContent";
 import { motion } from "framer-motion";
+import { Helmet } from "react-helmet-async";
 
 const Zakat = () => {
+    const jsonLd = {
+        "@context": "https://schema.org",
+        "@type": "NGO",
+        "name": "Gully Classes Foundation",
+        "alternateName": "GCF India",
+        "url": "https://www.gcfindia.in/zakat",
+        "logo": "https://www.gcfindia.in/logo.png",
+        "description": "Trusted Zakat NGO in Mumbai providing education and community support in Andheri, Bandra, Kurla, and Dharavi.",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Mumbai",
+            "addressRegion": "Maharashtra",
+            "addressCountry": "IN"
+        },
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+91-9323263322",
+            "contactType": "customer service",
+            "email": "support@gcfindia.in"
+        }
+    };
+
+    const faqJsonLd = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "Where can I pay Zakat in Mumbai?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "You can pay Zakat at Gully Classes Foundation, a trusted NGO in Mumbai serving areas like Andheri, Bandra, Kurla, and Dharavi. We ensure 100% transparency and impact."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How is my Zakat used by Gully Classes Foundation?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Your Zakat is used primarily for the education of underprivileged children, digital literacy programs, and community support in the slum areas of Mumbai."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Can I pay Zakat online in Mumbai?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes, you can easily pay Zakat online through our secure payment gateway on the Gully Classes Foundation website. We provide instant receipts and 80G tax benefits."
+                }
+            }
+        ]
+    };
+
     return (
         <motion.div
             initial={{ opacity: 0 }}
@@ -21,11 +76,24 @@ const Zakat = () => {
             exit={{ opacity: 0 }}
             className="min-h-screen bg-slate-50 font-sans selection:bg-emerald-100 selection:text-emerald-900"
         >
+            <Helmet>
+                <title>Where to Pay Zakat in Mumbai | Gully Classes Foundation</title>
+                <meta name="description" content="Looking for where to pay Zakat in Mumbai? Gully Classes Foundation is a trusted Zakat NGO serving Andheri, Bandra, Kurla & Dharavi. Pay Zakat online securely." />
+                <link rel="canonical" href="https://www.gcfindia.in/where-to-pay-zakat-in-mumbai" />
+                <script type="application/ld+json">
+                    {JSON.stringify(jsonLd)}
+                </script>
+                <script type="application/ld+json">
+                    {JSON.stringify(faqJsonLd)}
+                </script>
+            </Helmet>
+
             <Layout>
                 <ZakatHero />
                 <ZakatStats />
                 <ZakatTracker />
                 <ZakatCauses />
+                <ZakatSEOContent />
 
                 <ZakatJourney />
                 <TransparencySection />
