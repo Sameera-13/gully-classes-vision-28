@@ -1,0 +1,32 @@
+﻿node.exe : open supabase\.temp\profile: 
+The system cannot find the file 
+specified.
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" 
+"C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecifi 
+   ed: (open supabase\....file specifie  
+  d.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeComm 
+   andError
+ 
+Using access token for profile: supabase
+Loading project ref from file: 
+supabase\.temp\project-ref
+Supabase CLI 2.76.12
+Using profile: supabase (supabase.co)
+WARNING: Docker is not running
+Using access token for profile: supabase
+2026/02/21 23:16:31 HTTP POST: https://ap
+i.supabase.com/v1/projects/hxjtfwdxxhlwix
+bgygit/functions/deploy?slug=payment
+Uploading asset (payment): 
+supabase/functions/payment/index.ts
+unexpected deploy status 403: 
+{"message":"Your account does not have 
+the necessary privileges to access this 
+endpoint. For more details, refer to our 
+documentation https://supabase.com/docs/g
+uides/platform/access-control"}
