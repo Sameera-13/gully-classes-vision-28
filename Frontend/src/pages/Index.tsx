@@ -287,7 +287,7 @@ export default function Index() {
                 <span className="text-primary"> Education</span>
               </h2>
               <p className="text-muted-foreground text-lg mb-8 leading-relaxed">
-                Founded in 2015, Gully Classes Foundation started with a simple
+                Founded in 2017, Gully Classes Foundation started with a simple
                 mission: to ensure every child, regardless of their background,
                 has access to quality education. What began as a small initiative
                 in one Mumbai slum has grown into a movement touching thousands of

@@ -43,13 +43,13 @@ const values = [
 
 const timeline = [
   {
-    year: "2015",
+    year: "2017",
     title: "The Beginning",
     description:
       "Started with 15 children in a small room in Dharavi, Mumbai with a vision to provide quality education.",
   },
   {
-    year: "2017",
+    year: "2018",
     title: "First Learning Center",
     description:
       "Established our first proper learning center with dedicated classrooms and qualified teachers.",
