@@ -17,12 +17,12 @@ import aboutTeam from "@/assets/about-team.jpg";
 
 import vinodTilwani from "@/assets/vinod-tilwani-final-white.png";
 import abdulRabRehmani from "@/assets/abdul-rab-rehmani.png";
-import founder from "@/assets/abdul-munaf.jpg";
+import founder from "@/assets/founder-aligned-final.png";
 // Placeholder for Majid Khan until the file is available
 import majidKhan from "@/assets/majid-khan-cropped.png";
 import gurudattRao from "@/assets/gurudatt-rao.png";
 import razaNagori from "@/assets/raza-nagori.png";
-import sobanNagori from "@/assets/soban-nagori-final-v4.png";
+import sobanNagori from "@/assets/soban-nagori-final-v3.png";
 import sajidKhan from "@/assets/sajid-khan.jpg";
 import miraSayyed from "@/assets/volunteer-mira-aligned.jpg";
 import ziyaSayyed from "@/assets/ziya-sayyed.png";
@@ -32,7 +32,13 @@ import arfatIdrisi from "@/assets/arfat-idrisi.png";
 import junaidIdrisi from "@/assets/junaid-idrisi.png";
 import razaAnsari from "@/assets/raza-ansari.jpg";
 import conenRaza from "@/assets/conen-raza-final.png";
-import ashishPandey from "@/assets/ashish-pandey.jpg";
+import ashishPandey from "@/assets/ashish-pandey-professional.png";
+import amanArbi from "@/assets/aman-arbi.png";
+import armanNagori from "@/assets/arman-nagori.png";
+import jubairNagori from "@/assets/jubair-nagori.png";
+import saynaRehmani from "@/assets/sayna-Rehmani.jpg";
+import nishaTayde from "@/assets/nisha-tayde.png";
+
 
 // Donors are currently hardcoded
 const donors = [
@@ -54,7 +60,7 @@ const donors = [
 
 const TeamMemberCard = ({ member, index, variant = "default" }: { member: TeamMember, index: number, variant?: "default" | "compact" }) => {
     // Custom crop for Ashish Pandey to ensure professional shoulder-up look
-    const isAshishPandey = member.name.includes('Ashish') || member.name.includes('Pandey');
+
 
     return (
         <motion.div
@@ -62,28 +68,25 @@ const TeamMemberCard = ({ member, index, variant = "default" }: { member: TeamMe
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: index * 0.1 }}
-            className={`group bg-card rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow border border-border/50 ${variant === "default" ? "" : "w-full"}`}
+            className={`group bg-card rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow border border-border/50 flex flex-col h-full ${variant === "default" ? "" : "w-full"}`}
         >
-            <div className={`relative overflow-hidden aspect-[4/5] ${isAshishPandey ? 'bg-white' : 'bg-muted'}`}>
+            <div className="relative overflow-hidden aspect-[4/5] bg-muted">
                 {(member.photo_url || member.image_url) ? (
                     <img
                         src={getImageUrl(member.photo_url || member.image_url)}
                         alt={member.name}
                         loading="lazy"
-                        className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 ${isAshishPandey
-                            ? 'object-[center_10%] scale-[2.2] brightness-[1.08] contrast-[1.05]'
-                            : 'object-top'
-                            }`}
+                        className={`w-full h-full object-cover transition-transform duration-500 object-top 
+                            ${(member.name.includes('Ashish') || member.name.includes('Jubair') || member.name.includes('Sayna') || member.name.includes('Nisha')) ? '' :
+                                member.name.includes('Arman') ? 'scale-[1.05] group-hover:scale-100' :
+                                    member.name.includes('Munaf') ? 'scale-[1.4] object-[center_25%] group-hover:scale-[1.5]' :
+                                        member.name.includes('Soban') ? 'scale-[1.3] origin-[50%_15%] group-hover:scale-[1.4]' :
+                                            'group-hover:scale-110'}`}
                     />
                 ) : (
                     <div className="w-full h-full flex items-center justify-center bg-gray-200 text-gray-400">
                         No Image
                     </div>
-                )}
-
-                {/* Professional Overlay for Ashish Pandey to ensure solid white background and centered focus */}
-                {isAshishPandey && (
-                    <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_40%,transparent_55%,white_95%)] z-10" />
                 )}
 
                 {/* Social Overlay */}
@@ -111,7 +114,7 @@ const TeamMemberCard = ({ member, index, variant = "default" }: { member: TeamMe
                 </div>
             </div>
 
-            <div className="p-5 text-center">
+            <div className="p-5 text-center flex-grow flex flex-col justify-between">
                 <h3 className="text-xl font-bold font-display text-foreground mb-1">
                     {member.name}
                 </h3>
@@ -152,8 +155,8 @@ export default function Team() {
     // 1. MUMBAI TEAM
     const mumbaiTeam = sortedMembers.filter(m =>
         (m.team_type === 'Mumbai' || m.region === 'mumbai') &&
-        !m.name.includes('Soban') &&
-        !m.name.includes('Raza')
+        !m.name.includes('Soban Nagori') &&
+        !m.name.includes('Raza Nagori')
     );
 
     // Sub-groups within Mumbai
@@ -204,7 +207,9 @@ export default function Team() {
         !m.name.includes('Gurudatt') &&
         !m.name.includes('Sajid') &&
         !m.name.includes('Mira') &&
-        !m.name.includes('Ziya')
+        !m.name.includes('Ziya') &&
+        !m.name.includes('Sayna') &&
+        !m.name.includes('Nisha')
     );
 
     // Manually add new Core Members (Sajid, Mira, Ziya)
@@ -228,6 +233,16 @@ export default function Team() {
             bio: 'Committed to social impact and community development.',
             social_linkedin: '',
             display_order: 11
+        } as TeamMember,
+        {
+            id: 'sayna-rehmani-manual',
+            name: 'Sayna Rehmani',
+            role: 'Core Team Member',
+            category: 'core',
+            image_url: saynaRehmani,
+            bio: 'Dedicated to empowering the community through education and support.',
+            social_linkedin: '',
+            display_order: 11.5
         } as TeamMember,
         {
             id: 'ziya-sayyed-manual',
@@ -258,6 +273,16 @@ export default function Team() {
             bio: 'Committed to community service and development.',
             social_linkedin: '',
             display_order: 14
+        } as TeamMember,
+        {
+            id: 'nisha-tayde-manual',
+            name: 'Nisha Tayde',
+            role: 'Core Team Member',
+            category: 'core',
+            image_url: nishaTayde,
+            bio: 'Dedicated to community welfare and educational support.',
+            social_linkedin: '',
+            display_order: 14.5
         } as TeamMember,
         {
             id: 'arfat-idrisi-manual',
@@ -301,7 +326,7 @@ export default function Team() {
 
     // 2. ADVISORY TEAM (Grouped separately as requested)
     let advisoryBoard = sortedMembers.filter(m => m.team_type === 'Advisory' || m.category === 'advisory')
-        .filter(m => !m.name.includes('Pradeep Kaur')); // Remove Dr. Pradeep Kaur
+        .filter(m => !m.name.includes('Pradeep Kaur'));
 
     // Manually add Gurudatt Rao if not present
     const gurudattExists = advisoryBoard.find(d => d.name.includes('Gurudatt'));
@@ -458,8 +483,78 @@ export default function Team() {
         });
     }
 
+    // Manually add Aman Arbi if not present
+    const amanExists = rajasthanTeam.find(d => d.name.includes('Aman Arbi'));
+    if (!amanExists) {
+        rajasthanTeam.push({
+            id: 'aman-arbi-manual',
+            name: 'Aman Arbi',
+            role: 'Rajasthan Team Member',
+            category: 'rajasthan',
+            team_type: 'Rajasthan',
+            region: 'rajasthan',
+            image_url: amanArbi,
+            bio: 'Passionate about community development and supporting our mission in Rajasthan.',
+            social_linkedin: '',
+            display_order: 4
+        } as TeamMember);
+    } else {
+        rajasthanTeam = rajasthanTeam.map(d => {
+            if (d.name.includes('Aman Arbi')) {
+                return { ...d, photo_url: undefined, image_url: amanArbi };
+            }
+            return d;
+        });
+    }
+
+    // Manually add Arman Nagori if not present
+    const armanExists = rajasthanTeam.find(d => d.name.includes('Arman Nagori'));
+    if (!armanExists) {
+        rajasthanTeam.push({
+            id: 'arman-nagori-manual',
+            name: 'Arman Nagori',
+            role: 'Rajasthan Team Member',
+            category: 'rajasthan',
+            team_type: 'Rajasthan',
+            region: 'rajasthan',
+            image_url: armanNagori,
+            bio: 'Dedicated to supporting our educational outreach and community efforts in Rajasthan.',
+            social_linkedin: '',
+            display_order: 5
+        } as TeamMember);
+    } else {
+        rajasthanTeam = rajasthanTeam.map(d => {
+            if (d.name.includes('Arman Nagori')) {
+                return { ...d, photo_url: undefined, image_url: armanNagori };
+            }
+            return d;
+        });
+    }
+
     // 4. YOUNG TEAM
-    const youngTeam = sortedMembers.filter(m => m.category === 'young');
+    let youngTeam = sortedMembers.filter(m => m.category === 'young');
+
+    // Manually add Jubair Nagori to Young Team
+    const jubairExists = youngTeam.find(d => d.name.includes('Jubair Nagori'));
+    if (!jubairExists) {
+        youngTeam.push({
+            id: 'jubair-nagori-manual',
+            name: 'Jubair Nagori',
+            role: 'Young Team Member',
+            category: 'young',
+            team_type: 'Young',
+            image_url: jubairNagori,
+            bio: 'Active member of the Young Team, dedicated to driving community initiatives.',
+            display_order: 1
+        } as TeamMember);
+    } else {
+        youngTeam = youngTeam.map(d => {
+            if (d.name.includes('Jubair Nagori')) {
+                return { ...d, photo_url: undefined, image_url: jubairNagori };
+            }
+            return d;
+        });
+    }
 
     return (
         <Layout>
@@ -519,8 +614,18 @@ export default function Team() {
                 </div>
 
                 {loading ? (
-                    <div className="min-h-[50vh] flex items-center justify-center">
-                        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+                    <div className="section-padding container-tight">
+                        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                            {[...Array(8)].map((_, i) => (
+                                <div key={i} className="rounded-xl overflow-hidden border border-border/50 animate-pulse">
+                                    <div className="aspect-[4/5] bg-muted"></div>
+                                    <div className="p-4 space-y-2">
+                                        <div className="h-4 bg-muted rounded w-3/4 mx-auto"></div>
+                                        <div className="h-3 bg-muted rounded w-1/2 mx-auto"></div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
                     </div>
                 ) : (
                     <AnimatePresence mode="wait">
@@ -544,7 +649,7 @@ export default function Team() {
                                     {directors.length > 0 ? (
                                         <div className="flex flex-wrap justify-center gap-8">
                                             {directors.map((member, index) => (
-                                                <div key={member.id || index} className="w-full md:w-[45%] lg:w-[30%]">
+                                                <div key={member.id || index} className="w-full md:w-[45%] lg:w-[30%] flex">
                                                     <TeamMemberCard member={member} index={index} />
                                                 </div>
                                             ))}
