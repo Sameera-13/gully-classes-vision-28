@@ -72,7 +72,13 @@ Deno.serve(async (req) => {
             const data = await resp.json();
             if (!resp.ok) {
                 console.error("Razorpay API Error (Order):", JSON.stringify(data));
-                throw new Error(data.error?.description || "Failed to create order");
+                return new Response(JSON.stringify({
+                    error: data.error?.description || "Failed to create order",
+                    code: data.error?.code
+                }), {
+                    status: resp.status,
+                    headers: { ...corsHeaders, "Content-Type": "application/json" },
+                });
             }
 
             return new Response(JSON.stringify(data), {
@@ -102,7 +108,13 @@ Deno.serve(async (req) => {
             const data = await resp.json();
             if (!resp.ok) {
                 console.error("Razorpay API Error (Subscription):", JSON.stringify(data));
-                throw new Error(data.error?.description || "Failed to create subscription");
+                return new Response(JSON.stringify({
+                    error: data.error?.description || "Failed to create subscription",
+                    code: data.error?.code
+                }), {
+                    status: resp.status,
+                    headers: { ...corsHeaders, "Content-Type": "application/json" },
+                });
             }
 
             return new Response(JSON.stringify(data), {
@@ -182,7 +194,6 @@ Deno.serve(async (req) => {
                         });
                     }
                 } else {
-                    // Should not happen, but return success anyway if payment verified
                     return new Response(JSON.stringify({ status: "success" }), {
                         headers: { ...corsHeaders, "Content-Type": "application/json" },
                     });
@@ -194,7 +205,7 @@ Deno.serve(async (req) => {
                     headers: { ...corsHeaders, "Content-Type": "application/json" },
                 });
             }
-        } // Closing verify-payment block
+        }
 
         throw new Error(`Unknown action: ${action}`);
 

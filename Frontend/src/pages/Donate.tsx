@@ -148,7 +148,7 @@ export default function Donate() {
 
   const [selectedAmount, setSelectedAmount] = useState<number | null>(1000);
   const [customAmount, setCustomAmount] = useState("");
-  const [paymentFrequency, setPaymentFrequency] = useState("One-time");
+  const [paymentFrequency, setPaymentFrequency] = useState(isZakat ? "One-time" : "Monthly");
   const [paymentMethod, setPaymentMethod] = useState("UPI");
 
   const [donorDetails, setDonorDetails] = useState({
@@ -158,6 +158,7 @@ export default function Donate() {
     address: "",
     pan: ""
   });
+  const [loading, setLoading] = useState(false);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -197,16 +198,20 @@ export default function Donate() {
 
   // ... existing code
 
-  const handleDonate = async () => {
+  const handleDonate = async (e: React.FormEvent) => {
+    e.preventDefault();
     const amount = customAmount || selectedAmount;
 
-    if (!amount) {
-      toast.error("Please enter a valid amount");
+    if (!amount && !customAmount) {
+      toast.error("Please select or enter an amount");
       return;
     }
 
+    setLoading(true);
+
     if (!donorDetails.fullName || !donorDetails.email || !donorDetails.phone) {
       toast.error("Please fill in your basic details (Name, Email, Phone)");
+      setLoading(false);
       return;
     }
 
@@ -218,52 +223,75 @@ export default function Donate() {
     }
 
     try {
-      let order;
-      let subscriptionId;
+      let order: any;
 
       if (paymentFrequency === "Monthly") {
-        // Subscription Flow
+        // Monthly Flow — use standard order with monthly frequency note
         const { data, error } = await supabase.functions.invoke('payment', {
           body: {
-            action: 'create-subscription',
-            plan_id: "plan_PkyKvLH1C2iD2K", // Replace with your actual Plan ID
-            total_count: 12,
-            quantity: 1,
-            customer_notify: 1,
+            action: 'create-order',
+            amount: parseInt(amount.toString()),
             notes: {
+              frequency: 'monthly',
               is_zakat: isZakat,
-              ...donorDetails
+              donor_name: donorDetails.fullName,
+              donor_email: donorDetails.email
             }
           }
         });
 
-        if (error || !data) throw new Error(error?.message || "Failed to create subscription");
+        if (error) {
+          console.error("Function Error:", error);
+          let detailedError = error.message;
 
-        subscriptionId = data.id;
+          if (error.context instanceof Response) {
+            const status = error.context.status;
+            const errorBody = await error.context.json().catch(() => ({}));
+            detailedError = errorBody.error || errorBody.message || `Server Error (${status}): ${error.message}`;
+          }
+
+          throw new Error(detailedError);
+        }
+        if (!data) throw new Error("Failed to create order");
+
+        order = data;
 
       } else {
         // One-time Payment Flow
         const { data, error } = await supabase.functions.invoke('payment', {
           body: {
             action: 'create-order',
-            amount: parseInt(amount.toString()) // Ensure number
+            amount: parseInt(amount.toString())
           }
         });
 
-        if (error || !data) throw new Error(error?.message || "Failed to create order");
+        if (error) {
+          console.error("Function Error:", error);
+          let detailedError = error.message;
+
+          if (error.context instanceof Response) {
+            const status = error.context.status;
+            const errorBody = await error.context.json().catch(() => ({}));
+            detailedError = errorBody.error || errorBody.message || `Server Error (${status}): ${error.message}`;
+          }
+
+          throw new Error(detailedError);
+        }
+        if (!data) throw new Error("Failed to create order");
 
         order = data;
       }
 
       const options = {
         key: import.meta.env.VITE_RAZORPAY_KEY_ID,
-        amount: paymentFrequency === "Monthly" ? null : order.amount,
+        amount: order.amount,
         currency: "INR",
         name: "Gully Classes Foundation",
-        description: isZakat ? "Zakat Donation" : (paymentFrequency === "Monthly" ? "Monthly Subscription" : "Donation for Education"),
+        description: isZakat
+          ? "Zakat Donation"
+          : (paymentFrequency === "Monthly" ? "Monthly Donation" : "Donation for Education"),
         image: logo,
-        order_id: paymentFrequency === "Monthly" ? null : order.id,
-        subscription_id: subscriptionId, // Only for subscription
+        order_id: order.id,
         handler: async function (response: any) {
           try {
             const verifyPayload = {
@@ -271,9 +299,11 @@ export default function Donate() {
               razorpay_payment_id: response.razorpay_payment_id,
               razorpay_order_id: response.razorpay_order_id,
               razorpay_signature: response.razorpay_signature,
-              razorpay_subscription_id: response.razorpay_subscription_id,
               amount: parseInt(amount.toString()),
-              donor_details: donorDetails,
+              donor_details: {
+                ...donorDetails,
+                frequency: paymentFrequency
+              },
               is_zakat: isZakat
             };
 
@@ -286,7 +316,9 @@ export default function Donate() {
             // Custom Success Message
             const successMsg = isZakat
               ? `JazakAllah Khair! Zakat Received. Payment ID: ${response.razorpay_payment_id}`
-              : `Thank you! Payment Successful. ID: ${response.razorpay_payment_id}`;
+              : paymentFrequency === "Monthly"
+                ? `Thank you for your Monthly Donation! ID: ${response.razorpay_payment_id}`
+                : `Thank you! Payment Successful. ID: ${response.razorpay_payment_id}`;
 
             toast.success(successMsg);
 
@@ -355,11 +387,27 @@ export default function Donate() {
                 Choose Your Impact
               </h2>
 
-              {/* Payment Frequency */}
-              {/* Payment Frequency - Hidden for now */}
-              <div className="hidden">
-                {/* ... removed ... */}
-              </div>
+              {!isZakat && (
+                <div className="mb-8">
+                  <label className="block text-xs uppercase tracking-wider text-muted-foreground font-semibold mb-3">
+                    Donation Frequency
+                  </label>
+                  <div className="flex p-1 bg-muted rounded-xl gap-1">
+                    {["Monthly", "One-time"].map((freq) => (
+                      <button
+                        key={freq}
+                        onClick={() => setPaymentFrequency(freq)}
+                        className={`flex-1 py-2.5 rounded-lg text-sm font-bold transition-all ${paymentFrequency === freq
+                          ? "bg-white text-primary shadow-sm ring-1 ring-black/5"
+                          : "text-muted-foreground hover:text-foreground"
+                          }`}
+                      >
+                        {freq}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {/* Amount Selection */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
@@ -523,7 +571,10 @@ export default function Donate() {
                 className={`w-full btn-hero gap-2 ${isZakat ? 'bg-emerald-600 hover:bg-emerald-700' : 'btn-secondary'}`}
               >
                 <Heart className="w-5 h-5 fill-white text-white" />
-                <span>Donate ₹{customAmount || selectedAmount?.toLocaleString() || "0"}</span>
+                <span>
+                  Donate ₹{customAmount || selectedAmount?.toLocaleString() || "0"}
+                  {paymentFrequency === "Monthly" && !isZakat ? " / Monthly" : ""}
+                </span>
               </Button>
 
               {/* Trust Badges */}
