@@ -77,9 +77,10 @@ const Zakat = () => {
             className="min-h-screen bg-slate-50 font-sans selection:bg-emerald-100 selection:text-emerald-900"
         >
             <Helmet>
-                <title>Where to Pay Zakat in Mumbai | Gully Classes Foundation</title>
-                <meta name="description" content="Looking for where to pay Zakat in Mumbai? Gully Classes Foundation is a trusted Zakat NGO serving Andheri, Bandra, Kurla & Dharavi. Pay Zakat online securely." />
-                <link rel="canonical" href="https://www.gcfindia.in/where-to-pay-zakat-in-mumbai" />
+                <title>Where to Pay Zakat in Mumbai | Ramadan 2026 | Gully Classes Foundation</title>
+                <meta name="description" content="Pay Zakat in Mumbai for Ramadan 2026. Trusted Zakat NGO serving Andheri, Bandra, Kurla & Dharavi. Fulfill your Sadaqah, Fitra & Zakat al-Mal online securely." />
+                <meta name="keywords" content="Ramadan 2026 Mumbai, Zakat Donation Mumbai, Fitra Mumbai, Iftar Donation Mumbai, Feed the Fasting Mumbai, Ramadan Charity Mumbai, Best NGO for Zakat in Mumbai, Gully Classes Foundation" />
+                <link rel="canonical" href="https://www.gcfindia.in/zakat" />
                 <script type="application/ld+json">
                     {JSON.stringify(jsonLd)}
                 </script>
