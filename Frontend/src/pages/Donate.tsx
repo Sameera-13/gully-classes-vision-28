@@ -141,15 +141,32 @@ import { useSearchParams } from "react-router-dom";
 // ... existing imports ...
 
 // ... existing imports ...
-
 export default function Donate() {
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const rawType = searchParams.get("type");
-  const isZakat = rawType?.toLowerCase() === "zakat";
+
+  const [donationType, setDonationType] = useState(rawType?.toLowerCase() === "zakat" ? "Zakat" : "General");
+  const isZakat = donationType === "Zakat";
 
   const [selectedAmount, setSelectedAmount] = useState<number | null>(1000);
   const [customAmount, setCustomAmount] = useState("");
   const [paymentFrequency, setPaymentFrequency] = useState(isZakat ? "One-time" : "Monthly");
+
+  const handleTypeToggle = (type: string) => {
+    setDonationType(type);
+    if (type === "Zakat") {
+      setPaymentFrequency("One-time");
+    }
+    // Update URL without reload
+    const newParams = new URLSearchParams(searchParams);
+    if (type === "Zakat") {
+      newParams.set("type", "zakat");
+    } else {
+      newParams.delete("type");
+    }
+    setSearchParams(newParams);
+  };
+
   const [paymentMethod, setPaymentMethod] = useState("UPI");
 
   const [donorDetails, setDonorDetails] = useState({
@@ -397,6 +414,26 @@ export default function Donate() {
                   Choose Your Impact
                 </h2>
 
+                <div className="mb-8">
+                  <label className="block text-xs uppercase tracking-wider text-muted-foreground font-semibold mb-3">
+                    Donation Type
+                  </label>
+                  <div className="flex p-1 bg-muted rounded-xl gap-1">
+                    {["General", "Zakat"].map((type) => (
+                      <button
+                        key={type}
+                        onClick={() => handleTypeToggle(type)}
+                        className={`flex-1 py-2.5 rounded-lg text-sm font-bold transition-all ${donationType === type
+                          ? (type === 'Zakat' ? 'bg-emerald-600 text-white shadow-sm' : 'bg-primary text-white shadow-sm')
+                          : "text-muted-foreground hover:text-foreground"
+                          }`}
+                      >
+                        {type}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
                 {!isZakat && (
                   <div className="mb-8">
                     <label className="block text-xs uppercase tracking-wider text-muted-foreground font-semibold mb-3">
@@ -579,10 +616,11 @@ export default function Donate() {
                 <Button
                   onClick={handleDonate}
                   className={`w-full btn-hero gap-2 ${isZakat ? 'bg-emerald-600 hover:bg-emerald-700' : 'btn-secondary'}`}
+                  disabled={loading}
                 >
                   <Heart className="w-5 h-5 fill-white text-white" />
                   <span>
-                    Donate ₹{customAmount || selectedAmount?.toLocaleString() || "0"}
+                    {isZakat ? "Donate Zakat" : "Donate"} ₹{customAmount || selectedAmount?.toLocaleString() || "0"}
                     {paymentFrequency === "Monthly" && !isZakat ? " / Monthly" : ""}
                   </span>
                 </Button>

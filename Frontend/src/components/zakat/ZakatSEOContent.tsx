@@ -82,7 +82,7 @@ export const ZakatSEOContent = () => {
                                 <h4 className="text-2xl font-bold mb-6">Fulfill Your Obligation Today</h4>
                                 <p className="text-emerald-100 mb-10 max-w-2xl mx-auto">Join hundreds of Mumbaikars from Andheri to Colaba who trust Gully Classes Foundation for their Zakat. Make an impact that lasts generations.</p>
                                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                                    <Link to="/donate" className="bg-white text-emerald-900 px-10 py-4 rounded-full font-bold hover:bg-emerald-50 transition shadow-xl">
+                                    <Link to="/donate?type=zakat" className="bg-white text-emerald-900 px-10 py-4 rounded-full font-bold hover:bg-emerald-50 transition shadow-xl">
                                         Pay Zakat Online
                                     </Link>
                                     <Link to="/contact" className="bg-emerald-800/50 border border-emerald-500/30 text-white px-10 py-4 rounded-full font-bold hover:bg-emerald-800 transition">
