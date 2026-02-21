@@ -4,7 +4,7 @@ import { PageHero } from "@/components/ui/PageHero";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { Handshake, Building, Users, Heart, ArrowRight } from "lucide-react";
+import { Handshake, Building, Users, Heart, ArrowRight, HeartHandshake } from "lucide-react";
 
 import aboutTeam from "@/assets/about-team.jpg";
 import firstsourceLogo from "@/assets/firstsource-logo.png";
@@ -211,16 +211,15 @@ export default function Partners() {
             viewport={{ once: true }}
           >
             <h2 className="text-3xl md:text-4xl font-bold font-display text-white mb-6">
-              Become a Partner
+              Give Your Zakat
             </h2>
             <p className="text-xl text-white/80 mb-8 max-w-2xl mx-auto">
-              Join hands with us to make a difference. We offer flexible
-              partnership options tailored to your organization's goals.
+              Your Zakat can provide education, health, and a brighter future for those in need. Support our mission through your contributions.
             </p>
-            <Link to="/contact">
-              <Button className="btn-secondary btn-hero gap-2">
-                <Handshake className="w-5 h-5" />
-                Contact Us to Partner
+            <Link to="/zakat">
+              <Button className="bg-emerald-600 hover:bg-emerald-700 text-white border-none shadow-md hover:shadow-lg transition-all duration-300 gap-2 h-14 px-8 text-lg">
+                <HeartHandshake className="w-5 h-5" />
+                Donate Zakat
               </Button>
             </Link>
           </motion.div>

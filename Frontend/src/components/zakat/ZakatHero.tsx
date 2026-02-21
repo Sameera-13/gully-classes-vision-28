@@ -27,20 +27,20 @@ export const ZakatHero = () => {
                         <span className="font-arabic text-xl leading-none pt-1 drop-shadow-md">بسم الله الرحمن الرحيم</span>
                     </motion.div>
 
-                    <h1 className="mb-8 text-5xl md:text-7xl font-bold tracking-tight text-white font-display leading-[1.1] drop-shadow-xl">
+                    <h1 className="mb-8 text-5xl md:text-7xl font-bold tracking-tight text-white font-display leading-[1.1] drop-shadow-[0_10px_10px_rgba(0,0,0,0.5)]">
                         Zakat That <br />
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-200 to-teal-100 relative inline-block filter drop-shadow-lg">
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-200 via-emerald-100 to-white relative inline-block filter drop-shadow-lg">
                             Builds Futures
                             {/* Decorative underline */}
-                            <svg className="absolute w-full h-3 -bottom-1 left-0 text-emerald-500 opacity-60" viewBox="0 0 200 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <svg className="absolute w-full h-3 -bottom-1 left-0 text-emerald-400 opacity-80" viewBox="0 0 200 9" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M2.00025 6.99997C2.00025 6.99997 59.5471 -0.575084 120.359 3.0002C181.17 6.57548 214.359 8.99997 214.359 8.99997" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
                             </svg>
                         </span>
                     </h1>
 
-                    <p className="max-w-2xl mx-auto mb-12 text-xl md:text-2xl text-slate-100 leading-relaxed font-light drop-shadow-md">
+                    <p className="max-w-2xl mx-auto mb-12 text-xl md:text-2xl text-emerald-50/90 leading-relaxed font-light drop-shadow-md">
                         Support education and community development through your Zakat.
-                        <span className="block mt-4 text-emerald-300 font-medium tracking-wide text-lg">100% Transparent. 100% Impact.</span>
+                        <span className="block mt-4 text-emerald-300 font-semibold tracking-wide text-lg">100% Transparent • 100% Impact</span>
                     </p>
 
                     <div className="flex flex-col sm:flex-row gap-5 justify-center items-center">

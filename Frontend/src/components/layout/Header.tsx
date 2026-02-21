@@ -31,7 +31,7 @@ export function Header() {
 
   return (
     <header
-      className={`sticky top-0 left-0 right-0 z-50 transition-all duration-300 shadow-md`}
+      className={`sticky top-0 left-0 right-0 z-[100] transition-all duration-300 shadow-md`}
     >
       {/* Top Section: Logo */}
       <div className="bg-white py-3 md:py-4 border-b border-gray-100">
@@ -121,7 +121,7 @@ export function Header() {
                         <ChevronDown className="w-4 h-4" />
                       </button>
                       {/* Dropdown */}
-                      <div className="absolute top-full left-0 pt-0 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 min-w-[200px] z-50">
+                      <div className="absolute top-full left-0 pt-0 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 min-w-[200px] z-[110]">
                         <div className="bg-white rounded-b-lg shadow-xl border-x border-b border-gray-100 overflow-hidden py-2">
                           <Link
                             to="/about"
@@ -181,7 +181,7 @@ export function Header() {
                         <ChevronDown className="w-4 h-4" />
                       </button>
                       {/* Dropdown */}
-                      <div className="absolute top-full left-0 pt-0 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 min-w-[200px] z-50">
+                      <div className="absolute top-full left-0 pt-0 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 min-w-[200px] z-[110]">
                         <div className="bg-white rounded-b-lg shadow-xl border-x border-b border-gray-100 overflow-hidden py-2">
                           <Link
                             to="/volunteer"

@@ -183,11 +183,11 @@ export default function Index() {
                       Donate Now
                     </Button>
                   </Link>
-                  <Link to="/get-involved" className="w-full sm:w-auto">
+                  <Link to="/zakat" className="w-full sm:w-auto">
                     <Button
-                      className="w-full sm:w-auto btn-hero bg-white/10 text-white border-2 border-white/80 hover:bg-white hover:text-primary transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-xl hover:shadow-2xl group backdrop-blur-sm text-base lg:text-lg px-6 py-3 min-h-[48px] h-auto"
+                      className="w-full sm:w-auto btn-hero bg-emerald-600 text-white border-2 border-emerald-600 hover:bg-emerald-700 hover:border-emerald-700 transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-xl hover:shadow-2xl group text-base lg:text-lg px-6 py-3 min-h-[48px] h-auto"
                     >
-                      Become a Partner
+                      Zakat
                       <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
                     </Button>
                   </Link>

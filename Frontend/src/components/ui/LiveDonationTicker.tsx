@@ -49,7 +49,7 @@ export const LiveDonationTicker = () => {
     if (donations.length === 0) return null;
 
     return (
-        <div className="w-full bg-black/90 text-white overflow-hidden py-2 border-b border-white/10 relative z-50">
+        <div className="w-full bg-black/90 text-white overflow-hidden py-2 border-b border-white/10 relative z-40">
             <div className="flex items-center">
                 <div className="px-4 font-bold text-emerald-400 text-sm whitespace-nowrap z-10 bg-black/90 flex items-center gap-2">
                     <span className="relative flex h-2 w-2">
