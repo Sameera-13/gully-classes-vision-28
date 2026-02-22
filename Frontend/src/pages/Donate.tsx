@@ -76,6 +76,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import educationProgram from "@/assets/education-class.jpg";
+import ramadanHeroFull from "@/assets/ramadan-main-hero.png";
 import aboutTeam from "@/assets/about-team.jpg"; // Using as placeholder for donors
 
 const donationAmounts = [
@@ -392,7 +393,7 @@ export default function Donate() {
             ? "Your Zakat has the power to transform lives. We ensure 100% of your Zakat reaches the most deserving categories."
             : "Your contribution can change a child's future. Every rupee counts towards building a brighter tomorrow."
           }
-          backgroundImage={educationProgram}
+          backgroundImage={isZakat ? ramadanHeroFull : educationProgram}
           gradientClass={themeGradientClass}
         />
 

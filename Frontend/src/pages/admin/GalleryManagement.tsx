@@ -23,6 +23,7 @@ export default function GalleryManagement() {
     const [loading, setLoading] = useState(true);
     const [uploading, setUploading] = useState(false);
     const [caption, setCaption] = useState("");
+    const [description, setDescription] = useState("");
     const [category, setCategory] = useState("Community");
     const [selectedFile, setSelectedFile] = useState<File | null>(null);
 
@@ -62,17 +63,19 @@ export default function GalleryManagement() {
             await contentService.addGalleryItem({
                 image_url: imageUrl,
                 caption: caption,
+                description: description,
                 category: category // Use selected category
             });
 
             toast.success("Image uploaded successfully");
             setCaption("");
+            setDescription("");
             setCategory("Community");
             setSelectedFile(null);
             loadGallery();
         } catch (error) {
             console.error("Error uploading image:", error);
-            toast.error("Failed to upload image");
+            toast.error("Failed to upload image. Please ensure you have run the SQL script to add the description column.");
         } finally {
             setUploading(false);
         }
@@ -106,7 +109,7 @@ export default function GalleryManagement() {
                     </DialogTrigger>
                     <DialogContent className="sm:max-w-[425px]">
                         <DialogHeader>
-                            <DialogTitle>Upload New Image</DialogTitle>
+                            <DialogTitle className="font-display">Upload New Image</DialogTitle>
                         </DialogHeader>
                         <form onSubmit={handleUpload} className="space-y-4 py-4">
                             <div className="space-y-2">
@@ -117,6 +120,7 @@ export default function GalleryManagement() {
                                     accept="image/*"
                                     onChange={handleFileChange}
                                     required
+                                    className="cursor-pointer"
                                 />
                             </div>
 
@@ -137,16 +141,27 @@ export default function GalleryManagement() {
                             </div>
 
                             <div className="space-y-2">
-                                <Label htmlFor="caption">Caption (Optional)</Label>
+                                <Label htmlFor="caption">Heading Text (Title)</Label>
                                 <Input
                                     id="caption"
                                     value={caption}
                                     onChange={(e) => setCaption(e.target.value)}
-                                    placeholder="Enter a description..."
+                                    placeholder="e.g., Mehndi Classes"
+                                    required
                                 />
                             </div>
 
-                            <Button type="submit" className="w-full" disabled={uploading}>
+                            <div className="space-y-2">
+                                <Label htmlFor="description">Subtext (Description)</Label>
+                                <Input
+                                    id="description"
+                                    value={description}
+                                    onChange={(e) => setDescription(e.target.value)}
+                                    placeholder="Enter a brief description..."
+                                />
+                            </div>
+
+                            <Button type="submit" className="w-full h-11" disabled={uploading}>
                                 {uploading ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : null}
                                 {uploading ? "Uploading..." : "Upload Image"}
                             </Button>

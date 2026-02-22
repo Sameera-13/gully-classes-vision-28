@@ -17,6 +17,7 @@ export interface GalleryItem {
     created_at?: string;
     image_url: string;
     caption: string;
+    description?: string;
     category: string;
 }
 

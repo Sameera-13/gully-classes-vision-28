@@ -6,9 +6,20 @@ import { ArrowRight, Heart } from "lucide-react";
 import { IslamicPatternBackground } from "./IslamicPatternBackground";
 import { Link } from "react-router-dom";
 
+import ramadanHeroFull from "@/assets/ramadan-main-hero.png";
+
 export const ZakatHero = () => {
     return (
         <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-slate-900">
+            {/* Background Image */}
+            <div className="absolute inset-0 z-0">
+                <img
+                    src={ramadanHeroFull}
+                    alt="Ramadan Background"
+                    className="w-full h-full object-cover opacity-60"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent" />
+            </div>
             <IslamicPatternBackground />
 
             <div className="container relative z-10 px-4 pt-20 pb-16 text-center">

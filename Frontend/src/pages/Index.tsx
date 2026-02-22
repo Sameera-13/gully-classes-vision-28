@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 
 import heroBanner from "@/assets/hero-banner.jpg";
+import ramadanHeroFull from "@/assets/ramadan-main-hero.png";
 import heroGroup from "@/assets/hero-group-photo.jpg";
 import heroRiver from "@/assets/hero-river-cleanup.jpg";
 import womenEmpowerment from "@/assets/women-empowerment-new.jpg";
@@ -37,7 +38,7 @@ import childDevelopment from "@/assets/child-development-new.jpg";
 const heroSlides = [
   {
     id: 0,
-    image: heroBanner,
+    image: ramadanHeroFull,
     title: "Ramadan 2026 Mumbai",
     highlight: "Maximize Your Rewards",
     description: "Support Mumbai's children through Zakat, Fitra, and Sadaqah. Your local charity provides education and meals to those in need in Dharavi, Kurla, and across Mumbai."
