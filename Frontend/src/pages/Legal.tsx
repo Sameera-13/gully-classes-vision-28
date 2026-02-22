@@ -4,12 +4,15 @@ import { PageHero } from "@/components/ui/PageHero";
 import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Eye, Download, FileText, ShieldCheck } from "lucide-react";
+import { Eye, Download, FileText } from "lucide-react";
 import aboutTeam from "@/assets/about-team.jpg";
 
-// Recommendation: User should save the uploaded certificate image as coi-preview.png in assets
-// For now, using a placeholder check or a conditional rendering
 import coiPreview from "@/assets/certificate-incorporation-preview.png";
+import cert12A from "@/assets/12A-certificate.png";
+import cert80G from "@/assets/80G-cerificate.png";
+import certCSR from "@/assets/csr-cerificate.png";
+import certDarpan from "@/assets/darpan-cerificate.png";
+import certLicence from "@/assets/licence.png";
 
 export default function Legal() {
     const [selectedDoc, setSelectedDoc] = useState<{ title: string; type: string; url: string; previewImage?: string } | null>(null);
@@ -57,13 +60,13 @@ export default function Legal() {
                             </p>
                             <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 mt-12">
                                 {[
-                                    { title: "Certificate of Incorporation", type: "pdf", url: "/legal/CERTIFICATE OF INCORPORATION.PDF", year: "GOVERNMENT OF INDIA", previewImage: coiPreview },
-                                    { title: "12A Certificate", type: "pdf", url: "/legal/12A Gully Classes Foundation (1).pdf", year: "INCOME TAX DEPT" },
-                                    { title: "80G Certificate", type: "pdf", url: "/legal/80G Gully Classes Foundation (1).pdf", year: "INCOME TAX DEPT" },
-                                    { title: "CSR Certificate", type: "pdf", url: "/legal/CSR.pdf", year: "MCA COMPLIANT" },
-                                    { title: "PAN Card", type: "image", url: "/legal/PAN CARD .jpg", year: "GOVERNMENT OF INDIA" },
-                                    { title: "Darpan Certificate", type: "pdf", url: "/legal/Darpan_Certificate_GCF.pdf", year: "NITI AAYOG" },
-                                    { title: "Licence", type: "pdf", url: "/legal/Licence_of_gcf.pdf", year: "OFFICIAL" },
+                                    { title: "Certificate of Incorporation", type: "pdf", url: "/legal/CERTIFICATE OF INCORPORATION.PDF", previewImage: coiPreview },
+                                    { title: "12A Certificate", type: "pdf", url: "/legal/12A Gully Classes Foundation (1).pdf", previewImage: cert12A },
+                                    { title: "80G Certificate", type: "pdf", url: "/legal/80G Gully Classes Foundation (1).pdf", previewImage: cert80G },
+                                    { title: "CSR Certificate", type: "pdf", url: "/legal/CSR.pdf", previewImage: certCSR },
+                                    { title: "PAN Card", type: "image", url: "/legal/PAN CARD .jpg" },
+                                    { title: "Darpan Certificate", type: "pdf", url: "/legal/Darpan_Certificate_GCF.pdf", previewImage: certDarpan },
+                                    { title: "Licence", type: "pdf", url: "/legal/Licence_of_gcf.pdf", previewImage: certLicence },
                                 ].map((doc, index) => (
                                     <motion.div
                                         key={index}
@@ -73,46 +76,20 @@ export default function Legal() {
                                         transition={{ delay: index * 0.1 }}
                                         className="bg-card rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 flex flex-col group border border-gray-100"
                                     >
-                                        {/* Stylized Document Thumbnail */}
-                                        <div className="relative h-64 bg-white border-b overflow-hidden flex flex-col items-center pt-10">
-                                            {doc.previewImage ? (
-                                                <div className="relative w-full h-full flex flex-col items-center">
-                                                    <div className="absolute top-0 left-0 right-0 flex justify-center z-20">
-                                                        <div className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-secondary/90 backdrop-blur-sm text-secondary-dark rounded-full text-[10px] font-bold shadow-sm">
-                                                            <FileText className="w-3.5 h-3.5" />
-                                                            {doc.year}
-                                                        </div>
-                                                    </div>
-                                                    <div className="w-[85%] h-full bg-white rounded-sm shadow-xl border border-gray-100 overflow-hidden transform group-hover:scale-[1.02] transition-transform duration-500 flex flex-col mt-4">
-                                                        <img
-                                                            src={doc.previewImage}
-                                                            alt={doc.title}
-                                                            className="w-full h-full object-contain object-top"
-                                                        />
+                                        <div className="relative h-80 bg-white border-b overflow-hidden flex items-center justify-center p-6">
+                                            {(doc.previewImage || doc.type === 'image') ? (
+                                                <img
+                                                    src={doc.previewImage || doc.url}
+                                                    alt={doc.title}
+                                                    className="w-full h-full object-contain transform group-hover:scale-[1.02] transition-transform duration-500"
+                                                />
+                                            ) : (
+                                                <div className="flex flex-col items-center justify-center text-muted-foreground/20">
+                                                    <FileText className="w-20 h-20 mb-4 stroke-[1]" />
+                                                    <div className="px-3 py-1 bg-muted rounded-md text-[10px] font-bold tracking-widest uppercase">
+                                                        {doc.type} Document
                                                     </div>
                                                 </div>
-                                            ) : (
-                                                <>
-                                                    {/* Mockup Header of Document */}
-                                                    <div className="w-full flex flex-col items-center space-y-3 opacity-60 group-hover:opacity-100 transition-opacity mt-8">
-                                                        <div className="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center">
-                                                            <ShieldCheck className="w-8 h-8 text-primary/40" />
-                                                        </div>
-                                                        <div className="h-2 w-3/4 bg-gray-100 rounded" />
-                                                        <div className="h-2 w-1/2 bg-gray-100 rounded" />
-                                                        <div className="mt-4 w-full border-t border-dashed border-gray-200" />
-                                                        <div className="pt-2 flex flex-col items-center w-full">
-                                                            <div className="h-1.5 w-full bg-gray-50 rounded mb-1" />
-                                                            <div className="h-1.5 w-full bg-gray-50 rounded mb-1" />
-                                                            <div className="h-1.5 w-3/4 bg-gray-50 rounded" />
-                                                        </div>
-                                                    </div>
-
-                                                    <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 bg-secondary text-secondary-dark rounded-full text-[10px] font-bold shadow-sm z-10">
-                                                        <FileText className="w-3 h-3" />
-                                                        {doc.year}
-                                                    </div>
-                                                </>
                                             )}
                                         </div>
 
@@ -133,7 +110,7 @@ export default function Legal() {
                                                     className="border-primary/30 text-primary-dark hover:bg-primary/5 rounded-xl gap-2 h-11 transition-all"
                                                 >
                                                     <Eye className="w-4 h-4" />
-                                                    Read
+                                                    View
                                                 </Button>
                                                 <a
                                                     href={doc.url}
