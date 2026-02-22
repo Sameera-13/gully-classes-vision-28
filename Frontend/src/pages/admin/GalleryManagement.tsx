@@ -194,7 +194,10 @@ export default function GalleryManagement() {
                             {/* Overlay */}
                             <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-4">
                                 <span className="text-xs font-bold text-white bg-black/50 px-2 py-1 rounded inline-block w-fit mb-1">{item.category}</span>
-                                <p className="text-white text-sm font-medium truncate mb-2">{item.caption}</p>
+                                <p className="text-white text-sm font-medium truncate mb-1">{item.caption}</p>
+                                {item.description && (
+                                    <p className="text-white/80 text-[10px] truncate mb-2">{item.description}</p>
+                                )}
                                 <Button
                                     variant="destructive"
                                     size="sm"

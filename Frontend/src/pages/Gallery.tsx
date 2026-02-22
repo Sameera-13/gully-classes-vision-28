@@ -123,7 +123,7 @@ export default function Gallery() {
             src: item.image_url,
             category: item.category || "General", // Default category if missing
             title: item.caption || "Gallery Image",
-            description: "" // Description is optional and might be empty
+            description: item.description || "" // Use the newly added description field
           }));
 
           // Combine fetched items (newest) with hardcoded items (older)
