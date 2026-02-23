@@ -137,26 +137,28 @@ export default function BlogPostDetail() {
                         {/* Gallery Section */}
                         {post.gallery_images && post.gallery_images.length > 0 && (
                             <div className="mt-16 space-y-8">
-                                <h3 className="text-2xl font-bold font-display text-slate-900 flex items-center gap-3">
-                                    <div className="w-8 h-1 bg-primary rounded-full" />
-                                    Event Gallery
-                                </h3>
-                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                <div className="flex items-center gap-4">
+                                    <div className="w-12 h-1 bg-primary rounded-full" />
+                                    <h3 className="text-2xl font-bold font-display text-slate-900">
+                                        Event Gallery
+                                    </h3>
+                                </div>
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                                     {post.gallery_images.map((img, idx) => (
                                         <motion.div
                                             key={idx}
-                                            initial={{ opacity: 0, scale: 0.9 }}
-                                            whileInView={{ opacity: 1, scale: 1 }}
+                                            initial={{ opacity: 0, y: 20 }}
+                                            whileInView={{ opacity: 1, y: 0 }}
                                             viewport={{ once: true }}
                                             transition={{ delay: idx * 0.1 }}
-                                            className="group relative aspect-square rounded-3xl overflow-hidden shadow-lg"
+                                            className="group relative aspect-[4/3] rounded-3xl overflow-hidden shadow-xl"
                                         >
                                             <img
                                                 src={img}
                                                 alt={`Gallery ${idx + 1}`}
-                                                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                                                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                                             />
-                                            <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors" />
+                                            <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors" />
                                         </motion.div>
                                     ))}
                                 </div>

@@ -3,74 +3,86 @@ import { Layout } from "@/components/layout/Layout";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { Button } from "@/components/ui/button";
+import { useState } from "react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import {
   Download,
   FileText,
   TrendingUp,
-  Users,
-  BookOpen,
   PieChart,
   Eye,
-  BarChart3,
-  BookText,
+  Users
 } from "lucide-react";
 
 import aboutTeam from "@/assets/about-team.jpg";
-
-const reports = [
-  {
-    year: "2023-24",
-    title: "Annual Report 2023-24",
-    description: "Detailed report of our impact and expansion to new locations.",
-    downloadLink: "#",
-    color: "bg-primary/5"
-  },
-  {
-    year: "2022-23",
-    title: "Annual Report 2022-23",
-    description: "Milestones in our digital learning initiative and community development programs.",
-    downloadLink: "#",
-    color: "bg-secondary/5"
-  },
-  {
-    year: "2021-22",
-    title: "Annual Report 2021-22",
-    description: "Our efforts in maintaining continuous education during challenging times.",
-    downloadLink: "#",
-    color: "bg-accent/5"
-  },
-];
-
-const fundAllocation = [
-  { category: "Education Programs", percentage: 65, color: "bg-primary" },
-  { category: "Infrastructure", percentage: 15, color: "bg-secondary" },
-  { category: "Staff & Training", percentage: 12, color: "bg-accent" },
-  { category: "Administration", percentage: 8, color: "bg-muted" },
-];
-
-const impactMetrics = [
-
-  {
-    icon: Users,
-    metric: "500+",
-    label: "Active Volunteers",
-    growth: "+40% YoY",
-  },
-  {
-    icon: TrendingUp,
-    metric: "92%",
-    label: "Retention Rate",
-    growth: "+5% YoY",
-  },
-  {
-    icon: PieChart,
-    metric: "85%",
-    label: "Program Efficiency",
-    growth: "+3% YoY",
-  },
-];
+import annual2024_25 from "@/assets/Annual-Report-2024-25.png";
 
 export default function AnnualReport() {
+  const [selectedDoc, setSelectedDoc] = useState<{ title: string; type: string; url: string; previewImage?: string } | null>(null);
+
+  const reports = [
+    {
+      year: "2024-25",
+      title: "Annual Report 2024-25",
+      description: "Our latest impact report detailing milestones, expansion, and financial summaries for the year.",
+      url: "/legal/Annual_Report_2024-25.pdf",
+      previewImage: annual2024_25,
+      color: "bg-primary/5"
+    },
+    {
+      year: "2023-24",
+      title: "Annual Report 2023-24",
+      description: "Detailed report of our impact and expansion to new locations.",
+      url: "/legal/GCF_Audit_Report_2023-24.pdf",
+      previewImage: "",
+      color: "bg-primary/5"
+    },
+    {
+      year: "2022-23",
+      title: "Annual Report 2022-23",
+      description: "Milestones in our digital learning initiative and community development programs.",
+      url: "/legal/GCF_Audit_Report_2022-23.pdf",
+      previewImage: "",
+      color: "bg-secondary/5"
+    },
+    {
+      year: "2021-22",
+      title: "Annual Report 2021-22",
+      description: "Our efforts in maintaining continuous education during challenging times.",
+      url: "/legal/GCF_Audit_Report_2021-22.pdf",
+      previewImage: "",
+      color: "bg-accent/5"
+    },
+  ];
+
+  const fundAllocation = [
+    { category: "Education Programs", percentage: 65, color: "bg-primary" },
+    { category: "Infrastructure", percentage: 15, color: "bg-secondary" },
+    { category: "Staff & Training", percentage: 12, color: "bg-accent" },
+    { category: "Administration", percentage: 8, color: "bg-muted" },
+  ];
+
+  const impactMetrics = [
+    {
+      icon: Users,
+      metric: "500+",
+      label: "Active Volunteers",
+      growth: "+40% YoY",
+    },
+    {
+      icon: TrendingUp,
+      metric: "92%",
+      label: "Retention Rate",
+      growth: "+5% YoY",
+    },
+    {
+      icon: PieChart,
+      metric: "85%",
+      label: "Program Efficiency",
+      growth: "+3% YoY",
+    },
+  ];
+
   return (
     <Layout>
       <PageHero
@@ -84,7 +96,7 @@ export default function AnnualReport() {
       <section className="py-20 bg-background">
         <div className="container mx-auto px-4">
           <SectionTitle
-            subtitle="2023-24 Highlights"
+            subtitle="Recent Highlights"
             title="Year at a Glance"
             description="Key performance indicators showcasing our growth and impact."
           />
@@ -109,6 +121,82 @@ export default function AnnualReport() {
                 <span className="inline-block px-2 py-1 bg-secondary/20 text-secondary-dark text-xs font-semibold rounded-full">
                   {item.growth}
                 </span>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Download Reports Section - Finance Like Format */}
+      <section className="py-20 bg-background border-t">
+        <div className="container mx-auto px-4">
+          <SectionTitle
+            subtitle="Documents"
+            title="Download Annual Reports"
+            description="Access our detailed annual reports for complete transparency."
+          />
+
+          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            {reports.map((doc, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+                className="bg-card rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 flex flex-col group border border-gray-100 text-left"
+              >
+                {/* Professional Document Preview Container */}
+                <div className="relative h-80 bg-white border-b overflow-hidden flex items-center justify-center p-6">
+                  {doc.previewImage ? (
+                    <img
+                      src={doc.previewImage}
+                      alt={doc.title}
+                      className="w-full h-full object-contain transform group-hover:scale-[1.02] transition-transform duration-500"
+                    />
+                  ) : (
+                    <div className="flex flex-col items-center justify-center text-muted-foreground/20">
+                      <FileText className="w-20 h-20 mb-4 stroke-[1]" />
+                      <div className="px-3 py-1 bg-muted rounded-md text-[10px] font-bold tracking-widest uppercase">
+                        Annual Report
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* Content Area */}
+                <div className="p-6 flex flex-col flex-grow bg-white">
+                  <h3 className="text-xl font-bold font-display text-foreground mb-3 leading-tight min-h-[56px] flex items-center">
+                    {doc.title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground mb-6 line-clamp-2">
+                    {doc.description}
+                  </p>
+
+                  {/* Actions Grid */}
+                  <div className="grid grid-cols-2 gap-3 mt-auto">
+                    <Button
+                      variant="outline"
+                      onClick={() => setSelectedDoc({ ...doc, type: 'pdf' })}
+                      className="border-primary/30 text-primary-dark hover:bg-primary/5 rounded-xl gap-2 h-11 transition-all"
+                    >
+                      <Eye className="w-4 h-4" />
+                      View
+                    </Button>
+                    <a
+                      href={doc.url}
+                      download={doc.title}
+                      className="block"
+                    >
+                      <Button
+                        className="w-full btn-secondary rounded-xl gap-2 h-11 shadow-sm active:scale-95 transition-all"
+                      >
+                        <Download className="w-4 h-4" />
+                        Download
+                      </Button>
+                    </a>
+                  </div>
+                </div>
               </motion.div>
             ))}
           </div>
@@ -168,82 +256,6 @@ export default function AnnualReport() {
         </div>
       </section>
 
-      {/* Download Reports */}
-      <section className="py-20 bg-background">
-        <div className="container mx-auto px-4">
-          <SectionTitle
-            subtitle="Documents"
-            title="Download Annual Reports"
-            description="Access our detailed annual reports for complete transparency."
-          />
-
-          <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-            {reports.map((report, index) => (
-              <motion.div
-                key={report.year}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-card rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 flex flex-col group border border-gray-100"
-              >
-                {/* Stylized Report Thumbnail */}
-                <div className={`relative h-56 ${report.color} border-b overflow-hidden flex flex-col items-center pt-8 px-6`}>
-                  <div className="w-full flex flex-col space-y-3 opacity-70 group-hover:opacity-100 transition-opacity">
-                    <div className="flex justify-between items-start w-full">
-                      <BookText className="w-8 h-8 text-primary/30" />
-                      <div className="h-6 w-16 bg-white/80 rounded shadow-sm" />
-                    </div>
-                    <div className="h-4 w-3/4 bg-white/80 rounded" />
-                    <div className="h-3 w-1/2 bg-white/60 rounded" />
-                    <div className="mt-6 flex gap-2">
-                      <div className="h-12 w-1/3 bg-white/40 rounded shadow-inner" />
-                      <div className="h-12 w-2/3 bg-white/40 rounded shadow-inner" />
-                    </div>
-                    <div className="flex gap-2">
-                      <div className="h-8 w-1/2 bg-white/30 rounded" />
-                      <div className="h-8 w-1/2 bg-white/30 rounded" />
-                    </div>
-                  </div>
-
-                  <div className="absolute top-4 left-4 bg-secondary text-secondary-dark px-3 py-1 rounded-full text-[10px] font-bold shadow-sm flex items-center gap-1.5 z-10">
-                    <FileText className="w-3 h-3" />
-                    {report.year}
-                  </div>
-                </div>
-
-                {/* Content */}
-                <div className="p-6 flex flex-col flex-grow bg-white">
-                  <h3 className="text-xl font-bold font-display text-foreground mb-3 leading-tight min-h-[56px] flex items-center">
-                    {report.title}
-                  </h3>
-                  <p className="text-sm text-muted-foreground mb-6 line-clamp-2">
-                    {report.description}
-                  </p>
-
-                  {/* Actions */}
-                  <div className="grid grid-cols-2 gap-3 mt-auto">
-                    <Button
-                      variant="outline"
-                      className="border-primary/30 text-primary-dark hover:bg-primary/5 rounded-xl gap-2 h-11"
-                    >
-                      <Eye className="w-4 h-4" />
-                      Read
-                    </Button>
-                    <a href={report.downloadLink} className="block">
-                      <Button className="w-full btn-secondary rounded-xl gap-2 h-11">
-                        <Download className="w-4 h-4" />
-                        Download
-                      </Button>
-                    </a>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Audit & Compliance */}
       <section className="py-20 section-gradient">
         <div className="container mx-auto px-4">
@@ -277,6 +289,32 @@ export default function AnnualReport() {
           </div>
         </div>
       </section>
+
+      {/* Document Viewer Modal (Dialog) */}
+      <Dialog open={!!selectedDoc} onOpenChange={(open) => !open && setSelectedDoc(null)}>
+        <DialogContent className="max-w-4xl w-[95vw] h-[90vh] flex flex-col p-6">
+          <DialogHeader>
+            <DialogTitle>{selectedDoc?.title}</DialogTitle>
+          </DialogHeader>
+          <div className="flex-1 w-full h-full bg-muted/20 rounded-lg overflow-hidden border">
+            {selectedDoc?.type === 'pdf' ? (
+              <iframe
+                src={selectedDoc.url}
+                className="w-full h-full"
+                title={selectedDoc.title}
+              />
+            ) : (
+              <div className="w-full h-full flex items-center justify-center p-4">
+                <img
+                  src={selectedDoc?.previewImage || selectedDoc?.url}
+                  alt={selectedDoc?.title}
+                  className="max-w-full max-h-full object-contain"
+                />
+              </div>
+            )}
+          </div>
+        </DialogContent>
+      </Dialog>
     </Layout>
   );
 }

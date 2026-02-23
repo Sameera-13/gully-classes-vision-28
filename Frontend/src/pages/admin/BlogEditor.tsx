@@ -8,11 +8,6 @@ import {
     Save,
     Image as ImageIcon,
     Link as LinkIcon,
-    Bold,
-    Italic,
-    List,
-    Heading1,
-    Heading2,
     Eye,
     Globe,
     User,
@@ -20,12 +15,12 @@ import {
     Trash2,
     Plus,
     Tag,
-    Quote,
-    Type,
-    Smile
+    Type
 } from "lucide-react";
 import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
+import ReactQuill from 'react-quill';
+import 'react-quill/dist/quill.snow.css';
 
 export default function BlogEditor() {
     const { id } = useParams<{ id: string }>();
@@ -33,7 +28,6 @@ export default function BlogEditor() {
     const [loading, setLoading] = useState(false);
     const [previewMode, setPreviewMode] = useState(false);
     const [activeTab, setActiveTab] = useState<'content' | 'seo' | 'gallery'>('content');
-    const contentRef = useRef<HTMLTextAreaElement>(null);
 
     const [formData, setFormData] = useState<Omit<BlogPost, 'id' | 'created_at' | 'updated_at'>>({
         title: "",
@@ -95,14 +89,14 @@ export default function BlogEditor() {
                     const url = await contentService.uploadImage(files[i], 'app-content');
                     newUrls.push(url);
                 }
-                setFormData({
-                    ...formData,
-                    gallery_images: [...(formData.gallery_images || []), ...newUrls]
-                });
+                setFormData(prev => ({
+                    ...prev,
+                    gallery_images: [...(prev.gallery_images || []), ...newUrls]
+                }));
                 toast.success(`${files.length} images uploaded to gallery`);
             } else {
                 const url = await contentService.uploadImage(files[0], 'app-content');
-                setFormData({ ...formData, featured_image: url });
+                setFormData(prev => ({ ...prev, featured_image: url }));
                 toast.success("Featured image uploaded successfully");
             }
         } catch (error) {
@@ -144,30 +138,20 @@ export default function BlogEditor() {
         }
     };
 
-    const insertTag = (tag: string, closingTag?: string) => {
-        if (!contentRef.current) return;
-        const start = contentRef.current.selectionStart;
-        const end = contentRef.current.selectionEnd;
-        const text = contentRef.current.value;
-        const selected = text.substring(start, end);
-        const before = text.substring(0, start);
-        const after = text.substring(end);
-
-        const newContent = before + tag + selected + (closingTag || tag.replace("<", "</")) + after;
-        setFormData({ ...formData, content: newContent });
-
-        setTimeout(() => {
-            if (contentRef.current) {
-                contentRef.current.focus();
-                contentRef.current.setSelectionRange(start + tag.length, end + tag.length);
-            }
-        }, 0);
+    const quillModules = {
+        toolbar: [
+            [{ 'header': [1, 2, 3, false] }],
+            ['bold', 'italic', 'underline', 'strike', 'blockquote'],
+            [{ 'list': 'ordered' }, { 'list': 'bullet' }],
+            ['link', 'image'],
+            ['clean']
+        ],
     };
 
     return (
         <form onSubmit={handleSubmit} className="space-y-8 pb-32">
-            {/* Header Sticky Bar */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 sticky top-20 z-40 bg-gray-50/80 backdrop-blur-md py-4 transition-all">
+            {/* Header Sticky Bar - Fixed sticky top overlap */}
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 sticky top-0 z-40 bg-gray-50/80 backdrop-blur-md py-4 transition-all">
                 <div className="flex items-center gap-4">
                     <Button
                         type="button"
@@ -296,42 +280,42 @@ export default function BlogEditor() {
                                     </div>
                                 </div>
 
-                                {/* Rich Text simulated Editor */}
+                                {/* Rich Text Editor */}
                                 <div className="space-y-2">
-                                    <div className="flex items-center justify-between px-1">
-                                        <label className="text-xs font-bold text-slate-400 uppercase tracking-widest">Post Body Content</label>
-                                        {!previewMode && (
-                                            <div className="flex flex-wrap items-center gap-1 bg-slate-50 p-1 rounded-xl border border-slate-100 shadow-sm">
-                                                <button type="button" onClick={() => insertTag("<h2>", "</h2>")} className="p-2 hover:bg-white rounded-lg transition-colors text-slate-600" title="Heading 2"><Heading1 className="w-4 h-4" /></button>
-                                                <button type="button" onClick={() => insertTag("<h3>", "</h3>")} className="p-2 hover:bg-white rounded-lg transition-colors text-slate-600" title="Heading 3"><Heading2 className="w-4 h-4" /></button>
-                                                <div className="w-[1px] h-4 bg-slate-200 mx-1" />
-                                                <button type="button" onClick={() => insertTag("<strong>", "</strong>")} className="p-2 hover:bg-white rounded-lg transition-colors text-slate-600" title="Bold"><Bold className="w-4 h-4" /></button>
-                                                <button type="button" onClick={() => insertTag("<em>", "</em>")} className="p-2 hover:bg-white rounded-lg transition-colors text-slate-600" title="Italic"><Italic className="w-4 h-4" /></button>
-                                                <button type="button" onClick={() => insertTag("<blockquote>", "</blockquote>")} className="p-2 hover:bg-white rounded-lg transition-colors text-slate-600" title="Quote"><Quote className="w-4 h-4" /></button>
-                                                <div className="w-[1px] h-4 bg-slate-200 mx-1" />
-                                                <button type="button" onClick={() => insertTag("<ul>\n  <li>", "</li>\n</ul>")} className="p-2 hover:bg-white rounded-lg transition-colors text-slate-600" title="Unordered List"><List className="w-4 h-4" /></button>
-                                                <button type="button" onClick={() => insertTag("<p>")} className="p-2 hover:bg-white rounded-lg transition-colors text-slate-600" title="Paragraph"><Type className="w-4 h-4" /></button>
-                                                <button type="button" onClick={() => insertTag("✨")} className="p-2 hover:bg-white rounded-lg transition-colors text-slate-600" title="Emoji"><Smile className="w-4 h-4" /></button>
-                                            </div>
-                                        )}
-                                    </div>
+                                    <label className="text-xs font-bold text-slate-400 uppercase tracking-widest px-1">Post Body Content</label>
 
                                     {previewMode ? (
                                         <div className="min-h-[500px] p-8 border rounded-3xl bg-slate-50 overflow-auto prose prose-emerald max-w-none shadow-inner border-slate-200">
                                             <div dangerouslySetInnerHTML={{ __html: formData.content || "<p class='text-slate-300 italic'>No content yet. Share your story...</p>" }} />
                                         </div>
                                     ) : (
-                                        <div className="relative group">
-                                            <textarea
-                                                ref={contentRef}
-                                                placeholder="Begin writing your story. You can use standard HTML tags for advanced styling..."
-                                                className="w-full h-[550px] px-8 py-6 bg-slate-50 border border-slate-100 rounded-3xl focus:outline-none focus:ring-4 focus:ring-primary/10 transition-all font-mono text-sm leading-relaxed shadow-inner border-slate-200"
+                                        <div className="quill-container">
+                                            <ReactQuill
+                                                theme="snow"
                                                 value={formData.content}
-                                                onChange={(e) => setFormData({ ...formData, content: e.target.value })}
+                                                onChange={(content) => setFormData(prev => ({ ...prev, content }))}
+                                                modules={quillModules}
+                                                placeholder="Begin writing your story..."
+                                                className="bg-slate-50 rounded-3xl overflow-hidden border border-slate-100"
                                             />
-                                            <div className="absolute bottom-4 right-6 text-[10px] text-slate-300 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity">
-                                                {formData.content.length} characters
-                                            </div>
+                                            <style>{`
+                                                .quill-container .ql-editor {
+                                                    min-height: 400px;
+                                                    font-size: 16px;
+                                                    line-height: 1.6;
+                                                }
+                                                .quill-container .ql-toolbar {
+                                                    border-top-left-radius: 1.5rem;
+                                                    border-top-right-radius: 1.5rem;
+                                                    border-color: #f1f5f9;
+                                                    background: #fff;
+                                                }
+                                                .quill-container .ql-container {
+                                                    border-bottom-left-radius: 1.5rem;
+                                                    border-bottom-right-radius: 1.5rem;
+                                                    border-color: #f1f5f9;
+                                                }
+                                            `}</style>
                                         </div>
                                     )}
                                 </div>

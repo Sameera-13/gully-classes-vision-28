@@ -74,6 +74,14 @@ const partnerCategories = [
     ],
   },
   {
+    title: "Institutional Partners",
+    description:
+      "Collaborating with academic and research institutions to foster innovation and sustainable development.",
+    partners: [
+      { name: "Academic Institution", logo: null },
+    ],
+  },
+  {
     title: "Government Partners",
     description:
       "Collaborating with government bodies to align with national education initiatives.",

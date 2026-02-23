@@ -246,7 +246,7 @@ export default function AdminLayout() {
                     </div>
                 </header>
 
-                <div className="flex-1 overflow-auto p-6 lg:p-10 relative">
+                <div className="flex-1 overflow-auto p-4 lg:p-6 relative">
                     {/* Background Pattern */}
                     <div className="absolute inset-0 bg-grid-slate-100 [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))] -z-10 pointer-events-none" />
                     <Outlet />
