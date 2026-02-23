@@ -3,41 +3,48 @@ import { PageHero } from "@/components/ui/PageHero";
 import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Eye, Download, FileText, ClipboardCheck, Scale } from "lucide-react";
+import { Eye, Download, FileText } from "lucide-react";
 import { motion } from "framer-motion";
+import audit2020_21 from "@/assets/Audited-report-2020-21.png";
+import audit2021_22 from "@/assets/Audited-report-2021-22.png";
+import audit2022_23 from "@/assets/Audited-report-2022-23.png";
+import audit2023_24 from "@/assets/Audited-report-2023-24.png";
+import audit2024_25 from "@/assets/Audited-report-2024-25.png";
 import aboutTeam from "@/assets/about-team.jpg";
 
 export default function Finance() {
-    const [selectedDoc, setSelectedDoc] = useState<{ title: string; type: string; url: string } | null>(null);
+    const [selectedDoc, setSelectedDoc] = useState<{ title: string; type: string; url: string; previewImage?: string } | null>(null);
 
     const auditReports = [
         {
             title: "Audit Report 2024-25",
             type: "pdf",
             url: "/legal/GCF_Audit_Report_2024-25.pdf",
-            year: "Audited",
-            color: "bg-blue-50/50"
+            previewImage: audit2024_25
         },
         {
             title: "Audit Report 2023-24",
             type: "pdf",
             url: "/legal/GCF_Audit_Report_2023-24.pdf",
-            year: "Audited",
-            color: "bg-slate-50/50"
+            previewImage: audit2023_24
+        },
+        {
+            title: "Audit Report 2022-23",
+            type: "pdf",
+            url: "/legal/GCF_Audit_Report_2022-23.pdf",
+            previewImage: audit2022_23
         },
         {
             title: "Audit Report 2021-22",
             type: "pdf",
             url: "/legal/GCF_Audit_Report_2021-22.pdf",
-            year: "Audited",
-            color: "bg-blue-50/50"
+            previewImage: audit2021_22
         },
         {
             title: "Audit Report 2020-21",
             type: "pdf",
             url: "/legal/GCF_Audit_Report_2020-21.pdf",
-            year: "Audited",
-            color: "bg-slate-50/50"
+            previewImage: audit2020_21
         }
     ];
 
@@ -67,33 +74,22 @@ export default function Finance() {
                                     transition={{ delay: index * 0.1 }}
                                     className="bg-card rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 flex flex-col group border border-gray-100 text-left"
                                 >
-                                    {/* Stylized Audit Document Thumbnail */}
-                                    <div className={`relative h-56 ${doc.color} border-b overflow-hidden flex flex-col items-center pt-8 px-6`}>
-                                        <div className="w-full flex flex-col space-y-3 opacity-60 group-hover:opacity-100 transition-opacity">
-                                            <div className="flex justify-between items-center w-full mb-2">
-                                                <ClipboardCheck className="w-8 h-8 text-primary/30" />
-                                                <div className="h-10 w-10 border-2 border-primary/20 rounded-full flex items-center justify-center">
-                                                    <Scale className="w-5 h-5 text-primary/20" />
+                                    {/* Professional Document Preview */}
+                                    <div className="relative h-80 bg-white border-b overflow-hidden flex items-center justify-center p-6">
+                                        {doc.previewImage ? (
+                                            <img
+                                                src={doc.previewImage}
+                                                alt={doc.title}
+                                                className="w-full h-full object-contain transform group-hover:scale-[1.02] transition-transform duration-500"
+                                            />
+                                        ) : (
+                                            <div className="flex flex-col items-center justify-center text-muted-foreground/20">
+                                                <FileText className="w-20 h-20 mb-4 stroke-[1]" />
+                                                <div className="px-3 py-1 bg-muted rounded-md text-[10px] font-bold tracking-widest uppercase">
+                                                    Audit Report
                                                 </div>
                                             </div>
-                                            <div className="h-2 w-full bg-gray-200/50 rounded" />
-                                            <div className="h-2 w-3/4 bg-gray-200/50 rounded" />
-                                            <div className="mt-4 w-full border-t border-gray-100" />
-                                            <div className="pt-2 grid grid-cols-2 gap-2 w-full">
-                                                <div className="h-1.5 w-full bg-gray-100/50 rounded" />
-                                                <div className="h-1.5 w-full bg-gray-100/50 rounded" />
-                                                <div className="h-1.5 w-full bg-gray-100/50 rounded" />
-                                                <div className="h-1.5 w-full bg-gray-100/50 rounded" />
-                                            </div>
-                                            <div className="mt-4 flex justify-end w-full pr-4">
-                                                <div className="h-8 w-8 bg-primary/5 rounded border border-primary/10 rotate-12" />
-                                            </div>
-                                        </div>
-
-                                        <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 bg-secondary text-secondary-dark rounded-full text-[10px] font-bold shadow-sm z-10">
-                                            <FileText className="w-3 h-3" />
-                                            {doc.year}
-                                        </div>
+                                        )}
                                     </div>
 
                                     {/* Content */}
@@ -102,7 +98,7 @@ export default function Finance() {
                                             {doc.title}
                                         </h3>
                                         <p className="text-sm text-muted-foreground mb-6 line-clamp-2">
-                                            Full audited financial statements providing complete transparency of our operations.
+                                            Official {doc.title} for Gully Classes Foundation registration and compliance.
                                         </p>
 
                                         {/* Actions */}
@@ -110,10 +106,10 @@ export default function Finance() {
                                             <Button
                                                 variant="outline"
                                                 onClick={() => setSelectedDoc(doc)}
-                                                className="border-primary/30 text-primary-dark hover:bg-primary/5 rounded-xl gap-2 h-11"
+                                                className="border-primary/30 text-primary-dark hover:bg-primary/5 rounded-xl gap-2 h-11 transition-all"
                                             >
                                                 <Eye className="w-4 h-4" />
-                                                Read
+                                                View
                                             </Button>
                                             <a
                                                 href={doc.url}
@@ -121,7 +117,7 @@ export default function Finance() {
                                                 className="block"
                                             >
                                                 <Button
-                                                    className="w-full btn-secondary rounded-xl gap-2 h-11"
+                                                    className="w-full btn-secondary rounded-xl gap-2 h-11 shadow-sm active:scale-95 transition-all"
                                                 >
                                                     <Download className="w-4 h-4" />
                                                     Download
@@ -142,12 +138,20 @@ export default function Finance() {
                         <DialogTitle>{selectedDoc?.title}</DialogTitle>
                     </DialogHeader>
                     <div className="flex-1 w-full h-full bg-muted/20 rounded-lg overflow-hidden border">
-                        {selectedDoc && (
+                        {selectedDoc?.type === 'pdf' ? (
                             <iframe
                                 src={selectedDoc.url}
                                 className="w-full h-full"
                                 title={selectedDoc.title}
                             />
+                        ) : (
+                            <div className="w-full h-full flex items-center justify-center p-4">
+                                <img
+                                    src={selectedDoc?.previewImage || selectedDoc?.url}
+                                    alt={selectedDoc?.title}
+                                    className="max-w-full max-h-full object-contain"
+                                />
+                            </div>
                         )}
                     </div>
                 </DialogContent>

@@ -31,6 +31,26 @@ export interface Message {
     read: boolean;
 }
 
+export interface BlogPost {
+    id: string;
+    created_at?: string;
+    updated_at?: string;
+    title: string;
+    slug: string;
+    content: string;
+    excerpt?: string;
+    category: 'Zakat' | 'Ramadan' | 'Education' | 'Community Stories' | 'General' | 'Animal Welfare' | 'Environment' | 'Women Empowerment' | 'Celebrations' | string;
+    featured_image?: string;
+    status: 'draft' | 'published';
+    meta_title?: string;
+    meta_description?: string;
+    meta_keywords?: string;
+    author_name?: string;
+    event_date?: string;
+    publish_date?: string;
+    gallery_images?: string[];
+}
+
 export const contentService = {
     // --- EVENTS ---
     async getEvents() {
@@ -102,6 +122,58 @@ export const contentService = {
 
     async deleteMessage(id: string) {
         const { error } = await supabase.from('messages').delete().eq('id', id);
+        if (error) throw error;
+    },
+
+    // --- BLOGS ---
+    async getBlogPosts(publishedOnly = true) {
+        let query = supabase
+            .from('blog_posts')
+            .select('*')
+            .order('created_at', { ascending: false });
+
+        if (publishedOnly) {
+            query = query.eq('status', 'published');
+        }
+
+        const { data, error } = await query;
+        if (error) throw error;
+        return data as BlogPost[];
+    },
+
+    async getBlogPostBySlug(slug: string) {
+        const { data, error } = await supabase
+            .from('blog_posts')
+            .select('*')
+            .eq('slug', slug)
+            .single();
+        if (error) throw error;
+        return data as BlogPost;
+    },
+
+    async addBlogPost(post: Omit<BlogPost, 'id' | 'created_at' | 'updated_at'>) {
+        const { data, error } = await supabase
+            .from('blog_posts')
+            .insert(post)
+            .select()
+            .single();
+        if (error) throw error;
+        return data as BlogPost;
+    },
+
+    async updateBlogPost(id: string, post: Partial<BlogPost>) {
+        const { data, error } = await supabase
+            .from('blog_posts')
+            .update(post)
+            .eq('id', id)
+            .select()
+            .single();
+        if (error) throw error;
+        return data as BlogPost;
+    },
+
+    async deleteBlogPost(id: string) {
+        const { error } = await supabase.from('blog_posts').delete().eq('id', id);
         if (error) throw error;
     },
 

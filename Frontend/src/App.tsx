@@ -34,6 +34,10 @@ import ProgramDetail from "./pages/ProgramDetail";
 import Volunteers from "./pages/admin/Volunteers";
 import Users from "./pages/admin/Users";
 import Donations from "./pages/admin/Donations";
+import Blog from "./pages/Blog";
+import BlogPostDetail from "./pages/BlogPostDetail";
+import BlogManagement from "./pages/admin/BlogManagement";
+import BlogEditor from "./pages/admin/BlogEditor";
 
 const queryClient = new QueryClient();
 
@@ -62,6 +66,8 @@ const App = () => (
             <Route path="/internship" element={<Internship />} />
             <Route path="/donate" element={<Donate />} />
             <Route path="/zakat" element={<Zakat />} />
+            <Route path="/blog" element={<Blog />} />
+            <Route path="/blog/:slug" element={<BlogPostDetail />} />
             <Route path="/contact" element={<Contact />} />
 
             {/* Admin Routes */}
@@ -78,6 +84,9 @@ const App = () => (
               <Route path="events" element={<EventManagement />} />
               <Route path="events" element={<EventManagement />} />
               <Route path="gallery" element={<GalleryManagement />} />
+              <Route path="blog" element={<BlogManagement />} />
+              <Route path="blog/new" element={<BlogEditor />} />
+              <Route path="blog/edit/:id" element={<BlogEditor />} />
               <Route path="messages" element={<Messages />} />
             </Route>
 

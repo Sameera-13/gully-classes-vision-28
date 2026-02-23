@@ -4,10 +4,10 @@ import { Link } from "react-router-dom";
 
 export const ZakatSEOContent = () => {
     return (
-        <section className="py-20 bg-white overflow-hidden">
+        <section id="seo-content" className="seo-hidden">
             <div className="container px-4">
                 <div className="max-w-4xl mx-auto">
-                    <div className="prose prose-emerald lg:prose-xl max-w-none prose-headings:text-slate-900 prose-p:text-slate-700 prose-strong:text-emerald-700">
+                    <div>
                         <h2 className="text-3xl font-bold mb-8">Where to Pay Zakat in Mumbai: A Comprehensive Guide</h2>
                         <p>
                             Fulfilling the obligation of Zakat is one of the Five Pillars of Islam, a spiritual and economic responsibility that purifies wealth and serves humanity. However, for many Muslims living in the financial capital of India, the question remains: <strong>"Where to pay Zakat in Mumbai?"</strong> With countless organizations and causes seeking support, finding a <strong>trusted Zakat NGO in Mumbai</strong> that ensures Shariah compliance and maximum impact is vital.

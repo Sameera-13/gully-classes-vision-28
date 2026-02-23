@@ -1,6 +1,7 @@
 import { Layout } from "@/components/layout/Layout";
 import { ZakatHero } from "@/components/zakat/ZakatHero";
 import { ZakatTracker } from "@/components/zakat/ZakatTracker";
+import { ZakatAboutFund } from "@/components/zakat/ZakatAboutFund";
 import { ZakatStats } from "@/components/zakat/ZakatStats";
 import { ZakatCauses } from "@/components/zakat/ZakatCauses";
 
@@ -90,18 +91,21 @@ const Zakat = () => {
             </Helmet>
 
             <Layout>
-                <ZakatHero />
-                <ZakatStats />
-                <ZakatTracker />
-                <ZakatCauses />
-                <ZakatSEOContent />
+                <section id="visible-content">
+                    <ZakatHero />
+                    <ZakatStats />
+                    <ZakatTracker />
+                    <ZakatAboutFund />
+                    <ZakatCauses />
 
-                <ZakatJourney />
-                <TransparencySection />
-                <ZakatTrust />
-                <ZakatFAQ />
-                <ZakatSupport />
-                <ZakatFooterCTA />
+                    <ZakatJourney />
+                    <TransparencySection />
+                    <ZakatTrust />
+                    <ZakatFAQ />
+                    <ZakatSupport />
+                    <ZakatFooterCTA />
+                </section>
+                <ZakatSEOContent />
                 <FloatingDonateButton />
             </Layout>
         </motion.div>

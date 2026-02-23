@@ -12,7 +12,8 @@ import {
     X,
     Loader2,
     Banknote,
-    UserCircle
+    UserCircle,
+    Newspaper
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Toaster } from "sonner";
@@ -81,6 +82,7 @@ export default function AdminLayout() {
         { name: "Volunteers", path: "/admin/volunteers", icon: Users },
         { name: "Events", path: "/admin/events", icon: Calendar },
         { name: "Gallery", path: "/admin/gallery", icon: ImageIcon },
+        { name: "Blog", path: "/admin/blog", icon: Newspaper },
         { name: "Messages", path: "/admin/messages", icon: MessageSquare },
         { name: "Internship Apps", path: "/admin/internships", icon: FileText },
     ];

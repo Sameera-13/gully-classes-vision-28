@@ -13,6 +13,7 @@ const navigation = [
   { name: "Our Work", href: "/our-work" },
   { name: "Partners", href: "/partners" },
   { name: "Media Coverage", href: "/media-coverage" },
+  { name: "Blog", href: "/blog" },
   { name: "Gallery", href: "/gallery" },
   { name: "Get Involved", href: "/get-involved" },
 ];
