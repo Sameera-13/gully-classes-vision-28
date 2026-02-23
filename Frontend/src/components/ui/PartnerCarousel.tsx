@@ -19,7 +19,7 @@ import earthdayLogo from "@/assets/earthday.png";
 import plasticFishermanLogo from "@/assets/plasticfisherman-logo.png";
 import tataMumbaiMarathonLogo from "@/assets/tata-mumbai-marathon-logo.png";
 import bhumiLogo from "@/assets/bhumi-logo.png";
-import shumeiLogo from "@/assets/shumei-logo.png";
+import shumeiLogo from "@/assets/Shumie-India.jpg";
 import bmcLogo from "@/assets/bmc-logo.jpg";
 
 const partners = [

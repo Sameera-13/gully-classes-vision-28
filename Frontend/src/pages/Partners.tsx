@@ -24,7 +24,7 @@ import unitedWayLogo from "@/assets/united-way-mumbai-logo.png";
 import plasticfreeLogo from "@/assets/plasticfree.png";
 
 import bhumiLogo from "@/assets/bhumi-logo.png";
-import shumeiLogo from "@/assets/shumei-logo.png";
+import shumeiLogo from "@/assets/Shumie-India.jpg";
 import earthdayLogo from "@/assets/earthday.png";
 
 import plasticFishermanLogo from "@/assets/plasticfisherman-logo.png";
