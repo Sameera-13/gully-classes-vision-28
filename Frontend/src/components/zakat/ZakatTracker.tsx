@@ -135,9 +135,9 @@ export const ZakatTracker = () => {
                                                 <div className="p-1.5 bg-emerald-50 rounded-md text-emerald-600">
                                                     <TrendingUp className="w-4 h-4" />
                                                 </div>
-                                                <span className="text-sm font-semibold uppercase tracking-wider">Collected So Far</span>
+                                                <span className="text-[10px] md:text-sm font-semibold uppercase tracking-wider">Collected So Far</span>
                                             </div>
-                                            <div className="text-4xl md:text-5xl font-bold text-slate-800 font-display tracking-tight">
+                                            <div className="text-2xl sm:text-3xl md:text-5xl font-bold text-slate-800 font-display tracking-tight">
                                                 ₹{totalRaised.toLocaleString()}
                                             </div>
                                             <div className="text-sm text-emerald-600 font-medium mt-2 flex items-center gap-1">
@@ -154,9 +154,9 @@ export const ZakatTracker = () => {
                                                 <div className="p-1.5 bg-amber-50 rounded-md text-amber-600">
                                                     <Users className="w-4 h-4" />
                                                 </div>
-                                                <span className="text-sm font-semibold uppercase tracking-wider">Community of Givers</span>
+                                                <span className="text-[10px] md:text-sm font-semibold uppercase tracking-wider">Community of Givers</span>
                                             </div>
-                                            <div className="text-4xl md:text-5xl font-bold text-slate-800 font-display tracking-tight">
+                                            <div className="text-2xl sm:text-3xl md:text-5xl font-bold text-slate-800 font-display tracking-tight">
                                                 {donorCount.toLocaleString()}
                                             </div>
                                             <div className="text-sm text-slate-400 font-medium mt-2">
@@ -198,9 +198,9 @@ export const ZakatTracker = () => {
                                 {/* Right Side: Recent Donations Feed */}
                                 <div className="md:col-span-5 relative">
                                     <div className="absolute inset-0 bg-slate-50 rounded-2xl transform rotate-3 scale-[0.98] z-0"></div>
-                                    <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm relative z-10 h-[400px] flex flex-col">
+                                    <div className="bg-white rounded-2xl p-4 md:p-6 border border-slate-100 shadow-sm relative z-10 h-[350px] md:h-[400px] flex flex-col">
                                         <div className="flex items-center justify-between mb-4 pb-4 border-b border-slate-50 z-20 bg-white">
-                                            <h3 className="font-bold text-slate-800 text-lg flex items-center gap-2">
+                                            <h3 className="font-bold text-slate-800 text-base md:text-lg flex items-center gap-2">
                                                 Recent Contributions
                                             </h3>
                                         </div>

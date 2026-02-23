@@ -87,7 +87,7 @@ export const ZakatStats = () => {
                             <div className={`w-12 h-12 mx-auto mb-4 rounded-xl ${stat.bg} flex items-center justify-center transition-transform group-hover:scale-110 duration-300`}>
                                 <stat.icon className={`w-6 h-6 ${stat.color}`} />
                             </div>
-                            <div className="text-3xl md:text-4xl font-bold text-slate-900 mb-1 font-display">
+                            <div className="text-2xl md:text-4xl font-bold text-slate-900 mb-1 font-display text-center">
                                 <Counter value={stat.value} />{stat.suffix}
                             </div>
                             <div className="text-sm font-medium text-slate-500 uppercase tracking-wide">

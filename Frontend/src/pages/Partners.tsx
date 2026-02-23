@@ -20,7 +20,7 @@ import giveIndiaLogo from "@/assets/give-india-logo.jpg";
 import hurmatLogo from "@/assets/hurmat-e-taleem-logo.jpg";
 import tajTheTreesLogo from "@/assets/taj-the-trees-logo.jpg";
 import riverCleanupLogo from "@/assets/river-cleanup-logo.png";
-import unitedWayLogo from "@/assets/united-way-mumbai-logo.png";
+import unitedWayLogo from "@/assets/united_way_mumbai_logo.png";
 import plasticfreeLogo from "@/assets/plasticfree.png";
 
 import bhumiLogo from "@/assets/bhumi-logo.png";
@@ -30,6 +30,10 @@ import earthdayLogo from "@/assets/earthday.png";
 import plasticFishermanLogo from "@/assets/plasticfisherman-logo.png";
 import bmcLogo from "@/assets/bmc-logo.jpg";
 import tataMumbaiMarathonLogo from "@/assets/tata-mumbai-marathon-logo.png";
+import rjclgLogo from "@/assets/rj_clg_logo.png";
+import kjSomaiyaLogo from "@/assets/Kj_somaiya_logo.png";
+
+
 
 const partnerCategories = [
   {
@@ -78,7 +82,8 @@ const partnerCategories = [
     description:
       "Collaborating with academic and research institutions to foster innovation and sustainable development.",
     partners: [
-      { name: "Academic Institution", logo: null },
+      { name: "Ramniranjan Jhunjhunwala College (RJ College)", logo: rjclgLogo },
+      { name: "K. J. Somaiya College", logo: kjSomaiyaLogo },
     ],
   },
   {
@@ -139,10 +144,10 @@ export default function Partners() {
               viewport={{ once: true }}
               className="mb-16 last:mb-0"
             >
-              <h3 className="text-2xl font-bold font-display text-foreground mb-2">
+              <h3 className="text-xl md:text-2xl font-bold font-display text-foreground mb-2 text-center md:text-left">
                 {category.title}
               </h3>
-              <p className="text-muted-foreground mb-8 max-w-2xl">
+              <p className="text-muted-foreground mb-8 max-w-2xl text-center md:text-left text-sm md:text-base mx-auto md:mx-0">
                 {category.description}
               </p>
 

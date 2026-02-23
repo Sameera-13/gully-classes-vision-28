@@ -13,7 +13,7 @@ import giveIndiaLogo from "@/assets/give-india-logo.jpg";
 import hurmatLogo from "@/assets/hurmat-e-taleem-logo.jpg";
 import tajTheTreesLogo from "@/assets/taj-the-trees-logo.jpg";
 import riverCleanupLogo from "@/assets/river-cleanup-logo.png";
-import unitedWayLogo from "@/assets/united-way-mumbai-logo.png";
+import unitedWayLogo from "@/assets/united_way_mumbai_logo.png";
 import plasticfreeLogo from "@/assets/plasticfree.png";
 import earthdayLogo from "@/assets/earthday.png";
 import plasticFishermanLogo from "@/assets/plasticfisherman-logo.png";
@@ -21,6 +21,9 @@ import tataMumbaiMarathonLogo from "@/assets/tata-mumbai-marathon-logo.png";
 import bhumiLogo from "@/assets/bhumi-logo.png";
 import shumeiLogo from "@/assets/Shumie-India.jpg";
 import bmcLogo from "@/assets/bmc-logo.jpg";
+import rjclgLogo from "@/assets/rj_clg_logo.png";
+import kjSomaiyaLogo from "@/assets/Kj_somaiya_logo.png";
+
 
 const partners = [
   { name: "Firstsource", logo: firstsourceLogo },
@@ -44,6 +47,8 @@ const partners = [
   { name: "Bhumi", logo: bhumiLogo },
   { name: "Shumei India", logo: shumeiLogo },
   { name: "BMC", logo: bmcLogo },
+  { name: "RJ College", logo: rjclgLogo },
+  { name: "KJ Somaiya", logo: kjSomaiyaLogo },
 ];
 
 export function PartnerCarousel() {

@@ -55,20 +55,20 @@ export const ZakatHero = () => {
                         <span className="block mt-4 text-emerald-400 font-bold tracking-wide text-lg text-glow">100% Transparency • 100% Local Impact</span>
                     </p>
 
-                    <div className="flex flex-col sm:flex-row gap-5 justify-center items-center">
-                        <Link to="/donate?type=zakat">
+                    <div className="flex flex-col sm:flex-row gap-4 justify-center items-center w-full px-4 sm:px-0">
+                        <Link to="/donate?type=zakat" className="w-full sm:w-auto">
                             <Button
                                 size="lg"
-                                className="bg-emerald-600 hover:bg-emerald-700 text-white rounded-full px-10 py-7 text-lg font-bold shadow-[0_0_40px_-5px_rgba(5,150,105,0.4)] hover:shadow-[0_0_60px_-10px_rgba(5,150,105,0.6)] border border-emerald-500/50 transition-all duration-300 transform hover:-translate-y-1"
+                                className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white rounded-full px-8 md:px-10 py-6 md:py-7 text-base md:text-lg font-bold shadow-[0_0_40px_-5px_rgba(5,150,105,0.4)] hover:shadow-[0_0_60px_-10px_rgba(5,150,105,0.6)] border border-emerald-500/50 transition-all duration-300 transform hover:-translate-y-1"
                             >
                                 Donate زكاة <Heart className="w-5 h-5 ml-2 fill-white" />
                             </Button>
                         </Link>
-                        <a href="#zakat-impact">
+                        <a href="#zakat-impact" className="w-full sm:w-auto">
                             <Button
                                 variant="outline"
                                 size="lg"
-                                className="text-white border-white/20 bg-white/5 hover:bg-white/10 hover:border-emerald-400 hover:text-emerald-200 rounded-full px-8 py-7 text-lg font-medium backdrop-blur-sm transition-all duration-300"
+                                className="w-full sm:w-auto text-white border-white/20 bg-white/5 hover:bg-white/10 hover:border-emerald-400 hover:text-emerald-200 rounded-full px-8 py-6 md:py-7 text-base md:text-lg font-medium backdrop-blur-sm transition-all duration-300"
                             >
                                 View Impact <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
                             </Button>

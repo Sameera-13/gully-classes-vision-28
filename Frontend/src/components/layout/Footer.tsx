@@ -60,13 +60,13 @@ export function Footer() {
             <p className="text-secondary-foreground/80 mb-6">
               Subscribe to our newsletter and get updates on our programs, success stories, and ways to contribute.
             </p>
-            <form className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+            <form className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto w-full px-4 sm:px-0">
               <Input
                 type="email"
                 placeholder="Enter your email"
-                className="flex-1 bg-white border-none text-foreground"
+                className="flex-1 bg-white border-none text-foreground w-full"
               />
-              <Button className="btn-primary gap-2">
+              <Button className="btn-primary gap-2 w-full sm:w-auto">
                 Subscribe
                 <ArrowRight className="w-4 h-4" />
               </Button>
@@ -112,7 +112,7 @@ export function Footer() {
             </div>
 
             {/* Column 2: Quick Links */}
-            <div className="flex flex-col items-start pl-4 md:pl-0 border-l border-white/10 md:border-none">
+            <div className="flex flex-col items-start pl-0 md:pl-0 border-none md:border-none">
               <h3 className="text-lg font-bold font-display mb-6 text-white">Quick Links</h3>
               <ul className="space-y-3 w-full">
                 {quickLinks.map((link) => (
@@ -130,7 +130,7 @@ export function Footer() {
             </div>
 
             {/* Column 3: Get Involved */}
-            <div className="flex flex-col items-start pl-4 md:pl-0 border-l border-white/10 md:border-none">
+            <div className="flex flex-col items-start pl-0 md:pl-0 border-none md:border-none">
               <h3 className="text-lg font-bold font-display mb-6 text-white">Get Involved</h3>
               <ul className="space-y-3 w-full">
                 {getInvolved.map((link) => (
@@ -148,7 +148,7 @@ export function Footer() {
             </div>
 
             {/* Column 4: Contact Info */}
-            <div className="flex flex-col items-start pl-4 md:pl-0 border-l border-white/10 md:border-none">
+            <div className="flex flex-col items-start pl-0 md:pl-0 border-none md:border-none">
               <h3 className="text-lg font-bold font-display mb-6 text-white">Contact Us</h3>
               <ul className="space-y-5 w-full">
                 <li className="flex items-start gap-4">

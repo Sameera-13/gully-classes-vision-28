@@ -58,7 +58,7 @@ export function AnimatedCounter({
       <div className="w-16 h-16 mx-auto mb-4 bg-gradient-primary rounded-2xl flex items-center justify-center text-primary-foreground shadow-primary group-hover:scale-110 transition-transform duration-300">
         {icon}
       </div>
-      <div className="text-4xl md:text-5xl font-bold text-primary font-display mb-2">
+      <div className="text-2xl sm:text-3xl md:text-5xl font-bold text-primary font-display mb-2">
         {staticValue || `${prefix}${count.toLocaleString()}${suffix}`}
       </div>
       <p className="text-muted-foreground font-medium">{label}</p>

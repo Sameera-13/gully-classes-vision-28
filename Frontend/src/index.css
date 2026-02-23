@@ -123,7 +123,9 @@
   }
 
   body {
-    @apply bg-background text-foreground font-sans antialiased;
+    @apply bg-background text-foreground font-sans antialiased overflow-x-hidden;
+    width: 100%;
+    position: relative;
   }
 
   h1,
@@ -132,8 +134,25 @@
   h4,
   h5,
   h6 {
-    @apply font-display;
+    @apply font-display leading-tight;
   }
+
+  h1 {
+    @apply text-3xl md:text-5xl lg:text-7xl font-bold;
+  }
+
+  h2 {
+    @apply text-2xl md:text-4xl lg:text-5xl font-bold;
+  }
+
+  h3 {
+    @apply text-xl md:text-2xl lg:text-3xl font-bold;
+  }
+}
+
+#root {
+  overflow-x: hidden;
+  width: 100%;
 }
 
 @layer components {
@@ -303,7 +322,7 @@
   }
 
   .container-tight {
-    @apply container mx-auto px-4 max-w-[1240px];
+    @apply container mx-auto px-4 md:px-6 lg:px-8 max-w-[1240px];
   }
 
   /* Grid Utilities */
@@ -318,5 +337,43 @@
     width: 1px;
     height: 1px;
     overflow: hidden;
+  }
+
+  /* Mobile Optimization Utilities */
+  @media (max-width: 767px) {
+    .mobile-center {
+      @apply text-center flex flex-col items-center justify-center;
+    }
+
+    .mobile-full-width {
+      @apply w-full block;
+    }
+
+    .mobile-stack {
+      @apply flex flex-col gap-4;
+    }
+
+    button,
+    .btn {
+      @apply w-full sm:w-auto;
+    }
+
+    input,
+    textarea,
+    select {
+      @apply w-full;
+    }
+
+    .section-title-container {
+      @apply text-center px-2;
+    }
+
+    .mobile-no-padding {
+      @apply px-0;
+    }
+  }
+
+  img {
+    @apply max-w-full h-auto;
   }
 }

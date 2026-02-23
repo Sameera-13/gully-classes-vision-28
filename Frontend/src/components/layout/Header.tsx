@@ -36,24 +36,24 @@ export function Header() {
     >
       {/* Top Section: Logo */}
       <div className="bg-white py-3 md:py-4 border-b border-gray-100">
-        <div className="w-full px-4 md:px-8 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-3 group">
-            <div className="w-12 h-12 md:w-14 md:h-14 rounded-full overflow-hidden shadow-sm transition-transform group-hover:scale-105 border border-gray-200">
+        <div className="w-full pl-4 pr-[10px] md:px-8 flex items-center">
+          <Link to="/" className="flex items-center group">
+            <div className="w-[45px] h-[45px] rounded-full overflow-hidden shadow-sm transition-transform group-hover:scale-105 border border-gray-200 flex-shrink-0">
               <img
                 src={logo}
                 alt="Gully Classes Foundation"
-                className="w-full h-full object-cover transform scale-110"
+                className="w-full h-full object-cover"
               />
             </div>
-            <div className="block">
-              <h1 className="text-lg md:text-xl lg:text-2xl font-bold font-display text-primary whitespace-nowrap">
+            <div className="ml-2">
+              <h1 className="text-base sm:text-lg md:text-xl lg:text-2xl font-semibold font-display text-primary whitespace-nowrap">
                 Gully Classes Foundation
               </h1>
             </div>
           </Link>
 
-          {/* CTA Buttons - Moved here */}
-          <div className="hidden lg:flex items-center gap-4">
+          {/* Desktop CTA Buttons */}
+          <div className="hidden lg:flex items-center gap-4 ml-auto">
             <a
               href="https://empowerstop.com"
               target="_blank"
@@ -92,16 +92,18 @@ export function Header() {
                 Donate Now
               </Button>
             </Link>
-
-            {/* Admin Entry Point Removed */}
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile Menu Button - Fixed in Right Side Corner */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="lg:hidden p-2 rounded-lg text-foreground hover:bg-gray-100 transition-colors"
+            className="lg:hidden w-9 h-9 items-center justify-center rounded-lg text-foreground transition-colors ml-auto flex p-0 bg-transparent"
           >
-            {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {isOpen ? (
+              <X className="w-[22px] h-[22px]" />
+            ) : (
+              <Menu className="w-[22px] h-[22px]" />
+            )}
           </button>
         </div>
       </div>

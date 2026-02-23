@@ -2,7 +2,7 @@ import { Layout } from "@/components/layout/Layout";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { motion } from "framer-motion";
-import aboutTeam from "@/assets/about-team.jpg"; // Using a default image for now
+import educationGroup from "@/assets/education-group.jpg";
 
 export default function MediaCoverage() {
     const mediaItems = [
@@ -35,7 +35,7 @@ export default function MediaCoverage() {
                 title="Media Coverage"
                 subtitle="In the News"
                 description="See what the press and media are saying about our impact and initiatives."
-                backgroundImage={aboutTeam}
+                backgroundImage={educationGroup}
             />
 
             <section className="py-20 bg-background">

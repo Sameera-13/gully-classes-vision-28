@@ -158,9 +158,9 @@ export default function About() {
       <section className="section-padding bg-background overflow-hidden">
         <div className="container-tight">
           <div className="grid md:grid-cols-2 gap-8 relative">
-            {/* Decorative backgrounds */}
-            <div className="absolute -top-24 -left-24 w-64 h-64 bg-primary/5 rounded-full blur-3xl" />
-            <div className="absolute -bottom-24 -right-24 w-64 h-64 bg-secondary/5 rounded-full blur-3xl" />
+            {/* Decorative backgrounds - hidden on mobile for cleaner look */}
+            <div className="hidden md:block absolute -top-24 -left-24 w-64 h-64 bg-primary/5 rounded-full blur-3xl" />
+            <div className="hidden md:block absolute -bottom-24 -right-24 w-64 h-64 bg-secondary/5 rounded-full blur-3xl" />
 
             <motion.div
               initial={{ opacity: 0, x: -30 }}
@@ -173,11 +173,11 @@ export default function About() {
                 <div className="w-16 h-16 bg-gradient-to-br from-primary/20 to-primary/5 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
                   <Target className="w-8 h-8 text-primary" />
                 </div>
-                <h3 className="text-2xl font-bold font-display text-foreground mb-4 flex items-center gap-2">
+                <h3 className="text-xl md:text-2xl font-bold font-display text-foreground mb-4 flex items-center gap-2">
                   Our Mission
                   <Sparkles className="w-5 h-5 text-primary/40" />
                 </h3>
-                <p className="text-muted-foreground leading-relaxed text-lg">
+                <p className="text-muted-foreground leading-relaxed text-base md:text-lg">
                   To provide free, quality education to underprivileged children in
                   urban slums, empowering them with the knowledge, skills, and
                   confidence needed to break the cycle of poverty.
@@ -200,10 +200,10 @@ export default function About() {
                 <div className="w-16 h-16 bg-gradient-to-br from-secondary/20 to-secondary/5 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
                   <Eye className="w-8 h-8 text-secondary-dark" />
                 </div>
-                <h3 className="text-2xl font-bold font-display text-foreground mb-4">
+                <h3 className="text-xl md:text-2xl font-bold font-display text-foreground mb-4">
                   Our Vision
                 </h3>
-                <p className="text-muted-foreground leading-relaxed text-lg">
+                <p className="text-muted-foreground leading-relaxed text-base md:text-lg">
                   A world where every child, regardless of their socioeconomic
                   background, has equal access to quality education and the
                   opportunity to realize their full potential.
@@ -338,7 +338,7 @@ export default function About() {
                   </blockquote>
                 </div>
                 <p className="text-muted-foreground text-sm leading-relaxed mt-auto">
-                  As a Director, Majid Khan brings strategic vision and operational excellence to ensure our initiatives reach their full potential.
+                  As a Director, Majid Khan brings strategic vision and operational excellence.
                 </p>
               </div>
             </motion.div>
@@ -357,14 +357,14 @@ export default function About() {
 
           <div className="relative max-w-5xl mx-auto mt-20">
             {/* Timeline Line - Animated */}
-            <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-1 bg-muted md:-translate-x-1/2 rounded-full hidden md:block" />
+            <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-1 bg-muted md:-translate-x-1/2 rounded-full hidden md:block" />
             <motion.div
               style={{ scaleY }}
-              className="absolute left-8 md:left-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-primary via-secondary to-primary md:-translate-x-1/2 rounded-full origin-top hidden md:block z-10"
+              className="absolute left-4 md:left-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-primary via-secondary to-primary md:-translate-x-1/2 rounded-full origin-top hidden md:block z-10"
             />
 
             {/* Mobile line */}
-            <div className="absolute left-8 top-0 bottom-0 w-1 bg-muted rounded-full md:hidden" />
+            <div className="absolute left-4 top-0 bottom-0 w-1 bg-muted rounded-full md:hidden" />
 
             {timeline.map((item, index) => (
               <motion.div
@@ -377,8 +377,8 @@ export default function About() {
                   }`}
               >
                 {/* Center Badge */}
-                <div className="absolute left-8 md:left-1/2 -translate-x-1/2 w-16 h-16 rounded-full bg-white border-4 border-primary shadow-xl z-20 flex items-center justify-center group">
-                  <div className={`w-12 h-12 rounded-full flex items-center justify-center transition-transform group-hover:scale-110 ${item.color === 'blue' ? 'bg-blue-500/10' :
+                <div className="absolute left-4 md:left-1/2 -translate-x-1/2 w-10 h-10 md:w-16 md:h-16 rounded-full bg-white border-4 border-primary shadow-xl z-20 flex items-center justify-center group">
+                  <div className={`w-8 h-8 md:w-12 md:h-12 rounded-full flex items-center justify-center transition-transform group-hover:scale-110 ${item.color === 'blue' ? 'bg-blue-500/10' :
                     item.color === 'emerald' ? 'bg-emerald-500/10' :
                       item.color === 'purple' ? 'bg-purple-500/10' :
                         item.color === 'orange' ? 'bg-orange-500/10' :
@@ -394,20 +394,20 @@ export default function About() {
                 </div>
 
                 {/* Content Card */}
-                <div className={`w-full md:w-1/2 pl-20 md:pl-0 ${index % 2 === 0 ? "md:pl-16" : "md:pr-16"
+                <div className={`w-full md:w-1/2 pl-12 md:pl-0 ${index % 2 === 0 ? "md:pl-16" : "md:pr-16"
                   }`}>
                   <div className="group relative">
                     <div className={`absolute -inset-1 bg-gradient-to-r from-primary to-secondary rounded-2xl blur opacity-20 group-hover:opacity-40 transition duration-500`} />
-                    <div className="relative bg-white/80 backdrop-blur-sm border border-white/20 p-8 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300">
-                      <div className="flex items-center gap-4 mb-4">
-                        <span className="px-3 py-1 bg-primary text-white text-xs font-bold rounded-full">
+                    <div className="relative bg-white/80 backdrop-blur-sm border border-white/20 p-6 md:p-8 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300">
+                      <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 mb-4">
+                        <span className="w-fit px-3 py-1 bg-primary text-white text-[10px] font-bold rounded-full">
                           {item.year}
                         </span>
-                        <h3 className="text-2xl font-bold font-display text-foreground">
+                        <h3 className="text-xl md:text-2xl font-bold font-display text-foreground">
                           {item.title}
                         </h3>
                       </div>
-                      <p className="text-muted-foreground text-lg leading-relaxed">
+                      <p className="text-muted-foreground text-sm md:text-lg leading-relaxed">
                         {item.description}
                       </p>
                     </div>
