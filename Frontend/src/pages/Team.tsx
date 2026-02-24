@@ -38,6 +38,8 @@ import armanNagori from "@/assets/arman-nagori.png";
 import jubairNagori from "@/assets/jubair-nagori.png";
 import saynaRehmani from "@/assets/sayna-Rehmani.jpg";
 import nishaTayde from "@/assets/nisha-tayde.png";
+import mehtabShaikh from "@/assets/Mehtab-img.png";
+
 
 
 // Donors are currently hardcoded
@@ -77,7 +79,8 @@ const TeamMemberCard = ({ member, index, variant = "default" }: { member: TeamMe
                         alt={member.name}
                         loading="lazy"
                         className={`w-full h-full object-cover transition-transform duration-500 object-top 
-                            ${(member.name.includes('Ashish') || member.name.includes('Jubair') || member.name.includes('Sayna') || member.name.includes('Nisha')) ? '' :
+                            ${(member.name.includes('Ashish') || member.name.includes('Jubair') || member.name.includes('Sayna') || member.name.includes('Nisha') || member.name.includes('Mehtab')) ? '' :
+
                                 member.name.includes('Arman') ? 'scale-[1.05] group-hover:scale-100' :
                                     member.name.includes('Munaf') ? 'scale-[1.4] object-[center_25%] group-hover:scale-[1.5]' :
                                         member.name.includes('Soban') ? 'scale-[1.3] origin-[50%_15%] group-hover:scale-[1.4]' :
@@ -284,6 +287,17 @@ export default function Team() {
             social_linkedin: '',
             display_order: 14.5
         } as TeamMember,
+        {
+            id: 'mehtab-shaikh-manual',
+            name: 'Mehtab Shaikh',
+            role: 'Core Team Member',
+            category: 'core',
+            image_url: mehtabShaikh,
+            bio: 'Dedicated team member driving our mission forward with passion.',
+            social_linkedin: '',
+            display_order: 14.6
+        } as TeamMember,
+
         {
             id: 'arfat-idrisi-manual',
             name: 'Arfat Idrisi',

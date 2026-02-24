@@ -11,6 +11,9 @@ import audit2022_23 from "@/assets/Audited-report-2022-23.png";
 import audit2023_24 from "@/assets/Audited-report-2023-24.png";
 import audit2024_25 from "@/assets/Audited-report-2024-25.png";
 import aboutTeam from "@/assets/about-team.jpg";
+import { FinancialOverview } from "@/components/finance/FinancialOverview";
+import { YearlyFundChart } from "@/components/finance/YearlyFundChart";
+
 
 export default function Finance() {
     const [selectedDoc, setSelectedDoc] = useState<{ title: string; type: string; url: string; previewImage?: string } | null>(null);
@@ -56,13 +59,16 @@ export default function Finance() {
                 description="Our financial reports and statements."
                 backgroundImage={aboutTeam}
             />
-            <section className="py-20 bg-background">
+            <section className="py-12 bg-background">
                 <div className="container mx-auto px-4">
-                    <div className="max-w-4xl mx-auto text-center">
+                    <FinancialOverview />
+                    <YearlyFundChart />
+                    <div className="max-w-4xl mx-auto text-center mt-20">
                         <h2 className="text-3xl font-bold font-display mb-6">Financial Transparency</h2>
                         <p className="text-muted-foreground text-lg mb-12">
                             We are committed to full financial transparency. Our audited financial statements and annual returns are available for public review.
                         </p>
+
 
                         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 mt-12">
                             {auditReports.map((doc, index) => (
