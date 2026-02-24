@@ -38,6 +38,7 @@ import Blog from "./pages/Blog";
 import BlogPostDetail from "./pages/BlogPostDetail";
 import BlogManagement from "./pages/admin/BlogManagement";
 import BlogEditor from "./pages/admin/BlogEditor";
+import ManualDonations from "./pages/admin/ManualDonations";
 
 const queryClient = new QueryClient();
 
@@ -77,6 +78,7 @@ const App = () => (
               <Route path="dashboard" element={<Dashboard />} />
               <Route path="users" element={<Users />} />
               <Route path="donations" element={<Donations />} />
+              <Route path="manual-donations" element={<ManualDonations />} />
               <Route path="internships" element={<InternshipApplications />} />
               <Route path="team" element={<TeamManagement />} />
               <Route path="team" element={<TeamManagement />} />

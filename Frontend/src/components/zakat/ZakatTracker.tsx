@@ -56,25 +56,13 @@ export const ZakatTracker = () => {
             .on(
                 'postgres_changes',
                 {
-                    event: 'INSERT',
+                    event: '*',
                     schema: 'public',
                     table: 'donations',
                 },
                 (payload) => {
-                    const newDonation = payload.new;
-                    if (newDonation.status === 'success') {
-                        setTotalRaised(prev => prev + (newDonation.amount || 0));
-                        setDonorCount(prev => prev + 1);
-
-                        const formattedDonation = {
-                            id: newDonation.id,
-                            name: newDonation.donor_name || "Anonymous",
-                            amount: newDonation.amount,
-                            time: "Just now",
-                            isAnonymous: !newDonation.donor_name
-                        };
-                        setRecentDonations(prev => [formattedDonation, ...prev]);
-                    }
+                    // Re-fetch all data to ensure totals and donor counts are accurate after any change
+                    fetchZakatData();
                 }
             )
             .subscribe();

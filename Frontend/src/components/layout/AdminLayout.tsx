@@ -79,6 +79,7 @@ export default function AdminLayout() {
         { name: "Dashboard", path: "/admin/dashboard", icon: LayoutDashboard },
         { name: "Users", path: "/admin/users", icon: UserCircle },
         { name: "Donations", path: "/admin/donations", icon: Banknote },
+        { name: "Manual Records", path: "/admin/manual-donations", icon: FileText },
         { name: "Volunteers", path: "/admin/volunteers", icon: Users },
         { name: "Events", path: "/admin/events", icon: Calendar },
         { name: "Gallery", path: "/admin/gallery", icon: ImageIcon },

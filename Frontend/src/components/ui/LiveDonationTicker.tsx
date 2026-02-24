@@ -9,6 +9,7 @@ interface Donation {
     amount: number;
     created_at: string;
     is_zakat: boolean;
+    status: string;
 }
 
 export const LiveDonationTicker = () => {
@@ -19,7 +20,7 @@ export const LiveDonationTicker = () => {
         const fetchDonations = async () => {
             const { data } = await supabase
                 .from("donations")
-                .select("id, donor_name, amount, created_at, is_zakat")
+                .select("id, donor_name, amount, created_at, is_zakat, status")
                 .order("created_at", { ascending: false })
                 .limit(50);
 
@@ -33,10 +34,22 @@ export const LiveDonationTicker = () => {
             .channel("public:donations")
             .on(
                 "postgres_changes",
-                { event: "INSERT", schema: "public", table: "donations" },
+                { event: "*", schema: "public", table: "donations" },
                 (payload) => {
-                    const newDonation = payload.new as Donation;
-                    setDonations((prev) => [newDonation, ...prev].slice(0, 50));
+                    if (payload.eventType === "INSERT") {
+                        const newDonation = payload.new as Donation;
+                        if (newDonation.status === 'success') {
+                            setDonations((prev) => [newDonation, ...prev].slice(0, 50));
+                        }
+                    } else if (payload.eventType === "UPDATE") {
+                        const updatedDonation = payload.new as Donation;
+                        setDonations((prev) =>
+                            prev.map(d => d.id === updatedDonation.id ? updatedDonation : d)
+                        );
+                    } else if (payload.eventType === "DELETE") {
+                        const deletedId = payload.old.id;
+                        setDonations((prev) => prev.filter(d => d.id !== deletedId));
+                    }
                 }
             )
             .subscribe();
