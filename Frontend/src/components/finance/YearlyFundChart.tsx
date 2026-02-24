@@ -23,7 +23,7 @@ const CustomTooltip = ({ active, payload }: any) => {
     if (active && payload && payload.length) {
         return (
             <div className="bg-slate-900/90 backdrop-blur-md p-4 shadow-2xl border border-white/10 rounded-xl text-white">
-                <p className="font-bold text-slate-400 font-sans text-xs uppercase tracking-widest mb-1">{payload[0].payload.fullYear}</p>
+                <p className="font-bold text-slate-400 font-sans text-xs uppercase tracking-widest mb-1">FY {payload[0].payload.fullYear}</p>
                 <div className="flex items-center gap-2">
                     <p className="text-2xl font-bold font-display text-white">
                         ₹{payload[0].value.toLocaleString('en-IN')}
@@ -63,7 +63,7 @@ const CustomDot = (props: any) => {
                 fill="hsl(var(--muted-foreground))"
                 style={{ fontSize: '11px', fontWeight: 700, fontFamily: 'Inter, sans-serif' }}
             >
-                FY {payload.year}
+                FY {payload.fullYear}
             </text>
             <text
                 x={cx + xOffset}

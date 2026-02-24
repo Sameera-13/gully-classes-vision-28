@@ -16,6 +16,7 @@ import {
 
 import aboutTeam from "@/assets/about-team.jpg";
 import annual2024_25 from "@/assets/Annual-Report-2024-25.png";
+import annual2023_24 from "@/assets/Annual-Report-2023-24.png";
 
 export default function AnnualReport() {
   const [selectedDoc, setSelectedDoc] = useState<{ title: string; type: string; url: string; previewImage?: string } | null>(null);
@@ -33,8 +34,8 @@ export default function AnnualReport() {
       year: "2023-24",
       title: "Annual Report 2023-24",
       description: "Detailed report of our impact and expansion to new locations.",
-      url: "/legal/GCF_Audit_Report_2023-24.pdf",
-      previewImage: "",
+      url: "/legal/Annual_Report_2023-24.pdf",
+      previewImage: annual2023_24,
       color: "bg-primary/5"
     },
     {

@@ -11,7 +11,7 @@ import {
     ComposedChart,
     Line
 } from 'recharts';
-import { IndianRupee, ArrowDownCircle, CheckCircle2, TrendingUp } from 'lucide-react';
+import { IndianRupee, ArrowDownCircle, CheckCircle2, TrendingUp, FileText } from 'lucide-react';
 
 const data = [
     {
@@ -102,6 +102,23 @@ export function FinancialOverview() {
                     >
                         We believe accountability is the bedrock of trust. View our core financial metrics for the current fiscal year (FY 2024-25).
                     </motion.p>
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        whileInView={{ opacity: 1 }}
+                        transition={{ delay: 0.4 }}
+                        className="mt-6 flex justify-center"
+                    >
+                        <button
+                            onClick={() => document.getElementById('audit-reports')?.scrollIntoView({ behavior: 'smooth' })}
+                            className="group flex items-center gap-2 px-6 py-2 rounded-full bg-white shadow-sm border border-slate-100 hover:border-primary/20 hover:shadow-md transition-all duration-300"
+                        >
+                            <FileText className="w-4 h-4 text-primary" />
+                            <span className="text-[11px] font-bold text-slate-600 uppercase tracking-wider group-hover:text-primary transition-colors">
+                                View Previous Year Financial Reports
+                            </span>
+                            <ArrowDownCircle className="w-4 h-4 text-slate-300 group-hover:text-primary transition-colors" />
+                        </button>
+                    </motion.div>
                 </div>
 
                 {/* Modern Stats Grid */}
@@ -231,7 +248,7 @@ export function FinancialOverview() {
                         <p className="text-[10px] font-bold text-slate-500 uppercase">Trusted by 5,000+ Donors</p>
                     </div>
                 </motion.div>
-            </motion.div>
-        </div>
+            </motion.div >
+        </div >
     );
 }

@@ -63,7 +63,7 @@ export default function Finance() {
                 <div className="container mx-auto px-4">
                     <FinancialOverview />
                     <YearlyFundChart />
-                    <div className="max-w-4xl mx-auto text-center mt-20">
+                    <div id="audit-reports" className="max-w-4xl mx-auto text-center mt-20">
                         <h2 className="text-3xl font-bold font-display mb-6">Financial Transparency</h2>
                         <p className="text-muted-foreground text-lg mb-12">
                             We are committed to full financial transparency. Our audited financial statements and annual returns are available for public review.
