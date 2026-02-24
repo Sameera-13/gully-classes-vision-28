@@ -6,6 +6,8 @@ import { ArrowLeft, Heart, CheckCircle } from "lucide-react";
 import { programs } from "@/data/programsData";
 import { motion } from "framer-motion";
 
+import { ProgramNavigation } from "@/components/ui/ProgramNavigation";
+
 export default function ProgramDetail() {
     const { slug } = useParams();
     const program = programs.find((p) => p.slug === slug);
@@ -22,6 +24,8 @@ export default function ProgramDetail() {
                 description={program.summary || program.description}
                 backgroundImage={program.image}
             />
+
+            <ProgramNavigation />
 
             <section className="py-20 bg-background">
                 <div className="container mx-auto px-4 max-w-4xl">

@@ -31,6 +31,8 @@ const successStories = [
   },
 ];
 
+import { ProgramNavigation } from "@/components/ui/ProgramNavigation";
+
 export default function OurWork() {
   return (
     <Layout>
@@ -40,6 +42,8 @@ export default function OurWork() {
         description="Discover the comprehensive programs we run to create lasting impact in the lives of underprivileged children."
         backgroundImage={educationProgram}
       />
+
+      <ProgramNavigation />
 
       {/* Programs Section */}
       <section className="section-padding bg-background">

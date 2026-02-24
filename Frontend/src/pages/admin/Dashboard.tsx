@@ -5,6 +5,8 @@ import { Users, Calendar, Image as ImageIcon, TrendingUp, Loader2 } from "lucide
 import { supabase } from "@/lib/supabase";
 import { format } from "date-fns";
 
+import { ManualDonorModal } from "@/components/admin/ManualDonorModal";
+
 export default function Dashboard() {
     const [stats, setStats] = useState({
         volunteers: 0,
@@ -45,7 +47,8 @@ export default function Dashboard() {
 
             const { count: donationsCount } = await supabase
                 .from('donations')
-                .select('*', { count: 'exact', head: true });
+                .select('*', { count: 'exact', head: true })
+                .eq('status', 'success');
 
             // 2. Fetch Recent Volunteers (Limit 5)
             const { data: recentVols } = await supabase
@@ -89,11 +92,16 @@ export default function Dashboard() {
 
     return (
         <div className="space-y-8">
-            <div>
-                <h1 className="text-3xl font-bold font-display tracking-tight text-gray-900">Dashboard</h1>
-                <p className="text-muted-foreground mt-2">
-                    Welcome back! Here's an overview of your organization.
-                </p>
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h1 className="text-3xl font-bold font-display tracking-tight text-gray-900">Dashboard</h1>
+                    <p className="text-muted-foreground mt-2">
+                        Welcome back! Here's an overview of your organization.
+                    </p>
+                </div>
+                <div className="flex items-center gap-3">
+                    <ManualDonorModal onSuccess={fetchDashboardData} />
+                </div>
             </div>
 
             {/* Stats Grid */}
