@@ -18,7 +18,7 @@ const navigationItems = [
         lightColor: "bg-blue-50"
     },
     {
-        name: "Women",
+        name: "Women Empowerment",
         slug: "women-empowerment",
         icon: Users,
         color: "bg-pink-500",
