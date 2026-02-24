@@ -137,7 +137,7 @@ const monthlyDonors = [
   { name: "Abdul Rab Rehmani", amount: "", image: abdulRabRehmani, story: "Helping us reach more children." },
   { name: "Gayatri Shinde", amount: "", image: gayatriShindeFinal, story: "Committed to making a difference." },
   { name: "Aishwarya", amount: "", image: aishwaryaDonar, story: "Empowering every child with education.", imgClass: "object-[center_18%]" },
-  { name: "Salith", amount: "", image: salithImage, story: "Committed to creating lasting impact through consistent support." },
+  { name: "Salith", amount: "", image: salithImage, story: "Committed to creating lasting impact through consistent support.", imgClass: "object-[center_20%]" },
 ];
 
 
