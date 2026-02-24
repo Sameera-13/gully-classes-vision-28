@@ -38,7 +38,7 @@ import armanNagori from "@/assets/arman-nagori.png";
 import jubairNagori from "@/assets/jubair-nagori.png";
 import saynaRehmani from "@/assets/sayna-Rehmani.jpg";
 import nishaTayde from "@/assets/nisha-tayde.png";
-import mehtabShaikh from "@/assets/Mehtab-img.png";
+import mehtabShaikh from "../assets/Mehtab-img.png";
 
 
 

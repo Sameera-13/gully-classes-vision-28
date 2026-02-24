@@ -135,7 +135,7 @@ const oneTimeDonors: any[] = [
 const monthlyDonors = [
   { name: "Abdul Rab Rehmani", amount: "", image: abdulRabRehmani, story: "Helping us reach more children." },
   { name: "Gayatri Shinde", amount: "", image: gayatriShindeFinal, story: "Committed to making a difference." },
-  { name: "Aishwarya", amount: "", image: aishwaryaDonar, story: "Empowering every child with education." },
+  { name: "Aishwarya", amount: "", image: aishwaryaDonar, story: "Empowering every child with education.", imgClass: "object-[center_18%]" },
 ];
 
 
@@ -759,7 +759,11 @@ export default function Donate() {
                       className="group bg-background p-4 sm:p-6 rounded-xl shadow-sm border border-border/50 flex flex-col items-center text-center gap-4 hover:shadow-md transition-all"
                     >
                       <div className="w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-primary/20 group-hover:border-primary transition-colors duration-300">
-                        <img src={donor.image} alt={donor.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                        <img
+                          src={donor.image}
+                          alt={donor.name}
+                          className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${donor.imgClass || ''}`}
+                        />
                       </div>
                       <div>
                         <h4 className="font-bold text-foreground text-lg">{donor.name}</h4>
@@ -790,7 +794,11 @@ export default function Donate() {
                       className="group bg-background p-4 sm:p-6 rounded-xl shadow-sm border border-border/50 flex flex-col items-center text-center gap-4 hover:shadow-md transition-all"
                     >
                       <div className="w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-primary/20 group-hover:border-primary transition-colors duration-300">
-                        <img src={donor.image} alt={donor.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                        <img
+                          src={donor.image}
+                          alt={donor.name}
+                          className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${donor.imgClass || ''}`}
+                        />
                       </div>
                       <div>
                         <h4 className="font-bold text-foreground text-lg">{donor.name}</h4>
