@@ -126,6 +126,7 @@ import vinodTilwani from "@/assets/vinod-tilwani-final-white.png";
 import gayatriShinde from "@/assets/gayatri-shinde-aligned.png";
 import gayatriShindeFinal from "@/assets/gayatri-shinde-final.png";
 import aishwaryaDonar from "@/assets/Aishwarya-Donar.png";
+import salithImage from "@/assets/Salith-Image.png";
 
 // Placeholder Data for Donors
 const oneTimeDonors: any[] = [
@@ -136,6 +137,7 @@ const monthlyDonors = [
   { name: "Abdul Rab Rehmani", amount: "", image: abdulRabRehmani, story: "Helping us reach more children." },
   { name: "Gayatri Shinde", amount: "", image: gayatriShindeFinal, story: "Committed to making a difference." },
   { name: "Aishwarya", amount: "", image: aishwaryaDonar, story: "Empowering every child with education.", imgClass: "object-[center_18%]" },
+  { name: "Salith", amount: "", image: salithImage, story: "Committed to creating lasting impact through consistent support." },
 ];
 
 
