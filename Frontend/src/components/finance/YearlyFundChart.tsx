@@ -12,9 +12,9 @@ import {
 import { History, Sparkles } from 'lucide-react';
 
 const data = [
-    { year: "21", fullYear: "2020-21", amount: 6578 },
-    { year: "22", fullYear: "2021-22", amount: 100343 },
-    { year: "23", fullYear: "2022-23", amount: 138539 },
+    { year: "21", fullYear: "2020-21", amount: 16680 },
+    { year: "22", fullYear: "2021-22", amount: 312630 },
+    { year: "23", fullYear: "2022-23", amount: 477300 },
     { year: "24", fullYear: "2023-24", amount: 535710 },
     { year: "25", fullYear: "2024-25", amount: 528770 },
 ];

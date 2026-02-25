@@ -126,7 +126,7 @@ import vinodTilwani from "@/assets/vinod-tilwani-final-white.png";
 import gayatriShinde from "@/assets/gayatri-shinde-aligned.png";
 import gayatriShindeFinal from "@/assets/gayatri-shinde-final.png";
 import aishwaryaDonar from "@/assets/Aishwarya-Donar.png";
-import salithImage from "@/assets/Salith-Image.png";
+import salithImage from "@/asse ts/Salith-Image.png";
 
 // Placeholder Data for Donors
 const oneTimeDonors: any[] = [
