@@ -25,9 +25,9 @@ export default function Awards() {
 
                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
                         {[
-                            { title: "Excellence in Education Award", year: "2024", color: "bg-amber-50/50", description: "Awarded for our outstanding contribution to underprivileged child education and learning center expansion." },
-                            { title: "Community Impact Hero", year: "2023", color: "bg-blue-50/50", description: "Recognized for our tireless efforts in community development and grassroots level primary education." },
-                            { title: "Environmental Action Leader", year: "2023", color: "bg-green-50/50", description: "Honored for our consistent beach cleanup drives and promoting environmental consciousness." },
+                            { title: "Angels of Mumbai", year: "2024", color: "bg-amber-50/50", description: "Honoured with the prestigious 'Angels of Mumbai' award by Free Press Journal for our extraordinary dedication to uplifting underprivileged children through education and community service.", image: "/award-free-press-journal.jpg" },
+                            { title: "Community Impact Hero", year: "2023", color: "bg-blue-50/50", description: "Recognized for our tireless efforts in community development and grassroots level primary education.", image: null },
+                            { title: "Environmental Action Leader", year: "2023", color: "bg-green-50/50", description: "Honored for our consistent beach cleanup drives and promoting environmental consciousness.", image: null },
                         ].map((item, index) => (
                             <motion.div
                                 key={index}
@@ -37,22 +37,29 @@ export default function Awards() {
                                 transition={{ delay: index * 0.1 }}
                                 className="bg-card rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 flex flex-col group border border-gray-100"
                             >
-                                <div className={`relative h-48 ${item.color} overflow-hidden border-b flex flex-col items-center justify-center`}>
-                                    <div className="w-full px-6 flex flex-col items-center space-y-2 opacity-60 group-hover:opacity-100 transition-opacity">
-                                        <Trophy className="w-12 h-12 text-primary/40 mb-2" />
-                                        <div className="h-2 w-3/4 bg-gray-200/50 rounded" />
-                                        <div className="h-2 w-1/2 bg-gray-200/50 rounded" />
-                                        <div className="mt-4 flex gap-3">
-                                            <div className="w-8 h-8 rounded-full border-2 border-primary/20 flex items-center justify-center">
-                                                <Star className="w-4 h-4 text-primary/20" />
+                                {/* Image / Placeholder area — edge-to-edge, no padding */}
+                                <div className="relative w-full h-44 sm:h-52 md:h-56 overflow-hidden rounded-t-2xl shadow-sm">
+                                    {item.image ? (
+                                        <img
+                                            src={item.image}
+                                            alt={item.title}
+                                            className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                                        />
+                                    ) : (
+                                        <div className={`w-full h-full flex flex-col items-center justify-center ${item.color} border-b`}>
+                                            <div className="flex flex-col items-center space-y-2 opacity-60 group-hover:opacity-100 transition-opacity px-6">
+                                                <Trophy className="w-12 h-12 text-primary/40 mb-2" />
+                                                <div className="h-2 w-3/4 bg-gray-200/50 rounded" />
+                                                <div className="h-2 w-1/2 bg-gray-200/50 rounded" />
+                                                <div className="mt-4 flex gap-3">
+                                                    <div className="w-8 h-8 rounded-full border-2 border-primary/20 flex items-center justify-center">
+                                                        <Star className="w-4 h-4 text-primary/20" />
+                                                    </div>
+                                                    <div className="w-8 h-8 rounded-full border-2 border-primary/20" />
+                                                </div>
                                             </div>
-                                            <div className="w-8 h-8 rounded-full border-2 border-primary/20" />
                                         </div>
-                                    </div>
-                                    <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 bg-secondary text-secondary-dark rounded-full text-[10px] font-bold shadow-md">
-                                        <Award className="w-3 h-3" />
-                                        {item.year}
-                                    </div>
+                                    )}
                                 </div>
                                 <div className="p-6 bg-white flex-grow">
                                     <h3 className="text-xl font-bold font-display text-foreground mb-3 leading-tight group-hover:text-primary transition-colors">
