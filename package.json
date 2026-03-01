@@ -4,7 +4,8 @@
     "private": true,
     "scripts": {
         "dev": "vercel dev",
-        "build": "cd Frontend && npm install && npm run build"
+        "build": "cd Frontend && npm install && npm run build",
+        "push": "powershell -ExecutionPolicy Bypass -File push.ps1"
     },
     "dependencies": {
         "razorpay": "^2.9.2",
