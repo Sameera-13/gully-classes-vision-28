@@ -1,11 +1,10 @@
 
 import { motion } from "framer-motion";
 import { Layout } from "@/components/layout/Layout";
-import { PageHero } from "@/components/ui/PageHero";
 import { useState, useEffect } from "react";
 import { contentService, BlogPost } from "@/services/contentService";
 import { BlogCard } from "@/components/blog/BlogCard";
-import aboutTeam from "@/assets/about-team.jpg";
+import gullyChildrenGroup from "@/assets/gully-classes-children-group.jpg";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -45,12 +44,35 @@ export default function Blog() {
 
     return (
         <Layout>
-            <PageHero
-                title="Our Blog"
-                subtitle="Voices of Change"
-                description="Insights, stories, and updates from the ground at Gully Classes Foundation."
-                backgroundImage={aboutTeam}
-            />
+            {/* Hero Section — full bleed image */}
+            <section className="relative w-full overflow-hidden" style={{ minHeight: "480px" }}>
+                {/* Full background image */}
+                <img
+                    src={gullyChildrenGroup}
+                    alt="Gully Classes Foundation children"
+                    className="absolute inset-0 w-full h-full object-cover object-center"
+                />
+                {/* Gradient overlay */}
+                <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-black/10" />
+                {/* Text over the image */}
+                <motion.div
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.7 }}
+                    className="relative z-10 flex flex-col justify-center h-full px-8 md:px-16 py-20"
+                    style={{ minHeight: "480px" }}
+                >
+                    <span className="inline-block px-4 py-1.5 bg-white/15 backdrop-blur-sm rounded-full text-sm font-semibold text-white mb-6 self-start">
+                        Voices of Change
+                    </span>
+                    <h1 className="text-5xl md:text-6xl font-bold font-display text-white mb-4 max-w-lg">
+                        Our Blog
+                    </h1>
+                    <p className="text-lg md:text-xl text-white/85 max-w-md leading-relaxed">
+                        Insights, stories, and updates from the ground at Gully Classes Foundation.
+                    </p>
+                </motion.div>
+            </section>
 
             <section className="py-20 bg-background">
                 <div className="container mx-auto px-4">

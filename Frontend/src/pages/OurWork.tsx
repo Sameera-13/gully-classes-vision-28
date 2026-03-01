@@ -1,12 +1,15 @@
 import { motion } from "framer-motion";
 import { Layout } from "@/components/layout/Layout";
-import { PageHero } from "@/components/ui/PageHero";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { Button } from "@/components/ui/button";
 import { ProgramCard } from "@/components/ui/ProgramCard";
 import { Link } from "react-router-dom";
 import { Heart, ArrowRight } from "lucide-react";
-import educationProgram from "@/assets/education-program.jpg";
+
+import educationGroup from "@/assets/education-group.jpg";
+import womenEmpowerment from "@/assets/women-empowerment-new.jpg";
+import animalWelfare from "@/assets/animal-welfare.jpg";
+import beachCleanup from "@/assets/beach-cleanup.jpg";
 
 import { programs } from "@/data/programsData";
 
@@ -36,14 +39,62 @@ import { ProgramNavigation } from "@/components/ui/ProgramNavigation";
 export default function OurWork() {
   return (
     <Layout>
-      <PageHero
-        title="Our Work"
-        subtitle="Programs & Initiatives"
-        description="Discover the comprehensive programs we run to create lasting impact in the lives of underprivileged children."
-        backgroundImage={educationProgram}
-      />
+      {/* Hero — 4-Photo Mosaic Collage */}
+      <section className="relative w-full overflow-hidden" style={{ height: "420px" }}>
+        {/* 2x2 photo grid */}
+        <div className="grid grid-cols-4 w-full" style={{ height: "420px" }}>
+          {[
+            { src: educationGroup, label: "Education", pos: "object-center" },
+            { src: womenEmpowerment, label: "Women Empowerment", pos: "object-center" },
+            { src: animalWelfare, label: "Animal Welfare", pos: "object-center" },
+            { src: beachCleanup, label: "Environment", pos: "object-center" },
+          ].map((item, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, scale: 1.04 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.7, delay: i * 0.12 }}
+              className="relative overflow-hidden"
+              style={{ height: "420px" }}
+            >
+              <img
+                src={item.src}
+                alt={item.label}
+                className={`w-full h-full object-cover ${item.pos}`}
+                style={{ height: "420px" }}
+              />
+              {/* per-cell dark tint */}
+              <div className="absolute inset-0 bg-black/30" />
+              {/* label badge */}
+              <span className="absolute bottom-3 left-3 px-3 py-1 bg-black/50 backdrop-blur-sm text-white text-xs font-semibold rounded-full">
+                {item.label}
+              </span>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Global overlay + centred text */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent pointer-events-none" />
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.3 }}
+          className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 pointer-events-none"
+        >
+          <span className="inline-block px-4 py-1.5 bg-white/15 backdrop-blur-sm rounded-full text-sm font-semibold text-white mb-4">
+            Programs &amp; Initiatives
+          </span>
+          <h1 className="text-5xl md:text-6xl font-bold font-display text-white mb-3 drop-shadow-lg">
+            Our Work
+          </h1>
+          <p className="text-lg md:text-xl text-white/85 max-w-xl leading-relaxed drop-shadow">
+            Discover the comprehensive programs we run to create lasting impact in the lives of underprivileged children.
+          </p>
+        </motion.div>
+      </section>
 
       <ProgramNavigation />
+
 
       {/* Programs Section */}
       <section className="section-padding bg-background">

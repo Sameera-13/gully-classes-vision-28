@@ -1,6 +1,5 @@
-import { motion } from "framer-motion";
+import { motion, useScroll, AnimatePresence } from "framer-motion";
 import { Layout } from "@/components/layout/Layout";
-import { PageHero } from "@/components/ui/PageHero";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import {
   Target,
@@ -13,19 +12,18 @@ import {
   Shield,
   Rocket,
   Building2,
-  TrendingUp,
-  Laptop,
   MapPin,
   Sparkles,
   ChevronRight,
+  ChevronLeft,
 } from "lucide-react";
-import { useRef } from "react";
-import { useScroll, useSpring } from "framer-motion";
+import { useRef, useState, useEffect, useCallback } from "react";
 
 import aboutTeam from "@/assets/about-team.jpg";
+import classroomTeaching from "@/assets/classroom-teaching.jpg";
 import founder from "@/assets/abdul-munaf.jpg";
 import majidKhan from "@/assets/majid-khan-cropped.png";
-import miraSayyed from "@/assets/volunteer-mira-aligned.jpg";
+
 
 const values = [
   {
@@ -130,35 +128,233 @@ const timeline = [
   },
 ];
 
+// ─── Scroll-Based Milestone Story Component ────────────────────────────────
+function MilestoneScrollStory() {
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [direction, setDirection] = useState<1 | -1>(1);
+  const total = timeline.length;
 
-
-export default function About() {
-  const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start end", "end start"],
+    target: sectionRef,
+    offset: ["start start", "end end"],
   });
 
-  const scaleY = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 30,
-    restDelta: 0.001,
-  });
+  // Map scroll progress to milestone index
+  useEffect(() => {
+    const unsubscribe = scrollYProgress.on("change", (val) => {
+      const idx = Math.min(Math.floor(val * total), total - 1);
+      if (idx !== activeIndex) {
+        setDirection(idx > activeIndex ? 1 : -1);
+        setActiveIndex(idx);
+      }
+    });
+    return unsubscribe;
+  }, [scrollYProgress, activeIndex, total]);
+
+  const goTo = useCallback((idx: number) => {
+    if (idx < 0 || idx >= total) return;
+    setDirection(idx > activeIndex ? 1 : -1);
+    setActiveIndex(idx);
+  }, [activeIndex, total]);
+
+  const item = timeline[activeIndex];
+
+  const cardVariants = {
+    enter: (dir: number) => ({
+      opacity: 0,
+      y: dir > 0 ? 48 : -48,
+      scale: 0.96,
+    }),
+    center: {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      transition: { duration: 0.55, ease: [0.32, 0.72, 0, 1] },
+    },
+    exit: (dir: number) => ({
+      opacity: 0,
+      y: dir > 0 ? -48 : 48,
+      scale: 0.96,
+      transition: { duration: 0.4, ease: [0.32, 0.72, 0, 1] },
+    }),
+  };
 
   return (
+    <div
+      ref={sectionRef}
+      style={{ height: `${total * 30}vh` }}
+      className="relative"
+    >
+      {/* Sticky Viewport */}
+      <div className="sticky top-0 h-screen flex flex-col items-center justify-center overflow-hidden">
+        {/* Subtle parallax background blobs */}
+        <motion.div
+          animate={{ x: activeIndex * 8, y: activeIndex * -4 }}
+          transition={{ duration: 0.9, ease: "easeOut" }}
+          className="pointer-events-none absolute -top-32 -left-32 w-96 h-96 bg-primary/6 rounded-full blur-[80px]"
+        />
+        <motion.div
+          animate={{ x: activeIndex * -6, y: activeIndex * 6 }}
+          transition={{ duration: 0.9, ease: "easeOut" }}
+          className="pointer-events-none absolute -bottom-32 -right-32 w-96 h-96 bg-secondary/8 rounded-full blur-[80px]"
+        />
+
+        <div className="container-tight w-full flex flex-col items-center gap-4 px-4 md:px-8">
+
+          {/* Progress bar + step counter */}
+          <div className="w-full max-w-2xl flex items-center gap-4">
+            <span className="text-xs font-semibold text-muted-foreground tabular-nums whitespace-nowrap">
+              {String(activeIndex + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+            </span>
+            <div className="flex-1 h-1.5 bg-muted rounded-full overflow-hidden">
+              <motion.div
+                className="h-full rounded-full bg-gradient-to-r from-primary to-secondary"
+                animate={{ width: `${((activeIndex + 1) / total) * 100}%` }}
+                transition={{ duration: 0.5, ease: "easeOut" }}
+              />
+            </div>
+            <span className="text-xs font-semibold text-primary tabular-nums whitespace-nowrap">
+              {item.year}
+            </span>
+          </div>
+
+          {/* Card */}
+          <div className="w-full max-w-2xl relative">
+            <AnimatePresence custom={direction} mode="wait">
+              <motion.div
+                key={activeIndex}
+                custom={direction}
+                variants={cardVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                className="w-full"
+              >
+                <div className="relative group">
+                  {/* Soft glow behind card */}
+                  <div className="absolute -inset-1 bg-gradient-to-r from-primary/30 to-secondary/20 rounded-2xl blur-lg opacity-40 group-hover:opacity-60 transition duration-500" />
+
+                  <div className="relative bg-white/85 backdrop-blur-md border border-white/40 rounded-2xl shadow-xl p-8 md:p-10">
+                    {/* Icon + year pill row */}
+                    <div className="flex items-center gap-4 mb-6">
+                      <motion.div
+                        key={`icon-${activeIndex}`}
+                        initial={{ scale: 0.6, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        transition={{ duration: 0.4, delay: 0.1, type: "spring", stiffness: 260 }}
+                        className="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary to-primary-light flex items-center justify-center text-white shadow-lg shadow-primary/25 shrink-0"
+                      >
+                        <item.icon className="w-8 h-8" />
+                      </motion.div>
+                      <div>
+                        <span className="px-2.5 py-0.5 bg-primary/10 text-primary text-[10px] font-bold rounded-full uppercase tracking-wider">
+                          {item.year}
+                        </span>
+                        <h3 className="text-2xl md:text-3xl font-bold font-display text-foreground mt-1">
+                          {item.title}
+                        </h3>
+                      </div>
+                    </div>
+
+                    <p className="text-muted-foreground text-base md:text-lg leading-relaxed">
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* Nav buttons + dot indicators */}
+          <div className="flex items-center gap-4">
+            <button
+              onClick={() => goTo(activeIndex - 1)}
+              disabled={activeIndex === 0}
+              aria-label="Previous milestone"
+              className="w-9 h-9 rounded-full border border-border bg-white/80 flex items-center justify-center text-muted-foreground hover:border-primary hover:text-primary hover:bg-primary/5 transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed shadow-sm"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+
+            <div className="flex items-center gap-2">
+              {timeline.map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => goTo(i)}
+                  aria-label={`Go to milestone ${i + 1}`}
+                  className="transition-all duration-300"
+                >
+                  <motion.div
+                    animate={{
+                      width: i === activeIndex ? 24 : 6,
+                      backgroundColor: i === activeIndex ? "hsl(215 80% 45%)" : "hsl(210 30% 88%)",
+                    }}
+                    transition={{ duration: 0.3 }}
+                    className="h-1.5 rounded-full"
+                  />
+                </button>
+              ))}
+            </div>
+
+            <button
+              onClick={() => goTo(activeIndex + 1)}
+              disabled={activeIndex === total - 1}
+              aria-label="Next milestone"
+              className="w-9 h-9 rounded-full border border-border bg-white/80 flex items-center justify-center text-muted-foreground hover:border-primary hover:text-primary hover:bg-primary/5 transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed shadow-sm"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+
+          <p className="text-xs text-muted-foreground/60 mt-1 hidden md:block">
+            Scroll to journey through · or use the arrows
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─── Main Page ─────────────────────────────────────────────────────────────
+export default function About() {
+  return (
     <Layout>
-      <PageHero
-        title="Together, We Create Change"
-        subtitle="About Us"
-        description="We work with communities to provide education, health awareness, and opportunities for a better tomorrow."
-        backgroundImage={aboutTeam}
-      />
+      {/* Hero Section — full bleed image */}
+      <section className="relative w-full overflow-hidden" style={{ minHeight: "480px" }}>
+        {/* Full background image */}
+        <img
+          src={classroomTeaching}
+          alt="Gully Classes Foundation classroom"
+          className="absolute inset-0 w-full h-full object-cover object-center"
+        />
+        {/* Gradient overlay for text readability */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-black/10" />
+
+        {/* Text over the image */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7 }}
+          className="relative z-10 flex flex-col justify-center h-full px-8 md:px-16 py-20"
+          style={{ minHeight: "480px" }}
+        >
+          <span className="inline-block px-4 py-1.5 bg-white/15 backdrop-blur-sm rounded-full text-sm font-semibold text-white mb-6 self-start">
+            About Us
+          </span>
+          <h1 className="text-5xl md:text-6xl font-bold font-display text-white mb-4 max-w-lg">
+            Together, We Create Change
+          </h1>
+          <p className="text-lg md:text-xl text-white/85 max-w-md leading-relaxed">
+            We work with communities to provide education, health awareness, and opportunities for a better tomorrow.
+          </p>
+        </motion.div>
+      </section>
 
       {/* Mission & Vision */}
       <section className="section-padding bg-background overflow-hidden">
         <div className="container-tight">
           <div className="grid md:grid-cols-2 gap-8 relative">
-            {/* Decorative backgrounds - hidden on mobile for cleaner look */}
             <div className="hidden md:block absolute -top-24 -left-24 w-64 h-64 bg-primary/5 rounded-full blur-3xl" />
             <div className="hidden md:block absolute -bottom-24 -right-24 w-64 h-64 bg-secondary/5 rounded-full blur-3xl" />
 
@@ -182,7 +378,7 @@ export default function About() {
                   urban slums, empowering them with the knowledge, skills, and
                   confidence needed to break the cycle of poverty.
                 </p>
-                <div className="mt-6 flex items-center text-primary font-semibold text-sm group-hover:gap-2 transition-all cursor-pointer">
+                <div className="mt-6 flex items-center gap-1 text-primary font-semibold text-sm group-hover:gap-2 transition-all cursor-pointer">
                   Learn more <ChevronRight className="w-4 h-4" />
                 </div>
               </div>
@@ -208,7 +404,7 @@ export default function About() {
                   background, has equal access to quality education and the
                   opportunity to realize their full potential.
                 </p>
-                <div className="mt-6 flex items-center text-secondary-dark font-semibold text-sm group-hover:gap-2 transition-all cursor-pointer">
+                <div className="mt-6 flex items-center gap-1 text-secondary-dark font-semibold text-sm group-hover:gap-2 transition-all cursor-pointer">
                   Our Impact <ChevronRight className="w-4 h-4" />
                 </div>
               </div>
@@ -226,7 +422,6 @@ export default function About() {
             title="Our Core Values"
             description="The principles that guide everything we do at Gully Classes Foundation."
           />
-
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {values.map((value, index) => (
               <motion.div
@@ -240,9 +435,7 @@ export default function About() {
                 <div className="w-16 h-16 mb-6 bg-gradient-to-tr from-primary to-primary-light rounded-2xl flex items-center justify-center text-primary-foreground shadow-lg shadow-primary/20 group-hover:rotate-6 transition-transform">
                   <value.icon className="w-8 h-8" />
                 </div>
-                <h3 className="text-xl font-bold font-display text-foreground mb-3">
-                  {value.title}
-                </h3>
+                <h3 className="text-xl font-bold font-display text-foreground mb-3">{value.title}</h3>
                 <p className="text-muted-foreground leading-relaxed">{value.description}</p>
               </motion.div>
             ))}
@@ -275,31 +468,22 @@ export default function About() {
                 <div className="relative mb-8 pt-4">
                   <div className="absolute -inset-2 bg-primary/20 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity" />
                   <div className="w-48 h-48 rounded-full overflow-hidden border-4 border-white shadow-2xl mx-auto relative z-10">
-                    <img
-                      src={founder}
-                      alt="Abdul Munaf"
-                      className="w-full h-full object-cover object-top scale-110 group-hover:scale-100 transition-transform duration-700"
-                    />
+                    <img src={founder} alt="Abdul Munaf" className="w-full h-full object-cover object-top scale-110 group-hover:scale-100 transition-transform duration-700" />
                   </div>
                   <div className="absolute -bottom-2 -right-2 w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white shadow-lg border-4 border-white z-20">
                     <Star className="w-5 h-5 fill-current" />
                   </div>
                 </div>
-                <h3 className="text-2xl font-bold font-display text-foreground mb-2">
-                  Abdul Munaf
-                </h3>
+                <h3 className="text-2xl font-bold font-display text-foreground mb-2">Abdul Munaf</h3>
                 <p className="text-primary font-semibold mb-6 uppercase tracking-wider text-sm">Founder & Director</p>
                 <div className="relative mb-6">
                   <span className="absolute -top-4 -left-4 text-6xl text-primary/10 font-serif">"</span>
                   <blockquote className="text-muted-foreground text-base italic relative z-10 px-4">
-                    Every child in the gullies of our cities carries dreams as big as
-                    the sky. Our job is simply to give them the tools to reach those
-                    dreams.
+                    Every child in the gullies of our cities carries dreams as big as the sky. Our job is simply to give them the tools to reach those dreams.
                   </blockquote>
                 </div>
                 <p className="text-muted-foreground text-sm leading-relaxed mt-auto">
-                  Abdul Munaf founded Gully Classes Foundation to transform
-                  educational barriers into bridges for children in urban slums.
+                  Abdul Munaf founded Gully Classes Foundation to transform educational barriers into bridges for children in urban slums.
                 </p>
               </div>
             </motion.div>
@@ -317,19 +501,13 @@ export default function About() {
                 <div className="relative mb-8 pt-4">
                   <div className="absolute -inset-2 bg-primary/20 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity" />
                   <div className="w-48 h-48 rounded-full overflow-hidden border-4 border-white shadow-2xl mx-auto relative z-10">
-                    <img
-                      src={majidKhan}
-                      alt="Majid Khan"
-                      className="w-full h-full object-cover object-top scale-110 group-hover:scale-100 transition-transform duration-700"
-                    />
+                    <img src={majidKhan} alt="Majid Khan" className="w-full h-full object-cover object-top scale-110 group-hover:scale-100 transition-transform duration-700" />
                   </div>
                   <div className="absolute -bottom-2 -right-2 w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white shadow-lg border-4 border-white z-20">
                     <Award className="w-5 h-5 fill-current" />
                   </div>
                 </div>
-                <h3 className="text-2xl font-bold font-display text-foreground mb-2">
-                  Majid Khan
-                </h3>
+                <h3 className="text-2xl font-bold font-display text-foreground mb-2">Majid Khan</h3>
                 <p className="text-primary font-semibold mb-6 uppercase tracking-wider text-sm">Director</p>
                 <div className="relative mb-6">
                   <span className="absolute -top-4 -left-4 text-6xl text-primary/10 font-serif">"</span>
@@ -346,80 +524,16 @@ export default function About() {
         </div>
       </section>
 
-      {/* Timeline */}
-      <section className="section-padding section-gradient overflow-hidden" ref={containerRef}>
-        <div className="container-tight">
+      {/* ── Milestones of Impact – Scroll Story ── */}
+      <section className="section-gradient overflow-hidden">
+        <div className="container-tight pt-16 pb-8">
           <SectionTitle
             subtitle="Our Journey"
             title="Milestones of Impact"
             description="Key moments that have shaped our organization's growth from a single room to a pan-India movement."
           />
-
-          <div className="relative max-w-5xl mx-auto mt-20">
-            {/* Timeline Line - Animated */}
-            <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-1 bg-muted md:-translate-x-1/2 rounded-full hidden md:block" />
-            <motion.div
-              style={{ scaleY }}
-              className="absolute left-4 md:left-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-primary via-secondary to-primary md:-translate-x-1/2 rounded-full origin-top hidden md:block z-10"
-            />
-
-            {/* Mobile line */}
-            <div className="absolute left-4 top-0 bottom-0 w-1 bg-muted rounded-full md:hidden" />
-
-            {timeline.map((item, index) => (
-              <motion.div
-                key={item.year}
-                initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.6, delay: 0.1 }}
-                className={`relative flex flex-col md:flex-row items-start md:items-center gap-12 mb-24 last:mb-0 ${index % 2 === 0 ? "md:flex-row-reverse" : ""
-                  }`}
-              >
-                {/* Center Badge */}
-                <div className="absolute left-4 md:left-1/2 -translate-x-1/2 w-10 h-10 md:w-16 md:h-16 rounded-full bg-white border-4 border-primary shadow-xl z-20 flex items-center justify-center group">
-                  <div className={`w-8 h-8 md:w-12 md:h-12 rounded-full flex items-center justify-center transition-transform group-hover:scale-110 ${item.color === 'blue' ? 'bg-blue-500/10' :
-                    item.color === 'emerald' ? 'bg-emerald-500/10' :
-                      item.color === 'purple' ? 'bg-purple-500/10' :
-                        item.color === 'orange' ? 'bg-orange-500/10' :
-                          'bg-rose-500/10'
-                    }`}>
-                    <item.icon className="w-6 h-6 text-primary" />
-                  </div>
-                  {/* Floating Year */}
-                  <div className={`absolute top-full mt-2 font-black text-2xl text-primary/20 select-none hidden md:block ${index % 2 === 0 ? "-left-16" : "-right-16"
-                    }`}>
-                    {item.year}
-                  </div>
-                </div>
-
-                {/* Content Card */}
-                <div className={`w-full md:w-1/2 pl-12 md:pl-0 ${index % 2 === 0 ? "md:pl-16" : "md:pr-16"
-                  }`}>
-                  <div className="group relative">
-                    <div className={`absolute -inset-1 bg-gradient-to-r from-primary to-secondary rounded-2xl blur opacity-20 group-hover:opacity-40 transition duration-500`} />
-                    <div className="relative bg-white/80 backdrop-blur-sm border border-white/20 p-6 md:p-8 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300">
-                      <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 mb-4">
-                        <span className="w-fit px-3 py-1 bg-primary text-white text-[10px] font-bold rounded-full">
-                          {item.year}
-                        </span>
-                        <h3 className="text-xl md:text-2xl font-bold font-display text-foreground">
-                          {item.title}
-                        </h3>
-                      </div>
-                      <p className="text-muted-foreground text-sm md:text-lg leading-relaxed">
-                        {item.description}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Empty space for the other side on desktop */}
-                <div className="hidden md:block w-1/2" />
-              </motion.div>
-            ))}
-          </div>
         </div>
+        <MilestoneScrollStory />
       </section>
     </Layout>
   );

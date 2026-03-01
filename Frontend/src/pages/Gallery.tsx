@@ -2,8 +2,8 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Layout } from "@/components/layout/Layout";
-import { PageHero } from "@/components/ui/PageHero";
 import { X, Loader2 } from "lucide-react";
+import plasticfreeBeachCleanup from "@/assets/beach-cleanup-group.jpg";
 import { contentService } from "@/services/contentService";
 
 import gallery1 from "@/assets/gallery-1.jpg";
@@ -27,6 +27,7 @@ import womenEmpowerment from "@/assets/women-empowerment.png";
 import animalWelfare from "@/assets/animal-welfare.jpg";
 import workshopSession from "@/assets/workshop-session.jpg";
 import diyaPainting from "@/assets/diya-painting-empowerment.jpg";
+import republicDayEvent from "@/assets/republic-day-event.jpg";
 
 const categories = ["All", "Education", "Women Empowerment", "Animal", "Events", "Awareness", "Community"];
 
@@ -105,6 +106,12 @@ const hardcodedGalleryItems: GalleryItem[] = [
     title: "Diya Painting Activity",
     description: "Women from the community painting Diyas (earthen lamps) as part of our livelihood and skill development program."
   },
+  {
+    src: republicDayEvent,
+    category: "Events",
+    title: "Republic Day Celebration",
+    description: "Children dressed in tricolour attire gathered to celebrate Republic Day with a special address and cultural programme."
+  },
 ];
 
 export default function Gallery() {
@@ -147,12 +154,38 @@ export default function Gallery() {
 
   return (
     <Layout>
-      <PageHero
-        title="Gallery"
-        subtitle="Moments of Impact"
-        description="Glimpses of our journey, our children, and the transformations we witness every day."
-        backgroundImage={galleryChildren}
-      />
+      {/* Hero Section — full bleed image */}
+      <section className="relative w-full overflow-hidden" style={{ minHeight: "480px" }}>
+        {/* Full background image */}
+        <img
+          src={plasticfreeBeachCleanup}
+          alt="PlasticFree beach cleanup drive"
+          className="absolute inset-0 w-full h-full object-cover object-center"
+        />
+        {/* Gradient overlay for text readability */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-black/10" />
+
+        {/* Text over the image */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7 }}
+          className="relative z-10 flex flex-col justify-center h-full px-8 md:px-16 py-20"
+          style={{ minHeight: "480px" }}
+        >
+          <span className="inline-block px-4 py-1.5 bg-white/15 backdrop-blur-sm rounded-full text-sm font-semibold text-white mb-6 self-start">
+            Moments of Impact
+          </span>
+          <h1 className="text-5xl md:text-6xl font-bold font-display text-white mb-4 max-w-lg">
+            Gallery
+          </h1>
+          <p className="text-lg md:text-xl text-white/85 max-w-md leading-relaxed">
+            Glimpses of our journey, our children, and the transformations we witness every day.
+          </p>
+        </motion.div>
+      </section>
+
+
 
       {/* Filters */}
       <section className="py-8 bg-background sticky top-16 z-30 border-b">
