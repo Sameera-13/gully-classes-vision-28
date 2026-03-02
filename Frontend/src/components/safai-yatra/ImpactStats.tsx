@@ -1,0 +1,71 @@
+import { useEffect, useState, useRef } from "react";
+import { motion, useInView } from "framer-motion";
+
+const StatCounter = ({ end, label, suffix = "", duration = 2 }: { end: number, label: string, suffix?: string, duration?: number }) => {
+    const [count, setCount] = useState(0);
+    const ref = useRef(null);
+    const isInView = useInView(ref, { once: true, margin: "-100px" });
+
+    useEffect(() => {
+        if (isInView) {
+            let startTime: number;
+            const animateCount = (timestamp: number) => {
+                if (!startTime) startTime = timestamp;
+                const progress = timestamp - startTime;
+                const percentage = Math.min(progress / (duration * 1000), 1);
+
+                // Ease out quad
+                const easeOut = percentage * (2 - percentage);
+
+                setCount(Math.floor(easeOut * end));
+
+                if (percentage < 1) {
+                    requestAnimationFrame(animateCount);
+                }
+            };
+            requestAnimationFrame(animateCount);
+        }
+    }, [isInView, end, duration]);
+
+    return (
+        <div ref={ref} className="text-center p-6 bg-white rounded-3xl shadow-sm border border-slate-100 flex flex-col items-center justify-center">
+            <span className="text-4xl md:text-5xl font-extrabold text-orange-500 mb-2 font-display">
+                {count}{suffix}
+            </span>
+            <span className="text-slate-600 font-medium">{label}</span>
+        </div>
+    );
+};
+
+const ImpactStats = () => {
+    return (
+        <section className="py-24 bg-orange-50 relative">
+            {/* Background elements */}
+            <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none opacity-20">
+                <div className="absolute -top-24 -right-24 w-96 h-96 bg-orange-300 rounded-full blur-3xl mix-blend-multiply" />
+                <div className="absolute top-1/2 -left-24 w-72 h-72 bg-emerald-300 rounded-full blur-3xl mix-blend-multiply" />
+            </div>
+
+            <div className="container px-4 mx-auto relative z-10">
+                <div className="text-center mb-16">
+                    <h2 className="text-3xl md:text-5xl font-bold text-slate-900 mb-4 font-display">
+                        The Power of Collective Action
+                    </h2>
+                    <p className="text-lg text-slate-600 max-w-2xl mx-auto">
+                        In just under a month, we are mobilizing communities across the nation to achieve a cleaner, greener coastline.
+                    </p>
+                </div>
+
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+                    <StatCounter end={22} label="Locations" suffix="+" duration={1.5} />
+                    <StatCounter end={25} label="Partner NGOs" suffix="+" duration={2} />
+                    <StatCounter end={30} label="Influencers" duration={2} />
+                    <StatCounter end={30} label="Days Drive" duration={1.5} />
+                    <StatCounter end={5000} label="Volunteers" suffix="+" duration={2.5} />
+                </div>
+            </div>
+        </section>
+    );
+};
+
+export default ImpactStats;

@@ -3,7 +3,7 @@ import { ZakatHero } from "@/components/zakat/ZakatHero";
 import { ZakatTracker } from "@/components/zakat/ZakatTracker";
 import { ZakatAboutFund } from "@/components/zakat/ZakatAboutFund";
 import { ZakatStats } from "@/components/zakat/ZakatStats";
-import { ZakatCauses } from "@/components/zakat/ZakatCauses";
+import { ZakatImpact } from "@/components/zakat/ZakatImpact";
 
 import { ZakatJourney } from "@/components/zakat/ZakatJourney";
 import { TransparencySection } from "@/components/zakat/TransparencySection";
@@ -96,7 +96,7 @@ const Zakat = () => {
                     <ZakatStats />
                     <ZakatTracker />
                     <ZakatAboutFund />
-                    <ZakatCauses />
+                    <ZakatImpact />
 
                     <ZakatJourney />
                     <TransparencySection />
