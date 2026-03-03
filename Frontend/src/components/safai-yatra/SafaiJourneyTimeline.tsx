@@ -1,4 +1,5 @@
 import { Calendar, MapPin, Users } from "lucide-react";
+import { Link } from "react-router-dom";
 import { safaiJourneyData } from "@/data/safaiJourneyData";
 
 /*
@@ -244,16 +245,49 @@ const Card = ({ day }: { day: any }) => {
                 </div>
 
                 {/* ── BOTTOM SECTION: Register button ── */}
-                <a
-                    href="#volunteer"
+                <Link
+                    to={`/safai-yatra/register?location=${encodeURIComponent(day.locationName)}&day=${day.day}`}
                     className="w-full py-3 bg-[#0F172A] hover:bg-slate-800 text-white font-bold rounded-xl shadow-sm transition-colors text-[13px] flex items-center justify-center uppercase tracking-wider"
                 >
                     Register
-                </a>
+                </Link>
             </div>
         </div>
     );
 };
+
+// ── MOBILE CARD ───────────────────────────────────────────
+const MobileCard = ({ day }: { day: any }) => (
+    <Link
+        to={`/safai-yatra/register?location=${encodeURIComponent(day.locationName)}&day=${day.day}`}
+        className="flex items-center gap-4 bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow p-4 group"
+    >
+        {/* Day Badge */}
+        <div className="flex-shrink-0 w-14 h-14 bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl flex flex-col items-center justify-center text-white shadow-sm">
+            <span className="text-[10px] font-bold uppercase leading-none tracking-wider">Day</span>
+            <span className="text-xl font-extrabold leading-tight">{day.day}</span>
+        </div>
+
+        {/* Info */}
+        <div className="flex-1 min-w-0">
+            <h3 className="text-base font-bold text-[#0F172A] truncate flex items-center gap-1">
+                <MapPin className="w-4 h-4 text-[#F97316] flex-shrink-0" />
+                {day.locationName}
+            </h3>
+            <p className="text-sm text-slate-500 truncate">
+                {day.date} • {day.category}
+                {day.partner && ` • ${day.partner}`}
+            </p>
+        </div>
+
+        {/* Arrow */}
+        <div className="flex-shrink-0 w-9 h-9 bg-[#0F172A] group-hover:bg-slate-700 rounded-lg flex items-center justify-center transition-colors">
+            <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+        </div>
+    </Link>
+);
 
 // ── MAIN SECTION ──────────────────────────────────────────
 export const SafaiJourneyTimeline = () => {
@@ -263,7 +297,7 @@ export const SafaiJourneyTimeline = () => {
     const row4 = safaiJourneyData.slice(15, 20).reverse();
     const row5 = safaiJourneyData.slice(20, 22);
 
-    const rowGrid = "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-[44px] items-stretch";
+    const rowGrid = "grid grid-cols-5 gap-x-[44px] items-stretch";
 
     return (
         <section className="bg-slate-50 relative py-10 border-y border-slate-200" id="timeline">
@@ -281,8 +315,17 @@ export const SafaiJourneyTimeline = () => {
                 <p className="text-slate-600 font-medium">Follow the complete route of our upcoming mega cleanathon.</p>
             </div>
 
-            {/* Root Layout Container */}
-            <div className="w-full max-w-[1500px] mx-auto relative px-6 md:px-10" style={{ height: "auto" }}>
+            {/* ═══ MOBILE VIEW (< lg) ═══ */}
+            <div className="lg:hidden px-4 max-w-lg mx-auto">
+                <div className="flex flex-col gap-3">
+                    {safaiJourneyData.map((d) => (
+                        <MobileCard key={d.day} day={d} />
+                    ))}
+                </div>
+            </div>
+
+            {/* ═══ DESKTOP VIEW (lg+) ═══ */}
+            <div className="hidden lg:block w-full max-w-[1500px] mx-auto relative px-10" style={{ height: "auto" }}>
 
                 {/* Road layer */}
                 <div className="absolute inset-0 pointer-events-none" style={{ zIndex: 2 }}>
@@ -305,7 +348,7 @@ export const SafaiJourneyTimeline = () => {
                     </div>
                     <div className={rowGrid}>
                         {row5.map((d) => <Card key={d.day} day={d} />)}
-                        <div className="hidden lg:block lg:col-span-3" />
+                        <div className="col-span-3" />
                     </div>
                 </div>
             </div>

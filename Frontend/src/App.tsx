@@ -23,6 +23,7 @@ import AnnualReport from "./pages/AnnualReport";
 import Awards from "./pages/Awards";
 import NotFound from "./pages/NotFound";
 import SafaiYatra from "./pages/SafaiYatra";
+import SafaiYatraRegister from "./pages/SafaiYatraRegister";
 import Login from "./pages/admin/Login";
 import AdminLayout from "./components/layout/AdminLayout";
 import Dashboard from "./pages/admin/Dashboard";
@@ -59,6 +60,7 @@ const App = () => (
             <Route path="/legal" element={<Legal />} />
             <Route path="/our-work" element={<OurWork />} />
             <Route path="/safai-yatra" element={<SafaiYatra />} />
+            <Route path="/safai-yatra/register" element={<SafaiYatraRegister />} />
             <Route path="/programs/:slug" element={<ProgramDetail />} />
             <Route path="/partners" element={<Partners />} />
             <Route path="/media-coverage" element={<MediaCoverage />} />

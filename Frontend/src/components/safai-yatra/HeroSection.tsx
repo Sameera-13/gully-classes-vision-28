@@ -53,7 +53,7 @@ const HeroSection = () => {
                         className="flex flex-wrap gap-4"
                     >
                         <Link
-                            to="/volunteer"
+                            to="/safai-yatra/register"
                             className="flex items-center gap-2 px-8 py-4 text-base font-bold text-white transition-all bg-orange-500 rounded-full hover:bg-orange-600 hover:shadow-lg hover:shadow-orange-500/25 group"
                         >
                             <Users className="w-5 h-5" />
@@ -79,9 +79,6 @@ const HeroSection = () => {
                     </motion.div>
                 </div>
             </div>
-
-            {/* Decorative bottom fade */}
-            <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-slate-50 to-transparent pointer-events-none" />
         </section>
     );
 };

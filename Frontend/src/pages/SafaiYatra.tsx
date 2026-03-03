@@ -29,9 +29,9 @@ const SafaiYatra = () => {
 
             <Header />
 
-            <main className="flex-1 overflow-hidden relative pt-20"> {/* pt-20 to account for fixed navbar */}
-                <StickyProgress />
+            <main className="flex-1 overflow-hidden relative">
                 <HeroSection />
+                <StickyProgress />
                 <AboutSection />
                 <ImpactStats />
                 <SafaiJourneyTimeline />
