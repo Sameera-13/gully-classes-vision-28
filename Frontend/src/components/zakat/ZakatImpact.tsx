@@ -46,10 +46,10 @@ interface ImpactActivity {
     id: string;
     title: string;
     program: string;
-    amountUtilized: string;
-    amountRaw: number;
-    beneficiaries: string;
-    beneficiariesRaw: number;
+    amountUtilized?: string;
+    amountRaw?: number;
+    beneficiaries?: string;
+    beneficiariesRaw?: number;
     location: string;
     date: string;
     verificationStatus: string;
@@ -60,7 +60,7 @@ interface ImpactActivity {
     storyQuote: string;
     storyName: string;
     storyRole: string;
-    utilizationBreakdown: UtilizationItem[];
+    utilizationBreakdown?: UtilizationItem[];
     programColor: string;
     programBg: string;
 }
@@ -131,11 +131,7 @@ const activities: ImpactActivity[] = [
         id: "medical",
         title: "Medical & Health Support",
         program: "Health & Hygiene",
-        amountUtilized: "₹60,000",
-        amountRaw: 60000,
-        beneficiaries: "200 Individuals",
-        beneficiariesRaw: 200,
-        location: "Dharavi & Bandra, Mumbai",
+        location: "Mumbai and Rajasthan",
         date: "December 2024",
         verificationStatus: "Field Verified",
         coverImage: medicalGal1,
@@ -151,11 +147,6 @@ const activities: ImpactActivity[] = [
             "No one had ever explained these things to us properly. The awareness session changed how I and my daughters think about our health.",
         storyName: "Saira J.",
         storyRole: "Community Member, Bandra",
-        utilizationBreakdown: [
-            { label: "Medical Consultations", amount: "₹30,000", percent: 50, color: "bg-emerald-500" },
-            { label: "Hygiene Kits", amount: "₹18,000", percent: 30, color: "bg-emerald-300" },
-            { label: "Medicines & Supplies", amount: "₹12,000", percent: 20, color: "bg-emerald-200" },
-        ],
         programColor: "text-emerald-700",
         programBg: "bg-emerald-50 border-emerald-200",
     },
@@ -190,6 +181,7 @@ function useCountUp(target: number, duration = 1200, active = false) {
 
 // ── Animated Stat Card ────────────────────────────────────────────────────────
 const AnimatedAmountStat = ({ activity, open }: { activity: ImpactActivity; open: boolean }) => {
+    if (activity.amountRaw === undefined || activity.amountUtilized === undefined) return null;
     const countedAmount = useCountUp(activity.amountRaw, 1200, open);
     const formatted = "₹" + countedAmount.toLocaleString("en-IN");
 
@@ -214,6 +206,7 @@ const AnimatedAmountStat = ({ activity, open }: { activity: ImpactActivity; open
 };
 
 const AnimatedBeneficiaryStat = ({ activity, open }: { activity: ImpactActivity; open: boolean }) => {
+    if (activity.beneficiariesRaw === undefined || activity.beneficiaries === undefined) return null;
     const counted = useCountUp(activity.beneficiariesRaw, 1200, open);
     const label = activity.beneficiaries.replace(/\d[\d,+]*/, counted.toLocaleString("en-IN"));
 
@@ -419,39 +412,43 @@ const ImpactModal = ({
                         </div>
 
                         {/* ── 6. Stats with Count-Up + 5. Verification Badges ── */}
-                        <div className="grid grid-cols-2 gap-3">
-                            <AnimatedAmountStat activity={activity} open={open} />
-                            <AnimatedBeneficiaryStat activity={activity} open={open} />
-                        </div>
+                        {(activity.amountRaw !== undefined || activity.beneficiariesRaw !== undefined) && (
+                            <div className="grid grid-cols-2 gap-3">
+                                <AnimatedAmountStat activity={activity} open={open} />
+                                <AnimatedBeneficiaryStat activity={activity} open={open} />
+                            </div>
+                        )}
 
                         {/* ── 3. Fund Utilization Breakdown ── */}
-                        <div className="bg-slate-50 border border-slate-100 rounded-2xl px-5 py-4">
-                            <div className="flex items-center gap-2 mb-3">
-                                <IndianRupee className="w-4 h-4 text-slate-500" />
-                                <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">Fund Utilization Breakdown</span>
-                            </div>
-                            <div className="space-y-3">
-                                {activity.utilizationBreakdown.map((item, i) => (
-                                    <div key={i}>
-                                        <div className="flex items-center justify-between mb-1">
-                                            <span className="text-xs font-medium text-slate-600">{item.label}</span>
-                                            <span className="text-xs font-bold text-slate-700">{item.amount}</span>
+                        {activity.utilizationBreakdown && activity.utilizationBreakdown.length > 0 && (
+                            <div className="bg-slate-50 border border-slate-100 rounded-2xl px-5 py-4">
+                                <div className="flex items-center gap-2 mb-3">
+                                    <IndianRupee className="w-4 h-4 text-slate-500" />
+                                    <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">Fund Utilization Breakdown</span>
+                                </div>
+                                <div className="space-y-3">
+                                    {activity.utilizationBreakdown.map((item, i) => (
+                                        <div key={i}>
+                                            <div className="flex items-center justify-between mb-1">
+                                                <span className="text-xs font-medium text-slate-600">{item.label}</span>
+                                                <span className="text-xs font-bold text-slate-700">{item.amount}</span>
+                                            </div>
+                                            <div className="h-2 bg-slate-200 rounded-full overflow-hidden">
+                                                <motion.div
+                                                    initial={{ width: 0 }}
+                                                    animate={{ width: `${item.percent}%` }}
+                                                    transition={{ duration: 0.9, delay: i * 0.15, ease: "easeOut" }}
+                                                    className={`h-full rounded-full ${item.color}`}
+                                                />
+                                            </div>
                                         </div>
-                                        <div className="h-2 bg-slate-200 rounded-full overflow-hidden">
-                                            <motion.div
-                                                initial={{ width: 0 }}
-                                                animate={{ width: `${item.percent}%` }}
-                                                transition={{ duration: 0.9, delay: i * 0.15, ease: "easeOut" }}
-                                                className={`h-full rounded-full ${item.color}`}
-                                            />
-                                        </div>
-                                    </div>
-                                ))}
+                                    ))}
+                                </div>
+                                <p className="text-[10px] text-slate-400 mt-3 leading-snug">
+                                    Breakdown is based on actual expenditure reported by our field team and cross-verified by our accounts office.
+                                </p>
                             </div>
-                            <p className="text-[10px] text-slate-400 mt-3 leading-snug">
-                                Breakdown is based on actual expenditure reported by our field team and cross-verified by our accounts office.
-                            </p>
-                        </div>
+                        )}
 
                         {/* Description */}
                         <p className="text-slate-600 leading-relaxed text-sm">{activity.description}</p>
@@ -578,22 +575,30 @@ const ImpactCard = ({
             <div className="h-px bg-slate-100 mb-4" />
 
             {/* Stats */}
-            <div className="grid grid-cols-2 gap-3 mt-auto">
-                <div>
-                    <div className="flex items-center gap-1 mb-0.5">
-                        <IndianRupee className="w-3 h-3 text-emerald-600" />
-                        <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Utilized</span>
-                    </div>
-                    <div className="font-bold text-slate-800 text-sm">{activity.amountUtilized}</div>
+            {(activity.amountUtilized || activity.beneficiaries) ? (
+                <div className="grid grid-cols-2 gap-3 mt-auto">
+                    {activity.amountUtilized && (
+                        <div>
+                            <div className="flex items-center gap-1 mb-0.5">
+                                <IndianRupee className="w-3 h-3 text-emerald-600" />
+                                <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Utilized</span>
+                            </div>
+                            <div className="font-bold text-slate-800 text-sm">{activity.amountUtilized}</div>
+                        </div>
+                    )}
+                    {activity.beneficiaries && (
+                        <div>
+                            <div className="flex items-center gap-1 mb-0.5">
+                                <Users className="w-3 h-3 text-slate-400" />
+                                <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Reached</span>
+                            </div>
+                            <div className="font-bold text-slate-800 text-sm">{activity.beneficiaries}</div>
+                        </div>
+                    )}
                 </div>
-                <div>
-                    <div className="flex items-center gap-1 mb-0.5">
-                        <Users className="w-3 h-3 text-slate-400" />
-                        <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Reached</span>
-                    </div>
-                    <div className="font-bold text-slate-800 text-sm">{activity.beneficiaries}</div>
-                </div>
-            </div>
+            ) : (
+                <div className="mt-auto" />
+            )}
 
             {/* CTA */}
             <div className="mt-4 flex items-center gap-1.5 text-emerald-600 text-xs font-semibold group-hover:gap-2.5 transition-all duration-200">

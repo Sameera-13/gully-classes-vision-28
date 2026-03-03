@@ -1,13 +1,12 @@
 import { motion } from "framer-motion";
-import { Trash2, Users, MapPin, CalendarClock } from "lucide-react";
+import { Handshake, MapPin, CalendarClock, Activity } from "lucide-react";
 
-const LiveTracker = () => {
-    // Campaign Live Stats (could be fetched from API)
+export const LiveTracker = () => {
+    // Campaign Live Stats (Pre-launch state)
     const stats = [
-        { label: "Waste Collected", value: "5,420", unit: "KG", icon: Trash2, color: "orange", percent: 65, goal: "8,000 KG" },
-        { label: "Volunteers Joined", value: "2,150", unit: "", icon: Users, color: "cyan", percent: 45, goal: "5,000+" },
-        { label: "Locations Completed", value: "12", unit: "/22", icon: MapPin, color: "emerald", percent: 55, goal: "22" },
-        { label: "Days Completed", value: "12", unit: "Days", icon: CalendarClock, color: "violet", percent: 55, goal: "22 Days" },
+        { label: "Locations Planned", value: "22", unit: "", icon: MapPin, color: "orange" },
+        { label: "Days of Mission", value: "22", unit: "Days", icon: CalendarClock, color: "slate" },
+        { label: "Partner Orgs", value: "22", unit: "+", icon: Handshake, color: "emerald" },
     ];
 
     return (
@@ -19,21 +18,30 @@ const LiveTracker = () => {
 
             <div className="container px-4 mx-auto relative z-10">
                 <div className="text-center mb-16">
-                    <h2 className="text-3xl md:text-5xl font-bold mb-4 font-display">
-                        Live Impact Tracker
+                    <span className="inline-flex items-center gap-1.5 py-1.5 px-4 rounded-full bg-slate-800 text-slate-300 text-xs font-bold tracking-widest uppercase mb-4 border border-slate-700">
+                        <Activity className="w-3.5 h-3.5" /> Live Impact Tracker
+                    </span>
+                    <h2 className="text-3xl md:text-5xl font-bold mb-6 font-display">
+                        Mission <span className="text-emerald-400">Target Metrics</span>
                     </h2>
-                    <p className="text-lg text-slate-400 max-w-2xl mx-auto">
+                    <p className="text-lg text-slate-400 max-w-2xl mx-auto mb-10">
                         Track our real-time progress as we move across the country making our beaches cleaner.
                     </p>
+
+                    {/* Pre-launch Status Banner */}
+                    <div className="inline-flex items-center gap-3 px-6 py-3 bg-gradient-to-r from-orange-500/20 via-slate-800/80 to-emerald-500/20 border border-slate-700 rounded-2xl shadow-xl shadow-black/50 backdrop-blur-md animate-pulse">
+                        <div className="w-3 h-3 bg-orange-500 rounded-full animate-ping absolute" />
+                        <div className="w-3 h-3 bg-orange-500 rounded-full relative" />
+                        <span className="font-bold text-lg md:text-xl tracking-wide text-white">Status: Mission Starting Soon</span>
+                    </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto auto-rows-fr">
                     {stats.map((stat, idx) => {
                         const colorMap = {
-                            orange: "from-orange-400 to-orange-600 bg-orange-500/10 text-orange-400 ring-orange-500/30",
-                            cyan: "from-cyan-400 to-cyan-600 bg-cyan-500/10 text-cyan-400 ring-cyan-500/30",
-                            emerald: "from-emerald-400 to-emerald-600 bg-emerald-500/10 text-emerald-400 ring-emerald-500/30",
-                            violet: "from-violet-400 to-violet-600 bg-violet-500/10 text-violet-400 ring-violet-500/30",
+                            orange: "from-orange-400 to-orange-600 bg-orange-500/10 text-orange-400 border-orange-500/30",
+                            slate: "from-slate-300 to-slate-500 bg-slate-500/10 text-slate-300 border-slate-500/30",
+                            emerald: "from-emerald-400 to-emerald-600 bg-emerald-500/10 text-emerald-400 border-emerald-500/30",
                         };
 
                         const selectedColors = colorMap[stat.color as keyof typeof colorMap];
@@ -45,32 +53,14 @@ const LiveTracker = () => {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ duration: 0.5, delay: idx * 0.1 }}
-                                className="bg-slate-800/50 backdrop-blur-md p-8 rounded-3xl border border-slate-700"
+                                className="bg-slate-800/50 backdrop-blur-md p-8 rounded-3xl border border-slate-700 flex flex-col justify-center items-center text-center hover:border-slate-500 transition-colors"
                             >
-                                <div className="flex items-center justify-between mb-8">
-                                    <div className="flex items-center gap-4">
-                                        <div className={`p-4 rounded-2xl ring-1 ${selectedColors.split(' ').filter(c => c.startsWith('bg') || c.startsWith('text') || c.startsWith('ring')).join(' ')}`}>
-                                            <stat.icon className="w-8 h-8" />
-                                        </div>
-                                        <h3 className="font-bold text-xl text-slate-200">{stat.label}</h3>
-                                    </div>
-                                    <div className="text-right">
-                                        <div className="text-3xl font-black font-display tracking-tight text-white mb-1">
-                                            {stat.value} <span className="text-base font-bold text-slate-400">{stat.unit}</span>
-                                        </div>
-                                        <div className="text-sm font-medium text-slate-500">Goal: {stat.goal}</div>
-                                    </div>
+                                <div className={`p-4 rounded-2xl mb-6 ring-1 ${selectedColors.split(' ').filter(c => c.startsWith('bg') || c.startsWith('text') || c.startsWith('border') || c.startsWith('ring')).join(' ')}`}>
+                                    <stat.icon className="w-8 h-8" />
                                 </div>
-
-                                {/* Progress Bar */}
-                                <div className="h-4 bg-slate-950 rounded-full overflow-hidden relative shadow-inner">
-                                    <motion.div
-                                        initial={{ width: 0 }}
-                                        whileInView={{ width: `${stat.percent}%` }}
-                                        viewport={{ once: true }}
-                                        transition={{ duration: 1.5, delay: 0.2 + (idx * 0.1), ease: "easeOut" }}
-                                        className={`absolute top-0 left-0 h-full bg-gradient-to-r rounded-full ${selectedColors.split(' ').find(c => c.startsWith('from-'))} ${selectedColors.split(' ').find(c => c.startsWith('to-'))}`}
-                                    />
+                                <h3 className="font-bold text-xl text-slate-300 mb-2">{stat.label}</h3>
+                                <div className="text-5xl font-black font-display tracking-tight text-white flex items-end justify-center gap-1">
+                                    {stat.value} <span className={`text-2xl font-bold ${selectedColors.split(' ').find(c => c.startsWith('text-'))}`}>{stat.unit}</span>
                                 </div>
                             </motion.div>
                         );

@@ -4,7 +4,10 @@ import { Footer } from "@/components/layout/Footer";
 import HeroSection from "@/components/safai-yatra/HeroSection";
 import AboutSection from "@/components/safai-yatra/AboutSection";
 import ImpactStats from "@/components/safai-yatra/ImpactStats";
-import LocationsMap from "@/components/safai-yatra/LocationsMap";
+import SafaiJourneyTimeline from "@/components/safai-yatra/SafaiJourneyTimeline";
+import SafaiJourneyMap from "@/components/safai-yatra/SafaiJourneyMap";
+import CommunityPartnership from "@/components/safai-yatra/CommunityPartnership";
+import ImpactAwards from "@/components/safai-yatra/ImpactAwards";
 import PartnersGrid from "@/components/safai-yatra/PartnersGrid";
 import InfluencersGrid from "@/components/safai-yatra/InfluencersGrid";
 import LiveTracker from "@/components/safai-yatra/LiveTracker";
@@ -31,7 +34,10 @@ const SafaiYatra = () => {
                 <HeroSection />
                 <AboutSection />
                 <ImpactStats />
-                <LocationsMap />
+                <SafaiJourneyTimeline />
+                <CommunityPartnership />
+                <SafaiJourneyMap />
+                <ImpactAwards />
                 <PartnersGrid />
                 <InfluencersGrid />
                 <LiveTracker />
