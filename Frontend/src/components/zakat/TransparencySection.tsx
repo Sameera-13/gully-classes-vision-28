@@ -6,7 +6,7 @@ const impactCategories = [
     {
         id: "ration",
         label: "Dry Ration Kit",
-        percentage: 45,
+        percentage: 55,
         colorClass: "text-emerald-500",
         strokeClass: "stroke-emerald-500",
         bgClass: "bg-emerald-50",
@@ -17,7 +17,7 @@ const impactCategories = [
     {
         id: "education",
         label: "Education",
-        percentage: 35,
+        percentage: 45,
         colorClass: "text-blue-500",
         strokeClass: "stroke-blue-500",
         bgClass: "bg-blue-50",
@@ -28,7 +28,7 @@ const impactCategories = [
     {
         id: "medical",
         label: "Medical & Health",
-        percentage: 20,
+        percentage: 0,
         colorClass: "text-rose-500",
         strokeClass: "stroke-rose-500",
         bgClass: "bg-rose-50",
@@ -48,25 +48,27 @@ export const TransparencySection = () => {
     const radius = center - strokeWidth;
     const circumference = 2 * Math.PI * radius;
 
-    // Calculate stroke offsets for the 3 segments
+    // Calculate stroke offsets for the segments (skip 0% segments for chart)
     let cumulativePercent = 0;
-    const segments = impactCategories.map((cat) => {
-        const strokeLength = (cat.percentage / 100) * circumference;
-        const gap = 8; // gap between segments in SVG units
+    const segments = impactCategories
+        .filter(cat => cat.percentage > 0)
+        .map((cat) => {
+            const strokeLength = (cat.percentage / 100) * circumference;
+            const gap = 8; // gap between segments in SVG units
 
-        // Offset starts from top (-90deg), moving clockwise
-        const offsetPercent = cumulativePercent / 100;
-        const rotation = (offsetPercent * 360) - 90;
+            // Offset starts from top (-90deg), moving clockwise
+            const offsetPercent = cumulativePercent / 100;
+            const rotation = (offsetPercent * 360) - 90;
 
-        cumulativePercent += cat.percentage;
+            cumulativePercent += cat.percentage;
 
-        return {
-            ...cat,
-            strokeLength: strokeLength - gap, // shorten visually for gap
-            strokeDasharray: circumference, // use full circle length for dash to prevent overlaps
-            rotation,
-        };
-    });
+            return {
+                ...cat,
+                strokeLength: strokeLength - (cat.percentage === 100 ? 0 : gap), // No gap if single 100% segment
+                strokeDasharray: circumference,
+                rotation,
+            };
+        });
 
     return (
         <section id="our-impact" className="py-24 bg-slate-50 border-y border-slate-100 relative overflow-hidden">

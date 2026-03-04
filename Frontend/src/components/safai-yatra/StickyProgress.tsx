@@ -4,10 +4,10 @@ import { useEffect, useState } from "react";
 const StickyProgress = () => {
     // Campaign Live Stats (could be fetched from API)
     const stats = {
-        daysCompleted: 12,
-        totalDays: 22,
-        wasteCollected: "5,420 KG",
-        volunteers: "2,150",
+        daysCompleted: 10,
+        totalDays: 100,
+        wasteCollected: "0 KG",
+        volunteers: "0",
     };
 
     const completionPercent = (stats.daysCompleted / stats.totalDays) * 100;

@@ -1,13 +1,12 @@
 import { motion } from "framer-motion";
-import { AtSign, MapPin } from "lucide-react";
+import { AtSign, MapPin, User } from "lucide-react";
 
-// Placeholder data for 30 influencers (showing 8 in UI for brevity, or mapping over a larger array)
+// Placeholder data for 30 influencers (showing 8 in UI for brevity)
 const influencers = Array.from({ length: 8 }, (_, i) => ({
     id: i,
     name: `Influencer Name ${i + 1}`,
     handle: `@influencer${i + 1}`,
     location: ["Juhu Beach, Mumbai", "Marina Beach, Chennai", "Baga Beach, Goa", "Rushikonda, Vizag"][Math.floor(Math.random() * 4)],
-    imageUrl: `https://i.pravatar.cc/150?u=safai-infl-${i + 1}`,
 }));
 
 const InfluencersGrid = () => {
@@ -36,8 +35,8 @@ const InfluencersGrid = () => {
                             transition={{ duration: 0.4, delay: idx * 0.1 }}
                             className="group bg-slate-50 p-6 rounded-3xl border border-slate-100 hover:border-slate-300 hover:shadow-xl hover:shadow-slate-200/50 transition-all text-center flex flex-col items-center"
                         >
-                            <div className="w-24 h-24 mb-4 rounded-full overflow-hidden border-4 border-white shadow-sm ring-2 ring-orange-100 group-hover:ring-orange-500 transition-all">
-                                <img src={infl.imageUrl} alt={infl.name} className="w-full h-full object-cover" />
+                            <div className="w-24 h-24 mb-4 rounded-full flex items-center justify-center bg-white border-4 border-white shadow-sm ring-2 ring-orange-100 group-hover:ring-orange-500 transition-all text-slate-300">
+                                <User className="w-12 h-12" />
                             </div>
                             <h3 className="font-bold text-lg text-slate-900 group-hover:text-orange-600 transition-colors">
                                 {infl.name}
