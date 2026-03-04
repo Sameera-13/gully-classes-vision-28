@@ -8,6 +8,7 @@ import { Footer } from "@/components/layout/Footer";
 import { supabase } from "@/lib/supabase";
 import { safaiJourneyData } from "@/data/safaiJourneyData";
 import { useToast } from "@/hooks/use-toast";
+import { getApiUrl } from "@/lib/api";
 import heroImg from "@/assets/beach-cleanup-new.jpg";
 
 const SafaiYatraRegister = () => {
@@ -102,9 +103,9 @@ const SafaiYatraRegister = () => {
         setIsSubmitting(true);
 
         try {
-            const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:5000";
+            const url = getApiUrl("/api/safai-yatra-register");
 
-            const response = await fetch(`${apiUrl}/api/safai-yatra/register`, {
+            const response = await fetch(url, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

@@ -197,7 +197,7 @@ app.post("/api/payment/verify", async (req, res) => {
 });
 
 // Safai Yatra Registration Endpoint
-app.post("/api/safai-yatra/register", async (req, res) => {
+app.post("/api/safai-yatra-register", async (req, res) => {
     try {
         const { full_name, email, phone, location, day, message } = req.body;
 
