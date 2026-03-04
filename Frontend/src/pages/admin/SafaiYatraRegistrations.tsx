@@ -210,20 +210,6 @@ export default function SafaiYatraRegistrations() {
 
     return (
         <div className="space-y-6">
-            <div className="bg-red-600 text-white p-6 rounded-2xl animate-pulse text-center font-bold text-2xl shadow-2xl border-4 border-yellow-400">
-                🚨 ADMIN PANEL VERSION 2.0 (UPDATED) 🚨
-                <p className="text-sm mt-2 font-normal">If you see this, the code is correctly updated. Refresh if you still see 0.</p>
-            </div>
-            {/* Debug info - only show if 0 registrations */}
-            {registrations.length === 0 && (
-                <div className="p-4 bg-red-50 border border-red-200 rounded-lg text-xs font-mono text-red-800">
-                    <p>DEBUG INFO:</p>
-                    <p>Loading: {loading ? "true" : "false"}</p>
-                    <p>Search Term: "{searchTerm}"</p>
-                    <p>Location Filter: "{locationFilter}"</p>
-                    <p>Supabase connection check: {supabase ? "Initialized" : "Missing"}</p>
-                </div>
-            )}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                     <h2 className="text-3xl font-bold tracking-tight text-gray-900">
