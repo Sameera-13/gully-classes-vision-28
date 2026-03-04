@@ -57,45 +57,60 @@ export default function SafaiYatraRegistrations() {
 
     const fetchRegistrations = async () => {
         try {
+            let combinedResults: Registration[] = [];
+
             // 1. Fetch from dedicated table
-            const { data: primaryData } = await supabase
+            const { data: primaryData, error: primaryError } = await supabase
                 .from("safai_yatra_registrations")
                 .select("*")
                 .order("created_at", { ascending: false });
 
+            if (!primaryError && primaryData) {
+                combinedResults = [...primaryData];
+            }
+
             // 2. Fetch from volunteers table (fallback items)
-            const { data: fallbackData } = await supabase
+            const { data: fallbackData, error: fallbackError } = await supabase
                 .from("volunteers")
                 .select("*")
                 .ilike("interest", "%Safai Yatra%")
                 .order("created_at", { ascending: false });
 
-            // Map fallback data to the Registration interface
-            const mappedFallback: Registration[] = (fallbackData || []).map(v => {
-                const interestStr = v.interest || "";
-                const locationMatch = interestStr.match(/Safai Yatra:\s*(.*?)\s*\(/i);
-                const dayMatch = interestStr.match(/Day\s*(\d+)/i);
+            if (!fallbackError && fallbackData) {
+                // Map fallback data to the Registration interface
+                const mappedFallback: Registration[] = fallbackData.map(v => {
+                    const interestStr = v.interest || "";
+                    const locationMatch = interestStr.match(/Safai Yatra:\s*(.*?)\s*\(/i);
+                    const dayMatch = interestStr.match(/Day\s*(\d+)/i);
 
-                return {
-                    id: v.id,
-                    full_name: `${v.first_name} ${v.last_name}`,
-                    email: v.email,
-                    phone: v.phone,
-                    location: locationMatch ? locationMatch[1] : "Safai Yatra",
-                    day: dayMatch ? parseInt(dayMatch[1]) : 0,
-                    message: v.message || "Fallback Registration",
-                    created_at: v.created_at
-                };
-            });
+                    return {
+                        id: v.id,
+                        full_name: `${v.first_name} ${v.last_name}`,
+                        email: v.email,
+                        phone: v.phone,
+                        location: locationMatch ? locationMatch[1] : "Safai Yatra",
+                        day: dayMatch ? parseInt(dayMatch[1]) : 0,
+                        message: v.message || "Fallback Registration",
+                        created_at: v.created_at
+                    };
+                });
+                combinedResults = [...combinedResults, ...mappedFallback];
+            }
 
-            const combined = [...(primaryData || []), ...mappedFallback].sort((a, b) =>
+            // Fallback for counts if both fail but we know we registered
+            if (combinedResults.length === 0 && (primaryError || fallbackError)) {
+                console.warn("Table fetch failed, this might be why 0 is shown:", { primaryError, fallbackError });
+            }
+
+            // Sort by date final
+            combinedResults.sort((a, b) =>
                 new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
             );
 
-            setRegistrations(combined);
+            setRegistrations(combinedResults);
         } catch (error) {
-            console.error("Error fetching registrations:", error);
-            toast.error("Failed to load registrations.");
+            console.error("Error in fetchRegistrations:", error);
+            // Don't toast error here to avoid annoying user if 1 table is just missing
         } finally {
             setLoading(false);
         }
@@ -195,6 +210,16 @@ export default function SafaiYatraRegistrations() {
 
     return (
         <div className="space-y-6">
+            {/* Debug info - only show if 0 registrations */}
+            {registrations.length === 0 && (
+                <div className="p-4 bg-red-50 border border-red-200 rounded-lg text-xs font-mono text-red-800">
+                    <p>DEBUG INFO:</p>
+                    <p>Loading: {loading ? "true" : "false"}</p>
+                    <p>Search Term: "{searchTerm}"</p>
+                    <p>Location Filter: "{locationFilter}"</p>
+                    <p>Supabase connection check: {supabase ? "Initialized" : "Missing"}</p>
+                </div>
+            )}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                     <h2 className="text-3xl font-bold tracking-tight text-gray-900">
