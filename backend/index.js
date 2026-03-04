@@ -196,7 +196,82 @@ app.post("/api/payment/verify", async (req, res) => {
     }
 });
 
-// Email sending endpoint
+// Safai Yatra Registration Endpoint
+app.post("/api/safai-yatra/register", async (req, res) => {
+    try {
+        const { full_name, email, phone, location, day, message } = req.body;
+
+        if (!full_name || !email || !phone || !location) {
+            return res.status(400).json({ error: "Missing required fields" });
+        }
+
+        if (!supabase) {
+            return res.status(500).json({ error: "Database connection not initialized" });
+        }
+
+        console.log(`Processing registration for: ${full_name} (${location})`);
+
+        // 1. Attempt insert into primary table
+        const { error: primaryError } = await supabase
+            .from("safai_yatra_registrations")
+            .insert([{
+                full_name,
+                email,
+                phone,
+                location,
+                day: day || null,
+                message: message || null,
+            }]);
+
+        if (primaryError) {
+            console.warn("Primary registration failed, trying fallback to volunteers table:", primaryError.message);
+
+            // Fallback: Split full name for volunteers table
+            const names = full_name.trim().split(/\s+/);
+            const firstName = names[0] || "Volunteer";
+            const lastName = names.length > 1 ? names.slice(1).join(" ") : "User";
+
+            const { error: fallbackError } = await supabase
+                .from("volunteers")
+                .insert([{
+                    first_name: firstName,
+                    last_name: lastName,
+                    email,
+                    phone,
+                    interest: `Safai Yatra: ${location} (Day ${day})`,
+                    message: message || "Safai Yatra Volunteer Registration",
+                    status: 'pending'
+                }]);
+
+            if (fallbackError) {
+                console.error("Fallback registration also failed:", fallbackError);
+                throw fallbackError;
+            }
+
+            console.log("Registration saved to volunteers table (fallback).");
+            return res.json({
+                success: true,
+                message: "Registered successfully (fallback)",
+                table: "volunteers"
+            });
+        }
+
+        console.log("Registration saved to safai_yatra_registrations table (primary).");
+        res.json({
+            success: true,
+            message: "Registered successfully",
+            table: "safai_yatra_registrations"
+        });
+
+    } catch (error) {
+        console.error("Safai Yatra registration error:", error);
+        res.status(500).json({
+            error: "Failed to process registration",
+            details: error.message
+        });
+    }
+});
+
 app.post("/api/send-email", async (req, res) => {
     try {
         const nodemailer = await import("nodemailer");

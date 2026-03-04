@@ -102,41 +102,23 @@ const SafaiYatraRegister = () => {
         setIsSubmitting(true);
 
         try {
-            // Attempt 1: dedicated table
-            const { error: primaryError } = await supabase
-                .from("safai_yatra_registrations")
-                .insert([{
-                    full_name: formData.full_name,
-                    email: formData.email,
-                    phone: formData.phone,
-                    location: formData.location,
-                    day: formData.day || null,
-                    message: formData.message || null,
-                }]);
+            const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
-            // If primary fails (e.g. table missing), try fallback to 'volunteers'
-            if (primaryError) {
-                console.warn("Primary registration failed, trying fallback:", primaryError.message);
+            const response = await fetch(`${apiUrl}/api/safai-yatra/register`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(formData),
+            });
 
-                // Map full_name to first/last for volunteers table compatibility
-                const names = formData.full_name.trim().split(/\s+/);
-                const firstName = names[0] || "Volunteer";
-                const lastName = names.length > 1 ? names.slice(1).join(" ") : "User";
+            const result = await response.json();
 
-                const { error: fallbackError } = await supabase
-                    .from("volunteers")
-                    .insert([{
-                        first_name: firstName,
-                        last_name: lastName,
-                        email: formData.email,
-                        phone: formData.phone,
-                        interest: `Safai Yatra: ${formData.location} (Day ${formData.day})`,
-                        message: formData.message || "Safai Yatra Volunteer Registration",
-                        status: 'pending'
-                    }]);
-
-                if (fallbackError) throw fallbackError;
+            if (!response.ok) {
+                throw new Error(result.error || "Failed to process registration");
             }
+
+            console.log("Registration response:", result);
 
             setIsSuccess(true);
             fetchCounts();
