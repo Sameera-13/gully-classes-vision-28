@@ -38,19 +38,38 @@ const SafaiYatraRegister = () => {
 
     const fetchCounts = async () => {
         try {
-            // Total registrations
-            const { count: total } = await supabase
+            // Try Safai Yatra table first
+            const { count: total, error: totalErr } = await supabase
                 .from("safai_yatra_registrations")
                 .select("*", { count: "exact", head: true });
-            setTotalCount(total || 0);
 
-            // Per-location count
-            if (formData.location) {
-                const { count: locCount } = await supabase
-                    .from("safai_yatra_registrations")
+            if (!totalErr) {
+                setTotalCount(total || 0);
+
+                // Per-location count
+                if (formData.location) {
+                    const { count: locCount } = await supabase
+                        .from("safai_yatra_registrations")
+                        .select("*", { count: "exact", head: true })
+                        .eq("location", formData.location);
+                    setRegistrationCount(locCount || 0);
+                }
+            } else {
+                // Fallback: Check volunteers table for Safai Yatra interests
+                const { count: fallbackTotal } = await supabase
+                    .from("volunteers")
                     .select("*", { count: "exact", head: true })
-                    .eq("location", formData.location);
-                setRegistrationCount(locCount || 0);
+                    .ilike("interest", "%Safai Yatra%");
+
+                setTotalCount(fallbackTotal || 0);
+
+                if (formData.location) {
+                    const { count: fallbackLoc } = await supabase
+                        .from("volunteers")
+                        .select("*", { count: "exact", head: true })
+                        .ilike("interest", `%Safai Yatra%${formData.location}%`);
+                    setRegistrationCount(fallbackLoc || 0);
+                }
             }
         } catch (err) {
             console.error("Error fetching counts:", err);
@@ -83,7 +102,8 @@ const SafaiYatraRegister = () => {
         setIsSubmitting(true);
 
         try {
-            const { error } = await supabase
+            // Attempt 1: dedicated table
+            const { error: primaryError } = await supabase
                 .from("safai_yatra_registrations")
                 .insert([{
                     full_name: formData.full_name,
@@ -94,7 +114,29 @@ const SafaiYatraRegister = () => {
                     message: formData.message || null,
                 }]);
 
-            if (error) throw error;
+            // If primary fails (e.g. table missing), try fallback to 'volunteers'
+            if (primaryError) {
+                console.warn("Primary registration failed, trying fallback:", primaryError.message);
+
+                // Map full_name to first/last for volunteers table compatibility
+                const names = formData.full_name.trim().split(/\s+/);
+                const firstName = names[0] || "Volunteer";
+                const lastName = names.length > 1 ? names.slice(1).join(" ") : "User";
+
+                const { error: fallbackError } = await supabase
+                    .from("volunteers")
+                    .insert([{
+                        first_name: firstName,
+                        last_name: lastName,
+                        email: formData.email,
+                        phone: formData.phone,
+                        interest: `Safai Yatra: ${formData.location} (Day ${formData.day})`,
+                        message: formData.message || "Safai Yatra Volunteer Registration",
+                        status: 'pending'
+                    }]);
+
+                if (fallbackError) throw fallbackError;
+            }
 
             setIsSuccess(true);
             fetchCounts();

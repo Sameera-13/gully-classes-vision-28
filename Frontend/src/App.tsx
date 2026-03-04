@@ -41,6 +41,7 @@ import BlogPostDetail from "./pages/BlogPostDetail";
 import BlogManagement from "./pages/admin/BlogManagement";
 import BlogEditor from "./pages/admin/BlogEditor";
 import ManualDonations from "./pages/admin/ManualDonations";
+import SafaiYatraRegistrations from "./pages/admin/SafaiYatraRegistrations";
 
 const queryClient = new QueryClient();
 
@@ -94,6 +95,7 @@ const App = () => (
               <Route path="blog/new" element={<BlogEditor />} />
               <Route path="blog/edit/:id" element={<BlogEditor />} />
               <Route path="messages" element={<Messages />} />
+              <Route path="safai-yatra" element={<SafaiYatraRegistrations />} />
             </Route>
 
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
