@@ -124,7 +124,7 @@ export const SafaiJourneyMap = () => {
                         Interactive <span className="text-[#F97316]">Impact Map</span>
                     </h2>
                     <p className="text-lg text-slate-600">
-                        Explore our 22-day journey across Mumbai. Tap any pin to see details.
+                        Explore our 22-day journey across Mumbai, Navi Mumbai, and Thane. Tap any pin to see details.
                     </p>
                 </div>
 

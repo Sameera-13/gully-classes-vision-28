@@ -23,7 +23,7 @@ const SafaiYatra = () => {
                 <title>Safai Yatra | Gully Classes Foundation</title>
                 <meta
                     name="description"
-                    content="Join the Safai Yatra, a nationwide 22-day continuous beach cleanup campaign across 22 locations aiming for cleaner coastlines."
+                    content="Join the Safai Yatra, a citywide movement for environmental responsibility across 22 days, 22 locations, and 22 cleanups."
                 />
             </Helmet>
 

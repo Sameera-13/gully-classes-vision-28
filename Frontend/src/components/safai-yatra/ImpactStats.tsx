@@ -52,7 +52,7 @@ const ImpactStats = () => {
                         The Power of Collective Action
                     </h2>
                     <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-                        In just under a month, we are mobilizing communities across the nation to achieve a cleaner, greener coastline.
+                        In just under a month, we are mobilizing communities across the city to achieve a cleaner, greener environment.
                     </p>
                 </div>
 
@@ -60,7 +60,7 @@ const ImpactStats = () => {
                     <StatCounter end={22} label="Locations" suffix="+" duration={1.5} />
                     <StatCounter end={25} label="Partner NGOs" suffix="+" duration={2} />
                     <StatCounter end={30} label="Influencers" duration={2} />
-                    <StatCounter end={30} label="Days Drive" duration={1.5} />
+                    <StatCounter end={22} label="Days Drive" duration={1.5} />
                     <StatCounter end={5000} label="Volunteers" suffix="+" duration={2.5} />
                 </div>
             </div>

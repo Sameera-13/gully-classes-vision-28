@@ -125,7 +125,7 @@ const SafaiYatraRegister = () => {
                 <title>Register for Safai Yatra | Gully Classes Foundation</title>
                 <meta
                     name="description"
-                    content="Register as a volunteer for the Safai Yatra beach cleanup campaign. Join the movement for a cleaner coastline."
+                    content="Register as a volunteer for the Safai Yatra environmental movement. Join the journey for a cleaner Mumbai, Navi Mumbai, and Thane."
                 />
             </Helmet>
 
@@ -154,7 +154,7 @@ const SafaiYatraRegister = () => {
                             </span>
                         </h1>
                         <p className="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto">
-                            Join thousands of volunteers in India's biggest coastal cleanup movement
+                            Join thousands of volunteers in the biggest environmental movement across Mumbai, Navi Mumbai, and Thane.
                         </p>
                     </motion.div>
                 </div>
@@ -417,7 +417,7 @@ const SafaiYatraRegister = () => {
                                 <ul className="space-y-3 text-sm text-slate-300">
                                     <li className="flex items-start gap-2">
                                         <span className="text-orange-400 mt-0.5">✦</span>
-                                        Be part of India's largest coastal cleanup
+                                        Be part of the largest environmental movement
                                     </li>
                                     <li className="flex items-start gap-2">
                                         <span className="text-emerald-400 mt-0.5">✦</span>
@@ -429,7 +429,7 @@ const SafaiYatraRegister = () => {
                                     </li>
                                     <li className="flex items-start gap-2">
                                         <span className="text-orange-400 mt-0.5">✦</span>
-                                        Make a real impact on your coastline
+                                        Make a real impact in your city
                                     </li>
                                     <li className="flex items-start gap-2">
                                         <span className="text-emerald-400 mt-0.5">✦</span>

@@ -24,7 +24,7 @@ const HeroSection = () => {
                         transition={{ duration: 0.6 }}
                     >
                         <span className="inline-block px-4 py-1.5 mb-6 text-sm font-semibold tracking-wider text-orange-400 uppercase bg-orange-500/10 border border-orange-500/20 rounded-full backdrop-blur-sm">
-                            A Nationwide Environmental Movement
+                            A Citywide Movement for Environmental Responsibility.
                         </span>
                     </motion.div>
 
@@ -43,7 +43,7 @@ const HeroSection = () => {
                         transition={{ duration: 0.6, delay: 0.2 }}
                         className="mb-10 text-xl font-medium md:text-2xl text-slate-200 lg:text-3xl max-w-3xl leading-relaxed"
                     >
-                        <span className="text-orange-400">22 Days</span> • <span className="text-cyan-400">22 Beaches</span> • <span className="text-emerald-400">One Mission</span> — Clean Coastline
+                        <span className="text-orange-400">22 Days</span> • <span className="text-cyan-400">22 Locations</span> • <span className="text-emerald-400">22 Cleanups</span>
                     </motion.p>
 
                     <motion.div

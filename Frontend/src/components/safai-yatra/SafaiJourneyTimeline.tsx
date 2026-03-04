@@ -256,70 +256,192 @@ const Card = ({ day }: { day: any }) => {
     );
 };
 
+// ── MOBILE CONSTANTS ──────────────────────────────────────
+const M_CARD_H = 190;
+const M_ANCHOR_Y = 95;
+const M_ROW_GAP = 60;
+const M_VB_W = 600;
+const MCX = [150, 450]; // Column centers in 600px viewbox
+
+// ── MOBILE ZIG-ZAG ROAD ───────────────────────────────────
+const MobileZigZagRoad = ({ rowsCount }: { rowsCount: number }) => {
+    const M_VB_H = rowsCount * M_CARD_H + (rowsCount - 1) * M_ROW_GAP;
+    const RY_M = Array.from({ length: rowsCount }, (_, i) => i * (M_CARD_H + M_ROW_GAP) + M_ANCHOR_Y);
+
+    const points: string[] = [];
+    for (let i = 0; i < rowsCount; i++) {
+        const y = RY_M[i];
+        if (i % 2 === 0) {
+            // Left to Right
+            points.push(`${i === 0 ? 'M' : 'L'} ${MCX[0]},${y}`);
+            points.push(`L ${MCX[1]},${y}`);
+            // Curve to next row if exists
+            if (i < rowsCount - 1) {
+                const nextY = RY_M[i + 1];
+                points.push(`C ${MCX[1] + 100},${y} ${MCX[1] + 100},${nextY} ${MCX[1]},${nextY}`);
+            }
+        } else {
+            // Right to Left
+            points.push(`L ${MCX[0]},${y}`);
+            // Curve to next row if exists
+            if (i < rowsCount - 1) {
+                const nextY = RY_M[i + 1];
+                points.push(`C ${MCX[0] - 100},${y} ${MCX[0] - 100},${nextY} ${MCX[0]},${nextY}`);
+            }
+        }
+    }
+
+    const pathD = points.join(" ");
+
+    return (
+        <svg
+            className="absolute inset-0 w-full pointer-events-none"
+            style={{ height: `${M_VB_H}px`, zIndex: 2 }}
+            preserveAspectRatio="none"
+            viewBox={`0 0 ${M_VB_W} ${M_VB_H}`}
+        >
+            <path
+                id="mobileRoadPath"
+                d={pathD}
+                fill="none"
+                stroke="#4a4f57"
+                strokeWidth="20"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+            />
+            <path
+                d={pathD}
+                fill="none"
+                stroke="#ffffff"
+                strokeWidth="2"
+                strokeDasharray="12 10"
+                strokeLinecap="round"
+                opacity="0.8"
+            />
+
+            {/* Walker animation */}
+            <g filter="url(#walkerShadow)">
+                <g opacity="0.9">
+                    <circle cy="-12" r="2.8" fill="#E88A3A" />
+                    <circle cy="-12" r="2.8" fill="#F0EDE8" transform="translate(8, 0)" />
+                    <circle cy="-12" r="2.8" fill="#3DAA6D" transform="translate(-8, 0)" />
+                    <ellipse cy="2" rx="14" ry="2" fill="rgba(0,0,0,0.12)" />
+                </g>
+                <animateMotion
+                    dur="40s"
+                    repeatCount="indefinite"
+                    rotate="auto"
+                    calcMode="linear"
+                >
+                    <mpath href="#mobileRoadPath" />
+                </animateMotion>
+                <animateTransform
+                    attributeName="transform"
+                    type="translate"
+                    values="0,0; 0,-0.6; 0,0"
+                    dur="1.2s"
+                    repeatCount="indefinite"
+                    additive="sum"
+                />
+            </g>
+        </svg>
+    );
+};
+
 // ── MOBILE CARD ───────────────────────────────────────────
 const MobileCard = ({ day }: { day: any }) => (
-    <Link
-        to={`/safai-yatra/register?location=${encodeURIComponent(day.locationName)}&day=${day.day}`}
-        className="flex items-center gap-4 bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow p-4 group"
-    >
-        {/* Day Badge */}
-        <div className="flex-shrink-0 w-14 h-14 bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl flex flex-col items-center justify-center text-white shadow-sm">
-            <span className="text-[10px] font-bold uppercase leading-none tracking-wider">Day</span>
-            <span className="text-xl font-extrabold leading-tight">{day.day}</span>
-        </div>
+    <div className="relative w-full" style={{ height: `${M_CARD_H}px` }}>
+        {/* Layer 1: Background */}
+        <div className="absolute inset-x-1 inset-y-0 bg-white border border-slate-200 rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.04)] z-[1]" />
 
-        {/* Info */}
-        <div className="flex-1 min-w-0">
-            <h3 className="text-base font-bold text-[#0F172A] truncate flex items-center gap-1">
-                <MapPin className="w-4 h-4 text-[#F97316] flex-shrink-0" />
-                {day.locationName}
-            </h3>
-            <p className="text-sm text-slate-500 truncate">
-                {day.date} • {day.category}
-                {day.partner && ` • ${day.partner}`}
-            </p>
-        </div>
+        {/* Layer 3: Anchor */}
+        <div
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full border-[2.5px] border-[#4a4f57] bg-white z-[3]"
+            style={{ marginTop: '-4px' }} // Adjust for visual center
+        />
 
-        {/* Arrow */}
-        <div className="flex-shrink-0 w-9 h-9 bg-[#0F172A] group-hover:bg-slate-700 rounded-lg flex items-center justify-center transition-colors">
-            <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-            </svg>
-        </div>
-    </Link>
+        {/* Layer 3: Top accent */}
+        <div className="absolute top-0 inset-x-1 h-1 bg-gradient-to-r from-[#F97316] to-[#10B981] rounded-t-xl z-[3]" />
+
+        {/* Layer 3: Content */}
+        <Link
+            to={`/safai-yatra/register?location=${encodeURIComponent(day.locationName)}&day=${day.day}`}
+            className="absolute inset-0 z-[3] p-3 flex flex-col items-center justify-between"
+        >
+            <div className="w-9 h-9 bg-orange-500 rounded-lg flex flex-col items-center justify-center text-white shadow-sm shrink-0">
+                <span className="text-[7px] font-bold uppercase leading-none">Day</span>
+                <span className="text-sm font-black leading-tight">{day.day}</span>
+            </div>
+
+            <div className="flex-1 flex flex-col items-center justify-center py-2 min-w-0 w-full mt-7">
+                <h3 className="text-[13px] font-bold text-[#0F172A] text-center leading-tight line-clamp-2 px-1">
+                    {day.locationName}
+                </h3>
+                <p className="text-[10px] text-slate-500 font-medium mt-1">
+                    {day.date}
+                </p>
+            </div>
+
+            <div className="w-full py-1.5 bg-slate-900 text-white text-[9px] font-bold rounded-lg text-center uppercase tracking-wider mt-auto">
+                Register
+            </div>
+        </Link>
+    </div>
 );
 
 // ── MAIN SECTION ──────────────────────────────────────────
 export const SafaiJourneyTimeline = () => {
+    // Desktop data
     const row1 = safaiJourneyData.slice(0, 5);
     const row2 = safaiJourneyData.slice(5, 10).reverse();
     const row3 = safaiJourneyData.slice(10, 15);
     const row4 = safaiJourneyData.slice(15, 20).reverse();
     const row5 = safaiJourneyData.slice(20, 22);
 
+    // Mobile data (Rows of 2)
+    const mobileRows: any[][] = [];
+    for (let i = 0; i < safaiJourneyData.length; i += 2) {
+        const chunk = safaiJourneyData.slice(i, i + 2);
+        // Reverse every other row for visual zig-zag alignment
+        if ((i / 2) % 2 === 1) {
+            mobileRows.push(chunk.reverse());
+        } else {
+            mobileRows.push(chunk);
+        }
+    }
+
     const rowGrid = "grid grid-cols-5 gap-x-[44px] items-stretch";
 
     return (
-        <section className="bg-slate-50 relative py-10 border-y border-slate-200" id="timeline">
+        <section className="bg-slate-50 relative py-10 md:py-20 border-y border-slate-200 overflow-hidden" id="timeline">
 
             {/* Section Header */}
-            <div className="text-center max-w-4xl mx-auto mb-8 relative z-20 px-4">
-                <h2 className="text-3xl md:text-5xl font-bold text-[#0F172A] mb-3 font-display">
-                    22 Days. 22 Coasts. <span className="text-[#F97316]">One Mumbai.</span>
+            <div className="text-center max-w-4xl mx-auto mb-10 md:mb-16 relative z-20 px-4">
+                <h2 className="text-3xl md:text-5xl font-bold text-[#0F172A] mb-3 font-display leading-tight">
+                    22 Days. 22 Locations. <br className="md:hidden" /><span className="text-[#F97316]">Road to Change.</span>
                 </h2>
-                <div className="flex h-1.5 w-32 mx-auto mb-3 rounded-full overflow-hidden shadow-sm">
+                <div className="flex h-1.5 w-32 mx-auto mb-4 rounded-full overflow-hidden shadow-sm">
                     <div className="flex-1 bg-[#F97316]" />
                     <div className="flex-1 bg-white" />
                     <div className="flex-1 bg-[#10B981]" />
                 </div>
-                <p className="text-slate-600 font-medium">Follow the complete route of our upcoming mega cleanathon.</p>
+                <p className="text-slate-600 font-medium md:text-lg">Follow the complete route of our upcoming mega cleanathon.</p>
             </div>
 
             {/* ═══ MOBILE VIEW (< lg) ═══ */}
-            <div className="lg:hidden px-4 max-w-lg mx-auto">
-                <div className="flex flex-col gap-3">
-                    {safaiJourneyData.map((d) => (
-                        <MobileCard key={d.day} day={d} />
+            <div className="lg:hidden px-3 max-w-sm mx-auto relative">
+                {/* Mobile Road Background */}
+                <MobileZigZagRoad rowsCount={mobileRows.length} />
+
+                {/* Cards Grid */}
+                <div className="relative z-10 flex flex-col" style={{ gap: `${M_ROW_GAP}px` }}>
+                    {mobileRows.map((row, rowIdx) => (
+                        <div key={rowIdx} className="grid grid-cols-2 gap-x-4">
+                            {row.map((d) => (
+                                <MobileCard key={d.day} day={d} />
+                            ))}
+                            {row.length === 1 && <div />}
+                        </div>
                     ))}
                 </div>
             </div>

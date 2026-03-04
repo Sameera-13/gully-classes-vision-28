@@ -51,10 +51,10 @@ const AboutSection = () => {
                             <span className="text-orange-500">It's a Movement.</span>
                         </h2>
                         <p className="text-lg text-slate-600 mb-6 leading-relaxed">
-                            The Safai Yatra is a nationwide youth-driven initiative tackling one of the most pressing environmental crises: coastal pollution. Over 22 continuous days, thousands of volunteers will systematically clean 22 major beaches across the Indian coastline.
+                            Safai Yatra is a 22-day environmental movement led by Gully Classes Foundation, uniting youth, students, and community members across Mumbai, Navi Mumbai, and Thane. Through 22 structured clean-up drives at beaches, lakes, mangroves, and public spaces, the initiative aims to address the growing waste crisis while inspiring hands-on civic responsibility.
                         </p>
                         <p className="text-lg text-slate-600 mb-8 leading-relaxed">
-                            Our vision extends beyond just picking up trash. By partnering with leading NGOs, corporate bodies, and influential voices, we aim to spark a cultural shift towards environmental responsibility and sustainable waste management within local coastal communities.
+                            More than just a cleanup campaign, Safai Yatra is a citywide call to action. By combining grassroots participation, daily impact reporting, and collaborative partnerships, the movement seeks to create visible environmental change and build a culture of long-term sustainability within local communities.
                         </p>
 
                         <div className="inline-flex items-center gap-4 p-4 bg-white rounded-2xl shadow-sm border border-slate-100">
