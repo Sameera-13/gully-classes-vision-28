@@ -39,39 +39,44 @@ const SafaiYatraRegister = () => {
 
     const fetchCounts = async () => {
         try {
-            // Try Safai Yatra table first
-            const { count: total, error: totalErr } = await supabase
+            let total = 0;
+            let locCount = 0;
+
+            // 1. Try primary table
+            const { count: pTotal, error: pErr } = await supabase
                 .from("safai_yatra_registrations")
                 .select("*", { count: "exact", head: true });
 
-            if (!totalErr) {
-                setTotalCount(total || 0);
-
-                // Per-location count
+            if (!pErr) {
+                total += (pTotal || 0);
                 if (formData.location) {
-                    const { count: locCount } = await supabase
+                    const { count: pLoc } = await supabase
                         .from("safai_yatra_registrations")
                         .select("*", { count: "exact", head: true })
                         .eq("location", formData.location);
-                    setRegistrationCount(locCount || 0);
+                    locCount += (pLoc || 0);
                 }
-            } else {
-                // Fallback: Check volunteers table for Safai Yatra interests
-                const { count: fallbackTotal } = await supabase
-                    .from("volunteers")
-                    .select("*", { count: "exact", head: true })
-                    .ilike("interest", "%Safai Yatra%");
+            }
 
-                setTotalCount(fallbackTotal || 0);
+            // 2. Try fallback table (volunteers)
+            const { count: fTotal, error: fErr } = await supabase
+                .from("volunteers")
+                .select("*", { count: "exact", head: true })
+                .ilike("interest", "%Safai Yatra%");
 
+            if (!fErr) {
+                total += (fTotal || 0);
                 if (formData.location) {
-                    const { count: fallbackLoc } = await supabase
+                    const { count: fLoc } = await supabase
                         .from("volunteers")
                         .select("*", { count: "exact", head: true })
                         .ilike("interest", `%Safai Yatra%${formData.location}%`);
-                    setRegistrationCount(fallbackLoc || 0);
+                    locCount += (fLoc || 0);
                 }
             }
+
+            setTotalCount(total);
+            setRegistrationCount(locCount);
         } catch (err) {
             console.error("Error fetching counts:", err);
         }
