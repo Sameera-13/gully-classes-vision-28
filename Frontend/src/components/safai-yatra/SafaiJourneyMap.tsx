@@ -69,31 +69,32 @@ const SelectedDayPanel = ({ day, onClose }: { day: SafaiJourneyDay; onClose: () 
     );
 };
 
-// Adjusted coordinates to keep ALL pins within the map image boundaries
-// Mumbai map covers roughly the peninsula - Thane, Vashi, Mumbra are at the edges
+// Accurate geographic coordinates — browser-verified against the Mumbai map image
+// Calibrated against visible landmarks: Borivali, Dahisar, Thane, Juhu Beach,
+// Bandra, Dadar, Marine Drive, Colaba, Vashi, Navi Mumbai
 const adjustedCoordinates: Record<number, { x: number; y: number }> = {
-    1: { x: 28, y: 7 },
-    2: { x: 26, y: 14 },
-    3: { x: 42, y: 10 },
-    4: { x: 40, y: 17 },
-    5: { x: 30, y: 25 },
-    6: { x: 24, y: 35 },
-    7: { x: 28, y: 42 },
-    8: { x: 48, y: 33 },
-    9: { x: 56, y: 37 },
-    10: { x: 60, y: 44 },
-    11: { x: 70, y: 14 },
-    12: { x: 72, y: 22 },
-    13: { x: 75, y: 52 },
-    14: { x: 62, y: 52 },
-    15: { x: 56, y: 50 },
-    16: { x: 50, y: 47 },
-    17: { x: 48, y: 56 },
-    18: { x: 40, y: 92 },
-    19: { x: 38, y: 84 },
-    20: { x: 34, y: 72 },
-    21: { x: 40, y: 62 },
-    22: { x: 28, y: 52 },
+    1: { x: 43, y: 10 },  // Uttam Beach — Uttan peninsula, NW coast
+    2: { x: 42, y: 16 },  // Gorai Beach — Gorai headland, west of Borivali
+    3: { x: 48, y: 14 },  // Dahisar — labeled on map upper-center
+    4: { x: 44, y: 14 },  // Borivali — labeled on map upper-center
+    5: { x: 42, y: 28 },  // Malwani (Malad) — Malad west coast
+    6: { x: 40, y: 32 },  // Versova Beach — Andheri west coast sandy strip
+    7: { x: 41, y: 38 },  // Juhu Beach — Juhu sandy strip (labeled on map)
+    8: { x: 54, y: 24 },  // Aarey — large green forest zone east of Borivali
+    9: { x: 62, y: 34 },  // Powai Lake — lake east of Andheri/Hiranandani
+    10: { x: 67, y: 45 },  // Ghatkopar — east Mumbai, below Powai
+    11: { x: 65, y: 14 },  // Thane — labeled top-right of map
+    12: { x: 76, y: 22 },  // Mumbra — northeast of Thane
+    13: { x: 77, y: 56 },  // Vashi Mangrove — Vashi creek/mangrove area
+    14: { x: 71, y: 63 },  // Mankhurd — east Mumbai near Thane Creek mouth
+    15: { x: 67, y: 59 },  // Govandi — between Ghatkopar and Mankhurd
+    16: { x: 61, y: 50 },  // Kurla Railway Track — central east Mumbai
+    17: { x: 55, y: 62 },  // Wadala — between Dadar and eastern suburbs
+    18: { x: 44, y: 92 },  // Geeta Nagar — southern tip near Colaba
+    19: { x: 43, y: 80 },  // Girgaon Chowpatty — Marine Drive north end
+    20: { x: 43, y: 56 },  // Dadar Beach — Dadar, west coast
+    21: { x: 47, y: 52 },  // Mahim / Dharavi — Mahim Bay area
+    22: { x: 42, y: 46 },  // Carter Road Mangrove — Bandra west, Carter Road
 };
 
 // Category legend data
@@ -169,25 +170,50 @@ export const SafaiJourneyMap = () => {
                                                 transform: "translate(-50%, -50%)",
                                             }}
                                         >
-                                            <button
-                                                onClick={() => setSelectedDay(day)}
-                                                className={`relative flex items-center justify-center transition-all duration-200 cursor-pointer
-                                                    ${isSelected
-                                                        ? 'w-10 h-10 md:w-12 md:h-12 ring-4 ring-white shadow-[0_0_20px_rgba(249,115,22,0.4)] scale-110 z-30'
-                                                        : 'w-8 h-8 md:w-10 md:h-10 shadow-lg hover:scale-110 hover:shadow-xl active:scale-95'
-                                                    }
-                                                    rounded-full border-[2.5px] border-white ${colors.pin}`}
-                                                aria-label={`Day ${day.day}: ${day.locationName}`}
-                                            >
-                                                <span className={`font-black text-white leading-none ${isSelected ? 'text-sm md:text-base' : 'text-xs md:text-sm'}`}>
-                                                    {day.day}
-                                                </span>
+                                            <div className="relative group">
+                                                {/* Pin Shape Container */}
+                                                <motion.button
+                                                    onClick={() => setSelectedDay(day)}
+                                                    className={`relative flex flex-col items-center transition-all duration-300 cursor-pointer z-20
+                                                        ${isSelected ? 'scale-125 -translate-y-2' : 'hover:scale-110 hover:-translate-y-1'}
+                                                    `}
+                                                    aria-label={`Day ${day.day}: ${day.locationName}`}
+                                                >
+                                                    {/* Pin Body (Circle) */}
+                                                    <div className={`
+                                                        relative flex items-center justify-center rounded-full border-2 border-white shadow-lg overflow-hidden
+                                                        ${isSelected
+                                                            ? 'w-10 h-10 md:w-12 md:h-12 ring-4 ring-orange-500/20'
+                                                            : 'w-8 h-8 md:w-10 md:h-10'
+                                                        }
+                                                        ${colors.pin}
+                                                    `}>
+                                                        <span className={`font-black text-white leading-none ${isSelected ? 'text-sm md:text-base' : 'text-xs md:text-sm'}`}>
+                                                            {day.day}
+                                                        </span>
 
-                                                {/* Pulse ring for selected */}
-                                                {isSelected && (
-                                                    <span className="absolute inset-0 rounded-full border-2 border-orange-400 animate-ping opacity-30" />
-                                                )}
-                                            </button>
+                                                        {/* Shine effect */}
+                                                        <div className="absolute inset-0 bg-gradient-to-tr from-black/10 to-white/20 pointer-events-none" />
+                                                    </div>
+
+                                                    {/* Pin Tip (Triangle/Diamond) */}
+                                                    <div className={`
+                                                        w-3 h-3 md:w-4 md:h-4 -mt-1.5 md:-mt-2 rotate-45 border-r-2 border-b-2 border-white shadow-[2px_2px_5px_rgba(0,0,0,0.1)]
+                                                        ${colors.pin}
+                                                    `} />
+
+                                                    {/* Selected Pulse */}
+                                                    {isSelected && (
+                                                        <span className="absolute top-0 left-0 w-full h-full rounded-full border-2 border-orange-400 animate-ping opacity-30 -z-10" />
+                                                    )}
+                                                </motion.button>
+
+                                                {/* Base Shadow (on the map) */}
+                                                <div className={`
+                                                    absolute left-1/2 -bottom-1 -translate-x-1/2 w-4 h-1.5 bg-black/20 blur-[2px] rounded-full transition-all duration-300
+                                                    ${isSelected ? 'scale-150 opacity-40' : 'scale-100 opacity-20'}
+                                                `} />
+                                            </div>
 
                                             {/* Hover tooltip */}
                                             <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-3 py-1.5 bg-[#0F172A] text-white text-[10px] md:text-xs font-bold rounded-lg opacity-0 group-hover:opacity-100 transition-all duration-200 whitespace-nowrap pointer-events-none shadow-xl z-40">
