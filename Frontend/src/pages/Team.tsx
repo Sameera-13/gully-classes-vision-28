@@ -39,6 +39,8 @@ import jubairNagori from "@/assets/jubair-nagori.png";
 import saynaRehmani from "@/assets/sayna-Rehmani.jpg";
 import nishaTayde from "@/assets/nisha-tayde.png";
 import mehtabShaikh from "../assets/Mehtab-img.png";
+import hussainShaikh from "../assets/Hussain-img.png";
+
 
 
 
@@ -79,7 +81,7 @@ const TeamMemberCard = ({ member, index, variant = "default" }: { member: TeamMe
                         alt={member.name}
                         loading="lazy"
                         className={`w-full h-full object-cover transition-transform duration-500 object-top 
-                            ${(member.name.includes('Ashish') || member.name.includes('Jubair') || member.name.includes('Sayna') || member.name.includes('Nisha') || member.name.includes('Mehtab')) ? '' :
+                            ${(member.name.includes('Ashish') || member.name.includes('Jubair') || member.name.includes('Sayna') || member.name.includes('Nisha') || member.name.includes('Mehtab') || member.name.includes('Hussain')) ? '' :
 
                                 member.name.includes('Arman') ? 'scale-[1.05] group-hover:scale-100' :
                                     member.name.includes('Munaf') ? 'scale-[1.4] object-[center_25%] group-hover:scale-[1.5]' :
@@ -212,7 +214,8 @@ export default function Team() {
         !m.name.includes('Mira') &&
         !m.name.includes('Ziya') &&
         !m.name.includes('Sayna') &&
-        !m.name.includes('Nisha')
+        !m.name.includes('Nisha') &&
+        !m.name.includes('Hussain')
     );
 
     // Manually add new Core Members (Sajid, Mira, Ziya)
@@ -297,6 +300,16 @@ export default function Team() {
             social_linkedin: '',
             display_order: 14.6
         } as TeamMember,
+        {
+            id: 'hussain-shaikh-manual',
+            name: 'Hussain Shaikh',
+            role: 'Core Team Member',
+            category: 'core',
+            image_url: hussainShaikh,
+            bio: 'Dedicated team member driving our mission forward with passion.',
+            social_linkedin: '',
+            display_order: 14.7
+        } as TeamMember,
 
         {
             id: 'arfat-idrisi-manual',
@@ -335,7 +348,8 @@ export default function Team() {
         !m.name.includes('Sajid') &&
         !m.name.includes('Mira') &&
         !m.name.includes('Ziya') &&
-        !m.name.includes('Raza Ansari')
+        !m.name.includes('Raza Ansari') &&
+        !m.name.includes('Hussain')
     );
 
     // 2. ADVISORY TEAM (Grouped separately as requested)
