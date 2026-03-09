@@ -73,28 +73,28 @@ const SelectedDayPanel = ({ day, onClose }: { day: SafaiJourneyDay; onClose: () 
 // Calibrated against visible landmarks: Borivali, Dahisar, Thane, Juhu Beach,
 // Bandra, Dadar, Marine Drive, Colaba, Vashi, Navi Mumbai
 const adjustedCoordinates: Record<number, { x: number; y: number }> = {
-    1: { x: 43, y: 10 },  // Velankanni Beach — northwest coast peninsula
-    2: { x: 42, y: 16 },  // Gorai Beach — Gorai headland, west of Borivali
-    3: { x: 48, y: 14 },  // Dahisar — labeled on map upper-center
-    4: { x: 44, y: 14 },  // Borivali — labeled on map upper-center
-    5: { x: 42, y: 28 },  // Malwani (Malad) — Malad west coast
-    6: { x: 40, y: 32 },  // Versova Beach — Andheri west coast sandy strip
-    7: { x: 41, y: 38 },  // Juhu Beach — Juhu sandy strip (labeled on map)
-    8: { x: 54, y: 24 },  // Aarey — large green forest zone east of Borivali
-    9: { x: 62, y: 34 },  // Powai Lake — lake east of Andheri/Hiranandani
-    10: { x: 67, y: 45 },  // Ghatkopar — east Mumbai, below Powai
-    11: { x: 65, y: 14 },  // Thane — labeled top-right of map
-    12: { x: 76, y: 22 },  // Mumbra — northeast of Thane
-    13: { x: 77, y: 56 },  // Vashi Mangrove — Vashi creek/mangrove area
-    14: { x: 71, y: 63 },  // Mankhurd — east Mumbai near Thane Creek mouth
-    15: { x: 67, y: 59 },  // Govandi — between Ghatkopar and Mankhurd
-    16: { x: 61, y: 50 },  // Kurla Railway Track — central east Mumbai
-    17: { x: 55, y: 62 },  // Wadala — between Dadar and eastern suburbs
-    18: { x: 44, y: 92 },  // Geeta Nagar — southern tip near Colaba
-    19: { x: 43, y: 80 },  // Girgaon Chowpatty — Marine Drive north end
-    20: { x: 43, y: 56 },  // Dadar Beach — Dadar, west coast
-    21: { x: 47, y: 52 },  // Mahim / Dharavi — Mahim Bay area
-    22: { x: 42, y: 46 },  // Carter Road Mangrove — Bandra west, Carter Road
+    1: { x: 42.5, y: 9.0 },  // Velankanni Beach (Uttan) — north-west coast peninsula
+    2: { x: 42.0, y: 16.5 }, // Gorai Beach — Borivali west coastal area
+    3: { x: 48.0, y: 11.5 }, // Dahisar — north Mumbai, east of Gorai
+    4: { x: 44.5, y: 14.0 }, // Borivali — Borivali West area
+    5: { x: 42.5, y: 27.5 }, // Malwani, Malad — Malad West coastal area
+    6: { x: 40.0, y: 32.5 }, // Versova Beach — Andheri West coast
+    7: { x: 41.5, y: 38.5 }, // Juhu Beach — Juhu coastal strip
+    8: { x: 54.0, y: 24.5 }, // Aarey Forest — Aarey Colony near Powai
+    9: { x: 62.5, y: 33.5 }, // Powai Lake — Powai area lake
+    10: { x: 67.5, y: 45.5 }, // Ghatkopar — east of Powai Lake
+    11: { x: 65.0, y: 14.5 }, // Thane Lake / Thane city area
+    12: { x: 76.5, y: 23.5 }, // Mumbra — east of Thane creek
+    13: { x: 78.5, y: 55.5 }, // Vashi Mangrove — Navi Mumbai, Vashi area
+    14: { x: 71.5, y: 63.5 }, // Mankhurd — Mumbai harbour line area
+    15: { x: 67.5, y: 59.5 }, // Govandi — south of Mankhurd
+    16: { x: 61.5, y: 49.5 }, // Kurla Railway Track — central Mumbai corridor
+    17: { x: 55.5, y: 62.5 }, // Wadala — Wadala East harbour area
+    18: { x: 44.0, y: 93.5 }, // Geeta Nagar — Colaba / Cuffe Parade side south Mumbai
+    19: { x: 43.0, y: 80.5 }, // Girgaon Chowpatty — Marine Drive beach
+    20: { x: 42.5, y: 56.5 }, // Dadar Beach — north of Mahim Bay
+    21: { x: 46.5, y: 51.5 }, // Mahim / Dharavi area — Mahim Bay region
+    22: { x: 41.5, y: 45.5 }, // Carter Road — Bandra West coastal promenade
 };
 
 // Category legend data
