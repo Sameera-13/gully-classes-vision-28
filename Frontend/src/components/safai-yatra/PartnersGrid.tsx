@@ -1,14 +1,18 @@
-import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import oceanOweLogo from "@/assets/ocean-owe-logo.jpg";
 
-interface NgoPartner {
+interface Partner {
     id: number;
     name: string;
     logo?: string;
 }
 
-const ngoPartners: NgoPartner[] = [
+const corporatePartners: Partner[] = Array.from({ length: 22 }, (_, i) => ({
+    id: i + 1,
+    name: `Corporate Partner ${i + 1}`,
+}));
+
+const ngoPartners: Partner[] = [
     { id: 1, name: "Ocean Owe Foundation", logo: oceanOweLogo },
     { id: 2, name: "For Future India" },
     { id: 3, name: "Sparkling wings" },
@@ -33,14 +37,16 @@ const ngoPartners: NgoPartner[] = [
     { id: 22, name: "Sion Youth" },
 ];
 
-const Row1Partners = ngoPartners.slice(0, Math.ceil(ngoPartners.length / 2));
-const Row2Partners = ngoPartners.slice(Math.ceil(ngoPartners.length / 2));
+const localCommunityPartners: Partner[] = Array.from({ length: 22 }, (_, i) => ({
+    id: i + 1,
+    name: `Local Community ${i + 1}`,
+}));
 
-const ScrollRow = ({ partners, direction }: { partners: NgoPartner[], direction: 'left-to-right' | 'right-to-left' }) => {
+const ScrollRow = ({ partners, direction }: { partners: Partner[], direction: 'left-to-right' | 'right-to-left' }) => {
     const scrollRef = useRef<HTMLDivElement>(null);
     const [isHovered, setIsHovered] = useState(false);
 
-    // We duplicate the items 3 times so there's enough runway for both directions
+    // Duplicate 3 times for infinite scroll illusion
     const displayPartners = [...partners, ...partners, ...partners];
 
     useEffect(() => {
@@ -49,13 +55,9 @@ const ScrollRow = ({ partners, direction }: { partners: NgoPartner[], direction:
 
         let animationId: number;
         let lastTimestamp: number;
-        let speed = 0.035; // px per ms - Slow and smooth
+        let speed = 0.04; // px per ms
 
-        // Calculate the width of one single set of partners
-        // We know we duplicated it 3 times, so total width is roughly el.scrollWidth, 
-        // 1 set is el.scrollWidth / 3.
-
-        // Initial setup for row 1 (left to right) meaning we need room to scroll left
+        // Setup
         if (direction === 'left-to-right') {
             const singleSetWidth = el.scrollWidth / 3;
             el.scrollLeft = singleSetWidth * 2 - el.clientWidth;
@@ -70,13 +72,11 @@ const ScrollRow = ({ partners, direction }: { partners: NgoPartner[], direction:
                 const singleSetWidth = el.scrollWidth / 3;
 
                 if (direction === 'right-to-left') {
-                    // Elements move right-to-left -> Viewport moves right
                     el.scrollLeft += speed * delta;
                     if (el.scrollLeft >= singleSetWidth * 2) {
                         el.scrollLeft -= singleSetWidth;
                     }
                 } else {
-                    // 'left-to-right': Elements move left-to-right -> Viewport moves left
                     el.scrollLeft -= speed * delta;
                     if (el.scrollLeft <= singleSetWidth) {
                         el.scrollLeft += singleSetWidth;
@@ -94,7 +94,7 @@ const ScrollRow = ({ partners, direction }: { partners: NgoPartner[], direction:
         <div
             ref={scrollRef}
             className="flex overflow-x-auto overflow-y-hidden"
-            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }} // Hide scrollbar for Firefox/IE
+            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
             onTouchStart={() => setIsHovered(true)}
@@ -104,10 +104,10 @@ const ScrollRow = ({ partners, direction }: { partners: NgoPartner[], direction:
                 {displayPartners.map((partner, idx) => (
                     <div
                         key={`${partner.id}-${idx}`}
-                        className="w-[200px] flex-shrink-0"
+                        className="w-[180px] sm:w-[200px] flex-shrink-0"
                     >
                         <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col items-center justify-between text-center aspect-square hover:shadow-md transition-shadow">
-                            <div className="flex-1 w-full flex items-center justify-center p-2">
+                            <div className="flex-1 w-full flex items-center justify-center p-2 h-[80px]">
                                 {partner.logo ? (
                                     <img
                                         src={partner.logo}
@@ -115,8 +115,8 @@ const ScrollRow = ({ partners, direction }: { partners: NgoPartner[], direction:
                                         className="w-full h-full object-contain"
                                     />
                                 ) : (
-                                    <div className="w-full h-full bg-slate-50 flex items-center justify-center rounded-xl border border-slate-100 mb-2">
-                                        <span className="font-bold text-slate-300 text-2xl uppercase select-none">Logo</span>
+                                    <div className="w-full h-[80px] bg-slate-50 flex items-center justify-center rounded-xl border border-slate-100 mb-2">
+                                        <span className="font-bold text-slate-300 text-xl uppercase select-none">Logo</span>
                                     </div>
                                 )}
                             </div>
@@ -131,33 +131,45 @@ const ScrollRow = ({ partners, direction }: { partners: NgoPartner[], direction:
     );
 };
 
+const PartnerSection = ({ title, partners }: { title: string; partners: Partner[] }) => {
+    const row1 = partners.slice(0, Math.ceil(partners.length / 2));
+    const row2 = partners.slice(Math.ceil(partners.length / 2));
+
+    return (
+        <div className="mb-20 last:mb-0">
+            <div className="text-center mb-10 px-4">
+                <h3 className="text-2xl md:text-4xl font-bold text-slate-900 font-display">
+                    {title}
+                </h3>
+            </div>
+
+            <div className="w-full relative flex flex-col gap-4">
+                <div className="absolute inset-y-0 left-0 w-8 md:w-24 bg-gradient-to-r from-slate-50 to-transparent z-10 pointer-events-none" />
+                <div className="absolute inset-y-0 right-0 w-8 md:w-24 bg-gradient-to-l from-slate-50 to-transparent z-10 pointer-events-none" />
+
+                <ScrollRow partners={row1} direction="left-to-right" />
+                <ScrollRow partners={row2} direction="right-to-left" />
+            </div>
+        </div>
+    );
+};
+
 const PartnersGrid = () => {
     return (
-        <section className="py-20 bg-slate-50 border-y border-slate-200" id="partners">
+        <section className="py-24 bg-slate-50 border-y border-slate-200" id="partners">
             <div className="max-w-[1500px] mx-auto">
-                <div className="text-center mb-12 px-4">
+                <div className="text-center mb-16 px-4">
                     <h2 className="text-3xl md:text-5xl font-bold text-slate-900 mb-4 font-display">
-                        Our NGO Partners
+                        Our Clean Coast Coalition
                     </h2>
                     <p className="text-lg text-slate-600 max-w-2xl mx-auto">
                         A massive movement requires massive support. Meet the organizations powering the Safai Yatra.
                     </p>
                 </div>
 
-                {/* Carousels Wrapper */}
-                <div className="w-full relative flex flex-col gap-6">
-
-                    {/* Shadow Overlays to create smooth fade effect on edges */}
-                    <div className="absolute inset-y-0 left-0 w-8 md:w-24 bg-gradient-to-r from-slate-50 to-transparent z-10 pointer-events-none" />
-                    <div className="absolute inset-y-0 right-0 w-8 md:w-24 bg-gradient-to-l from-slate-50 to-transparent z-10 pointer-events-none" />
-
-                    {/* Row 1 - Left */}
-                    <ScrollRow partners={Row1Partners} direction="left-to-right" />
-
-                    {/* Row 2 - Right to Left */}
-                    <ScrollRow partners={Row2Partners} direction="right-to-left" />
-
-                </div>
+                <PartnerSection title="Corporate Partners" partners={corporatePartners} />
+                <PartnerSection title="NGO Partners" partners={ngoPartners} />
+                <PartnerSection title="Local Community Partners" partners={localCommunityPartners} />
 
                 <div className="mt-16 text-center px-4">
                     <a
