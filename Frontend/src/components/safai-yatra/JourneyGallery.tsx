@@ -2,15 +2,12 @@ import { motion } from "framer-motion";
 
 // Using real assets from assets_list.txt
 import img1 from "@/assets/beach-cleanup-new.jpg";
-import img2 from "@/assets/gallery-6.jpg";
 import img3 from "@/assets/community-visit-walk.jpg";
-import img4 from "@/assets/river-cleanup-logo.png"; // Placeholder for more cleanup, or find another appropriate
 import img5 from "@/assets/beach-cleanup.jpg";
 
 const galleryImages = [
     { src: img1, alt: "Beach Cleanup Drive", colSpan: "md:col-span-2 md:row-span-2" },
-    { src: img5, alt: "Volunteers gathering waste", colSpan: "md:col-span-1 md:row-span-1" },
-    { src: img2, alt: "Before and After transformation", colSpan: "md:col-span-1 md:row-span-1" },
+    { src: img5, alt: "Volunteers gathering waste", colSpan: "md:col-span-2 md:row-span-1" },
     { src: img3, alt: "Community walk for awareness", colSpan: "md:col-span-2 md:row-span-1" },
 ];
 
