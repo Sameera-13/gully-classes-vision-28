@@ -67,7 +67,7 @@ export const ProgramNavigation = () => {
                                     whileHover={{ scale: 1.05 }}
                                     whileTap={{ scale: 0.95 }}
                                     className={cn(
-                                        "flex items-center gap-2 px-4 py-2 rounded-full border transition-all duration-300",
+                                        "flex items-center gap-2 px-3 md:px-4 py-1.5 md:py-2 rounded-full border transition-all duration-300",
                                         isActive
                                             ? cn("border-transparent text-white shadow-md", item.color)
                                             : "border-border bg-white text-muted-foreground hover:border-primary/30 hover:shadow-sm"

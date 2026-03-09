@@ -78,10 +78,10 @@ export function Footer() {
       {/* Main Footer */}
       <div className="py-[40px] md:py-[70px]">
         <div className="container-tight">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
 
             {/* Column 1: Brand & Social */}
-            <div className="flex flex-col items-center md:items-start text-center md:text-left space-y-6">
+            <div className="col-span-2 md:col-span-1 flex flex-col items-center md:items-start text-center md:text-left space-y-6">
               <Link to="/" className="flex flex-col items-center md:items-start gap-4">
                 <div className="w-16 h-16 rounded-full overflow-hidden bg-white shadow-md p-0.5">
                   <img src={logo} alt="Gully Classes Foundation" className="w-full h-full object-cover rounded-full" />
@@ -148,7 +148,7 @@ export function Footer() {
             </div>
 
             {/* Column 4: Contact Info */}
-            <div className="flex flex-col items-start pl-0 md:pl-0 border-none md:border-none">
+            <div className="col-span-2 md:col-span-1 flex flex-col items-start pl-0 md:pl-0 border-none md:border-none">
               <h3 className="text-lg font-bold font-display mb-6 text-white">Contact Us</h3>
               <ul className="space-y-5 w-full">
                 <li className="flex items-start gap-4">

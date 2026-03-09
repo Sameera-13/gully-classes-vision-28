@@ -247,7 +247,7 @@ export function Header() {
                     <div key={item.name} className="space-y-1">
                       <button
                         onClick={() => setMobileAboutOpen(!mobileAboutOpen)}
-                        className="flex items-center justify-between w-full px-4 py-2 font-medium text-white transition-colors hover:bg-white/10 rounded-lg"
+                        className="flex items-center justify-center gap-2 w-full px-4 py-2 font-medium text-white transition-colors hover:bg-white/10 rounded-lg"
                       >
                         {item.name}
                         <ChevronDown
@@ -267,7 +267,7 @@ export function Header() {
                             <div className="pl-6 space-y-1 pb-1">
                               <Link
                                 to="/about"
-                                className={`block px-4 py-2 text-sm rounded-lg transition-colors flex items-center gap-2 ${location.pathname === "/about"
+                                className={`px-4 py-2 text-sm rounded-lg transition-colors flex items-center justify-center gap-2 ${location.pathname === "/about"
                                   ? "bg-white text-primary"
                                   : "text-white/80 hover:bg-white/10"
                                   }`}
@@ -277,7 +277,7 @@ export function Header() {
                               </Link>
                               <Link
                                 to="/team"
-                                className={`block px-4 py-2 text-sm rounded-lg transition-colors flex items-center gap-2 ${location.pathname === "/team"
+                                className={`px-4 py-2 text-sm rounded-lg transition-colors flex items-center justify-center gap-2 ${location.pathname === "/team"
                                   ? "bg-white text-primary"
                                   : "text-white/80 hover:bg-white/10"
                                   }`}
@@ -287,7 +287,7 @@ export function Header() {
                               </Link>
                               <Link
                                 to="/legal"
-                                className={`block px-4 py-2 text-sm rounded-lg transition-colors flex items-center gap-2 ${location.pathname === "/legal"
+                                className={`px-4 py-2 text-sm rounded-lg transition-colors flex items-center justify-center gap-2 ${location.pathname === "/legal"
                                   ? "bg-white text-primary"
                                   : "text-white/80 hover:bg-white/10"
                                   }`}
@@ -297,7 +297,7 @@ export function Header() {
                               </Link>
                               <Link
                                 to="/finance"
-                                className={`block px-4 py-2 text-sm rounded-lg transition-colors flex items-center gap-2 ${location.pathname === "/finance"
+                                className={`px-4 py-2 text-sm rounded-lg transition-colors flex items-center justify-center gap-2 ${location.pathname === "/finance"
                                   ? "bg-white text-primary"
                                   : "text-white/80 hover:bg-white/10"
                                   }`}
@@ -307,7 +307,7 @@ export function Header() {
                               </Link>
                               <Link
                                 to="/annual-report"
-                                className={`block px-4 py-2 text-sm rounded-lg transition-colors flex items-center gap-2 ${location.pathname === "/annual-report"
+                                className={`px-4 py-2 text-sm rounded-lg transition-colors flex items-center justify-center gap-2 ${location.pathname === "/annual-report"
                                   ? "bg-white text-primary"
                                   : "text-white/80 hover:bg-white/10"
                                   }`}
@@ -317,7 +317,7 @@ export function Header() {
                               </Link>
                               <Link
                                 to="/awards"
-                                className={`block px-4 py-2 text-sm rounded-lg transition-colors flex items-center gap-2 ${location.pathname === "/awards"
+                                className={`px-4 py-2 text-sm rounded-lg transition-colors flex items-center justify-center gap-2 ${location.pathname === "/awards"
                                   ? "bg-white text-primary"
                                   : "text-white/80 hover:bg-white/10"
                                   }`}
@@ -338,7 +338,7 @@ export function Header() {
                     <div key={item.name} className="space-y-1">
                       <button
                         onClick={() => setMobileGetInvolvedOpen(!mobileGetInvolvedOpen)}
-                        className="flex items-center justify-between w-full px-4 py-2 font-medium text-white transition-colors hover:bg-white/10 rounded-lg"
+                        className="flex items-center justify-center gap-2 w-full px-4 py-2 font-medium text-white transition-colors hover:bg-white/10 rounded-lg"
                       >
                         {item.name}
                         <ChevronDown
@@ -358,7 +358,7 @@ export function Header() {
                             <div className="pl-6 space-y-1 pb-1">
                               <Link
                                 to="/volunteer"
-                                className={`block px-4 py-2 text-sm rounded-lg transition-colors ${location.pathname === "/volunteer"
+                                className={`block w-full text-center px-4 py-2 text-sm rounded-lg transition-colors ${location.pathname === "/volunteer"
                                   ? "bg-white text-primary"
                                   : "text-white/80 hover:bg-white/10"
                                   }`}
@@ -367,7 +367,7 @@ export function Header() {
                               </Link>
                               <Link
                                 to="/internship"
-                                className={`block px-4 py-2 text-sm rounded-lg transition-colors ${location.pathname === "/internship"
+                                className={`block w-full text-center px-4 py-2 text-sm rounded-lg transition-colors ${location.pathname === "/internship"
                                   ? "bg-white text-primary"
                                   : "text-white/80 hover:bg-white/10"
                                   }`}
@@ -376,7 +376,7 @@ export function Header() {
                               </Link>
                               <Link
                                 to="/contact"
-                                className={`block px-4 py-2 text-sm rounded-lg transition-colors ${location.pathname === "/contact"
+                                className={`block w-full text-center px-4 py-2 text-sm rounded-lg transition-colors ${location.pathname === "/contact"
                                   ? "bg-white text-primary"
                                   : "text-white/80 hover:bg-white/10"
                                   }`}
@@ -395,7 +395,7 @@ export function Header() {
                   <Link
                     key={item.name}
                     to={item.href}
-                    className={`block px-4 py-3 rounded-lg font-medium transition-colors ${location.pathname === item.href
+                    className={`block w-full text-center px-4 py-3 rounded-lg font-medium transition-colors ${location.pathname === item.href
                       ? "bg-white text-primary"
                       : "text-white hover:bg-white/10"
                       }`}

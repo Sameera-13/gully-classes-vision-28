@@ -599,10 +599,10 @@ export default function Team() {
                 <div className="sticky top-16 z-30 bg-background/80 backdrop-blur-md border-b">
                     <div className="container mx-auto px-4 py-4">
                         <div className="flex justify-center">
-                            <div className="bg-muted p-1 rounded-full inline-flex">
+                            <div className="bg-muted p-1 rounded-xl lg:rounded-full flex flex-wrap md:flex-nowrap justify-center gap-1 md:gap-0">
                                 <button
                                     onClick={() => setActiveTeam("mumbai")}
-                                    className={`px-8 py-2 rounded-full text-sm font-bold transition-all ${activeTeam === "mumbai"
+                                    className={`px-4 md:px-8 py-2 rounded-full text-xs md:text-sm font-bold transition-all whitespace-nowrap ${activeTeam === "mumbai"
                                         ? "bg-white text-primary shadow-sm"
                                         : "text-muted-foreground hover:text-foreground"
                                         }`}
@@ -611,7 +611,7 @@ export default function Team() {
                                 </button>
                                 <button
                                     onClick={() => setActiveTeam("advisory")}
-                                    className={`px-8 py-2 rounded-full text-sm font-bold transition-all ${activeTeam === "advisory"
+                                    className={`px-4 md:px-8 py-2 rounded-full text-xs md:text-sm font-bold transition-all whitespace-nowrap ${activeTeam === "advisory"
                                         ? "bg-white text-primary shadow-sm"
                                         : "text-muted-foreground hover:text-foreground"
                                         }`}
@@ -620,7 +620,7 @@ export default function Team() {
                                 </button>
                                 <button
                                     onClick={() => setActiveTeam("rajasthan")}
-                                    className={`px-8 py-2 rounded-full text-sm font-bold transition-all ${activeTeam === "rajasthan"
+                                    className={`px-4 md:px-8 py-2 rounded-full text-xs md:text-sm font-bold transition-all whitespace-nowrap ${activeTeam === "rajasthan"
                                         ? "bg-white text-primary shadow-sm"
                                         : "text-muted-foreground hover:text-foreground"
                                         }`}
@@ -629,7 +629,7 @@ export default function Team() {
                                 </button>
                                 <button
                                     onClick={() => setActiveTeam("young")}
-                                    className={`px-8 py-2 rounded-full text-sm font-bold transition-all ${activeTeam === "young"
+                                    className={`px-4 md:px-8 py-2 rounded-full text-xs md:text-sm font-bold transition-all whitespace-nowrap ${activeTeam === "young"
                                         ? "bg-white text-primary shadow-sm"
                                         : "text-muted-foreground hover:text-foreground"
                                         }`}
