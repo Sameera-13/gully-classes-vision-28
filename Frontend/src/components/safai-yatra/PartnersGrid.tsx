@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import oceanOweLogo from "@/assets/ocean-owe-logo.jpg";
 import forFutureIndiaLogo from "@/assets/for-future-india.png";
+import sparklingWingsLogo from "@/assets/sparkling-wings.png";
 
 interface Partner {
     id: number;
@@ -16,7 +17,7 @@ const corporatePartners: Partner[] = Array.from({ length: 22 }, (_, i) => ({
 const ngoPartners: Partner[] = [
     { id: 1, name: "Ocean Owe Foundation", logo: oceanOweLogo },
     { id: 2, name: "For Future India", logo: forFutureIndiaLogo },
-    { id: 3, name: "Sparkling wings" },
+    { id: 3, name: "Sparkling wings", logo: sparklingWingsLogo },
     { id: 4, name: "Junon Foundation" },
     { id: 5, name: "Gurukul and ISM School" },
     { id: 6, name: "Wagoba Foundation" },
