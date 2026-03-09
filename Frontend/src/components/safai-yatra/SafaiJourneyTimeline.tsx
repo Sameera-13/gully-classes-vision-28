@@ -361,12 +361,6 @@ const MobileCard = ({ day }: { day: any }) => (
         {/* Layer 1: Background */}
         <div className="absolute inset-x-1 inset-y-0 bg-white border border-slate-200 rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.04)] z-[1]" />
 
-        {/* Layer 3: Anchor */}
-        <div
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full border-[2.5px] border-[#4a4f57] bg-white z-[3]"
-            style={{ marginTop: '-4px' }} // Adjust for visual center
-        />
-
         {/* Layer 3: Top accent */}
         <div className="absolute top-0 inset-x-1 h-1 bg-gradient-to-r from-[#F97316] to-[#10B981] rounded-t-xl z-[3]" />
 
