@@ -40,7 +40,7 @@ export const safaiJourneyData: SafaiJourneyDay[] = [
     { day: 7, date: "Apr 18, 2026", category: "Beach", locationName: "Juhu Beach", partner: "Juhu Citizens", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 41, y: 38 }, status: 'upcoming' },
     { day: 8, date: "Apr 19, 2026", category: "Garden", locationName: "Aarey", partner: "Seeds of Banyan", partnerLogo: seedsOfBanyanLogo, volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 54, y: 24 }, status: 'upcoming' },
     { day: 9, date: "Apr 20, 2026", category: "Lake", locationName: "Powai Lake", partner: "Powai Forum", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 62, y: 34 }, status: 'upcoming' },
-    { day: 10, date: "Apr 21, 2026", category: "Garden", locationName: "Ghatkopar", partner: "Ghatkopar Friends", partnerLogo: gcfLogo, volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 67, y: 45 }, status: 'upcoming' },
+    { day: 10, date: "Apr 21, 2026", category: "Garden", locationName: "Ghatkopar", partner: "Gully Classes", partnerLogo: gcfLogo, volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 67, y: 45 }, status: 'upcoming' },
     { day: 11, date: "Apr 22, 2026", category: "Lake", locationName: "Thane", partner: "Thane Watch", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 65, y: 14 }, status: 'upcoming' },
     { day: 12, date: "Apr 23, 2026", category: "Gully", locationName: "Mumbra", partner: "Mumbra Youth", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 76, y: 22 }, status: 'upcoming' },
     { day: 13, date: "Apr 24, 2026", category: "Mangrove", locationName: "Vashi Mangrove", partner: "Vashi Guardians", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 77, y: 56 }, status: 'upcoming' },

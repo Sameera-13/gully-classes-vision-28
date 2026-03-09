@@ -28,7 +28,7 @@ const ngoPartners: Partner[] = [
     { id: 7, name: "Juhu Citizens" },
     { id: 8, name: "Seeds of Banyan", logo: seedsOfBanyanLogo },
     { id: 9, name: "Powai Forum" },
-    { id: 10, name: "G-C-F", logo: gcfLogo },
+    { id: 10, name: "Gully Classes", logo: gcfLogo },
     { id: 11, name: "Thane Watch" },
     { id: 12, name: "Mumbra Youth" },
     { id: 13, name: "Vashi Guardians" },
