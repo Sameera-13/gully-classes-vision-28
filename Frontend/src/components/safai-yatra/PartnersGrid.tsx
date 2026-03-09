@@ -47,7 +47,7 @@ const PartnersGrid = () => {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ duration: 0.4, delay: idx * 0.1 }}
-                                    className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center justify-center text-center aspect-square grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer"
+                                    className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center justify-center text-center aspect-square hover:shadow-md hover:-translate-y-1 transition-all duration-300 cursor-pointer"
                                     title={partner.name}
                                 >
                                     <span className="font-bold text-slate-800 text-sm">
