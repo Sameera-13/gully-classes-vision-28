@@ -1,10 +1,24 @@
 import { motion } from "framer-motion";
+import oceanOweLogo from "@/assets/ocean-owe-logo.jpg";
 
-const partners = Array.from({ length: 12 }, (_, i) => ({
-    id: i,
-    name: `Partner Organization ${i + 1}`,
-    type: i < 4 ? "Corporate CSR" : i < 8 ? "NGO Partner" : "Local Community",
-}));
+type PartnerType = "Corporate CSR" | "NGO Partner" | "Local Community";
+
+const partners: { id: number; name: string; type: PartnerType; logo?: string }[] = [
+    { id: 1, name: "Ocean Owe Foundation", type: "NGO Partner", logo: oceanOweLogo },
+    { id: 2, name: "For Future India", type: "NGO Partner" },
+    { id: 3, name: "Sparkling wings", type: "NGO Partner" },
+    { id: 4, name: "Junon Foundation", type: "NGO Partner" },
+    { id: 5, name: "Gurukul and ISM School", type: "NGO Partner" },
+    { id: 6, name: "Wagoba Foundation", type: "NGO Partner" },
+    { id: 7, name: "Corporate CSR 1", type: "Corporate CSR" },
+    { id: 8, name: "Corporate CSR 2", type: "Corporate CSR" },
+    { id: 9, name: "Corporate CSR 3", type: "Corporate CSR" },
+    { id: 10, name: "Corporate CSR 4", type: "Corporate CSR" },
+    { id: 11, name: "Local Community 1", type: "Local Community" },
+    { id: 12, name: "Local Community 2", type: "Local Community" },
+    { id: 13, name: "Local Community 3", type: "Local Community" },
+    { id: 14, name: "Local Community 4", type: "Local Community" },
+];
 
 const PartnersGrid = () => {
     return (
@@ -36,7 +50,13 @@ const PartnersGrid = () => {
                                     className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center justify-center text-center aspect-square grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer"
                                     title={partner.name}
                                 >
-                                    <span className="font-bold text-slate-800 text-sm">{partner.name}</span>
+                                    <span className="font-bold text-slate-800 text-sm">
+                                        {partner.logo ? (
+                                            <img src={partner.logo} alt={partner.name} className="w-full h-full object-contain mix-blend-multiply" />
+                                        ) : (
+                                            partner.name
+                                        )}
+                                    </span>
                                 </motion.div>
                             ))}
                         </div>
