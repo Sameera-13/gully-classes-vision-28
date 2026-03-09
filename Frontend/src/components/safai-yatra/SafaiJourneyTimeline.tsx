@@ -377,9 +377,14 @@ const MobileCard = ({ day }: { day: any }) => (
                 <h3 className="text-[13px] font-bold text-[#0F172A] text-center leading-tight line-clamp-2 px-1">
                     {day.locationName}
                 </h3>
-                <p className="text-[10px] text-slate-500 font-medium mt-1">
+                <p className="text-[10px] text-slate-500 font-medium mt-0.5">
                     {day.date}
                 </p>
+                {day.partner && (
+                    <p className="text-[9px] text-slate-400 font-bold mt-1 uppercase tracking-tight truncate w-full text-center px-2">
+                        {day.partner}
+                    </p>
+                )}
             </div>
 
             <div className="w-full py-1.5 bg-slate-900 text-white text-[9px] font-bold rounded-lg text-center uppercase tracking-wider mt-auto">
