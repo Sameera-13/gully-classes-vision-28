@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import logo from "@/assets/gully-classes-logo-new.jpg";
 import empowerLogo from "@/assets/empower-logo.png";
 import gullyStrayCareLogo from "@/assets/gully_stray_care_logo_v2.jpg";
+import safaiYatraLogo from "@/assets/safai-yatra-logo.jpg";
 
 const navigation = [
   { name: "Home", href: "/" },
@@ -53,7 +54,20 @@ export function Header() {
           </Link>
 
           {/* Desktop CTA Buttons */}
-          <div className="hidden lg:flex items-center gap-4 ml-auto">
+          <div className="hidden lg:flex items-center gap-5 ml-auto">
+            {/* Safai Yatra Logo */}
+            <Link
+              to="/safai-yatra"
+              className="flex items-center hover:scale-105 transition-transform"
+              title="Safai Yatra"
+            >
+              <img
+                src={safaiYatraLogo}
+                alt="Safai Yatra"
+                className="h-10 w-auto object-contain"
+              />
+            </Link>
+
             <a
               href="https://empowerstop.com"
               target="_blank"
@@ -95,16 +109,28 @@ export function Header() {
           </div>
 
           {/* Mobile Menu Button - Fixed in Right Side Corner */}
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="lg:hidden w-9 h-9 items-center justify-center rounded-lg text-foreground transition-colors ml-auto flex p-0 bg-transparent"
-          >
-            {isOpen ? (
-              <X className="w-[22px] h-[22px]" />
-            ) : (
-              <Menu className="w-[22px] h-[22px]" />
-            )}
-          </button>
+          <div className="lg:hidden flex items-center gap-3 ml-auto">
+            <Link
+              to="/safai-yatra"
+              className="flex items-center"
+            >
+              <img
+                src={safaiYatraLogo}
+                alt="Safai Yatra"
+                className="h-8 w-auto object-contain"
+              />
+            </Link>
+            <button
+              onClick={() => setIsOpen(!isOpen)}
+              className="w-9 h-9 flex items-center justify-center rounded-lg text-foreground transition-colors p-0 bg-transparent"
+            >
+              {isOpen ? (
+                <X className="w-[22px] h-[22px]" />
+              ) : (
+                <Menu className="w-[22px] h-[22px]" />
+              )}
+            </button>
+          </div>
         </div>
       </div>
 
