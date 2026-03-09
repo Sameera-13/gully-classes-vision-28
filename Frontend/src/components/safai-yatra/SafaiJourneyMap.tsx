@@ -73,7 +73,7 @@ const SelectedDayPanel = ({ day, onClose }: { day: SafaiJourneyDay; onClose: () 
 // Calibrated against visible landmarks: Borivali, Dahisar, Thane, Juhu Beach,
 // Bandra, Dadar, Marine Drive, Colaba, Vashi, Navi Mumbai
 const adjustedCoordinates: Record<number, { x: number; y: number }> = {
-    1: { x: 43, y: 10 },  // Valkane Beach — northwest coast peninsula
+    1: { x: 43, y: 10 },  // Velankanni Beach — northwest coast peninsula
     2: { x: 42, y: 16 },  // Gorai Beach — Gorai headland, west of Borivali
     3: { x: 48, y: 14 },  // Dahisar — labeled on map upper-center
     4: { x: 44, y: 14 },  // Borivali — labeled on map upper-center
