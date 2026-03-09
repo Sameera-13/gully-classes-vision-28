@@ -10,6 +10,7 @@ import educationGroup from "@/assets/education-group.jpg";
 import womenEmpowerment from "@/assets/women-empowerment-new.jpg";
 import animalWelfare from "@/assets/animal-welfare.jpg";
 import beachCleanup from "@/assets/beach-cleanup.jpg";
+import safaiYatraHome from "@/assets/safai-yatra-home.jpg";
 
 import { programs } from "@/data/programsData";
 
@@ -47,7 +48,7 @@ export default function OurWork() {
             { src: educationGroup, label: "Education", pos: "object-center" },
             { src: womenEmpowerment, label: "Women Empowerment", pos: "object-center" },
             { src: animalWelfare, label: "Animal Welfare", pos: "object-center" },
-            { src: beachCleanup, label: "Environment", pos: "object-center" },
+            { src: safaiYatraHome, label: "Safai Yatra", pos: "object-center" },
           ].map((item, i) => (
             <motion.div
               key={i}
