@@ -29,6 +29,7 @@ import heroGroup from "@/assets/hero-group-photo.jpg";
 import heroRiver from "@/assets/hero-river-cleanup.jpg";
 import womenEmpowerment from "@/assets/women-empowerment-new.jpg";
 import educationGroup from "@/assets/education-group.jpg";
+import safaiYatraHome from "@/assets/safai-yatra-home.jpg";
 
 // Restoring missing imports for other sections
 import aboutStudent from "@/assets/education-class.jpg";
@@ -38,34 +39,41 @@ import childDevelopment from "@/assets/child-development-new.jpg";
 const heroSlides = [
   {
     id: 0,
+    image: safaiYatraHome,
+    title: "Safai Yatra 2026",
+    highlight: "Cleaner Mumbai, Greener Tomorrow",
+    description: "Join our 22-day movement to clean up Mumbai's beaches, lakes, and gardens. Be the change our environment needs. Register and make an impact today!"
+  },
+  {
+    id: 1,
     image: ramadanHeroFull,
     title: "Ramadan 2026 Mumbai",
     highlight: "Maximize Your Rewards",
     description: "Support Mumbai's children through Zakat, Fitra, and Sadaqah. Your local charity provides education and meals to those in need in Dharavi, Kurla, and across Mumbai."
   },
   {
-    id: 1,
+    id: 2,
     image: heroGroup,
     title: "Together, We Can",
     highlight: "Build a Brighter Future",
     description: "Gully Classes Foundation is a non-profit organization dedicated to improving lives through education, women empowerment, animal welfare, environmental action, and poverty relief."
   },
   {
-    id: 2,
+    id: 3,
     image: educationGroup,
     title: "Empowering Minds",
     highlight: "Through Quality Education",
     description: "Providing free, quality education to underprivileged children, bridging the gap and opening doors to a world of opportunities."
   },
   {
-    id: 3,
+    id: 4,
     image: womenEmpowerment,
     title: "Supporting Women",
     highlight: "Creating Independence",
     description: "Empowering women through skill development and vocational training to build sustainable livelihoods and self-reliance."
   },
   {
-    id: 4,
+    id: 5,
     image: heroRiver,
     title: "Building Stronger",
     highlight: "Communities Together",
