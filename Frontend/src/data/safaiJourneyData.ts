@@ -1,3 +1,5 @@
+import oceanOweLogo from "@/assets/ocean-owe-logo.jpg";
+
 export type CleanupCategory = 'Beach' | 'Garden' | 'Gully' | 'Lake' | 'Mangrove' | 'Railway Tracker';
 
 export interface SafaiJourneyDay {
@@ -6,6 +8,7 @@ export interface SafaiJourneyDay {
     category: CleanupCategory;
     locationName: string;
     partner: string;
+    partnerLogo?: string;
     volunteers: number;
     wasteCollectedKg: number;
     coordinates: { x: number; y: number }; // Percentage 0-100 for map placement
@@ -22,7 +25,7 @@ export const categoryColors: Record<CleanupCategory, { border: string; bg: strin
 };
 
 export const safaiJourneyData: SafaiJourneyDay[] = [
-    { day: 1, date: "Apr 12, 2026", category: "Beach", locationName: "Velankanni Beach", partner: "Ocean Owe Foundation", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 43, y: 10 }, status: 'upcoming' },
+    { day: 1, date: "Apr 12, 2026", category: "Beach", locationName: "Velankanni Beach", partner: "Ocean Owe Foundation", partnerLogo: oceanOweLogo, volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 43, y: 10 }, status: 'upcoming' },
     { day: 2, date: "Apr 13, 2026", category: "Beach", locationName: "Gorai Beach", partner: "For Future India", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 42, y: 16 }, status: 'upcoming' },
     { day: 3, date: "Apr 14, 2026", category: "Garden", locationName: "Dahisar", partner: "Sparkling wings", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 48, y: 14 }, status: 'upcoming' },
     { day: 4, date: "Apr 15, 2026", category: "Gully", locationName: "Borivali", partner: "Junon Foundation", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 44, y: 14 }, status: 'upcoming' },

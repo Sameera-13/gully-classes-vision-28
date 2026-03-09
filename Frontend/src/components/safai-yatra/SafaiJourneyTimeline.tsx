@@ -238,9 +238,16 @@ const Card = ({ day }: { day: any }) => {
                         {day.category}
                     </span>
                     {day.partner && (
-                        <p className="text-[14px] font-medium text-slate-600 leading-tight line-clamp-1 mt-1">
-                            <Users className="w-3.5 h-3.5 inline mr-1 text-slate-400" />{day.partner}
-                        </p>
+                        <div className="flex items-center gap-1.5 mt-1">
+                            {day.partnerLogo ? (
+                                <img src={day.partnerLogo} alt={day.partner} className="w-5 h-5 object-contain rounded-sm" />
+                            ) : (
+                                <Users className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                            )}
+                            <p className="text-[14px] font-medium text-slate-600 leading-tight line-clamp-1">
+                                {day.partner}
+                            </p>
+                        </div>
                     )}
                 </div>
 
@@ -381,9 +388,14 @@ const MobileCard = ({ day }: { day: any }) => (
                     {day.date}
                 </p>
                 {day.partner && (
-                    <p className="text-[9px] text-slate-400 font-bold mt-1 uppercase tracking-tight truncate w-full text-center px-2">
-                        {day.partner}
-                    </p>
+                    <div className="flex flex-col items-center gap-1 mt-1 w-full justify-center">
+                        {day.partnerLogo && (
+                            <img src={day.partnerLogo} alt={day.partner} className="w-5 h-5 object-contain rounded-sm" />
+                        )}
+                        <p className="text-[9px] text-slate-400 font-bold uppercase tracking-tight truncate w-full text-center px-2">
+                            {day.partner}
+                        </p>
+                    </div>
                 )}
             </div>
 
