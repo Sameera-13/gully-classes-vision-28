@@ -23,7 +23,7 @@ const HeroSection = () => {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6 }}
                     >
-                        <span className="inline-block px-4 py-1.5 mb-6 text-sm font-semibold tracking-wider text-orange-400 uppercase bg-orange-500/10 border border-orange-500/20 rounded-full backdrop-blur-sm">
+                        <span className="inline-block px-4 sm:px-6 py-2 mb-6 text-xs sm:text-sm font-semibold tracking-wider text-center text-orange-400 uppercase bg-orange-500/10 border border-orange-500/20 rounded-2xl md:rounded-full backdrop-blur-sm">
                             A Citywide Movement for Environmental Responsibility.
                         </span>
                     </motion.div>
