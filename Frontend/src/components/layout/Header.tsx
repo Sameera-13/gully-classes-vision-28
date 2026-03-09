@@ -55,19 +55,6 @@ export function Header() {
 
           {/* Desktop CTA Buttons */}
           <div className="hidden lg:flex items-center gap-5 ml-auto">
-            {/* Safai Yatra Logo */}
-            <Link
-              to="/safai-yatra"
-              className="flex items-center hover:scale-105 transition-transform"
-              title="Safai Yatra"
-            >
-              <img
-                src={safaiYatraLogo}
-                alt="Safai Yatra"
-                className="h-10 w-auto object-contain"
-              />
-            </Link>
-
             <a
               href="https://empowerstop.com"
               target="_blank"
@@ -94,6 +81,19 @@ export function Header() {
                 className="h-10 w-10 object-cover rounded-full shadow-sm"
               />
             </a>
+
+            {/* Safai Yatra Logo */}
+            <Link
+              to="/safai-yatra"
+              className="flex items-center hover:scale-110 transition-transform px-1"
+              title="Safai Yatra"
+            >
+              <img
+                src={safaiYatraLogo}
+                alt="Safai Yatra"
+                className="h-12 w-auto object-contain"
+              />
+            </Link>
             <Link to="/zakat">
               <Button className="gap-2 py-2 px-6 h-auto text-sm shadow-md hover:shadow-lg transition-all duration-300 bg-emerald-600 hover:bg-emerald-700 text-white border-none">
                 <HeartHandshake className="w-4 h-4" />
