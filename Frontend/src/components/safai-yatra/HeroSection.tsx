@@ -22,8 +22,9 @@ const HeroSection = () => {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6 }}
+                        className="flex justify-center md:justify-start w-full"
                     >
-                        <span className="inline-block px-4 sm:px-6 py-2 mb-6 text-xs sm:text-sm font-semibold tracking-wider text-center text-orange-400 uppercase bg-orange-500/10 border border-orange-500/20 rounded-2xl md:rounded-full backdrop-blur-sm">
+                        <span className="inline-block w-fit max-w-[280px] md:max-w-none px-5 md:px-5 py-2.5 md:py-1.5 mb-6 text-[13px] md:text-sm font-semibold tracking-wider text-center md:text-left text-orange-400 uppercase bg-orange-500/10 border border-orange-500/20 rounded-[28px] md:rounded-full backdrop-blur-sm leading-[1.5]">
                             A Citywide Movement for Environmental Responsibility.
                         </span>
                     </motion.div>
