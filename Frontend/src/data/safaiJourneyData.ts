@@ -24,9 +24,9 @@ export const categoryColors: Record<CleanupCategory, { border: string; bg: strin
 export const safaiJourneyData: SafaiJourneyDay[] = [
     { day: 1, date: "Apr 12, 2026", category: "Beach", locationName: "Velankanni Beach", partner: "Ocean Owe Foundation", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 43, y: 10 }, status: 'upcoming' },
     { day: 2, date: "Apr 13, 2026", category: "Beach", locationName: "Gorai Beach", partner: "For Future India", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 42, y: 16 }, status: 'upcoming' },
-    { day: 3, date: "Apr 14, 2026", category: "Garden", locationName: "Dahisar", partner: "Dahisar Locals", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 48, y: 14 }, status: 'upcoming' },
-    { day: 4, date: "Apr 15, 2026", category: "Gully", locationName: "Borivali", partner: "Borivali Cleaners", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 44, y: 14 }, status: 'upcoming' },
-    { day: 5, date: "Apr 16, 2026", category: "Gully", locationName: "Malwani, Malad", partner: "Malwani Youth", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 42, y: 28 }, status: 'upcoming' },
+    { day: 3, date: "Apr 14, 2026", category: "Garden", locationName: "Dahisar", partner: "Sparkling wings", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 48, y: 14 }, status: 'upcoming' },
+    { day: 4, date: "Apr 15, 2026", category: "Gully", locationName: "Borivali", partner: "Junon Foundation", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 44, y: 14 }, status: 'upcoming' },
+    { day: 5, date: "Apr 16, 2026", category: "Gully", locationName: "Malwani, Malad", partner: "Gurukul and ISM School", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 42, y: 28 }, status: 'upcoming' },
     { day: 6, date: "Apr 17, 2026", category: "Beach", locationName: "Versova Beach", partner: "Versova Rescue", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 40, y: 32 }, status: 'upcoming' },
     { day: 7, date: "Apr 18, 2026", category: "Beach", locationName: "Juhu Beach", partner: "Juhu Citizens", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 41, y: 38 }, status: 'upcoming' },
     { day: 8, date: "Apr 19, 2026", category: "Garden", locationName: "Aarey", partner: "Save Aarey", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 54, y: 24 }, status: 'upcoming' },
