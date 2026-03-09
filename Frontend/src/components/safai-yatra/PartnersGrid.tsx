@@ -3,6 +3,7 @@ import oceanOweLogo from "@/assets/ocean-owe-logo.jpg";
 import forFutureIndiaLogo from "@/assets/for-future-india.png";
 import sparklingWingsLogo from "@/assets/sparkling-wings.png";
 import junoonFoundationLogo from "@/assets/junoon-foundation.jpg";
+import wagobaFoundationLogo from "@/assets/wagoba-foundation.png";
 
 interface Partner {
     id: number;
@@ -21,7 +22,7 @@ const ngoPartners: Partner[] = [
     { id: 3, name: "Sparkling wings", logo: sparklingWingsLogo },
     { id: 4, name: "Junoon Foundation", logo: junoonFoundationLogo },
     { id: 5, name: "Gurukul and ISM School" },
-    { id: 6, name: "Wagoba Foundation" },
+    { id: 6, name: "Wagoba Foundation", logo: wagobaFoundationLogo },
     { id: 7, name: "Juhu Citizens" },
     { id: 8, name: "Seeds of Banyan" },
     { id: 9, name: "Powai Forum" },

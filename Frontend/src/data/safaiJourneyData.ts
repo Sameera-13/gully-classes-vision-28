@@ -2,6 +2,7 @@ import oceanOweLogo from "@/assets/ocean-owe-logo.jpg";
 import forFutureIndiaLogo from "@/assets/for-future-india.png";
 import sparklingWingsLogo from "@/assets/sparkling-wings.png";
 import junoonFoundationLogo from "@/assets/junoon-foundation.jpg";
+import wagobaFoundationLogo from "@/assets/wagoba-foundation.png";
 
 export type CleanupCategory = 'Beach' | 'Garden' | 'Gully' | 'Lake' | 'Mangrove' | 'Railway Tracker';
 
@@ -33,7 +34,7 @@ export const safaiJourneyData: SafaiJourneyDay[] = [
     { day: 3, date: "Apr 14, 2026", category: "Garden", locationName: "Dahisar", partner: "Sparkling wings", partnerLogo: sparklingWingsLogo, volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 48, y: 14 }, status: 'upcoming' },
     { day: 4, date: "Apr 15, 2026", category: "Gully", locationName: "Borivali", partner: "Junoon Foundation", partnerLogo: junoonFoundationLogo, volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 44, y: 14 }, status: 'upcoming' },
     { day: 5, date: "Apr 16, 2026", category: "Gully", locationName: "Malwani, Malad", partner: "Gurukul and ISM School", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 42, y: 28 }, status: 'upcoming' },
-    { day: 6, date: "Apr 17, 2026", category: "Beach", locationName: "Versova Beach", partner: "Wagoba Foundation", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 40, y: 32 }, status: 'upcoming' },
+    { day: 6, date: "Apr 17, 2026", category: "Beach", locationName: "Versova Beach", partner: "Wagoba Foundation", partnerLogo: wagobaFoundationLogo, volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 40, y: 32 }, status: 'upcoming' },
     { day: 7, date: "Apr 18, 2026", category: "Beach", locationName: "Juhu Beach", partner: "Juhu Citizens", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 41, y: 38 }, status: 'upcoming' },
     { day: 8, date: "Apr 19, 2026", category: "Garden", locationName: "Aarey", partner: "Seeds of Banyan", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 54, y: 24 }, status: 'upcoming' },
     { day: 9, date: "Apr 20, 2026", category: "Lake", locationName: "Powai Lake", partner: "Powai Forum", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 62, y: 34 }, status: 'upcoming' },
