@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import logo from "@/assets/gully-classes-logo-new.jpg";
 import empowerLogo from "@/assets/empower-logo.png";
 import gullyStrayCareLogo from "@/assets/gully_stray_care_logo_v2.jpg";
-import safaiYatraLogo from "@/assets/safai-yatra-logo.jpg";
+import safaiYatraLogo from "@/assets/safai-yatra.png";
 
 const navigation = [
   { name: "Home", href: "/" },
