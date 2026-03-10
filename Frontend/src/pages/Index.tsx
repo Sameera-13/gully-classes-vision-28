@@ -206,14 +206,25 @@ export default function Index() {
                         Donate Now
                       </Button>
                     </Link>
-                    <Link to="/zakat" className="w-full sm:w-auto">
-                      <Button
-                        className="w-full sm:w-auto btn-hero bg-emerald-600 text-white border-2 border-emerald-600 hover:bg-emerald-700 hover:border-emerald-700 transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-xl hover:shadow-2xl group text-base lg:text-lg px-6 py-3 min-h-[48px] h-auto"
-                      >
-                        Zakat
-                        <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
-                      </Button>
-                    </Link>
+                    {heroSlides[currentSlide].id === 0 ? (
+                      <Link to="/safai-yatra" className="w-full sm:w-auto">
+                        <Button
+                          className="w-full sm:w-auto btn-hero bg-[#F59E0B] text-white border-2 border-[#F59E0B] hover:bg-[#D97706] hover:border-[#D97706] transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-xl hover:shadow-2xl group text-base lg:text-lg px-6 py-3 min-h-[48px] h-auto"
+                        >
+                          Join the Yatra
+                          <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
+                        </Button>
+                      </Link>
+                    ) : (
+                      <Link to="/zakat" className="w-full sm:w-auto">
+                        <Button
+                          className="w-full sm:w-auto btn-hero bg-emerald-600 text-white border-2 border-emerald-600 hover:bg-emerald-700 hover:border-emerald-700 transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-xl hover:shadow-2xl group text-base lg:text-lg px-6 py-3 min-h-[48px] h-auto"
+                        >
+                          Zakat
+                          <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
+                        </Button>
+                      </Link>
+                    )}
                   </div>
                 </motion.div>
               </AnimatePresence>

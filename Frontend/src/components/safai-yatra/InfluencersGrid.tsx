@@ -1,14 +1,26 @@
 import { motion } from "framer-motion";
 import { AtSign, MapPin, User } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import salehaImg from "@/assets/saleh-fatma-influncer.JPG";
 
 // Placeholder data for 20+ influencers
-const influencersData = Array.from({ length: 22 }, (_, i) => ({
-    id: i + 1,
-    name: `Influencer Name ${i + 1}`,
-    handle: `@influencer${i + 1}`,
-    location: ["Juhu Beach, Mumbai", "Marina Beach, Chennai", "Baga Beach, Goa", "Rushikonda, Vizag"][Math.floor(Math.random() * 4)],
-}));
+const influencersData = Array.from({ length: 22 }, (_, i) => {
+    if (i === 0) {
+        return {
+            id: 1,
+            name: "Syed Saleha Fatma",
+            handle: "salehasyeddd",
+            location: "Malad, Mumbai",
+            image: salehaImg
+        };
+    }
+    return {
+        id: i + 1,
+        name: `Influencer Name ${i + 1}`,
+        handle: `@influencer${i + 1}`,
+        location: ["Juhu Beach, Mumbai", "Marina Beach, Chennai", "Baga Beach, Goa", "Rushikonda, Vizag"][Math.floor(Math.random() * 4)],
+    };
+});
 
 const Row1Influencers = influencersData.slice(0, Math.ceil(influencersData.length / 2));
 const Row2Influencers = influencersData.slice(Math.ceil(influencersData.length / 2));
@@ -78,16 +90,25 @@ const ScrollRow = ({ influencers, direction }: { influencers: typeof influencers
                     >
                         {/* EXPERIMENTAL: Use EXACT existing card layout */}
                         <div className="h-full group bg-slate-50 p-6 rounded-3xl border border-slate-100 hover:border-slate-300 hover:shadow-xl hover:shadow-slate-200/50 transition-all text-center flex flex-col items-center">
-                            <div className="w-24 h-24 mb-4 rounded-full flex items-center justify-center bg-white border-4 border-white shadow-sm ring-2 ring-orange-100 group-hover:ring-orange-500 transition-all text-slate-300">
-                                <User className="w-12 h-12" />
+                            <div className="w-24 h-24 mb-4 rounded-full flex items-center justify-center bg-white border-4 border-white shadow-sm ring-2 ring-orange-100 group-hover:ring-orange-500 transition-all text-slate-300 overflow-hidden">
+                                {infl.image ? (
+                                    <img src={infl.image} alt={infl.name} className="w-full h-full object-cover" />
+                                ) : (
+                                    <User className="w-12 h-12" />
+                                )}
                             </div>
                             <h3 className="font-bold text-lg text-slate-900 group-hover:text-orange-600 transition-colors">
                                 {infl.name}
                             </h3>
-                            <div className="flex items-center text-sm font-medium text-slate-500 hover:text-slate-800 mb-4 cursor-pointer">
+                            <a
+                                href={`https://instagram.com/${infl.handle.replace('@', '')}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex items-center text-sm font-medium text-slate-500 hover:text-slate-800 mb-4 cursor-pointer"
+                            >
                                 <AtSign className="w-3.5 h-3.5 mr-1" />
                                 {infl.handle.replace('@', '')}
-                            </div>
+                            </a>
                             <div className="flex items-center text-xs text-slate-500 bg-white px-3 py-1.5 rounded-full border border-slate-200 mt-auto">
                                 <MapPin className="w-3.5 h-3.5 mr-1 text-emerald-500" />
                                 {infl.location}
