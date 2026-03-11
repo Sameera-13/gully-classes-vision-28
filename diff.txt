@@ -1,0 +1,749 @@
+﻿diff --git a/Frontend/src/assets/gurukul-school-logo.png b/Frontend/src/assets/gurukul-school-logo.png
+new file mode 100644
+index 00000000..9a50b605
+Binary files /dev/null and b/Frontend/src/assets/gurukul-school-logo.png differ
+diff --git a/Frontend/src/components/safai-yatra/InfluencersGrid.tsx b/Frontend/src/components/safai-yatra/InfluencersGrid.tsx
+index b5333167..24b1e408 100644
+--- a/Frontend/src/components/safai-yatra/InfluencersGrid.tsx
++++ b/Frontend/src/components/safai-yatra/InfluencersGrid.tsx
+@@ -1,125 +1,16 @@
+ import { motion } from "framer-motion";
+ import { AtSign, MapPin, User } from "lucide-react";
+-import { useEffect, useRef, useState } from "react";
+-import salehaImg from "@/assets/saleh-fatma-influncer.JPG";
+-
+-// Placeholder data for 20+ influencers
+-const influencersData = Array.from({ length: 22 }, (_, i) => {
+-    if (i === 0) {
+-        return {
+-            id: 1,
+-            name: "Syed Saleha Fatma",
+-            handle: "salehasyeddd",
+-            location: "Malad, Mumbai",
+-            image: salehaImg
+-        };
++import salehaImg from "@/assets/saleh-fatma-influncer.jpg";
++
++const influencersData = [
++    {
++        id: 1,
++        name: "Syed Saleha Fatma",
++        handle: "salehasyeddd",
++        location: "Malad, Mumbai",
++        image: salehaImg
+     }
+-    return {
+-        id: i + 1,
+-        name: `Influencer Name ${i + 1}`,
+-        handle: `@influencer${i + 1}`,
+-        location: ["Juhu Beach, Mumbai", "Marina Beach, Chennai", "Baga Beach, Goa", "Rushikonda, Vizag"][Math.floor(Math.random() * 4)],
+-    };
+-});
+-
+-const Row1Influencers = influencersData.slice(0, Math.ceil(influencersData.length / 2));
+-const Row2Influencers = influencersData.slice(Math.ceil(influencersData.length / 2));
+-
+-const ScrollRow = ({ influencers, direction }: { influencers: typeof influencersData, direction: 'left-to-right' | 'right-to-left' }) => {
+-    const scrollRef = useRef<HTMLDivElement>(null);
+-    const [isHovered, setIsHovered] = useState(false);
+-
+-    // Duplicate for infinite scroll
+-    const displayInfluencers = [...influencers, ...influencers, ...influencers];
+-
+-    useEffect(() => {
+-        const el = scrollRef.current;
+-        if (!el) return;
+-
+-        let animationId: number;
+-        let lastTimestamp: number;
+-        let speed = 0.04; // px per ms
+-
+-        if (direction === 'left-to-right') {
+-            const singleSetWidth = el.scrollWidth / 3;
+-            el.scrollLeft = singleSetWidth * 2 - el.clientWidth;
+-        }
+-
+-        const step = (timestamp: number) => {
+-            if (!lastTimestamp) lastTimestamp = timestamp;
+-            const delta = timestamp - lastTimestamp;
+-            lastTimestamp = timestamp;
+-
+-            if (!isHovered && el) {
+-                const singleSetWidth = el.scrollWidth / 3;
+-
+-                if (direction === 'right-to-left') {
+-                    el.scrollLeft += speed * delta;
+-                    if (el.scrollLeft >= singleSetWidth * 2) {
+-                        el.scrollLeft -= singleSetWidth;
+-                    }
+-                } else {
+-                    el.scrollLeft -= speed * delta;
+-                    if (el.scrollLeft <= singleSetWidth) {
+-                        el.scrollLeft += singleSetWidth;
+-                    }
+-                }
+-            }
+-            animationId = requestAnimationFrame(step);
+-        };
+-
+-        animationId = requestAnimationFrame(step);
+-        return () => cancelAnimationFrame(animationId);
+-    }, [direction, isHovered]);
+-
+-    return (
+-        <div
+-            ref={scrollRef}
+-            className="flex overflow-x-auto overflow-y-hidden"
+-            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+-            onMouseEnter={() => setIsHovered(true)}
+-            onMouseLeave={() => setIsHovered(false)}
+-            onTouchStart={() => setIsHovered(true)}
+-            onTouchEnd={() => setIsHovered(false)}
+-        >
+-            <div className="flex w-max gap-6 px-4 py-4">
+-                {displayInfluencers.map((infl, idx) => (
+-                    <div
+-                        key={`${infl.id}-${idx}`}
+-                        className="w-[280px] sm:w-[300px] flex-shrink-0"
+-                    >
+-                        {/* EXPERIMENTAL: Use EXACT existing card layout */}
+-                        <div className="h-full group bg-slate-50 p-6 rounded-3xl border border-slate-100 hover:border-slate-300 hover:shadow-xl hover:shadow-slate-200/50 transition-all text-center flex flex-col items-center">
+-                            <div className="w-24 h-24 mb-4 rounded-full flex items-center justify-center bg-white border-4 border-white shadow-sm ring-2 ring-orange-100 group-hover:ring-orange-500 transition-all text-slate-300 overflow-hidden">
+-                                {infl.image ? (
+-                                    <img src={infl.image} alt={infl.name} className="w-full h-full object-cover" />
+-                                ) : (
+-                                    <User className="w-12 h-12" />
+-                                )}
+-                            </div>
+-                            <h3 className="font-bold text-lg text-slate-900 group-hover:text-orange-600 transition-colors">
+-                                {infl.name}
+-                            </h3>
+-                            <a
+-                                href={`https://instagram.com/${infl.handle.replace('@', '')}`}
+-                                target="_blank"
+-                                rel="noopener noreferrer"
+-                                className="flex items-center text-sm font-medium text-slate-500 hover:text-slate-800 mb-4 cursor-pointer"
+-                            >
+-                                <AtSign className="w-3.5 h-3.5 mr-1" />
+-                                {infl.handle.replace('@', '')}
+-                            </a>
+-                            <div className="flex items-center text-xs text-slate-500 bg-white px-3 py-1.5 rounded-full border border-slate-200 mt-auto">
+-                                <MapPin className="w-3.5 h-3.5 mr-1 text-emerald-500" />
+-                                {infl.location}
+-                            </div>
+-                        </div>
+-                    </div>
+-                ))}
+-            </div>
+-        </div>
+-    );
+-};
++];
+ 
+ const InfluencersGrid = () => {
+     return (
+@@ -137,12 +28,39 @@ const InfluencersGrid = () => {
+                     </p>
+                 </div>
+ 
+-                <div className="w-full relative flex flex-col gap-6">
+-                    <div className="absolute inset-y-0 left-0 w-8 md:w-24 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
+-                    <div className="absolute inset-y-0 right-0 w-8 md:w-24 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
+-
+-                    <ScrollRow influencers={Row1Influencers} direction="left-to-right" />
+-                    <ScrollRow influencers={Row2Influencers} direction="right-to-left" />
++                <div className="flex flex-wrap justify-center items-center gap-6 px-4 py-8">
++                    {influencersData.map((infl) => (
++                        <div
++                            key={infl.id}
++                            className="w-[280px] sm:w-[300px] flex-shrink-0"
++                        >
++                            <div className="h-full group bg-slate-50 p-6 rounded-3xl border border-slate-100 hover:border-slate-300 hover:shadow-xl hover:shadow-slate-200/50 hover:scale-[1.02] transition-all duration-300 text-center flex flex-col items-center">
++                                <div className="w-24 h-24 mb-4 rounded-full flex items-center justify-center bg-white border-4 border-white shadow-sm ring-2 ring-orange-100 group-hover:ring-orange-500 transition-all text-slate-300 overflow-hidden">
++                                    {infl.image ? (
++                                        <img src={infl.image} alt={infl.name} className="w-full h-full object-cover" />
++                                    ) : (
++                                        <User className="w-12 h-12" />
++                                    )}
++                                </div>
++                                <h3 className="font-bold text-lg text-slate-900 group-hover:text-orange-600 transition-colors">
++                                    {infl.name}
++                                </h3>
++                                <a
++                                    href={`https://instagram.com/${infl.handle.replace('@', '')}`}
++                                    target="_blank"
++                                    rel="noopener noreferrer"
++                                    className="flex items-center text-sm font-medium text-slate-500 hover:text-slate-800 mb-4 cursor-pointer"
++                                >
++                                    <AtSign className="w-3.5 h-3.5 mr-1" />
++                                    {infl.handle.replace('@', '')}
++                                </a>
++                                <div className="flex items-center text-xs text-slate-500 bg-white px-3 py-1.5 rounded-full border border-slate-200 mt-auto">
++                                    <MapPin className="w-3.5 h-3.5 mr-1 text-emerald-500" />
++                                    {infl.location}
++                                </div>
++                            </div>
++                        </div>
++                    ))}
+                 </div>
+ 
+                 <div className="mt-16 text-center px-4">
+diff --git a/Frontend/src/components/safai-yatra/PartnersGrid.tsx b/Frontend/src/components/safai-yatra/PartnersGrid.tsx
+index 49de3a52..5a15d3e2 100644
+--- a/Frontend/src/components/safai-yatra/PartnersGrid.tsx
++++ b/Frontend/src/components/safai-yatra/PartnersGrid.tsx
+@@ -6,6 +6,8 @@ import junoonFoundationLogo from "@/assets/junoon-foundation.jpg";
+ import wagobaFoundationLogo from "@/assets/wagoba-foundation.png";
+ import seedsOfBanyanLogo from "@/assets/seeds-of-banyan.png";
+ import gcfLogo from "@/assets/g-c-f.jpg";
++import firstSourceLogo from "@/assets/firstsource-logo.png";
++import gurukulSchoolLogo from "@/assets/gurukul-school-logo.png";
+ 
+ interface Partner {
+     id: number;
+@@ -13,17 +15,16 @@ interface Partner {
+     logo?: string;
+ }
+ 
+-const corporatePartners: Partner[] = Array.from({ length: 22 }, (_, i) => ({
+-    id: i + 1,
+-    name: `Corporate Partner ${i + 1}`,
+-}));
++const corporatePartners: Partner[] = [
++    { id: 1, name: "First Source", logo: firstSourceLogo }
++];
+ 
+ const ngoPartners: Partner[] = [
+     { id: 1, name: "Ocean Owe Foundation", logo: oceanOweLogo },
+     { id: 2, name: "For Future India", logo: forFutureIndiaLogo },
+     { id: 3, name: "Sparkling wings", logo: sparklingWingsLogo },
+     { id: 4, name: "Junoon Foundation", logo: junoonFoundationLogo },
+-    { id: 5, name: "Gurukul and ISM School" },
++    { id: 5, name: "Gurukul and ISM School", logo: gurukulSchoolLogo },
+     { id: 6, name: "Wagoba Foundation", logo: wagobaFoundationLogo },
+     { id: 7, name: "Juhu Citizens" },
+     { id: 8, name: "Seeds of Banyan", logo: seedsOfBanyanLogo },
+@@ -43,14 +44,14 @@ const ngoPartners: Partner[] = [
+     { id: 22, name: "Sion Youth" },
+ ];
+ 
+-const localCommunityPartners: Partner[] = Array.from({ length: 22 }, (_, i) => ({
++const localCommunityPartners: Partner[] = Array.from({ length: 3 }, (_, i) => ({
+     id: i + 1,
+     name: `Local Community ${i + 1}`,
+ }));
+ 
+ const ScrollRow = ({ partners, direction }: { partners: Partner[], direction: 'left-to-right' | 'right-to-left' }) => {
+     const scrollRef = useRef<HTMLDivElement>(null);
+-    const [isHovered, setIsHovered] = useState(false);
++    const isHoveredRef = useRef(false);
+ 
+     // Duplicate 3 times for infinite scroll illusion
+     const displayPartners = [...partners, ...partners, ...partners];
+@@ -74,7 +75,7 @@ const ScrollRow = ({ partners, direction }: { partners: Partner[], direction: 'l
+             const delta = timestamp - lastTimestamp;
+             lastTimestamp = timestamp;
+ 
+-            if (!isHovered && el) {
++            if (!isHoveredRef.current && el) {
+                 const singleSetWidth = el.scrollWidth / 3;
+ 
+                 if (direction === 'right-to-left') {
+@@ -94,17 +95,17 @@ const ScrollRow = ({ partners, direction }: { partners: Partner[], direction: 'l
+ 
+         animationId = requestAnimationFrame(step);
+         return () => cancelAnimationFrame(animationId);
+-    }, [direction, isHovered, partners]);
++    }, [direction, partners]);
+ 
+     return (
+         <div
+             ref={scrollRef}
+             className="flex overflow-x-auto overflow-y-hidden"
+             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+-            onMouseEnter={() => setIsHovered(true)}
+-            onMouseLeave={() => setIsHovered(false)}
+-            onTouchStart={() => setIsHovered(true)}
+-            onTouchEnd={() => setIsHovered(false)}
++            onMouseEnter={() => isHoveredRef.current = true}
++            onMouseLeave={() => isHoveredRef.current = false}
++            onTouchStart={() => isHoveredRef.current = true}
++            onTouchEnd={() => isHoveredRef.current = false}
+         >
+             <div className="flex w-max gap-4 px-2 lg:px-4 py-4">
+                 {displayPartners.map((partner, idx) => (
+@@ -112,7 +113,7 @@ const ScrollRow = ({ partners, direction }: { partners: Partner[], direction: 'l
+                         key={`${partner.id}-${idx}`}
+                         className="w-[180px] sm:w-[200px] flex-shrink-0"
+                     >
+-                        <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col items-center justify-between text-center aspect-square hover:shadow-md transition-shadow">
++                        <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col items-center justify-between text-center aspect-square hover:shadow-md hover:scale-[1.02] transition-all duration-300">
+                             <div className="flex-1 w-full flex items-center justify-center p-2 h-[80px]">
+                                 {partner.logo ? (
+                                     <img
+@@ -160,6 +161,46 @@ const PartnerSection = ({ title, partners }: { title: string; partners: Partner[
+     );
+ };
+ 
++const StaticPartnerSection = ({ title, partners }: { title: string; partners: Partner[] }) => {
++    return (
++        <div className="mb-20 last:mb-0">
++            <div className="text-center mb-10 px-4">
++                <h3 className="text-2xl md:text-4xl font-bold text-slate-900 font-display">
++                    {title}
++                </h3>
++            </div>
++
++            <div className="flex flex-row flex-wrap justify-center items-center gap-6 md:gap-8 px-4">
++                {partners.map((partner) => (
++                    <div
++                        key={partner.id}
++                        className="w-[220px] sm:w-[240px] flex-shrink-0"
++                    >
++                        <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col items-center justify-between text-center aspect-square hover:shadow-md hover:scale-[1.02] transition-all duration-300">
++                            <div className="flex-1 w-full flex items-center justify-center p-2 h-[80px]">
++                                {partner.logo ? (
++                                    <img
++                                        src={partner.logo}
++                                        alt={partner.name}
++                                        className="w-full h-full object-contain"
++                                    />
++                                ) : (
++                                    <div className="w-full h-[80px] bg-slate-50 flex items-center justify-center rounded-xl border border-slate-100 mb-2">
++                                        <span className="font-bold text-slate-300 text-xl uppercase select-none">Logo</span>
++                                    </div>
++                                )}
++                            </div>
++                            <span className="font-bold text-slate-800 text-[14px] leading-tight flex items-center justify-center pt-2 h-[40px] select-none">
++                                {partner.name}
++                            </span>
++                        </div>
++                    </div>
++                ))}
++            </div>
++        </div>
++    );
++};
++
+ const PartnersGrid = () => {
+     return (
+         <section className="py-24 bg-slate-50 border-y border-slate-200" id="partners">
+@@ -173,9 +214,9 @@ const PartnersGrid = () => {
+                     </p>
+                 </div>
+ 
+-                <PartnerSection title="Corporate Partners" partners={corporatePartners} />
++                <StaticPartnerSection title="Corporate Partners" partners={corporatePartners} />
+                 <PartnerSection title="NGO Partners" partners={ngoPartners} />
+-                <PartnerSection title="Local Community Partners" partners={localCommunityPartners} />
++                <StaticPartnerSection title="Local Community Partners" partners={localCommunityPartners} />
+ 
+                 <div className="mt-16 text-center px-4">
+                     <a
+diff --git a/Frontend/src/components/safai-yatra/SafaiJourneyTimeline.tsx b/Frontend/src/components/safai-yatra/SafaiJourneyTimeline.tsx
+index b5397afb..dc10f375 100644
+--- a/Frontend/src/components/safai-yatra/SafaiJourneyTimeline.tsx
++++ b/Frontend/src/components/safai-yatra/SafaiJourneyTimeline.tsx
+@@ -55,6 +55,85 @@ const RY = [
+ 
+ const CURVE_EXT = 200;
+ 
++// ΓöÇΓöÇ VOLUNTEER ILLUSTRATIONS ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
++const VolunteerBroom = () => (
++    <g transform="scale(0.85) translate(-5, -15)">
++        <ellipse cx="5" cy="18" rx="8" ry="3" fill="rgba(0,0,0,0.2)" />
++        <rect x="1" y="-2" width="8" height="14" rx="3" fill="#F97316" />
++        <circle cx="5" cy="-6" r="4.5" fill="#FFE0BD" />
++        <path d="M2,-8 Q5,-10 8,-8 L8,-5 Q5,-7 2,-5 Z" fill="#333" />
++        <line x1="3" y1="12" x2="3" y2="18" stroke="#1E293B" strokeWidth="2.5" strokeLinecap="round" />
++        <line x1="7" y1="12" x2="7" y2="18" stroke="#1E293B" strokeWidth="2.5" strokeLinecap="round" />
++        <line x1="-3" y1="-8" x2="11" y2="10" stroke="#8B5A2B" strokeWidth="1.5" strokeLinecap="round" />
++        <path d="M9,7 L15,18 L7,16 Z" fill="#EAB308" />
++        <path d="M5,0 Q1,2 1,5" fill="none" stroke="#F97316" strokeWidth="2.5" strokeLinecap="round" />
++    </g>
++);
++
++const VolunteerBag = () => (
++    <g transform="scale(0.85) translate(-5, -15)">
++        <ellipse cx="5" cy="18" rx="8" ry="3" fill="rgba(0,0,0,0.2)" />
++        <path d="M9,-2 C13,-2 15,8 15,12 C15,16 11,18 7,18 C3,18 1,16 1,12 C1,10 3,-2 9,-2 Z" fill="#10B981" opacity="0.9" />
++        <rect x="-1" y="-3" width="8" height="15" rx="3" fill="#3B82F6" />
++        <circle cx="3" cy="-7" r="4" fill="#FFC9A8" />
++        <circle cx="3" cy="-7" r="4.5" fill="none" stroke="#222" strokeWidth="1.5" strokeDasharray="3 3" />
++        <line x1="1" y1="12" x2="1" y2="18" stroke="#1E293B" strokeWidth="2.5" strokeLinecap="round" />
++        <line x1="5" y1="12" x2="5" y2="18" stroke="#1E293B" strokeWidth="2.5" strokeLinecap="round" />
++    </g>
++);
++
++const VolunteerFlag = () => (
++    <g transform="scale(0.85) translate(-5, -15)">
++        <ellipse cx="5" cy="18" rx="8" ry="3" fill="rgba(0,0,0,0.2)" />
++        <rect x="1" y="-3" width="8" height="15" rx="3" fill="#10B981" />
++        <circle cx="5" cy="-7" r="4" fill="#FFE0BD" />
++        <line x1="3" y1="12" x2="3" y2="18" stroke="#1E293B" strokeWidth="2.5" strokeLinecap="round" />
++        <line x1="7" y1="12" x2="7" y2="18" stroke="#1E293B" strokeWidth="2.5" strokeLinecap="round" />
++        <line x1="13" y1="-14" x2="13" y2="12" stroke="#CBD5E1" strokeWidth="1.5" strokeLinecap="round" />
++        <path d="M13,-14 L25,-10 L13,-6 Z" fill="#F97316" />
++        <line x1="7" y1="0" x2="13" y2="2" stroke="#10B981" strokeWidth="2.5" strokeLinecap="round" />
++    </g>
++);
++
++const VolunteerKit = () => (
++    <g transform="scale(0.85) translate(-5, -15)">
++        <ellipse cx="5" cy="18" rx="8" ry="3" fill="rgba(0,0,0,0.2)" />
++        <rect x="1" y="-3" width="8" height="15" rx="3" fill="#EAB308" />
++        <circle cx="5" cy="-7" r="4" fill="#8B4513" />
++        <line x1="3" y1="12" x2="3" y2="18" stroke="#1E293B" strokeWidth="2.5" strokeLinecap="round" />
++        <line x1="7" y1="12" x2="7" y2="18" stroke="#1E293B" strokeWidth="2.5" strokeLinecap="round" />
++        <rect x="9" y="5" width="6" height="6" rx="1" fill="#FFFFFF" stroke="#333" strokeWidth="1" />
++        <line x1="10" y1="8" x2="14" y2="8" stroke="#333" strokeWidth="1" />
++        <line x1="12" y1="6" x2="12" y2="10" stroke="#333" strokeWidth="1" />
++        <path d="M5,0 Q8,2 10,4" fill="none" stroke="#EAB308" strokeWidth="2.5" strokeLinecap="round" />
++    </g>
++);
++
++const Minibus = () => (
++    <g transform="scale(0.85) translate(-10, -20)">
++        <ellipse cx="10" cy="12" rx="14" ry="4" fill="rgba(0,0,0,0.2)" />
++        <path d="M-6,0 L22,0 C26,0 28,4 28,8 L28,12 L-10,12 L-10,4 C-10,0 -8,0 -6,0 Z" fill="#3B82F6" />
++        <rect x="-6" y="2" width="6" height="5" rx="1" fill="#BAE6FD" />
++        <rect x="2" y="2" width="6" height="5" rx="1" fill="#BAE6FD" />
++        <rect x="10" y="2" width="6" height="5" rx="1" fill="#BAE6FD" />
++        <rect x="18" y="2" width="6" height="5" rx="1" fill="#BAE6FD" />
++        <circle cx="-2" cy="12" r="3.5" fill="#1E293B" />
++        <circle cx="20" cy="12" r="3.5" fill="#1E293B" />
++        <line x1="-10" y1="9" x2="28" y2="9" stroke="#10B981" strokeWidth="1.5" />
++    </g>
++);
++
++const Car = ({ color = "#10B981" }: { color?: string }) => (
++    <g transform="scale(0.85) translate(-10, -18)">
++        <ellipse cx="6" cy="10" rx="12" ry="3" fill="rgba(0,0,0,0.2)" />
++        <path d="M-2,2 L10,2 L16,6 L20,6 C22,6 22,10 22,10 L-8,10 C-8,10 -8,6 -6,6 L-2,2 Z" fill={color} />
++        <path d="M-1,3 L9,3 L13,6 L-5,6 Z" fill="#BAE6FD" />
++        <circle cx="-2" cy="10" r="3" fill="#1E293B" />
++        <circle cx="14" cy="10" r="3" fill="#1E293B" />
++        <line x1="-8" y1="8" x2="20" y2="8" stroke="#F97316" strokeWidth="1" />
++    </g>
++);
++
+ // ΓöÇΓöÇ SINGLE CONTINUOUS ROAD SVG ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+ const ContinuousRoad = () => {
+     const pathD = [
+@@ -109,65 +188,78 @@ const ContinuousRoad = () => {
+                 opacity="0.9"
+             />
+ 
+-            {/* ΓòÉΓòÉΓòÉ WALKING GROUP ANIMATION ΓòÉΓòÉΓòÉ */}
+-            {/*
+-                Tricolor silhouettes ΓÇö subtle Indian flag symbolism:
+-                Person 1 (Saffron): #E88A3A (muted saffron)
+-                Person 2 (White):   #F0EDE8 (warm off-white)
+-                Person 3 (Green):   #3DAA6D (muted green)
+-
+-                Colors chosen for strong contrast on dark grey (#4a4f57) road.
+-                22s duration for calm, meaningful motion.
+-                Minimal 0.6px bounce over 1.2s ΓÇö no jerky walking.
+-            */}
++            {/* ΓòÉΓòÉΓòÉ VEHICLES ANIMATION ΓòÉΓòÉΓòÉ */}
+             <g filter="url(#walkerShadow)">
+-
+-                {/* Person 1 ΓÇö Saffron ≡ƒƒá */}
+-                <g transform="translate(-8, 0)">
+-                    <circle cy="-12" r="2.8" fill="#E88A3A" />
+-                    <rect x="-1.8" y="-9" width="3.6" height="6" rx="1.2" fill="#E88A3A" />
+-                    <rect x="-2" y="-3.5" width="1.6" height="4.5" rx="0.6" fill="#E88A3A" />
+-                    <rect x="0.4" y="-3.5" width="1.6" height="4.5" rx="0.6" fill="#E88A3A" />
++                {/* Minibus moving forward */}
++                <g>
++                    <Minibus />
++                    <animateMotion
++                        dur="50s"
++                        repeatCount="indefinite"
++                        rotate="auto"
++                        calcMode="linear"
++                    >
++                        <mpath href="#roadPath" />
++                    </animateMotion>
+                 </g>
+ 
+-                {/* Person 2 ΓÇö White ΓÜ¬ */}
+-                <g transform="translate(0, 0)">
+-                    <circle cy="-12" r="2.8" fill="#F0EDE8" />
+-                    <rect x="-1.8" y="-9" width="3.6" height="6" rx="1.2" fill="#F0EDE8" />
+-                    <rect x="-2" y="-3.5" width="1.6" height="4.5" rx="0.6" fill="#F0EDE8" />
+-                    <rect x="0.4" y="-3.5" width="1.6" height="4.5" rx="0.6" fill="#F0EDE8" />
++                {/* Car moving forward */}
++                <g>
++                    <Car color="#F97316" />
++                    <animateMotion
++                        dur="50s"
++                        repeatCount="indefinite"
++                        rotate="auto"
++                        calcMode="linear"
++                        begin="15s"
++                    >
++                        <mpath href="#roadPath" />
++                    </animateMotion>
+                 </g>
+ 
+-                {/* Person 3 ΓÇö Green ≡ƒƒó (slightly smaller) */}
+-                <g transform="translate(8, 0)">
+-                    <circle cy="-11" r="2.4" fill="#3DAA6D" />
+-                    <rect x="-1.5" y="-8.5" width="3" height="5.5" rx="1" fill="#3DAA6D" />
+-                    <rect x="-1.7" y="-3.5" width="1.4" height="4" rx="0.5" fill="#3DAA6D" />
+-                    <rect x="0.3" y="-3.5" width="1.4" height="4" rx="0.5" fill="#3DAA6D" />
++                {/* Car moving backward */}
++                <g>
++                    <Car color="#3B82F6" />
++                    <animateMotion
++                        dur="50s"
++                        repeatCount="indefinite"
++                        rotate="auto-reverse"
++                        calcMode="linear"
++                        keyPoints="1;0"
++                        keyTimes="0;1"
++                    >
++                        <mpath href="#roadPath" />
++                    </animateMotion>
+                 </g>
++            </g>
+ 
+-                {/* Shadow ellipse beneath group */}
+-                <ellipse cx="0" cy="2" rx="14" ry="2" fill="rgba(0,0,0,0.12)" />
++            {/* ΓòÉΓòÉΓòÉ WALKING GROUP ANIMATION ΓòÉΓòÉΓòÉ */}
++            <g filter="url(#walkerShadow)">
++                <g>
++                    <VolunteerFlag />
++                    <animateTransform attributeName="transform" type="translate" values="-18,0; -18,-2; -18,0" dur="0.5s" repeatCount="indefinite" />
++                </g>
++                <g>
++                    <VolunteerBroom />
++                    <animateTransform attributeName="transform" type="translate" values="-4,-3; -4,-5; -4,-3" dur="0.4s" repeatCount="indefinite" />
++                </g>
++                <g>
++                    <VolunteerBag />
++                    <animateTransform attributeName="transform" type="translate" values="12,2; 12,0; 12,2" dur="0.45s" repeatCount="indefinite" />
++                </g>
++                <g>
++                    <VolunteerKit />
++                    <animateTransform attributeName="transform" type="translate" values="26,-1; 26,-3; 26,-1" dur="0.42s" repeatCount="indefinite" />
++                </g>
+ 
+-                {/* Smooth motion along road ΓÇö 22s, calm linear pace */}
++                {/* Smooth motion along road ΓÇö 45s, calm linear pace */}
+                 <animateMotion
+                     dur="45s"
+                     repeatCount="indefinite"
+-                    rotate="auto"
+                     calcMode="linear"
+                 >
+                     <mpath href="#roadPath" />
+                 </animateMotion>
+-
+-                {/* Minimal walking sway ΓÇö 0.6px bounce over 1.2s */}
+-                <animateTransform
+-                    attributeName="transform"
+-                    type="translate"
+-                    values="0,0; 0,-0.6; 0,0"
+-                    dur="1.2s"
+-                    repeatCount="indefinite"
+-                    additive="sum"
+-                />
+             </g>
+         </svg>
+     );
+@@ -326,30 +418,72 @@ const MobileZigZagRoad = ({ rowsCount }: { rowsCount: number }) => {
+                 opacity="0.8"
+             />
+ 
++            {/* ΓòÉΓòÉΓòÉ VEHICLES ANIMATION (MOBILE) ΓòÉΓòÉΓòÉ */}
++            <g filter="url(#walkerShadow)">
++                <g>
++                    <Minibus />
++                    <animateMotion
++                        dur="45s"
++                        repeatCount="indefinite"
++                        rotate="auto"
++                        calcMode="linear"
++                    >
++                        <mpath href="#mobileRoadPath" />
++                    </animateMotion>
++                </g>
++                <g>
++                    <Car color="#F97316" />
++                    <animateMotion
++                        dur="45s"
++                        repeatCount="indefinite"
++                        rotate="auto"
++                        calcMode="linear"
++                        begin="12s"
++                    >
++                        <mpath href="#mobileRoadPath" />
++                    </animateMotion>
++                </g>
++                <g>
++                    <Car color="#3B82F6" />
++                    <animateMotion
++                        dur="45s"
++                        repeatCount="indefinite"
++                        rotate="auto-reverse"
++                        calcMode="linear"
++                        keyPoints="1;0"
++                        keyTimes="0;1"
++                    >
++                        <mpath href="#mobileRoadPath" />
++                    </animateMotion>
++                </g>
++            </g>
++
+             {/* Walker animation */}
+             <g filter="url(#walkerShadow)">
+-                <g opacity="0.9">
+-                    <circle cy="-12" r="2.8" fill="#E88A3A" />
+-                    <circle cy="-12" r="2.8" fill="#F0EDE8" transform="translate(8, 0)" />
+-                    <circle cy="-12" r="2.8" fill="#3DAA6D" transform="translate(-8, 0)" />
+-                    <ellipse cy="2" rx="14" ry="2" fill="rgba(0,0,0,0.12)" />
++                <g>
++                    <VolunteerFlag />
++                    <animateTransform attributeName="transform" type="translate" values="-18,0; -18,-2; -18,0" dur="0.5s" repeatCount="indefinite" />
++                </g>
++                <g>
++                    <VolunteerBroom />
++                    <animateTransform attributeName="transform" type="translate" values="-4,-3; -4,-5; -4,-3" dur="0.4s" repeatCount="indefinite" />
+                 </g>
++                <g>
++                    <VolunteerBag />
++                    <animateTransform attributeName="transform" type="translate" values="12,2; 12,0; 12,2" dur="0.45s" repeatCount="indefinite" />
++                </g>
++                <g>
++                    <VolunteerKit />
++                    <animateTransform attributeName="transform" type="translate" values="26,-1; 26,-3; 26,-1" dur="0.42s" repeatCount="indefinite" />
++                </g>
++
+                 <animateMotion
+                     dur="40s"
+                     repeatCount="indefinite"
+-                    rotate="auto"
+                     calcMode="linear"
+                 >
+                     <mpath href="#mobileRoadPath" />
+                 </animateMotion>
+-                <animateTransform
+-                    attributeName="transform"
+-                    type="translate"
+-                    values="0,0; 0,-0.6; 0,0"
+-                    dur="1.2s"
+-                    repeatCount="indefinite"
+-                    additive="sum"
+-                />
+             </g>
+         </svg>
+     );
+diff --git a/Frontend/src/data/safaiJourneyData.ts b/Frontend/src/data/safaiJourneyData.ts
+index ae5bb28c..341fea39 100644
+--- a/Frontend/src/data/safaiJourneyData.ts
++++ b/Frontend/src/data/safaiJourneyData.ts
+@@ -5,6 +5,7 @@ import junoonFoundationLogo from "@/assets/junoon-foundation.jpg";
+ import wagobaFoundationLogo from "@/assets/wagoba-foundation.png";
+ import seedsOfBanyanLogo from "@/assets/seeds-of-banyan.png";
+ import gcfLogo from "@/assets/g-c-f.jpg";
++import gurukulSchoolLogo from "@/assets/gurukul-school-logo.png";
+ 
+ export type CleanupCategory = 'Beach' | 'Garden' | 'Gully' | 'Lake' | 'Mangrove' | 'Railway Tracker';
+ 
+@@ -32,10 +33,10 @@ export const categoryColors: Record<CleanupCategory, { border: string; bg: strin
+ 
+ export const safaiJourneyData: SafaiJourneyDay[] = [
+     { day: 1, date: "Apr 12, 2026", category: "Beach", locationName: "Velankanni Beach", partner: "Ocean Owe Foundation", partnerLogo: oceanOweLogo, volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 43, y: 10 }, status: 'upcoming' },
+-    { day: 2, date: "Apr 13, 2026", category: "Beach", locationName: "Gorai Beach", partner: "For Future India", partnerLogo: forFutureIndiaLogo, volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 42, y: 16 }, status: 'upcoming' },
++    { day: 2, date: "Apr 13, 2026", category: "Beach", locationName: "Uttan Beach", partner: "For Future India", partnerLogo: forFutureIndiaLogo, volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 42, y: 16 }, status: 'upcoming' },
+     { day: 3, date: "Apr 14, 2026", category: "Garden", locationName: "Dahisar", partner: "Sparkling wings", partnerLogo: sparklingWingsLogo, volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 48, y: 14 }, status: 'upcoming' },
+     { day: 4, date: "Apr 15, 2026", category: "Gully", locationName: "Borivali", partner: "Junoon Foundation", partnerLogo: junoonFoundationLogo, volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 44, y: 14 }, status: 'upcoming' },
+-    { day: 5, date: "Apr 16, 2026", category: "Gully", locationName: "Malwani, Malad", partner: "Gurukul and ISM School", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 42, y: 28 }, status: 'upcoming' },
++    { day: 5, date: "Apr 16, 2026", category: "Gully", locationName: "Malwani, Malad", partner: "Gurukul and ISM School", partnerLogo: gurukulSchoolLogo, volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 42, y: 28 }, status: 'upcoming' },
+     { day: 6, date: "Apr 17, 2026", category: "Beach", locationName: "Versova Beach", partner: "Wagoba Foundation", partnerLogo: wagobaFoundationLogo, volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 40, y: 32 }, status: 'upcoming' },
+     { day: 7, date: "Apr 18, 2026", category: "Beach", locationName: "Juhu Beach", partner: "Juhu Citizens", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 41, y: 38 }, status: 'upcoming' },
+     { day: 8, date: "Apr 19, 2026", category: "Garden", locationName: "Aarey", partner: "Seeds of Banyan", partnerLogo: seedsOfBanyanLogo, volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 54, y: 24 }, status: 'upcoming' },
+@@ -43,13 +44,13 @@ export const safaiJourneyData: SafaiJourneyDay[] = [
+     { day: 10, date: "Apr 21, 2026", category: "Garden", locationName: "Ghatkopar", partner: "Gully Classes", partnerLogo: gcfLogo, volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 67, y: 45 }, status: 'upcoming' },
+     { day: 11, date: "Apr 22, 2026", category: "Lake", locationName: "Thane", partner: "Thane Watch", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 65, y: 14 }, status: 'upcoming' },
+     { day: 12, date: "Apr 23, 2026", category: "Gully", locationName: "Mumbra", partner: "Mumbra Youth", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 76, y: 22 }, status: 'upcoming' },
+-    { day: 13, date: "Apr 24, 2026", category: "Mangrove", locationName: "Vashi Mangrove", partner: "Vashi Guardians", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 77, y: 56 }, status: 'upcoming' },
++    { day: 13, date: "Apr 24, 2026", category: "Mangrove", locationName: "Vashi Mangrove", partner: "Environment Life", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 77, y: 56 }, status: 'upcoming' },
+     { day: 14, date: "Apr 25, 2026", category: "Gully", locationName: "Mankhurd", partner: "Mankhurd Rising", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 71, y: 63 }, status: 'upcoming' },
+     { day: 15, date: "Apr 26, 2026", category: "Gully", locationName: "Govandi", partner: "Govandi Stars", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 67, y: 59 }, status: 'upcoming' },
+-    { day: 16, date: "Apr 27, 2026", category: "Railway Tracker", locationName: "Kurla Railway Track", partner: "Railway Vols", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 61, y: 50 }, status: 'upcoming' },
++    { day: 16, date: "Apr 27, 2026", category: "Railway Tracker", locationName: "Kurla Railway Track", partner: "Aadarsh Foundation", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 61, y: 50 }, status: 'upcoming' },
+     { day: 17, date: "Apr 28, 2026", category: "Gully", locationName: "Wadala", partner: "Wadala Citizens", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 55, y: 62 }, status: 'upcoming' },
+-    { day: 18, date: "Apr 29, 2026", category: "Gully", locationName: "Geeta Nagar", partner: "Colaba Trust", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 44, y: 92 }, status: 'upcoming' },
+-    { day: 19, date: "Apr 30, 2026", category: "Beach", locationName: "Girgaon Chowpatty", partner: "Girgaon Clean", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 43, y: 80 }, status: 'upcoming' },
++    { day: 18, date: "Apr 29, 2026", category: "Gully", locationName: "Geeta Nagar", partner: "Gully Clinic", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 44, y: 92 }, status: 'upcoming' },
++    { day: 19, date: "Apr 30, 2026", category: "Beach", locationName: "Girgaon Chowpatty", partner: "Change is us", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 43, y: 80 }, status: 'upcoming' },
+     { day: 20, date: "May 1, 2026", category: "Beach", locationName: "Dadar Beach", partner: "Dadar Parsi", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 43, y: 56 }, status: 'upcoming' },
+     { day: 21, date: "May 2, 2026", category: "Gully", locationName: "Mahim / Dharavi", partner: "Dharavi Hope", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 47, y: 52 }, status: 'upcoming' },
+     { day: 22, date: "May 3, 2026", category: "Mangrove", locationName: "Carter Road", partner: "Carter Cleaners", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 42, y: 46 }, status: 'upcoming' },
+diff --git a/Frontend/src/pages/SafaiYatraRegister.tsx b/Frontend/src/pages/SafaiYatraRegister.tsx
+index 7f3d9290..e29a69c4 100644
+--- a/Frontend/src/pages/SafaiYatraRegister.tsx
++++ b/Frontend/src/pages/SafaiYatraRegister.tsx
+@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
+ import { Helmet } from "react-helmet-async";
+ import { useSearchParams, Link } from "react-router-dom";
+ import { motion } from "framer-motion";
+-import { MapPin, Users, ArrowLeft, CheckCircle2, Loader2 } from "lucide-react";
++import { MapPin, Users, ArrowLeft, CheckCircle2, Loader2, Navigation, ExternalLink } from "lucide-react";
+ import { Header } from "@/components/layout/Header";
+ import { Footer } from "@/components/layout/Footer";
+ import { supabase } from "@/lib/supabase";
+@@ -412,7 +412,7 @@ const SafaiYatraRegister = () => {
+                                             </p>
+                                         </div>
+                                     </div>
+-                                    <div className="space-y-3 text-sm">
++                                    <div className="space-y-3 text-sm mb-4">
+                                         <div className="flex justify-between py-2 border-b border-slate-100">
+                                             <span className="text-slate-500">Date</span>
+                                             <span className="font-semibold text-slate-900">
+@@ -438,6 +438,30 @@ const SafaiYatraRegister = () => {
+                                             </span>
+                                         </div>
+                                     </div>
++
++                                    {/* Action Buttons */}
++                                    <div className="pt-4 border-t border-slate-100 space-y-3">
++                                        <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Location Actions</h4>
++                                        <a
++                                            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${selectedDayInfo.locationName}, Mumbai, Maharashtra, India`)}`}
++                                            target="_blank"
++                                            rel="noopener noreferrer"
++                                            className="w-full py-2.5 px-4 bg-orange-50 hover:bg-orange-100 text-orange-600 font-bold text-sm rounded-xl transition-all flex items-center justify-center gap-2 border border-orange-100"
++                                        >
++                                            <MapPin className="w-4 h-4" />
++                                            View Location on Map
++                                        </a>
++                                        <a
++                                            href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${selectedDayInfo.locationName}, Mumbai, Maharashtra, India`)}`}
++                                            target="_blank"
++                                            rel="noopener noreferrer"
++                                            className="w-full py-2.5 px-4 border border-slate-200 hover:border-orange-300 hover:bg-slate-50 text-slate-700 font-bold text-sm rounded-xl transition-all flex items-center justify-center gap-2"
++                                        >
++                                            <Navigation className="w-4 h-4" />
++                                            Get Directions
++                                            <ExternalLink className="w-3 h-3 ml-1 text-slate-400" />
++                                        </a>
++                                    </div>
+                                 </div>
+                             )}
+ 
+@@ -461,10 +485,6 @@ const SafaiYatraRegister = () => {
+                                         <span className="text-orange-400 mt-0.5">Γ£ª</span>
+                                         Make a real impact in your city
+                                     </li>
+-                                    <li className="flex items-start gap-2">
+-                                        <span className="text-emerald-400 mt-0.5">Γ£ª</span>
+-                                        Free kit & refreshments provided
+-                                    </li>
+                                 </ul>
+                             </div>
+ 
