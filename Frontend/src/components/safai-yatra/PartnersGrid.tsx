@@ -62,7 +62,7 @@ const ScrollRow = ({ partners, direction }: { partners: Partner[], direction: 'l
 
         let animationId: number;
         let lastTimestamp: number;
-        let speed = 0.04; // px per ms
+        const speed = 0.04; // px per ms
 
         // Setup
         if (direction === 'left-to-right') {

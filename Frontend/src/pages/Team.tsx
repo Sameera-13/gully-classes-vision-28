@@ -206,7 +206,7 @@ export default function Team() {
         return 0;
     });
 
-    let mumbaiCore = mumbaiTeam.filter(m =>
+    const mumbaiCore = mumbaiTeam.filter(m =>
         m.category === 'core' &&
         !m.name.includes('Majid') &&
         !m.name.includes('Gurudatt') &&
@@ -880,7 +880,7 @@ export default function Team() {
     );
 }
 
-function FlagIcon(props: any) {
+function FlagIcon(props: React.SVGProps<SVGSVGElement>) {
     return (
         <svg
             {...props}

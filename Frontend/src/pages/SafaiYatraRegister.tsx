@@ -132,11 +132,12 @@ const SafaiYatraRegister = () => {
                 title: "Registration Successful! 🎉",
                 description: `You have been registered for the cleanup at ${formData.location}.`,
             });
-        } catch (err: any) {
+        } catch (err: unknown) {
             console.error("Registration error:", err);
+            const errorMsg = err instanceof Error ? err.message : "Something went wrong. Please try again.";
             toast({
                 title: "Registration Failed",
-                description: err.message || "Something went wrong. Please try again.",
+                description: errorMsg,
                 variant: "destructive",
             });
         } finally {

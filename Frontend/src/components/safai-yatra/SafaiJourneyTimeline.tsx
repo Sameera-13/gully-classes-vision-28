@@ -1,6 +1,6 @@
 import { Calendar, MapPin, Users } from "lucide-react";
 import { Link } from "react-router-dom";
-import { safaiJourneyData } from "@/data/safaiJourneyData";
+import { safaiJourneyData, SafaiJourneyDay } from "@/data/safaiJourneyData";
 
 /*
   ╔══════════════════════════════════════════════════════════╗
@@ -272,7 +272,7 @@ const ContinuousRoad = () => {
 //   Road SVG         (z-2) ← between
 //   Card content     (z-3) ← above road
 //
-const Card = ({ day }: { day: any }) => {
+const Card = ({ day }: { day: SafaiJourneyDay }) => {
     return (
         <div
             className="w-full relative"
@@ -490,7 +490,7 @@ const MobileZigZagRoad = ({ rowsCount }: { rowsCount: number }) => {
 };
 
 // ── MOBILE CARD ───────────────────────────────────────────
-const MobileCard = ({ day }: { day: any }) => (
+const MobileCard = ({ day }: { day: SafaiJourneyDay }) => (
     <div className="relative w-full" style={{ height: `${M_CARD_H}px` }}>
         {/* Layer 1: Background */}
         <div className="absolute inset-x-1 inset-y-0 bg-white border border-slate-200 rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.04)] z-[1]" />
@@ -544,7 +544,7 @@ export const SafaiJourneyTimeline = () => {
     const row5 = safaiJourneyData.slice(20, 22);
 
     // Mobile data (Rows of 2)
-    const mobileRows: any[][] = [];
+    const mobileRows: SafaiJourneyDay[][] = [];
     for (let i = 0; i < safaiJourneyData.length; i += 2) {
         const chunk = safaiJourneyData.slice(i, i + 2);
         // Reverse every other row for visual zig-zag alignment

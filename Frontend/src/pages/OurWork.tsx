@@ -108,7 +108,7 @@ export default function OurWork() {
 
           <div className="space-y-12 md:space-y-16 mt-12">
             {programs.map((program, index) => (
-              // @ts-ignore
+              // @ts-expect-error
               <ProgramCard key={program.title} program={program} index={index} />
             ))}
           </div>
