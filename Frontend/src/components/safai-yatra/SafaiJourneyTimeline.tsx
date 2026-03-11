@@ -55,6 +55,85 @@ const RY = [
 
 const CURVE_EXT = 200;
 
+// ── VOLUNTEER ILLUSTRATIONS ───────────────────────────────
+const VolunteerBroom = () => (
+    <g transform="scale(0.85) translate(-5, -15)">
+        <ellipse cx="5" cy="18" rx="8" ry="3" fill="rgba(0,0,0,0.2)" />
+        <rect x="1" y="-2" width="8" height="14" rx="3" fill="#F97316" />
+        <circle cx="5" cy="-6" r="4.5" fill="#FFE0BD" />
+        <path d="M2,-8 Q5,-10 8,-8 L8,-5 Q5,-7 2,-5 Z" fill="#333" />
+        <line x1="3" y1="12" x2="3" y2="18" stroke="#1E293B" strokeWidth="2.5" strokeLinecap="round" />
+        <line x1="7" y1="12" x2="7" y2="18" stroke="#1E293B" strokeWidth="2.5" strokeLinecap="round" />
+        <line x1="-3" y1="-8" x2="11" y2="10" stroke="#8B5A2B" strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M9,7 L15,18 L7,16 Z" fill="#EAB308" />
+        <path d="M5,0 Q1,2 1,5" fill="none" stroke="#F97316" strokeWidth="2.5" strokeLinecap="round" />
+    </g>
+);
+
+const VolunteerBag = () => (
+    <g transform="scale(0.85) translate(-5, -15)">
+        <ellipse cx="5" cy="18" rx="8" ry="3" fill="rgba(0,0,0,0.2)" />
+        <path d="M9,-2 C13,-2 15,8 15,12 C15,16 11,18 7,18 C3,18 1,16 1,12 C1,10 3,-2 9,-2 Z" fill="#10B981" opacity="0.9" />
+        <rect x="-1" y="-3" width="8" height="15" rx="3" fill="#3B82F6" />
+        <circle cx="3" cy="-7" r="4" fill="#FFC9A8" />
+        <circle cx="3" cy="-7" r="4.5" fill="none" stroke="#222" strokeWidth="1.5" strokeDasharray="3 3" />
+        <line x1="1" y1="12" x2="1" y2="18" stroke="#1E293B" strokeWidth="2.5" strokeLinecap="round" />
+        <line x1="5" y1="12" x2="5" y2="18" stroke="#1E293B" strokeWidth="2.5" strokeLinecap="round" />
+    </g>
+);
+
+const VolunteerFlag = () => (
+    <g transform="scale(0.85) translate(-5, -15)">
+        <ellipse cx="5" cy="18" rx="8" ry="3" fill="rgba(0,0,0,0.2)" />
+        <rect x="1" y="-3" width="8" height="15" rx="3" fill="#10B981" />
+        <circle cx="5" cy="-7" r="4" fill="#FFE0BD" />
+        <line x1="3" y1="12" x2="3" y2="18" stroke="#1E293B" strokeWidth="2.5" strokeLinecap="round" />
+        <line x1="7" y1="12" x2="7" y2="18" stroke="#1E293B" strokeWidth="2.5" strokeLinecap="round" />
+        <line x1="13" y1="-14" x2="13" y2="12" stroke="#CBD5E1" strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M13,-14 L25,-10 L13,-6 Z" fill="#F97316" />
+        <line x1="7" y1="0" x2="13" y2="2" stroke="#10B981" strokeWidth="2.5" strokeLinecap="round" />
+    </g>
+);
+
+const VolunteerKit = () => (
+    <g transform="scale(0.85) translate(-5, -15)">
+        <ellipse cx="5" cy="18" rx="8" ry="3" fill="rgba(0,0,0,0.2)" />
+        <rect x="1" y="-3" width="8" height="15" rx="3" fill="#EAB308" />
+        <circle cx="5" cy="-7" r="4" fill="#8B4513" />
+        <line x1="3" y1="12" x2="3" y2="18" stroke="#1E293B" strokeWidth="2.5" strokeLinecap="round" />
+        <line x1="7" y1="12" x2="7" y2="18" stroke="#1E293B" strokeWidth="2.5" strokeLinecap="round" />
+        <rect x="9" y="5" width="6" height="6" rx="1" fill="#FFFFFF" stroke="#333" strokeWidth="1" />
+        <line x1="10" y1="8" x2="14" y2="8" stroke="#333" strokeWidth="1" />
+        <line x1="12" y1="6" x2="12" y2="10" stroke="#333" strokeWidth="1" />
+        <path d="M5,0 Q8,2 10,4" fill="none" stroke="#EAB308" strokeWidth="2.5" strokeLinecap="round" />
+    </g>
+);
+
+const Minibus = () => (
+    <g transform="scale(0.85) translate(-10, -20)">
+        <ellipse cx="10" cy="12" rx="14" ry="4" fill="rgba(0,0,0,0.2)" />
+        <path d="M-6,0 L22,0 C26,0 28,4 28,8 L28,12 L-10,12 L-10,4 C-10,0 -8,0 -6,0 Z" fill="#3B82F6" />
+        <rect x="-6" y="2" width="6" height="5" rx="1" fill="#BAE6FD" />
+        <rect x="2" y="2" width="6" height="5" rx="1" fill="#BAE6FD" />
+        <rect x="10" y="2" width="6" height="5" rx="1" fill="#BAE6FD" />
+        <rect x="18" y="2" width="6" height="5" rx="1" fill="#BAE6FD" />
+        <circle cx="-2" cy="12" r="3.5" fill="#1E293B" />
+        <circle cx="20" cy="12" r="3.5" fill="#1E293B" />
+        <line x1="-10" y1="9" x2="28" y2="9" stroke="#10B981" strokeWidth="1.5" />
+    </g>
+);
+
+const Car = ({ color = "#10B981" }: { color?: string }) => (
+    <g transform="scale(0.85) translate(-10, -18)">
+        <ellipse cx="6" cy="10" rx="12" ry="3" fill="rgba(0,0,0,0.2)" />
+        <path d="M-2,2 L10,2 L16,6 L20,6 C22,6 22,10 22,10 L-8,10 C-8,10 -8,6 -6,6 L-2,2 Z" fill={color} />
+        <path d="M-1,3 L9,3 L13,6 L-5,6 Z" fill="#BAE6FD" />
+        <circle cx="-2" cy="10" r="3" fill="#1E293B" />
+        <circle cx="14" cy="10" r="3" fill="#1E293B" />
+        <line x1="-8" y1="8" x2="20" y2="8" stroke="#F97316" strokeWidth="1" />
+    </g>
+);
+
 // ── SINGLE CONTINUOUS ROAD SVG ────────────────────────────
 const ContinuousRoad = () => {
     const pathD = [
@@ -109,65 +188,78 @@ const ContinuousRoad = () => {
                 opacity="0.9"
             />
 
-            {/* ═══ WALKING GROUP ANIMATION ═══ */}
-            {/*
-                Tricolor silhouettes — subtle Indian flag symbolism:
-                Person 1 (Saffron): #E88A3A (muted saffron)
-                Person 2 (White):   #F0EDE8 (warm off-white)
-                Person 3 (Green):   #3DAA6D (muted green)
-
-                Colors chosen for strong contrast on dark grey (#4a4f57) road.
-                22s duration for calm, meaningful motion.
-                Minimal 0.6px bounce over 1.2s — no jerky walking.
-            */}
+            {/* ═══ VEHICLES ANIMATION ═══ */}
             <g filter="url(#walkerShadow)">
-
-                {/* Person 1 — Saffron 🟠 */}
-                <g transform="translate(-8, 0)">
-                    <circle cy="-12" r="2.8" fill="#E88A3A" />
-                    <rect x="-1.8" y="-9" width="3.6" height="6" rx="1.2" fill="#E88A3A" />
-                    <rect x="-2" y="-3.5" width="1.6" height="4.5" rx="0.6" fill="#E88A3A" />
-                    <rect x="0.4" y="-3.5" width="1.6" height="4.5" rx="0.6" fill="#E88A3A" />
+                {/* Minibus moving forward */}
+                <g>
+                    <Minibus />
+                    <animateMotion
+                        dur="50s"
+                        repeatCount="indefinite"
+                        rotate="auto"
+                        calcMode="linear"
+                    >
+                        <mpath href="#roadPath" />
+                    </animateMotion>
                 </g>
 
-                {/* Person 2 — White ⚪ */}
-                <g transform="translate(0, 0)">
-                    <circle cy="-12" r="2.8" fill="#F0EDE8" />
-                    <rect x="-1.8" y="-9" width="3.6" height="6" rx="1.2" fill="#F0EDE8" />
-                    <rect x="-2" y="-3.5" width="1.6" height="4.5" rx="0.6" fill="#F0EDE8" />
-                    <rect x="0.4" y="-3.5" width="1.6" height="4.5" rx="0.6" fill="#F0EDE8" />
+                {/* Car moving forward */}
+                <g>
+                    <Car color="#F97316" />
+                    <animateMotion
+                        dur="50s"
+                        repeatCount="indefinite"
+                        rotate="auto"
+                        calcMode="linear"
+                        begin="15s"
+                    >
+                        <mpath href="#roadPath" />
+                    </animateMotion>
                 </g>
 
-                {/* Person 3 — Green 🟢 (slightly smaller) */}
-                <g transform="translate(8, 0)">
-                    <circle cy="-11" r="2.4" fill="#3DAA6D" />
-                    <rect x="-1.5" y="-8.5" width="3" height="5.5" rx="1" fill="#3DAA6D" />
-                    <rect x="-1.7" y="-3.5" width="1.4" height="4" rx="0.5" fill="#3DAA6D" />
-                    <rect x="0.3" y="-3.5" width="1.4" height="4" rx="0.5" fill="#3DAA6D" />
+                {/* Car moving backward */}
+                <g>
+                    <Car color="#3B82F6" />
+                    <animateMotion
+                        dur="50s"
+                        repeatCount="indefinite"
+                        rotate="auto-reverse"
+                        calcMode="linear"
+                        keyPoints="1;0"
+                        keyTimes="0;1"
+                    >
+                        <mpath href="#roadPath" />
+                    </animateMotion>
+                </g>
+            </g>
+
+            {/* ═══ WALKING GROUP ANIMATION ═══ */}
+            <g filter="url(#walkerShadow)">
+                <g>
+                    <VolunteerFlag />
+                    <animateTransform attributeName="transform" type="translate" values="-18,0; -18,-2; -18,0" dur="0.5s" repeatCount="indefinite" />
+                </g>
+                <g>
+                    <VolunteerBroom />
+                    <animateTransform attributeName="transform" type="translate" values="-4,-3; -4,-5; -4,-3" dur="0.4s" repeatCount="indefinite" />
+                </g>
+                <g>
+                    <VolunteerBag />
+                    <animateTransform attributeName="transform" type="translate" values="12,2; 12,0; 12,2" dur="0.45s" repeatCount="indefinite" />
+                </g>
+                <g>
+                    <VolunteerKit />
+                    <animateTransform attributeName="transform" type="translate" values="26,-1; 26,-3; 26,-1" dur="0.42s" repeatCount="indefinite" />
                 </g>
 
-                {/* Shadow ellipse beneath group */}
-                <ellipse cx="0" cy="2" rx="14" ry="2" fill="rgba(0,0,0,0.12)" />
-
-                {/* Smooth motion along road — 22s, calm linear pace */}
+                {/* Smooth motion along road — 45s, calm linear pace */}
                 <animateMotion
                     dur="45s"
                     repeatCount="indefinite"
-                    rotate="auto"
                     calcMode="linear"
                 >
                     <mpath href="#roadPath" />
                 </animateMotion>
-
-                {/* Minimal walking sway — 0.6px bounce over 1.2s */}
-                <animateTransform
-                    attributeName="transform"
-                    type="translate"
-                    values="0,0; 0,-0.6; 0,0"
-                    dur="1.2s"
-                    repeatCount="indefinite"
-                    additive="sum"
-                />
             </g>
         </svg>
     );
@@ -326,30 +418,72 @@ const MobileZigZagRoad = ({ rowsCount }: { rowsCount: number }) => {
                 opacity="0.8"
             />
 
+            {/* ═══ VEHICLES ANIMATION (MOBILE) ═══ */}
+            <g filter="url(#walkerShadow)">
+                <g>
+                    <Minibus />
+                    <animateMotion
+                        dur="45s"
+                        repeatCount="indefinite"
+                        rotate="auto"
+                        calcMode="linear"
+                    >
+                        <mpath href="#mobileRoadPath" />
+                    </animateMotion>
+                </g>
+                <g>
+                    <Car color="#F97316" />
+                    <animateMotion
+                        dur="45s"
+                        repeatCount="indefinite"
+                        rotate="auto"
+                        calcMode="linear"
+                        begin="12s"
+                    >
+                        <mpath href="#mobileRoadPath" />
+                    </animateMotion>
+                </g>
+                <g>
+                    <Car color="#3B82F6" />
+                    <animateMotion
+                        dur="45s"
+                        repeatCount="indefinite"
+                        rotate="auto-reverse"
+                        calcMode="linear"
+                        keyPoints="1;0"
+                        keyTimes="0;1"
+                    >
+                        <mpath href="#mobileRoadPath" />
+                    </animateMotion>
+                </g>
+            </g>
+
             {/* Walker animation */}
             <g filter="url(#walkerShadow)">
-                <g opacity="0.9">
-                    <circle cy="-12" r="2.8" fill="#E88A3A" />
-                    <circle cy="-12" r="2.8" fill="#F0EDE8" transform="translate(8, 0)" />
-                    <circle cy="-12" r="2.8" fill="#3DAA6D" transform="translate(-8, 0)" />
-                    <ellipse cy="2" rx="14" ry="2" fill="rgba(0,0,0,0.12)" />
+                <g>
+                    <VolunteerFlag />
+                    <animateTransform attributeName="transform" type="translate" values="-18,0; -18,-2; -18,0" dur="0.5s" repeatCount="indefinite" />
                 </g>
+                <g>
+                    <VolunteerBroom />
+                    <animateTransform attributeName="transform" type="translate" values="-4,-3; -4,-5; -4,-3" dur="0.4s" repeatCount="indefinite" />
+                </g>
+                <g>
+                    <VolunteerBag />
+                    <animateTransform attributeName="transform" type="translate" values="12,2; 12,0; 12,2" dur="0.45s" repeatCount="indefinite" />
+                </g>
+                <g>
+                    <VolunteerKit />
+                    <animateTransform attributeName="transform" type="translate" values="26,-1; 26,-3; 26,-1" dur="0.42s" repeatCount="indefinite" />
+                </g>
+
                 <animateMotion
                     dur="40s"
                     repeatCount="indefinite"
-                    rotate="auto"
                     calcMode="linear"
                 >
                     <mpath href="#mobileRoadPath" />
                 </animateMotion>
-                <animateTransform
-                    attributeName="transform"
-                    type="translate"
-                    values="0,0; 0,-0.6; 0,0"
-                    dur="1.2s"
-                    repeatCount="indefinite"
-                    additive="sum"
-                />
             </g>
         </svg>
     );

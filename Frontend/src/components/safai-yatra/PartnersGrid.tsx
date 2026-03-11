@@ -6,6 +6,8 @@ import junoonFoundationLogo from "@/assets/junoon-foundation.jpg";
 import wagobaFoundationLogo from "@/assets/wagoba-foundation.png";
 import seedsOfBanyanLogo from "@/assets/seeds-of-banyan.png";
 import gcfLogo from "@/assets/g-c-f.jpg";
+import firstSourceLogo from "@/assets/firstsource-logo.png";
+import gurukulSchoolLogo from "@/assets/gurukul-school-logo.png";
 
 interface Partner {
     id: number;
@@ -13,17 +15,16 @@ interface Partner {
     logo?: string;
 }
 
-const corporatePartners: Partner[] = Array.from({ length: 22 }, (_, i) => ({
-    id: i + 1,
-    name: `Corporate Partner ${i + 1}`,
-}));
+const corporatePartners: Partner[] = [
+    { id: 1, name: "First Source", logo: firstSourceLogo }
+];
 
 const ngoPartners: Partner[] = [
     { id: 1, name: "Ocean Owe Foundation", logo: oceanOweLogo },
     { id: 2, name: "For Future India", logo: forFutureIndiaLogo },
     { id: 3, name: "Sparkling wings", logo: sparklingWingsLogo },
     { id: 4, name: "Junoon Foundation", logo: junoonFoundationLogo },
-    { id: 5, name: "Gurukul and ISM School" },
+    { id: 5, name: "Gurukul and ISM School", logo: gurukulSchoolLogo },
     { id: 6, name: "Wagoba Foundation", logo: wagobaFoundationLogo },
     { id: 7, name: "Juhu Citizens" },
     { id: 8, name: "Seeds of Banyan", logo: seedsOfBanyanLogo },
@@ -43,14 +44,14 @@ const ngoPartners: Partner[] = [
     { id: 22, name: "Sion Youth" },
 ];
 
-const localCommunityPartners: Partner[] = Array.from({ length: 22 }, (_, i) => ({
+const localCommunityPartners: Partner[] = Array.from({ length: 3 }, (_, i) => ({
     id: i + 1,
     name: `Local Community ${i + 1}`,
 }));
 
 const ScrollRow = ({ partners, direction }: { partners: Partner[], direction: 'left-to-right' | 'right-to-left' }) => {
     const scrollRef = useRef<HTMLDivElement>(null);
-    const [isHovered, setIsHovered] = useState(false);
+    const isHoveredRef = useRef(false);
 
     // Duplicate 3 times for infinite scroll illusion
     const displayPartners = [...partners, ...partners, ...partners];
@@ -74,7 +75,7 @@ const ScrollRow = ({ partners, direction }: { partners: Partner[], direction: 'l
             const delta = timestamp - lastTimestamp;
             lastTimestamp = timestamp;
 
-            if (!isHovered && el) {
+            if (!isHoveredRef.current && el) {
                 const singleSetWidth = el.scrollWidth / 3;
 
                 if (direction === 'right-to-left') {
@@ -94,17 +95,17 @@ const ScrollRow = ({ partners, direction }: { partners: Partner[], direction: 'l
 
         animationId = requestAnimationFrame(step);
         return () => cancelAnimationFrame(animationId);
-    }, [direction, isHovered, partners]);
+    }, [direction, partners]);
 
     return (
         <div
             ref={scrollRef}
             className="flex overflow-x-auto overflow-y-hidden"
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
-            onTouchStart={() => setIsHovered(true)}
-            onTouchEnd={() => setIsHovered(false)}
+            onMouseEnter={() => isHoveredRef.current = true}
+            onMouseLeave={() => isHoveredRef.current = false}
+            onTouchStart={() => isHoveredRef.current = true}
+            onTouchEnd={() => isHoveredRef.current = false}
         >
             <div className="flex w-max gap-4 px-2 lg:px-4 py-4">
                 {displayPartners.map((partner, idx) => (
@@ -112,7 +113,7 @@ const ScrollRow = ({ partners, direction }: { partners: Partner[], direction: 'l
                         key={`${partner.id}-${idx}`}
                         className="w-[180px] sm:w-[200px] flex-shrink-0"
                     >
-                        <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col items-center justify-between text-center aspect-square hover:shadow-md transition-shadow">
+                        <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col items-center justify-between text-center aspect-square hover:shadow-md hover:scale-[1.02] transition-all duration-300">
                             <div className="flex-1 w-full flex items-center justify-center p-2 h-[80px]">
                                 {partner.logo ? (
                                     <img
@@ -160,6 +161,46 @@ const PartnerSection = ({ title, partners }: { title: string; partners: Partner[
     );
 };
 
+const StaticPartnerSection = ({ title, partners }: { title: string; partners: Partner[] }) => {
+    return (
+        <div className="mb-20 last:mb-0">
+            <div className="text-center mb-10 px-4">
+                <h3 className="text-2xl md:text-4xl font-bold text-slate-900 font-display">
+                    {title}
+                </h3>
+            </div>
+
+            <div className="flex flex-row flex-wrap justify-center items-center gap-6 md:gap-8 px-4">
+                {partners.map((partner) => (
+                    <div
+                        key={partner.id}
+                        className="w-[220px] sm:w-[240px] flex-shrink-0"
+                    >
+                        <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col items-center justify-between text-center aspect-square hover:shadow-md hover:scale-[1.02] transition-all duration-300">
+                            <div className="flex-1 w-full flex items-center justify-center p-2 h-[80px]">
+                                {partner.logo ? (
+                                    <img
+                                        src={partner.logo}
+                                        alt={partner.name}
+                                        className="w-full h-full object-contain"
+                                    />
+                                ) : (
+                                    <div className="w-full h-[80px] bg-slate-50 flex items-center justify-center rounded-xl border border-slate-100 mb-2">
+                                        <span className="font-bold text-slate-300 text-xl uppercase select-none">Logo</span>
+                                    </div>
+                                )}
+                            </div>
+                            <span className="font-bold text-slate-800 text-[14px] leading-tight flex items-center justify-center pt-2 h-[40px] select-none">
+                                {partner.name}
+                            </span>
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </div>
+    );
+};
+
 const PartnersGrid = () => {
     return (
         <section className="py-24 bg-slate-50 border-y border-slate-200" id="partners">
@@ -173,9 +214,9 @@ const PartnersGrid = () => {
                     </p>
                 </div>
 
-                <PartnerSection title="Corporate Partners" partners={corporatePartners} />
+                <StaticPartnerSection title="Corporate Partners" partners={corporatePartners} />
                 <PartnerSection title="NGO Partners" partners={ngoPartners} />
-                <PartnerSection title="Local Community Partners" partners={localCommunityPartners} />
+                <StaticPartnerSection title="Local Community Partners" partners={localCommunityPartners} />
 
                 <div className="mt-16 text-center px-4">
                     <a

@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { useSearchParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { MapPin, Users, ArrowLeft, CheckCircle2, Loader2 } from "lucide-react";
+import { MapPin, Users, ArrowLeft, CheckCircle2, Loader2, Navigation, ExternalLink } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { supabase } from "@/lib/supabase";
@@ -412,7 +412,7 @@ const SafaiYatraRegister = () => {
                                             </p>
                                         </div>
                                     </div>
-                                    <div className="space-y-3 text-sm">
+                                    <div className="space-y-3 text-sm mb-4">
                                         <div className="flex justify-between py-2 border-b border-slate-100">
                                             <span className="text-slate-500">Date</span>
                                             <span className="font-semibold text-slate-900">
@@ -438,6 +438,30 @@ const SafaiYatraRegister = () => {
                                             </span>
                                         </div>
                                     </div>
+
+                                    {/* Action Buttons */}
+                                    <div className="pt-4 border-t border-slate-100 space-y-3">
+                                        <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Location Actions</h4>
+                                        <a
+                                            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${selectedDayInfo.locationName}, Mumbai, Maharashtra, India`)}`}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="w-full py-2.5 px-4 bg-orange-50 hover:bg-orange-100 text-orange-600 font-bold text-sm rounded-xl transition-all flex items-center justify-center gap-2 border border-orange-100"
+                                        >
+                                            <MapPin className="w-4 h-4" />
+                                            View Location on Map
+                                        </a>
+                                        <a
+                                            href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${selectedDayInfo.locationName}, Mumbai, Maharashtra, India`)}`}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="w-full py-2.5 px-4 border border-slate-200 hover:border-orange-300 hover:bg-slate-50 text-slate-700 font-bold text-sm rounded-xl transition-all flex items-center justify-center gap-2"
+                                        >
+                                            <Navigation className="w-4 h-4" />
+                                            Get Directions
+                                            <ExternalLink className="w-3 h-3 ml-1 text-slate-400" />
+                                        </a>
+                                    </div>
                                 </div>
                             )}
 
@@ -460,10 +484,6 @@ const SafaiYatraRegister = () => {
                                     <li className="flex items-start gap-2">
                                         <span className="text-orange-400 mt-0.5">✦</span>
                                         Make a real impact in your city
-                                    </li>
-                                    <li className="flex items-start gap-2">
-                                        <span className="text-emerald-400 mt-0.5">✦</span>
-                                        Free kit & refreshments provided
                                     </li>
                                 </ul>
                             </div>
