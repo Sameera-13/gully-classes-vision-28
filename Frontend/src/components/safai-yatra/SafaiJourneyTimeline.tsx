@@ -57,7 +57,7 @@ const CURVE_EXT = 200;
 
 // ── VOLUNTEER ILLUSTRATIONS ───────────────────────────────
 const VolunteerBroom = () => (
-    <g transform="scale(0.85) translate(-5, -15)">
+    <g transform="scale(1.15) translate(-5, -18)">
         <ellipse cx="5" cy="18" rx="8" ry="3" fill="rgba(0,0,0,0.2)" />
         <rect x="1" y="-2" width="8" height="14" rx="3" fill="#F97316" />
         <circle cx="5" cy="-6" r="4.5" fill="#FFE0BD" />
@@ -71,7 +71,7 @@ const VolunteerBroom = () => (
 );
 
 const VolunteerBag = () => (
-    <g transform="scale(0.85) translate(-5, -15)">
+    <g transform="scale(1.15) translate(-5, -18)">
         <ellipse cx="5" cy="18" rx="8" ry="3" fill="rgba(0,0,0,0.2)" />
         <path d="M9,-2 C13,-2 15,8 15,12 C15,16 11,18 7,18 C3,18 1,16 1,12 C1,10 3,-2 9,-2 Z" fill="#10B981" opacity="0.9" />
         <rect x="-1" y="-3" width="8" height="15" rx="3" fill="#3B82F6" />
@@ -83,7 +83,7 @@ const VolunteerBag = () => (
 );
 
 const VolunteerFlag = () => (
-    <g transform="scale(0.85) translate(-5, -15)">
+    <g transform="scale(1.15) translate(-5, -18)">
         <ellipse cx="5" cy="18" rx="8" ry="3" fill="rgba(0,0,0,0.2)" />
         <rect x="1" y="-3" width="8" height="15" rx="3" fill="#10B981" />
         <circle cx="5" cy="-7" r="4" fill="#FFE0BD" />
@@ -96,7 +96,7 @@ const VolunteerFlag = () => (
 );
 
 const VolunteerKit = () => (
-    <g transform="scale(0.85) translate(-5, -15)">
+    <g transform="scale(1.15) translate(-5, -18)">
         <ellipse cx="5" cy="18" rx="8" ry="3" fill="rgba(0,0,0,0.2)" />
         <rect x="1" y="-3" width="8" height="15" rx="3" fill="#EAB308" />
         <circle cx="5" cy="-7" r="4" fill="#8B4513" />
@@ -110,7 +110,7 @@ const VolunteerKit = () => (
 );
 
 const Minibus = () => (
-    <g transform="scale(0.85) translate(-10, -20)">
+    <g transform="scale(1) translate(-10, -12)">
         <ellipse cx="10" cy="12" rx="14" ry="4" fill="rgba(0,0,0,0.2)" />
         <path d="M-6,0 L22,0 C26,0 28,4 28,8 L28,12 L-10,12 L-10,4 C-10,0 -8,0 -6,0 Z" fill="#3B82F6" />
         <rect x="-6" y="2" width="6" height="5" rx="1" fill="#BAE6FD" />
@@ -124,7 +124,7 @@ const Minibus = () => (
 );
 
 const Car = ({ color = "#10B981" }: { color?: string }) => (
-    <g transform="scale(0.85) translate(-10, -18)">
+    <g transform="scale(0.9) translate(-5, -10)">
         <ellipse cx="6" cy="10" rx="12" ry="3" fill="rgba(0,0,0,0.2)" />
         <path d="M-2,2 L10,2 L16,6 L20,6 C22,6 22,10 22,10 L-8,10 C-8,10 -8,6 -6,6 L-2,2 Z" fill={color} />
         <path d="M-1,3 L9,3 L13,6 L-5,6 Z" fill="#BAE6FD" />
@@ -190,11 +190,13 @@ const ContinuousRoad = () => {
 
             {/* ═══ VEHICLES ANIMATION ═══ */}
             <g filter="url(#walkerShadow)">
-                {/* Minibus moving forward */}
+                {/* Minibus following people */}
                 <g>
-                    <Minibus />
+                    <g transform="translate(-140, 0)">
+                        <Minibus />
+                    </g>
                     <animateMotion
-                        dur="50s"
+                        dur="45s"
                         repeatCount="indefinite"
                         rotate="auto"
                         calcMode="linear"
@@ -203,30 +205,31 @@ const ContinuousRoad = () => {
                     </animateMotion>
                 </g>
 
-                {/* Car moving forward */}
+                {/* Car 1 following minibus */}
                 <g>
-                    <Car color="#F97316" />
+                    <g transform="translate(-210, 0)">
+                        <Car color="#F97316" />
+                    </g>
                     <animateMotion
-                        dur="50s"
+                        dur="45s"
                         repeatCount="indefinite"
                         rotate="auto"
                         calcMode="linear"
-                        begin="15s"
                     >
                         <mpath href="#roadPath" />
                     </animateMotion>
                 </g>
 
-                {/* Car moving backward */}
+                {/* Car 2 following car 1 */}
                 <g>
-                    <Car color="#3B82F6" />
+                    <g transform="translate(-270, 0)">
+                        <Car color="#3B82F6" />
+                    </g>
                     <animateMotion
-                        dur="50s"
+                        dur="45s"
                         repeatCount="indefinite"
-                        rotate="auto-reverse"
+                        rotate="auto"
                         calcMode="linear"
-                        keyPoints="1;0"
-                        keyTimes="0;1"
                     >
                         <mpath href="#roadPath" />
                     </animateMotion>
@@ -420,10 +423,13 @@ const MobileZigZagRoad = ({ rowsCount }: { rowsCount: number }) => {
 
             {/* ═══ VEHICLES ANIMATION (MOBILE) ═══ */}
             <g filter="url(#walkerShadow)">
+                {/* Minibus following people */}
                 <g>
-                    <Minibus />
+                    <g transform="translate(-100, 0)">
+                        <Minibus />
+                    </g>
                     <animateMotion
-                        dur="45s"
+                        dur="40s"
                         repeatCount="indefinite"
                         rotate="auto"
                         calcMode="linear"
@@ -431,27 +437,32 @@ const MobileZigZagRoad = ({ rowsCount }: { rowsCount: number }) => {
                         <mpath href="#mobileRoadPath" />
                     </animateMotion>
                 </g>
+                
+                {/* Car 1 following minibus */}
                 <g>
-                    <Car color="#F97316" />
+                    <g transform="translate(-160, 0)">
+                        <Car color="#F97316" />
+                    </g>
                     <animateMotion
-                        dur="45s"
+                        dur="40s"
                         repeatCount="indefinite"
                         rotate="auto"
                         calcMode="linear"
-                        begin="12s"
                     >
                         <mpath href="#mobileRoadPath" />
                     </animateMotion>
                 </g>
+
+                {/* Car 2 following car 1 */}
                 <g>
-                    <Car color="#3B82F6" />
+                    <g transform="translate(-210, 0)">
+                        <Car color="#3B82F6" />
+                    </g>
                     <animateMotion
-                        dur="45s"
+                        dur="40s"
                         repeatCount="indefinite"
-                        rotate="auto-reverse"
+                        rotate="auto"
                         calcMode="linear"
-                        keyPoints="1;0"
-                        keyTimes="0;1"
                     >
                         <mpath href="#mobileRoadPath" />
                     </animateMotion>
