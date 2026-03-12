@@ -63,7 +63,7 @@ const AboutSection = () => {
                             </div>
                             <div>
                                 <h4 className="font-bold text-slate-900">Days of Action</h4>
-                                <p className="text-sm text-slate-500">Non-stop coastal restoration</p>
+                                <p className="text-sm text-slate-500">Non-stop Restoration</p>
                             </div>
                         </div>
                     </motion.div>
