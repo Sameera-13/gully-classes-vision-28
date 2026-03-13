@@ -416,7 +416,7 @@ const Card = ({ day }: { day: SafaiJourneyDay }) => {
 
                 {/* ── BOTTOM SECTION: Register button ── */}
                 <Link
-                    to={`/safai-yatra/register?location=${encodeURIComponent(day.locationName)}&day=${day.day}`}
+                    to={`/safai-yatra/day/${day.day}`}
                     className="w-full py-3 bg-[#0F172A] hover:bg-slate-800 text-white font-bold rounded-xl shadow-sm transition-colors text-[13px] flex items-center justify-center uppercase tracking-wider"
                 >
                     Register
@@ -590,7 +590,7 @@ const MobileCard = ({ day }: { day: SafaiJourneyDay }) => (
 
         {/* Layer 3: Content */}
         <Link
-            to={`/safai-yatra/register?location=${encodeURIComponent(day.locationName)}&day=${day.day}`}
+            to={`/safai-yatra/day/${day.day}`}
             className="absolute inset-0 z-[3] p-3 flex flex-col items-center justify-between"
         >
             <div className="w-9 h-9 bg-orange-500 rounded-lg flex flex-col items-center justify-center text-white shadow-sm shrink-0">

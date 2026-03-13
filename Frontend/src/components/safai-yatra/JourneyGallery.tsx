@@ -4,11 +4,13 @@ import { motion } from "framer-motion";
 import img1 from "@/assets/beach-cleanup-new.jpg";
 import img3 from "@/assets/community-visit-walk.jpg";
 import img5 from "@/assets/beach-cleanup.jpg";
+import groupPhoto from "@/assets/beach-cleanup-group.jpg";
 
 const galleryImages = [
-    { src: img1, alt: "Beach Cleanup Drive", colSpan: "md:col-span-2 md:row-span-2" },
-    { src: img5, alt: "Volunteers gathering waste", colSpan: "md:col-span-2 md:row-span-1" },
-    { src: img3, alt: "Community walk for awareness", colSpan: "md:col-span-2 md:row-span-1" },
+    { src: groupPhoto, alt: "Safai Yatra Volunteer Group", colSpan: "md:col-span-2 md:row-span-2" },
+    { src: img1, alt: "Beach Cleanup Drive", colSpan: "md:col-span-2 md:row-span-1" },
+    { src: img5, alt: "Volunteers gathering waste", colSpan: "md:col-span-1 md:row-span-1" },
+    { src: img3, alt: "Community walk for awareness", colSpan: "md:col-span-1 md:row-span-1" },
 ];
 
 const JourneyGallery = () => {

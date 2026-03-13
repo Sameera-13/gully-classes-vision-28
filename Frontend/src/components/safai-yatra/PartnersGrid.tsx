@@ -44,10 +44,7 @@ const ngoPartners: Partner[] = [
     { id: 22, name: "Sion Youth" },
 ];
 
-const localCommunityPartners: Partner[] = Array.from({ length: 3 }, (_, i) => ({
-    id: i + 1,
-    name: `Local Community ${i + 1}`,
-}));
+
 
 const ScrollRow = ({ partners, direction }: { partners: Partner[], direction: 'left-to-right' | 'right-to-left' }) => {
     const scrollRef = useRef<HTMLDivElement>(null);
@@ -216,16 +213,6 @@ const PartnersGrid = () => {
 
                 <StaticPartnerSection title="Corporate Partners" partners={corporatePartners} />
                 <PartnerSection title="NGO Partners" partners={ngoPartners} />
-                <StaticPartnerSection title="Local Community Partners" partners={localCommunityPartners} />
-
-                <div className="mt-16 text-center px-4">
-                    <a
-                        href="#get-involved"
-                        className="inline-flex items-center gap-2 px-8 py-4 text-base font-bold text-slate-700 transition-all bg-white border-2 border-slate-200 rounded-full hover:bg-slate-50 hover:border-slate-300 hover:-translate-y-1 shadow-sm hover:shadow-md"
-                    >
-                        Partner With Us
-                    </a>
-                </div>
             </div>
         </section>
     );

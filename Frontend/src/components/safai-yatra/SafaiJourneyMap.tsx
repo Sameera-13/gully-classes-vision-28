@@ -57,7 +57,7 @@ const SelectedDayPanel = ({ day, onClose }: { day: SafaiJourneyDay; onClose: () 
 
                 {day.status === 'upcoming' && (
                     <Link
-                        to={`/safai-yatra/register?location=${encodeURIComponent(day.locationName)}&day=${day.day}`}
+                        to={`/safai-yatra/day/${day.day}`}
                         className="mt-4 w-full flex items-center justify-center gap-2 bg-[#F97316] hover:bg-orange-600 text-white py-3 rounded-xl font-bold text-sm transition-all shadow-md active:scale-[0.98]"
                     >
                         <ExternalLink className="w-4 h-4" />

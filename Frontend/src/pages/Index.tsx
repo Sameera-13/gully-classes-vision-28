@@ -29,7 +29,7 @@ import heroGroup from "@/assets/hero-group-photo.jpg";
 import heroRiver from "@/assets/hero-river-cleanup.jpg";
 import womenEmpowerment from "@/assets/women-empowerment-new.jpg";
 import educationGroup from "@/assets/education-group.jpg";
-import safaiYatraHome from "@/assets/safai-yatra-home.jpg";
+import safaiYatraHome from "@/assets/beach-cleanup-group.jpg";
 
 // Restoring missing imports for other sections
 import aboutStudent from "@/assets/education-class.jpg";

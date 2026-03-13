@@ -64,6 +64,7 @@ const App = () => (
             <Route path="/our-work" element={<OurWork />} />
             <Route path="/safai-yatra" element={<SafaiYatra />} />
             <Route path="/safai-yatra/register" element={<SafaiYatraRegister />} />
+            <Route path="/safai-yatra/day/:dayNumber" element={<SafaiYatraRegister />} />
             <Route path="/programs/:slug" element={<ProgramDetail />} />
             <Route path="/partners" element={<Partners />} />
             <Route path="/media-coverage" element={<MediaCoverage />} />

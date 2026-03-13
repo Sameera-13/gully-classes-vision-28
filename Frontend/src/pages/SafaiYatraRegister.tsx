@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
-import { useSearchParams, Link } from "react-router-dom";
+import { useSearchParams, Link, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { MapPin, Users, ArrowLeft, CheckCircle2, Loader2, Navigation, ExternalLink } from "lucide-react";
 import { Header } from "@/components/layout/Header";
@@ -9,21 +9,39 @@ import { supabase } from "@/lib/supabase";
 import { safaiJourneyData } from "@/data/safaiJourneyData";
 import { useToast } from "@/hooks/use-toast";
 import { getApiUrl } from "@/lib/api";
-import heroImg from "@/assets/beach-cleanup-new.jpg";
+import heroImg from "@/assets/beach-cleanup-group.jpg";
 
 const SafaiYatraRegister = () => {
+    const { dayNumber } = useParams();
     const [searchParams] = useSearchParams();
     const { toast } = useToast();
 
-    const prefilledLocation = searchParams.get("location") || "";
-    const prefilledDay = searchParams.get("day") || "";
+    // Determine initial location and day from URL params or search params
+    const getInitialData = () => {
+        if (dayNumber) {
+            const dayInt = parseInt(dayNumber);
+            const dayData = safaiJourneyData.find(d => d.day === dayInt);
+            if (dayData) {
+                return { location: dayData.locationName, day: dayData.day };
+            }
+        }
+        
+        const prefilledLocation = searchParams.get("location") || "";
+        const prefilledDay = searchParams.get("day") || "";
+        return {
+            location: prefilledLocation,
+            day: prefilledDay ? parseInt(prefilledDay) : 0
+        };
+    };
+
+    const initialData = getInitialData();
 
     const [formData, setFormData] = useState({
         full_name: "",
         email: "",
         phone: "",
-        location: prefilledLocation,
-        day: prefilledDay ? parseInt(prefilledDay) : 0,
+        location: initialData.location,
+        day: initialData.day,
         message: "",
     });
 
