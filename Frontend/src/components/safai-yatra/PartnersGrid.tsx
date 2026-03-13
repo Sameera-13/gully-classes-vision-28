@@ -8,7 +8,6 @@ import seedsOfBanyanLogo from "@/assets/seeds-of-banyan.png";
 import gcfLogo from "@/assets/g-c-f.jpg";
 import firstSourceLogo from "@/assets/firstsource-logo.png";
 import gurukulSchoolLogo from "@/assets/gurukul-school-logo.png";
-import ismSchoolLogo from "@/assets/ism-school-logo.png";
 
 interface Partner {
     id: number;
@@ -25,7 +24,6 @@ const ngoPartners: Partner[] = [
     { id: 2, name: "For Future India", logo: forFutureIndiaLogo },
     { id: 3, name: "Sparkling wings", logo: sparklingWingsLogo },
     { id: 4, name: "Junoon Foundation", logo: junoonFoundationLogo },
-    { id: 5, name: "ISM English School", logo: ismSchoolLogo },
     { id: 6, name: "Wagoba Foundation", logo: wagobaFoundationLogo },
     { id: 8, name: "Seeds of Banyan", logo: seedsOfBanyanLogo },
     { id: 10, name: "Gully Classes", logo: gcfLogo },
