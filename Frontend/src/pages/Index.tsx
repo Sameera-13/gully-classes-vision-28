@@ -144,6 +144,32 @@ export default function Index() {
         <title>Gully Classes Foundation | Ramadan 2026 Mumbai | Education & Zakat NGO</title>
         <meta name="description" content="Gully Classes Foundation - Empowering Mumbai's children through education. Ramadan 2026: Support our mission through Zakat, Fitra, and Sadaqah al-Fitr in Mumbai." />
         <meta name="keywords" content="Ramadan 2026 Mumbai, Zakat Donation Mumbai, Charity in Mumbai, NGO for Education Mumbai, Fitra Mumbai, Iftar Donation Mumbai, Gully Classes Foundation, Best Zakat NGO Mumbai" />
+        <link rel="canonical" href="https://www.gcfindia.in/" />
+        <meta property="og:title" content="Gully Classes Foundation | Ramadan 2026 Mumbai | Education & Zakat NGO" />
+        <meta property="og:description" content="Gully Classes Foundation - Empowering Mumbai's children through education. Ramadan 2026: Support our mission through Zakat, Fitra, and Sadaqah al-Fitr in Mumbai." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://www.gcfindia.in/" />
+        <meta property="og:image" content="https://www.gcfindia.in/og-image.png" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Gully Classes Foundation | Ramadan 2026 Mumbai" />
+        <meta name="twitter:description" content="Gully Classes Foundation - Empowering Mumbai's children through education." />
+        <meta name="twitter:image" content="https://www.gcfindia.in/og-image.png" />
+        <script type="application/ld+json">
+          {`
+            {
+              "@context": "https://schema.org",
+              "@type": "NGO",
+              "name": "Gully Classes Foundation",
+              "url": "https://www.gcfindia.in",
+              "logo": "https://www.gcfindia.in/logo.png",
+              "sameAs": [
+                "https://www.facebook.com/gullyclasses",
+                "https://www.instagram.com/gullyclasses"
+              ],
+              "description": "Gully Classes Foundation is a non-profit organization dedicated to improving lives through education, women empowerment, animal welfare, environmental action, and poverty relief in Mumbai."
+            }
+          `}
+        </script>
       </Helmet>
       <Layout>
         {/* Hero Section */}

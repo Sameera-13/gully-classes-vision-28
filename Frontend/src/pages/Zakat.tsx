@@ -82,6 +82,15 @@ const Zakat = () => {
                 <meta name="description" content="Pay Zakat in Mumbai for Ramadan 2026. Trusted Zakat NGO serving Andheri, Bandra, Kurla & Dharavi. Fulfill your Sadaqah, Fitra & Zakat al-Mal online securely." />
                 <meta name="keywords" content="Ramadan 2026 Mumbai, Zakat Donation Mumbai, Fitra Mumbai, Iftar Donation Mumbai, Feed the Fasting Mumbai, Ramadan Charity Mumbai, Best NGO for Zakat in Mumbai, Gully Classes Foundation" />
                 <link rel="canonical" href="https://www.gcfindia.in/zakat" />
+                <meta property="og:title" content="Where to Pay Zakat in Mumbai | Ramadan 2026 | Gully Classes Foundation" />
+                <meta property="og:description" content="Pay Zakat in Mumbai for Ramadan 2026. Trusted Zakat NGO serving Andheri, Bandra, Kurla & Dharavi. Fulfill your Sadaqah, Fitra & Zakat al-Mal online securely." />
+                <meta property="og:type" content="website" />
+                <meta property="og:url" content="https://www.gcfindia.in/zakat" />
+                <meta property="og:image" content="https://www.gcfindia.in/og-image.png" />
+                <meta name="twitter:card" content="summary_large_image" />
+                <meta name="twitter:title" content="Where to Pay Zakat in Mumbai" />
+                <meta name="twitter:description" content="Trusted Zakat NGO serving Andheri, Bandra, Kurla & Dharavi. Fulfill your Sadaqah, Fitra & Zakat al-Mal online securely." />
+                <meta name="twitter:image" content="https://www.gcfindia.in/og-image.png" />
                 <script type="application/ld+json">
                     {JSON.stringify(jsonLd)}
                 </script>

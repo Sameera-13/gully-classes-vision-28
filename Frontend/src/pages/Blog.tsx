@@ -1,4 +1,4 @@
-
+import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { Layout } from "@/components/layout/Layout";
 import { useState, useEffect } from "react";
@@ -44,6 +44,40 @@ export default function Blog() {
 
     return (
         <Layout>
+            <Helmet>
+                <title>Our Blog | Gully Classes Foundation</title>
+                <meta name="description" content="Read insights, stories, and updates from the ground at Gully Classes Foundation. Learn about our initiatives in education, community development, and more." />
+                <meta name="keywords" content="NGO Blog, Gully Classes Foundation Updates, Mumbai NGO Stories, Education Charity News" />
+                <link rel="canonical" href="https://www.gcfindia.in/blog" />
+                <meta property="og:title" content="Our Blog | Gully Classes Foundation" />
+                <meta property="og:description" content="Read insights, stories, and updates from the ground at Gully Classes Foundation. Learn about our initiatives in education, community development, and more." />
+                <meta property="og:type" content="website" />
+                <meta property="og:url" content="https://www.gcfindia.in/blog" />
+                <meta property="og:image" content="https://www.gcfindia.in/og-image.png" />
+                <meta name="twitter:card" content="summary_large_image" />
+                <meta name="twitter:title" content="Our Blog | Gully Classes Foundation" />
+                <meta name="twitter:description" content="Read insights, stories, and updates from the ground at Gully Classes Foundation." />
+                <meta name="twitter:image" content="https://www.gcfindia.in/og-image.png" />
+                <script type="application/ld+json">
+                    {`
+                        {
+                            "@context": "https://schema.org",
+                            "@type": "Blog",
+                            "name": "Our Blog | Gully Classes Foundation",
+                            "description": "Insights, stories, and updates from the ground at Gully Classes Foundation.",
+                            "url": "https://www.gcfindia.in/blog",
+                            "publisher": {
+                                "@type": "Organization",
+                                "name": "Gully Classes Foundation",
+                                "logo": {
+                                    "@type": "ImageObject",
+                                    "url": "https://www.gcfindia.in/logo.png"
+                                }
+                            }
+                        }
+                    `}
+                </script>
+            </Helmet>
             {/* Hero Section — full bleed image */}
             <section className="relative w-full overflow-hidden" style={{ minHeight: "480px" }}>
                 {/* Full background image */}

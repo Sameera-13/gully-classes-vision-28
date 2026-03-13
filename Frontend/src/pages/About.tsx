@@ -1,3 +1,4 @@
+import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { Layout } from "@/components/layout/Layout";
 import { SectionTitle } from "@/components/ui/SectionTitle";
@@ -827,6 +828,32 @@ function MilestoneScrollStory() {
 export default function About() {
   return (
     <Layout>
+      <Helmet>
+        <title>About Us | Gully Classes Foundation</title>
+        <meta name="description" content="Learn about Gully Classes Foundation, our mission, vision, and the team driving positive social impact in Mumbai through education and empowerment." />
+        <meta name="keywords" content="About Gully Classes Foundation, NGO Mumbai, Abdul Munaf, NGO Leadership, Education Charity" />
+        <link rel="canonical" href="https://www.gcfindia.in/about" />
+        <meta property="og:title" content="About Us | Gully Classes Foundation" />
+        <meta property="og:description" content="Learn about Gully Classes Foundation, our mission, vision, and the team driving positive social impact in Mumbai through education and empowerment." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://www.gcfindia.in/about" />
+        <meta property="og:image" content="https://www.gcfindia.in/og-image.png" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="About Us | Gully Classes Foundation" />
+        <meta name="twitter:description" content="Learn about Gully Classes Foundation, our mission, vision, and the team." />
+        <meta name="twitter:image" content="https://www.gcfindia.in/og-image.png" />
+        <script type="application/ld+json">
+          {`
+            {
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              "name": "Gully Classes Foundation",
+              "url": "https://www.gcfindia.in/about",
+              "description": "Learn about Gully Classes Foundation, our mission, vision, and the team driving positive social impact in Mumbai through education and empowerment."
+            }
+          `}
+        </script>
+      </Helmet>
       {/* Hero Section — full bleed image */}
       <section className="relative w-full overflow-hidden" style={{ minHeight: "480px" }}>
         {/* Full background image */}

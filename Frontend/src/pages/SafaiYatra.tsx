@@ -20,16 +20,57 @@ const SafaiYatra = () => {
     return (
         <div className="min-h-screen bg-slate-50 flex flex-col font-sans">
             <Helmet>
-                <title>Safai Yatra | Gully Classes Foundation</title>
+                <title>Safai Yatra - Environmental Movement | Gully Classes Foundation</title>
                 <meta
                     name="description"
-                    content="Join the Safai Yatra, a citywide movement for environmental responsibility across 22 days, 22 locations, and 22 cleanups."
+                    content="Join the Safai Yatra, a citywide movement for environmental responsibility across 22 days, 22 locations, and 22 cleanups in Mumbai."
                 />
+                <meta name="keywords" content="Safai Yatra 2026, Mumbai Cleanup, Beach Cleanup Mumbai, Environmental Movement, NGO Cleanup Drive" />
+                <link rel="canonical" href="https://www.gcfindia.in/safai-yatra" />
+                <meta property="og:title" content="Safai Yatra - Environmental Movement | Gully Classes Foundation" />
+                <meta property="og:description" content="Join the Safai Yatra, a citywide movement for environmental responsibility across 22 days, 22 locations, and 22 cleanups in Mumbai." />
+                <meta property="og:type" content="website" />
+                <meta property="og:url" content="https://www.gcfindia.in/safai-yatra" />
+                <meta property="og:image" content="https://www.gcfindia.in/og-image.png" />
+                <meta name="twitter:card" content="summary_large_image" />
+                <meta name="twitter:title" content="Safai Yatra - Environmental Movement" />
+                <meta name="twitter:description" content="Join the Safai Yatra, a citywide movement for environmental responsibility across 22 days, 22 locations in Mumbai." />
+                <meta name="twitter:image" content="https://www.gcfindia.in/og-image.png" />
+                <script type="application/ld+json">
+                    {`
+                        {
+                            "@context": "https://schema.org",
+                            "@type": "Event",
+                            "name": "Safai Yatra 2026",
+                            "startDate": "2026-05-01T08:00",
+                            "endDate": "2026-05-22T14:00",
+                            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+                            "eventStatus": "https://schema.org/EventScheduled",
+                            "location": {
+                                "@type": "Place",
+                                "name": "Mumbai, Navi Mumbai, and Thane",
+                                "address": {
+                                    "@type": "PostalAddress",
+                                    "addressLocality": "Mumbai",
+                                    "addressRegion": "Maharashtra",
+                                    "addressCountry": "IN"
+                                }
+                            },
+                            "description": "Join the Safai Yatra, a citywide movement for environmental responsibility across 22 days, 22 locations, and 22 cleanups.",
+                            "organizer": {
+                                "@type": "Organization",
+                                "name": "Gully Classes Foundation",
+                                "url": "https://www.gcfindia.in"
+                            }
+                        }
+                    `}
+                </script>
             </Helmet>
 
             <Header />
 
             <main className="flex-1 overflow-hidden relative">
+                <h1 className="sr-only">Safai Yatra - Environmental Movement</h1>
                 <HeroSection />
                 <StickyProgress />
                 <AboutSection />
