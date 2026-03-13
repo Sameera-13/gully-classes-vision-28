@@ -1,7 +1,9 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Download, Users, HeartHandshake, Mic } from "lucide-react";
 import { Link } from "react-router-dom";
-import heroImg from "@/assets/beach-cleanup-new.jpg";
+import heroImg from "@/assets/beach-cleanup-group.jpg";
+
+import safaiYatraLogo from "@/assets/safai-yatra-logo.jpg";
 
 const HeroSection = () => {
     return (
@@ -16,13 +18,22 @@ const HeroSection = () => {
                 <div className="absolute inset-0 bg-gradient-to-r from-slate-900/90 via-slate-900/70 to-slate-900/40" />
             </div>
 
-            <div className="container relative z-10 px-4 mx-auto text-white">
-                <div className="max-w-4xl pt-20">
+            <div className="container relative z-10 px-4 mx-auto text-white flex flex-col items-center text-center">
+                <div className="max-w-4xl pt-20 flex flex-col items-center">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6 }}
+                        className="flex flex-col items-center"
                     >
+                        <motion.img
+                            src={safaiYatraLogo}
+                            alt="Safai Yatra Logo"
+                            className="w-24 h-24 md:w-32 md:h-32 mb-8 rounded-full shadow-2xl border-4 border-white/30 object-cover"
+                            initial={{ scale: 0.8, opacity: 0 }}
+                            animate={{ scale: 1, opacity: 1 }}
+                            transition={{ duration: 0.5 }}
+                        />
                         <span className="inline-block max-w-[260px] sm:max-w-none px-3 py-1.5 sm:px-4 md:py-1.5 mb-6 text-[11px] sm:text-sm leading-snug font-semibold tracking-wider text-center text-orange-400 uppercase bg-orange-500/10 border border-orange-500/20 rounded-full backdrop-blur-sm">
                             A Citywide Movement for Environmental Responsibility.
                         </span>
@@ -50,7 +61,7 @@ const HeroSection = () => {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: 0.3 }}
-                        className="flex flex-wrap gap-4"
+                        className="flex flex-wrap gap-4 justify-center"
                     >
                         <Link
                             to="/safai-yatra/register"
