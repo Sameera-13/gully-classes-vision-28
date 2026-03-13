@@ -8,7 +8,7 @@ import seedsOfBanyanLogo from "@/assets/seeds-of-banyan.png";
 import gcfLogo from "@/assets/g-c-f.jpg";
 import firstSourceLogo from "@/assets/firstsource-logo.png";
 import gurukulSchoolLogo from "@/assets/gurukul-school-logo.png";
-const ismSchoolLogo = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjZThlZWYyIi8+PHBhdGggZD0iTTUwIDE1IEwyMCA4MCBIODAgWiIgZmlsbD0iIzMzNDE1NSIvPjxjaXJjbGUgY3g9IjUwIiBjeT0iNTUiIHI9IjE1IiBmaWxsPSIjM2I4MmY2Ii8+PHRleHQgeD0iNTAiIHk9Ijk1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iOCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxZTI5M2IiIHRleHQtYW5jaG9yPSJtaWRkbGUiPklTTSBTQ0hPT0w8L3RleHQ+PC9zdmc+";
+import ismSchoolLogo from "@/assets/ism-school-logo.png";
 
 interface Partner {
     id: number;
