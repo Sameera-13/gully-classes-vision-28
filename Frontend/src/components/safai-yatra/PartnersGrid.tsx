@@ -8,7 +8,7 @@ import seedsOfBanyanLogo from "@/assets/seeds-of-banyan.png";
 import gcfLogo from "@/assets/g-c-f.jpg";
 import firstSourceLogo from "@/assets/firstsource-logo.png";
 import gurukulSchoolLogo from "@/assets/gurukul-school-logo.png";
-import ismSchoolLogo from "@/assets/ism-school-logo.jpg";
+const ismSchoolLogo = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjZThlZWYyIi8+PHBhdGggZD0iTTUwIDE1IEwyMCA4MCBIODAgWiIgZmlsbD0iIzMzNDE1NSIvPjxjaXJjbGUgY3g9IjUwIiBjeT0iNTUiIHI9IjE1IiBmaWxsPSIjM2I4MmY2Ii8+PHRleHQgeD0iNTAiIHk9Ijk1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iOCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxZTI5M2IiIHRleHQtYW5jaG9yPSJtaWRkbGUiPklTTSBTQ0hPT0w8L3RleHQ+PC9zdmc+";
 
 interface Partner {
     id: number;
@@ -25,24 +25,11 @@ const ngoPartners: Partner[] = [
     { id: 2, name: "For Future India", logo: forFutureIndiaLogo },
     { id: 3, name: "Sparkling wings", logo: sparklingWingsLogo },
     { id: 4, name: "Junoon Foundation", logo: junoonFoundationLogo },
-    { id: 5, name: "Gurukul and ISM School", logo: ismSchoolLogo },
+    { id: 5, name: "ISM English School", logo: ismSchoolLogo },
     { id: 6, name: "Wagoba Foundation", logo: wagobaFoundationLogo },
-    { id: 7, name: "Juhu Citizens" },
     { id: 8, name: "Seeds of Banyan", logo: seedsOfBanyanLogo },
-    { id: 9, name: "Powai Forum" },
     { id: 10, name: "Gully Classes", logo: gcfLogo },
-    { id: 11, name: "Thane Watch" },
-    { id: 12, name: "Mumbra Youth" },
-    { id: 13, name: "Vashi Guardians" },
-    { id: 14, name: "Mankhurd Rising" },
-    { id: 15, name: "Govandi Stars" },
-    { id: 16, name: "Railway Vols" },
-    { id: 17, name: "Wadala Citizens" },
-    { id: 18, name: "Colaba Trust" },
-    { id: 19, name: "Girgaon Clean" },
-    { id: 20, name: "Dadar Parsi" },
-    { id: 21, name: "Dharavi Hope" },
-    { id: 22, name: "Sion Youth" },
+    { id: 23, name: "Gurukul School", logo: gurukulSchoolLogo },
 ];
 
 
