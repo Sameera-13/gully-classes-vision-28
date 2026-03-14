@@ -149,11 +149,11 @@ export default function Index() {
         <meta property="og:description" content="Join Safai Yatra and support community initiatives through Gully Classes Foundation." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.gcfindia.in/" />
-        <meta property="og:image" content="https://www.gcfindia.in/preview-image.jpg" />
+        <meta property="og:image" content="https://www.gcfindia.in/og-image.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Gully Classes Foundation" />
         <meta name="twitter:description" content="Join Safai Yatra and support community initiatives through Gully Classes Foundation." />
-        <meta name="twitter:image" content="https://www.gcfindia.in/preview-image.jpg" />
+        <meta name="twitter:image" content="https://www.gcfindia.in/og-image.png" />
         <script type="application/ld+json">
           {`
             {
