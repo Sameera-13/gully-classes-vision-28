@@ -145,15 +145,15 @@ export default function Index() {
         <meta name="description" content="Gully Classes Foundation - Empowering Mumbai's children through education. Ramadan 2026: Support our mission through Zakat, Fitra, and Sadaqah al-Fitr in Mumbai." />
         <meta name="keywords" content="Ramadan 2026 Mumbai, Zakat Donation Mumbai, Charity in Mumbai, NGO for Education Mumbai, Fitra Mumbai, Iftar Donation Mumbai, Gully Classes Foundation, Best Zakat NGO Mumbai" />
         <link rel="canonical" href="https://www.gcfindia.in/" />
-        <meta property="og:title" content="Gully Classes Foundation | Ramadan 2026 Mumbai | Education & Zakat NGO" />
-        <meta property="og:description" content="Gully Classes Foundation - Empowering Mumbai's children through education. Ramadan 2026: Support our mission through Zakat, Fitra, and Sadaqah al-Fitr in Mumbai." />
+        <meta property="og:title" content="Gully Classes Foundation" />
+        <meta property="og:description" content="Join Safai Yatra and support community initiatives through Gully Classes Foundation." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.gcfindia.in/" />
-        <meta property="og:image" content="https://www.gcfindia.in/og-image.png" />
+        <meta property="og:image" content="https://www.gcfindia.in/preview-image.jpg" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Gully Classes Foundation | Ramadan 2026 Mumbai" />
-        <meta name="twitter:description" content="Gully Classes Foundation - Empowering Mumbai's children through education." />
-        <meta name="twitter:image" content="https://www.gcfindia.in/og-image.png" />
+        <meta name="twitter:title" content="Gully Classes Foundation" />
+        <meta name="twitter:description" content="Join Safai Yatra and support community initiatives through Gully Classes Foundation." />
+        <meta name="twitter:image" content="https://www.gcfindia.in/preview-image.jpg" />
         <script type="application/ld+json">
           {`
             {

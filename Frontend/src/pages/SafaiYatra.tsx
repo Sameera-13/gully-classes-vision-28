@@ -32,11 +32,11 @@ const SafaiYatra = () => {
                 <meta property="og:description" content="Join the Safai Yatra, a citywide movement for environmental responsibility across 22 days, 22 locations, and 22 cleanups in Mumbai." />
                 <meta property="og:type" content="website" />
                 <meta property="og:url" content="https://www.gcfindia.in/safai-yatra" />
-                <meta property="og:image" content="https://www.gcfindia.in/og-image.png" />
+                <meta property="og:image" content="https://www.gcfindia.in/preview-image.jpg" />
                 <meta name="twitter:card" content="summary_large_image" />
                 <meta name="twitter:title" content="Safai Yatra - Environmental Movement" />
                 <meta name="twitter:description" content="Join the Safai Yatra, a citywide movement for environmental responsibility across 22 days, 22 locations in Mumbai." />
-                <meta name="twitter:image" content="https://www.gcfindia.in/og-image.png" />
+                <meta name="twitter:image" content="https://www.gcfindia.in/preview-image.jpg" />
                 <script type="application/ld+json">
                     {`
                         {
