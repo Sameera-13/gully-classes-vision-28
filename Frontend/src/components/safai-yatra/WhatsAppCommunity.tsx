@@ -13,7 +13,7 @@ const WhatsAppCommunity = () => {
                 Join our WhatsApp group to receive updates about upcoming Safai Yatra clean-up drives and volunteer opportunities.
             </p>
             <motion.a
-                href="https://chat.whatsapp.com/CZCStEonT4H4Wn0vD3f9vV" // Using the link found in typical GCF projects or placeholder
+                href="https://chat.whatsapp.com/HX2R03L1zq89tjq59SJApr?mode=gi_t"
                 target="_blank"
                 rel="noopener noreferrer"
                 whileHover={{ scale: 1.05 }}

@@ -36,7 +36,7 @@ export const FloatingWhatsAppButton = () => {
                     className="fixed bottom-6 right-6 md:bottom-8 md:right-8 z-[100]"
                 >
                     <a
-                        href="https://chat.whatsapp.com/CZCStEonT4H4Wn0vD3f9vV"
+                        href="https://chat.whatsapp.com/HX2R03L1zq89tjq59SJApr?mode=gi_t"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="block rounded-full focus:outline-none focus:ring-4 focus:ring-[#25D366]/50"
