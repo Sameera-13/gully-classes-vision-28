@@ -15,6 +15,7 @@ import JourneyGallery from "@/components/safai-yatra/JourneyGallery";
 import GetInvolved from "@/components/safai-yatra/GetInvolved";
 import CampaignFooter from "@/components/safai-yatra/CampaignFooter";
 import StickyProgress from "@/components/safai-yatra/StickyProgress";
+import { FloatingWhatsAppButton } from "@/components/safai-yatra/FloatingWhatsAppButton";
 
 const SafaiYatra = () => {
     return (
@@ -85,6 +86,7 @@ const SafaiYatra = () => {
                 <JourneyGallery />
                 <GetInvolved />
                 <CampaignFooter />
+                <FloatingWhatsAppButton />
             </main>
 
             <Footer />
