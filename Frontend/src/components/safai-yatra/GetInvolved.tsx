@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Users, Building, HandCoins, Mic } from "lucide-react";
 import { Link } from "react-router-dom";
+import WhatsAppCommunity from "./WhatsAppCommunity";
 
 const options = [
     {
@@ -84,6 +85,8 @@ const GetInvolved = () => {
                         </motion.div>
                     ))}
                 </div>
+
+                <WhatsAppCommunity />
             </div>
         </section>
     );
