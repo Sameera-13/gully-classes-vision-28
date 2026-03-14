@@ -12,6 +12,7 @@ import gurukulSchoolLogo from "@/assets/gurukul-school-logo.png";
 import environmentLifeLogo from "@/assets/environment-life-logo.png";
 import changeIsUsLogo from "@/assets/change-is-us-logo.jpg";
 import ismSchoolLogo from "@/assets/ism-shl-logo.jpg";
+import chakachakDadarLogo from "@/assets/chakachak-dadar-logo.png";
 
 interface Partner {
     id: number;
@@ -36,6 +37,7 @@ const ngoPartners: Partner[] = [
     { id: 25, name: "Change is Us", logo: changeIsUsLogo },
     { id: 26, name: "Parcham Foundation", logo: parchamLogo },
     { id: 27, name: "ISM School", logo: ismSchoolLogo },
+    { id: 28, name: "ChakaChak Dadar", logo: chakachakDadarLogo },
 ];
 
 

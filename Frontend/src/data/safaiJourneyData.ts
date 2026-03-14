@@ -8,6 +8,7 @@ import seedsOfBanyanLogo from "@/assets/seeds-of-banyan.png";
 import gcfLogo from "@/assets/g-c-f.jpg";
 import gurukulSchoolLogo from "@/assets/gurukul-school-logo.png";
 import environmentLifeLogo from "@/assets/environment-life-logo.png";
+import chakachakDadarLogo from "@/assets/chakachak-dadar-logo.png";
 
 export type CleanupCategory = 'Beach' | 'Garden' | 'Gully' | 'Lake' | 'Mangrove' | 'Railway Tracker';
 
@@ -53,7 +54,7 @@ export const safaiJourneyData: SafaiJourneyDay[] = [
     { day: 17, date: "Apr 28, 2026", category: "Gully", locationName: "Wadala", partner: "Wadala Citizens", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 55, y: 62 }, status: 'upcoming' },
     { day: 18, date: "Apr 29, 2026", category: "Gully", locationName: "Geeta Nagar", partner: "Gully Clinic", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 44, y: 92 }, status: 'upcoming' },
     { day: 19, date: "Apr 30, 2026", category: "Beach", locationName: "Girgaon Chowpatty", partner: "Change is us", partnerLogo: changeIsUsLogo, volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 43, y: 80 }, status: 'upcoming' },
-    { day: 20, date: "May 1, 2026", category: "Beach", locationName: "Dadar Beach", partner: "Dadar Parsi", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 43, y: 56 }, status: 'upcoming' },
+    { day: 20, date: "May 1, 2026", category: "Beach", locationName: "Dadar Beach", partner: "ChakaChak Dadar", partnerLogo: chakachakDadarLogo, volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 43, y: 56 }, status: 'upcoming' },
     { day: 21, date: "May 2, 2026", category: "Gully", locationName: "Mahim / Dharavi", partner: "Dharavi Hope", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 47, y: 52 }, status: 'upcoming' },
     { day: 22, date: "May 3, 2026", category: "Mangrove", locationName: "Carter Road", partner: "Carter Cleaners", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 42, y: 46 }, status: 'upcoming' },
 ];  
