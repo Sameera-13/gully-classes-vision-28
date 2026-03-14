@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import parchamLogo from "@/assets/parcham-logo.jpg";
 import oceanOweLogo from "@/assets/ocean-owe-logo.jpg";
 import forFutureIndiaLogo from "@/assets/for-future-india.png";
 import sparklingWingsLogo from "@/assets/sparkling-wings.png";
@@ -8,6 +9,9 @@ import seedsOfBanyanLogo from "@/assets/seeds-of-banyan.png";
 import gcfLogo from "@/assets/g-c-f.jpg";
 import firstSourceLogo from "@/assets/firstsource-logo.png";
 import gurukulSchoolLogo from "@/assets/gurukul-school-logo.png";
+import environmentLifeLogo from "@/assets/environment-life-logo.png";
+import changeIsUsLogo from "@/assets/change-is-us-logo.jpg";
+import ismSchoolLogo from "@/assets/ism-shl-logo.jpg";
 
 interface Partner {
     id: number;
@@ -28,6 +32,10 @@ const ngoPartners: Partner[] = [
     { id: 8, name: "Seeds of Banyan", logo: seedsOfBanyanLogo },
     { id: 10, name: "Gully Classes", logo: gcfLogo },
     { id: 23, name: "Gurukul School", logo: gurukulSchoolLogo },
+    { id: 24, name: "Environment Life", logo: environmentLifeLogo },
+    { id: 25, name: "Change is Us", logo: changeIsUsLogo },
+    { id: 26, name: "Parcham Foundation", logo: parchamLogo },
+    { id: 27, name: "ISM School", logo: ismSchoolLogo },
 ];
 
 
@@ -198,7 +206,7 @@ const PartnersGrid = () => {
                 </div>
 
                 <StaticPartnerSection title="Corporate Partners" partners={corporatePartners} />
-                <PartnerSection title="NGO Partners" partners={ngoPartners} />
+                <StaticPartnerSection title="NGO Partners" partners={ngoPartners} />
             </div>
         </section>
     );
