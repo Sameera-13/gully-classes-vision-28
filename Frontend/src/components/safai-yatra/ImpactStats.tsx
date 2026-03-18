@@ -39,7 +39,7 @@ const StatCounter = ({ end, label, suffix = "", duration = 2 }: { end: number, l
 
 const ImpactStats = () => {
     return (
-        <section className="py-24 bg-orange-50 relative">
+        <section className="py-12 lg:py-20 bg-orange-50 relative">
             {/* Background elements */}
             <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none opacity-20">
                 <div className="absolute -top-24 -right-24 w-96 h-96 bg-orange-300 rounded-full blur-3xl mix-blend-multiply" />
@@ -47,7 +47,7 @@ const ImpactStats = () => {
             </div>
 
             <div className="container px-4 mx-auto relative z-10">
-                <div className="text-center mb-16">
+                <div className="text-center mb-10 md:mb-16">
                     <h2 className="text-3xl md:text-5xl font-bold text-slate-900 mb-4 font-display">
                         The Power of Collective Action
                     </h2>

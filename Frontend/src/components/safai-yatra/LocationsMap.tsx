@@ -13,9 +13,9 @@ const locations = Array.from({ length: 22 }, (_, i) => ({
 
 const LocationsMap = () => {
     return (
-        <section className="py-24 bg-white" id="locations">
+        <section className="py-12 lg:py-20 bg-white" id="locations">
             <div className="container px-4 mx-auto">
-                <div className="text-center mb-16">
+                <div className="text-center mb-10 md:mb-16">
                     <h2 className="text-3xl md:text-5xl font-bold text-slate-900 mb-4 font-display">
                         22 Days. 22 Beaches.
                     </h2>

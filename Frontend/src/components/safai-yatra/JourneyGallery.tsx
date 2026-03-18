@@ -15,7 +15,7 @@ const galleryImages = [
 
 const JourneyGallery = () => {
     return (
-        <section className="py-24 bg-white" id="gallery">
+        <section className="py-12 lg:py-20 bg-white" id="gallery">
             <div className="container px-4 mx-auto">
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
                     <div className="max-w-2xl">

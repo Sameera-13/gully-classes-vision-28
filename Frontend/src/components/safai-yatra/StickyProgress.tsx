@@ -32,15 +32,15 @@ const StickyProgress = () => {
                 </div>
 
                 {/* Right: Live Counters */}
-                <div className="flex items-center gap-4 md:gap-8 text-sm sm:text-base">
-                    <div className="flex flex-col md:flex-row md:items-center md:gap-2">
+                <div className="flex items-center justify-between w-full md:w-auto px-2 md:px-0 gap-4 md:gap-8 text-sm sm:text-base mt-2 md:mt-0">
+                    <div className="flex flex-col md:flex-row items-start md:items-center gap-0.5 md:gap-2">
                         <span className="text-slate-500 text-xs md:text-sm uppercase tracking-wider font-semibold">Waste Collected</span>
-                        <span className="font-bold text-emerald-600">{stats.wasteCollected}</span>
+                        <span className="font-bold text-emerald-600 leading-tight">{stats.wasteCollected}</span>
                     </div>
                     <div className="w-px h-6 bg-slate-200 hidden md:block" />
-                    <div className="flex flex-col md:flex-row md:items-center md:gap-2">
+                    <div className="flex flex-col md:flex-row items-end md:items-center gap-0.5 md:gap-2">
                         <span className="text-slate-500 text-xs md:text-sm uppercase tracking-wider font-semibold">Volunteers</span>
-                        <span className="font-bold text-cyan-600">{stats.volunteers}</span>
+                        <span className="font-bold text-cyan-600 leading-tight">{stats.volunteers}</span>
                     </div>
                 </div>
 

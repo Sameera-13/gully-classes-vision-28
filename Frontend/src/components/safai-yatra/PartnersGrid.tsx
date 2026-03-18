@@ -13,6 +13,7 @@ import environmentLifeLogo from "@/assets/environment-life-logo.png";
 import changeIsUsLogo from "@/assets/change-is-us-logo.jpg";
 import ismSchoolLogo from "@/assets/ism-shl-logo.jpg";
 import chakachakDadarLogo from "@/assets/chakachak-dadar-logo.png";
+import shumeiLogo from "@/assets/Shumie-India.jpg";
 
 interface Partner {
     id: number;
@@ -38,6 +39,7 @@ const ngoPartners: Partner[] = [
     { id: 26, name: "Parcham Foundation", logo: parchamLogo },
     { id: 27, name: "ISM School", logo: ismSchoolLogo },
     { id: 28, name: "ChakaChak Dadar", logo: chakachakDadarLogo },
+    { id: 29, name: "Shumie India", logo: shumeiLogo },
 ];
 
 
@@ -196,9 +198,9 @@ const StaticPartnerSection = ({ title, partners }: { title: string; partners: Pa
 
 const PartnersGrid = () => {
     return (
-        <section className="py-24 bg-slate-50 border-y border-slate-200" id="partners">
+        <section className="py-12 lg:py-20 bg-slate-50 border-y border-slate-200" id="partners">
             <div className="max-w-[1500px] mx-auto">
-                <div className="text-center mb-16 px-4">
+                <div className="text-center mb-10 md:mb-16 px-4">
                     <h2 className="text-3xl md:text-5xl font-bold text-slate-900 mb-4 font-display">
                         Our Clean Coast Coalition
                     </h2>

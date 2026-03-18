@@ -34,7 +34,7 @@ const principles = [
 
 const AboutSection = () => {
     return (
-        <section className="py-24 bg-slate-50 relative overflow-hidden">
+        <section className="pt-12 pb-20 md:pt-16 md:pb-24 bg-slate-50 relative overflow-hidden">
             <div className="container px-4 mx-auto">
                 <div className="grid lg:grid-cols-2 gap-16 items-center">
 

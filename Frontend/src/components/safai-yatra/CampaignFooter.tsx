@@ -3,7 +3,7 @@ import { ArrowRight, Heart } from "lucide-react";
 
 const CampaignFooter = () => {
     return (
-        <section className="relative py-24 bg-emerald-900 text-white overflow-hidden">
+        <section className="relative py-12 lg:py-20 bg-emerald-900 text-white overflow-hidden">
             {/* Background design */}
             <div className="absolute inset-0 z-0 opacity-20 pointer-events-none">
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-to-tr from-emerald-500 to-cyan-500 rounded-full blur-3xl mix-blend-screen" />

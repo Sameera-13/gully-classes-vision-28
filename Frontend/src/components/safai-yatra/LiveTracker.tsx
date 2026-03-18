@@ -10,14 +10,14 @@ export const LiveTracker = () => {
     ];
 
     return (
-        <section className="py-24 bg-slate-900 text-white relative overflow-hidden" id="tracker">
+        <section className="py-12 lg:py-20 bg-slate-900 text-white relative overflow-hidden" id="tracker">
             {/* Background elements */}
             <div className="absolute inset-0 opacity-10">
                 <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-orange-500 to-transparent blur-3xl mix-blend-screen" />
             </div>
 
             <div className="container px-4 mx-auto relative z-10">
-                <div className="text-center mb-16">
+                <div className="text-center mb-10 md:mb-16">
                     <span className="inline-flex items-center gap-1.5 py-1.5 px-4 rounded-full bg-slate-800 text-slate-300 text-xs font-bold tracking-widest uppercase mb-4 border border-slate-700">
                         <Activity className="w-3.5 h-3.5" /> Live Impact Tracker
                     </span>

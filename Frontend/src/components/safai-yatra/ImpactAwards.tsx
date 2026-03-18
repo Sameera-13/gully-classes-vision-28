@@ -3,7 +3,7 @@ import { Award, Trophy, Medal, Scroll } from "lucide-react";
 
 export const ImpactAwards = () => {
     return (
-        <section className="py-24 bg-slate-50 relative border-t border-slate-100" id="awards">
+        <section className="py-12 lg:py-20 bg-slate-50 relative border-t border-slate-100" id="awards">
             <div className="container px-4 mx-auto max-w-6xl">
                 <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
 

@@ -19,7 +19,7 @@ const HeroSection = () => {
             </div>
 
             <div className="container relative z-10 px-4 mx-auto text-white flex flex-col items-center text-center">
-                <div className="max-w-4xl pt-20 flex flex-col items-center">
+                <div className="max-w-4xl pt-6 md:pt-20 flex flex-col items-center">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -29,12 +29,12 @@ const HeroSection = () => {
                         <motion.img
                             src={safaiYatraLogo}
                             alt="Safai Yatra Logo"
-                            className="w-24 h-24 md:w-32 md:h-32 mb-8 rounded-full shadow-2xl border-4 border-white/30 object-cover"
+                            className="w-24 h-24 md:w-32 md:h-32 mb-5 md:mb-8 rounded-full shadow-2xl border-4 border-white/30 object-cover"
                             initial={{ scale: 0.8, opacity: 0 }}
                             animate={{ scale: 1, opacity: 1 }}
                             transition={{ duration: 0.5 }}
                         />
-                        <span className="inline-block max-w-[260px] sm:max-w-none px-3 py-1.5 sm:px-4 md:py-1.5 mb-6 text-[11px] sm:text-sm leading-snug font-semibold tracking-wider text-center text-orange-400 uppercase bg-orange-500/10 border border-orange-500/20 rounded-full backdrop-blur-sm">
+                        <span className="inline-block max-w-[260px] sm:max-w-none px-3 py-1.5 sm:px-4 md:py-1.5 mb-4 md:mb-6 text-[11px] sm:text-sm leading-snug font-semibold tracking-wider text-center text-orange-400 uppercase bg-orange-500/10 border border-orange-500/20 rounded-full backdrop-blur-sm">
                             A Citywide Movement for Environmental Responsibility.
                         </span>
                     </motion.div>
@@ -43,7 +43,7 @@ const HeroSection = () => {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: 0.1 }}
-                        className="mb-6 text-5xl font-extrabold tracking-tight md:text-7xl lg:text-8xl font-display text-transparent bg-clip-text bg-gradient-to-r from-white to-slate-300"
+                        className="mb-4 md:mb-6 text-5xl font-extrabold tracking-tight md:text-7xl lg:text-8xl font-display text-transparent bg-clip-text bg-gradient-to-r from-white to-slate-300"
                     >
                         SAFAI YATRA
                     </motion.h1>
@@ -52,20 +52,24 @@ const HeroSection = () => {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: 0.2 }}
-                        className="mb-10 text-xl font-medium md:text-2xl text-slate-200 lg:text-3xl max-w-3xl leading-relaxed"
+                        className="mb-8 md:mb-10 text-[13px] min-[375px]:text-sm sm:text-xl font-medium md:text-2xl text-slate-200 lg:text-3xl max-w-3xl whitespace-nowrap w-full text-center flex items-center justify-center"
                     >
-                        <span className="text-orange-400">22 Days</span> • <span className="text-cyan-400">22 Locations</span> • <span className="text-emerald-400">22 Cleanups</span>
+                        <span className="text-orange-400">22 Days</span>
+                        <span className="mx-1.5 sm:mx-3">•</span>
+                        <span className="text-cyan-400">22 Locations</span>
+                        <span className="mx-1.5 sm:mx-3">•</span>
+                        <span className="text-emerald-400">22 Cleanups</span>
                     </motion.p>
 
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: 0.3 }}
-                        className="flex flex-wrap gap-4 justify-center"
+                        className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center w-full sm:w-auto px-6 sm:px-0"
                     >
                         <Link
                             to="/safai-yatra/register"
-                            className="flex items-center gap-2 px-8 py-4 text-base font-bold text-white transition-all bg-orange-500 rounded-full hover:bg-orange-600 hover:shadow-lg hover:shadow-orange-500/25 group"
+                            className="flex items-center justify-center w-full sm:w-auto gap-2 px-8 py-4 text-base font-bold text-white transition-all bg-orange-500 rounded-full hover:bg-orange-600 hover:shadow-lg hover:shadow-orange-500/25 group"
                         >
                             <Users className="w-5 h-5" />
                             Join as Volunteer
@@ -74,7 +78,7 @@ const HeroSection = () => {
 
                         <a
                             href="#partners"
-                            className="flex items-center gap-2 px-8 py-4 text-base font-bold transition-all border-2 rounded-full text-slate-100 border-slate-100/30 hover:bg-slate-100/10 backdrop-blur-sm"
+                            className="flex items-center justify-center w-full sm:w-auto gap-2 px-8 py-4 text-base font-bold transition-all border-2 rounded-full text-slate-100 border-slate-100/30 hover:bg-slate-100/10 backdrop-blur-sm"
                         >
                             <HeartHandshake className="w-5 h-5" />
                             Become a Partner
@@ -82,7 +86,7 @@ const HeroSection = () => {
 
                         <a
                             href="#influencers"
-                            className="flex items-center gap-2 px-8 py-4 text-base font-bold transition-all border-2 rounded-full text-slate-100 border-slate-100/30 hover:bg-slate-100/10 backdrop-blur-sm"
+                            className="flex items-center justify-center w-full sm:w-auto gap-2 px-8 py-4 text-base font-bold transition-all border-2 rounded-full text-slate-100 border-slate-100/30 hover:bg-slate-100/10 backdrop-blur-sm"
                         >
                             <Mic className="w-5 h-5" />
                             Collaborate

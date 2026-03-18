@@ -3,13 +3,13 @@ import { Handshake, Scale, TrendingUp, Sparkles } from "lucide-react";
 
 export const CommunityPartnership = () => {
     return (
-        <section className="py-24 bg-white relative overflow-hidden" id="partnership">
+        <section className="py-12 lg:py-20 bg-white relative overflow-hidden" id="partnership">
             {/* Soft Background Elements */}
             <div className="absolute top-0 right-0 w-96 h-96 bg-orange-50 rounded-full blur-3xl opacity-60 -translate-y-1/2 translate-x-1/3" />
             <div className="absolute bottom-0 left-0 w-96 h-96 bg-emerald-50 rounded-full blur-3xl opacity-60 translate-y-1/2 -translate-x-1/3" />
 
             <div className="container px-4 mx-auto relative z-10">
-                <div className="text-center max-w-3xl mx-auto mb-16">
+                <div className="text-center max-w-3xl mx-auto mb-10 md:mb-16">
                     <span className="inline-flex items-center gap-1.5 py-1.5 px-4 rounded-full bg-slate-100 text-slate-600 text-xs font-bold tracking-widest uppercase mb-4 border border-slate-200">
                         <Handshake className="w-3.5 h-3.5" /> Core Philosophy
                     </span>
