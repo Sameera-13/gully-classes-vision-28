@@ -145,14 +145,19 @@ export default function Index() {
         <meta name="description" content="Gully Classes Foundation - Empowering Mumbai's children through education. Ramadan 2026: Support our mission through Zakat, Fitra, and Sadaqah al-Fitr in Mumbai." />
         <meta name="keywords" content="Ramadan 2026 Mumbai, Zakat Donation Mumbai, Charity in Mumbai, NGO for Education Mumbai, Fitra Mumbai, Iftar Donation Mumbai, Gully Classes Foundation, Best Zakat NGO Mumbai" />
         <link rel="canonical" href="https://www.gcfindia.in/" />
-        <meta property="og:title" content="Gully Classes Foundation" />
-        <meta property="og:description" content="Join Safai Yatra and support community initiatives through Gully Classes Foundation." />
+        <meta property="og:title" content="Gully Classes Foundation | Ramadan 2026 Mumbai | Education & Zakat NGO" />
+        <meta property="og:description" content="Gully Classes Foundation - Empowering Mumbai's children through education. Ramadan 2026: Support our mission through Zakat, Fitra, and Sadaqah al-Fitr in Mumbai." />
+        <meta property="og:site_name" content="Gully Classes Foundation" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.gcfindia.in/" />
         <meta property="og:image" content="https://www.gcfindia.in/og-image.png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Gully Classes Foundation" />
-        <meta name="twitter:description" content="Join Safai Yatra and support community initiatives through Gully Classes Foundation." />
+        <meta name="twitter:site" content="@gullyclasses" />
+        <meta name="twitter:title" content="Gully Classes Foundation | Ramadan 2026 Mumbai | Education & Zakat NGO" />
+        <meta name="twitter:description" content="Gully Classes Foundation - Empowering Mumbai's children through education. Ramadan 2026: Support our mission through Zakat, Fitra, and Sadaqah al-Fitr in Mumbai." />
         <meta name="twitter:image" content="https://www.gcfindia.in/og-image.png" />
         <script type="application/ld+json">
           {`
@@ -170,7 +175,8 @@ export default function Index() {
             }
           `}
         </script>
-      </Helmet>
+      
+            </Helmet>
       <Layout>
         {/* Hero Section */}
         <section className="relative h-[85vh] lg:h-[90vh] block overflow-hidden bg-gray-900 border-b border-white/10">

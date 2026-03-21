@@ -184,8 +184,8 @@ const SafaiYatraRegister = () => {
                 <meta property="og:url" content="https://www.gcfindia.in/safai-yatra/register" />
                 <meta property="og:image" content="https://www.gcfindia.in/og-image.png" />
                 <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:title" content="Register for Safai Yatra" />
-                <meta name="twitter:description" content="Register as a volunteer for the Safai Yatra environmental movement in Mumbai." />
+                <meta name="twitter:title" content="Register for Safai Yatra | Gully Classes Foundation" />
+                <meta name="twitter:description" content="Register as a volunteer for the Safai Yatra environmental movement. Join the journey for a cleaner Mumbai, Navi Mumbai, and Thane." />
                 <meta name="twitter:image" content="https://www.gcfindia.in/og-image.png" />
                 <script type="application/ld+json">
                     {`
@@ -216,6 +216,8 @@ const SafaiYatraRegister = () => {
                         }
                     `}
                 </script>
+            
+                <meta property="og:site_name" content="Gully Classes Foundation" />
             </Helmet>
 
             <Header />

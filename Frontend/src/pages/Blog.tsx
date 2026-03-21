@@ -56,7 +56,7 @@ export default function Blog() {
                 <meta property="og:image" content="https://www.gcfindia.in/og-image.png" />
                 <meta name="twitter:card" content="summary_large_image" />
                 <meta name="twitter:title" content="Our Blog | Gully Classes Foundation" />
-                <meta name="twitter:description" content="Read insights, stories, and updates from the ground at Gully Classes Foundation." />
+                <meta name="twitter:description" content="Read insights, stories, and updates from the ground at Gully Classes Foundation. Learn about our initiatives in education, community development, and more." />
                 <meta name="twitter:image" content="https://www.gcfindia.in/og-image.png" />
                 <script type="application/ld+json">
                     {`
@@ -77,6 +77,8 @@ export default function Blog() {
                         }
                     `}
                 </script>
+            
+                <meta property="og:site_name" content="Gully Classes Foundation" />
             </Helmet>
             {/* Hero Section — full bleed image */}
             <section className="relative w-full overflow-hidden" style={{ minHeight: "480px" }}>

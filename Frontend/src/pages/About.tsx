@@ -840,7 +840,7 @@ export default function About() {
         <meta property="og:image" content="https://www.gcfindia.in/og-image.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="About Us | Gully Classes Foundation" />
-        <meta name="twitter:description" content="Learn about Gully Classes Foundation, our mission, vision, and the team." />
+        <meta name="twitter:description" content="Learn about Gully Classes Foundation, our mission, vision, and the team driving positive social impact in Mumbai through education and empowerment." />
         <meta name="twitter:image" content="https://www.gcfindia.in/og-image.png" />
         <script type="application/ld+json">
           {`
@@ -853,7 +853,9 @@ export default function About() {
             }
           `}
         </script>
-      </Helmet>
+      
+                <meta property="og:site_name" content="Gully Classes Foundation" />
+            </Helmet>
       {/* Hero Section — full bleed image */}
       <section className="relative w-full overflow-hidden" style={{ minHeight: "480px" }}>
         {/* Full background image */}

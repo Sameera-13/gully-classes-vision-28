@@ -30,13 +30,18 @@ const SafaiYatra = () => {
                 <link rel="canonical" href="https://www.gcfindia.in/safai-yatra" />
                 <meta property="og:title" content="Safai Yatra - Environmental Movement | Gully Classes Foundation" />
                 <meta property="og:description" content="Join the Safai Yatra, a citywide movement for environmental responsibility across 22 days, 22 locations, and 22 cleanups in Mumbai." />
+                <meta property="og:site_name" content="Gully Classes Foundation" />
                 <meta property="og:type" content="website" />
                 <meta property="og:url" content="https://www.gcfindia.in/safai-yatra" />
-                <meta property="og:image" content="https://www.gcfindia.in/og-image.png" />
+                <meta property="og:image" content="https://www.gcfindia.in/safai-yatra-preview.png" />
+                <meta property="og:image:width" content="1200" />
+                <meta property="og:image:height" content="630" />
+
                 <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:title" content="Safai Yatra - Environmental Movement" />
-                <meta name="twitter:description" content="Join the Safai Yatra, a citywide movement for environmental responsibility across 22 days, 22 locations in Mumbai." />
-                <meta name="twitter:image" content="https://www.gcfindia.in/og-image.png" />
+                <meta name="twitter:site" content="@gullyclasses" />
+                <meta name="twitter:title" content="Safai Yatra - Environmental Movement | Gully Classes Foundation" />
+                <meta name="twitter:description" content="Join the Safai Yatra, a citywide movement for environmental responsibility across 22 days, 22 locations, and 22 cleanups in Mumbai." />
+                <meta name="twitter:image" content="https://www.gcfindia.in/safai-yatra-preview.png" />
                 <script type="application/ld+json">
                     {`
                         {
@@ -66,6 +71,7 @@ const SafaiYatra = () => {
                         }
                     `}
                 </script>
+            
             </Helmet>
 
             <Header />

@@ -8,6 +8,10 @@
             "destination": "/api/$1"
         },
         {
+            "source": "/safai-yatra",
+            "destination": "/safai-yatra/index.html"
+        },
+        {
             "source": "/((?!api/.*).*)",
             "destination": "/index.html"
         }

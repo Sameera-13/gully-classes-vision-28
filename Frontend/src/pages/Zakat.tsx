@@ -88,8 +88,8 @@ const Zakat = () => {
                 <meta property="og:url" content="https://www.gcfindia.in/zakat" />
                 <meta property="og:image" content="https://www.gcfindia.in/og-image.png" />
                 <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:title" content="Where to Pay Zakat in Mumbai" />
-                <meta name="twitter:description" content="Trusted Zakat NGO serving Andheri, Bandra, Kurla & Dharavi. Fulfill your Sadaqah, Fitra & Zakat al-Mal online securely." />
+                <meta name="twitter:title" content="Where to Pay Zakat in Mumbai | Ramadan 2026 | Gully Classes Foundation" />
+                <meta name="twitter:description" content="Pay Zakat in Mumbai for Ramadan 2026. Trusted Zakat NGO serving Andheri, Bandra, Kurla & Dharavi. Fulfill your Sadaqah, Fitra & Zakat al-Mal online securely." />
                 <meta name="twitter:image" content="https://www.gcfindia.in/og-image.png" />
                 <script type="application/ld+json">
                     {JSON.stringify(jsonLd)}
@@ -97,6 +97,8 @@ const Zakat = () => {
                 <script type="application/ld+json">
                     {JSON.stringify(faqJsonLd)}
                 </script>
+            
+                <meta property="og:site_name" content="Gully Classes Foundation" />
             </Helmet>
 
             <Layout>
