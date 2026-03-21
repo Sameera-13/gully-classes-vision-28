@@ -208,7 +208,7 @@ const ContinuousRoad = () => {
 
     return (
         <svg
-            className="absolute inset-0 w-full h-full pointer-events-none"
+            className="absolute inset-0 w-full h-full pointer-events-none overflow-visible"
             style={{ zIndex: 2 }}
             preserveAspectRatio="none"
             viewBox={`0 0 ${VB_W} ${VB_H}`}
@@ -251,10 +251,10 @@ const ContinuousRoad = () => {
                 <g>
                     <Minibus />
                     <animateMotion
-                        dur="45s"
+                        dur="60s"
                         repeatCount="indefinite"
                         calcMode="linear"
-                        begin="-4.5s"
+                        begin="-6s"
                     >
                         <mpath href="#roadPath" />
                     </animateMotion>
@@ -264,10 +264,10 @@ const ContinuousRoad = () => {
                 <g>
                     <Car color="#F97316" />
                     <animateMotion
-                        dur="45s"
+                        dur="60s"
                         repeatCount="indefinite"
                         calcMode="linear"
-                        begin="-2.5s"
+                        begin="-3.3s"
                     >
                         <mpath href="#roadPath" />
                     </animateMotion>
@@ -277,7 +277,7 @@ const ContinuousRoad = () => {
                 <g>
                     <Car color="#3B82F6" />
                     <animateMotion
-                        dur="45s"
+                        dur="60s"
                         repeatCount="indefinite"
                         calcMode="linear"
                         begin="0s"
@@ -291,43 +291,43 @@ const ContinuousRoad = () => {
             <g filter="url(#walkerShadow)">
                 <g>
                     <VolunteerWoman />
-                    <animateTransform attributeName="transform" type="translate" values="-40,2; -40,0; -40,2" dur="0.43s" repeatCount="indefinite" />
+                    <animateTransform attributeName="transform" type="translate" values="-40,2; -40,0; -40,2" dur="0.52s" repeatCount="indefinite" />
                 </g>
                 <g>
                     <VolunteerFlag />
-                    <animateTransform attributeName="transform" type="translate" values="-22,-2; -22,-4; -22,-2" dur="0.5s" repeatCount="indefinite" />
+                    <animateTransform attributeName="transform" type="translate" values="-22,-2; -22,-4; -22,-2" dur="0.6s" repeatCount="indefinite" />
                 </g>
                 <g>
                     <VolunteerChild />
-                    <animateTransform attributeName="transform" type="translate" values="-8,3; -8,1; -8,3" dur="0.38s" repeatCount="indefinite" />
+                    <animateTransform attributeName="transform" type="translate" values="-8,3; -8,1; -8,3" dur="0.46s" repeatCount="indefinite" />
                 </g>
                 <g>
                     <VolunteerBroom />
-                    <animateTransform attributeName="transform" type="translate" values="5,-1; 5,-3; 5,-1" dur="0.4s" repeatCount="indefinite" />
+                    <animateTransform attributeName="transform" type="translate" values="5,-1; 5,-3; 5,-1" dur="0.48s" repeatCount="indefinite" />
                 </g>
                 <g>
                     <VolunteerBag />
-                    <animateTransform attributeName="transform" type="translate" values="22,1; 22,-1; 22,1" dur="0.45s" repeatCount="indefinite" />
+                    <animateTransform attributeName="transform" type="translate" values="22,1; 22,-1; 22,1" dur="0.54s" repeatCount="indefinite" />
                 </g>
                 <g>
                     <VolunteerChild2 />
-                    <animateTransform attributeName="transform" type="translate" values="35,4; 35,2; 35,4" dur="0.41s" repeatCount="indefinite" />
+                    <animateTransform attributeName="transform" type="translate" values="35,4; 35,2; 35,4" dur="0.49s" repeatCount="indefinite" />
                 </g>
                 <g>
                     <VolunteerKit />
-                    <animateTransform attributeName="transform" type="translate" values="46,-2; 46,-4; 46,-2" dur="0.42s" repeatCount="indefinite" />
+                    <animateTransform attributeName="transform" type="translate" values="46,-2; 46,-4; 46,-2" dur="0.5s" repeatCount="indefinite" />
                 </g>
                 <g>
                     <VolunteerMan />
-                    <animateTransform attributeName="transform" type="translate" values="62,0; 62,-2; 62,0" dur="0.46s" repeatCount="indefinite" />
+                    <animateTransform attributeName="transform" type="translate" values="62,0; 62,-2; 62,0" dur="0.55s" repeatCount="indefinite" />
                 </g>
 
-                {/* Smooth motion along road — 45s, calm linear pace */}
+                {/* Smooth motion along road — 60s, calm linear pace */}
                 <animateMotion
-                    dur="45s"
+                    dur="60s"
                     repeatCount="indefinite"
                     calcMode="linear"
-                    begin="-8s"
+                    begin="-10.5s"
                 >
                     <mpath href="#roadPath" />
                 </animateMotion>
@@ -448,7 +448,7 @@ const MobileZigZagRoad = ({ rowsCount }: { rowsCount: number }) => {
             // Curve to next row if exists
             if (i < rowsCount - 1) {
                 const nextY = RY_M[i + 1];
-                points.push(`C ${MCX[1] + 100},${y} ${MCX[1] + 100},${nextY} ${MCX[1]},${nextY}`);
+                points.push(`C ${MCX[1] + 50},${y} ${MCX[1] + 50},${nextY} ${MCX[1]},${nextY}`);
             }
         } else {
             // Right to Left
@@ -456,7 +456,7 @@ const MobileZigZagRoad = ({ rowsCount }: { rowsCount: number }) => {
             // Curve to next row if exists
             if (i < rowsCount - 1) {
                 const nextY = RY_M[i + 1];
-                points.push(`C ${MCX[0] - 100},${y} ${MCX[0] - 100},${nextY} ${MCX[0]},${nextY}`);
+                points.push(`C ${MCX[0] - 50},${y} ${MCX[0] - 50},${nextY} ${MCX[0]},${nextY}`);
             }
         }
     }
@@ -465,11 +465,19 @@ const MobileZigZagRoad = ({ rowsCount }: { rowsCount: number }) => {
 
     return (
         <svg
-            className="absolute inset-0 w-full pointer-events-none"
+            className="absolute inset-0 w-full pointer-events-none overflow-visible"
             style={{ height: `${M_VB_H}px`, zIndex: 2 }}
             preserveAspectRatio="none"
             viewBox={`0 0 ${M_VB_W} ${M_VB_H}`}
         >
+            <defs>
+                <filter id="roadShadow" x="-5%" y="-5%" width="110%" height="110%">
+                    <feDropShadow dx="0" dy="2" stdDeviation="2" floodOpacity="0.08" />
+                </filter>
+                <filter id="walkerShadow" x="-50%" y="-50%" width="200%" height="200%">
+                    <feDropShadow dx="0" dy="1.5" stdDeviation="1" floodOpacity="0.15" />
+                </filter>
+            </defs>
             <path
                 id="mobileRoadPath"
                 d={pathD}
@@ -495,10 +503,10 @@ const MobileZigZagRoad = ({ rowsCount }: { rowsCount: number }) => {
                 <g>
                     <Minibus />
                     <animateMotion
-                        dur="40s"
+                        dur="55s"
                         repeatCount="indefinite"
                         calcMode="linear"
-                        begin="-4s"
+                        begin="-5.5s"
                     >
                         <mpath href="#mobileRoadPath" />
                     </animateMotion>
@@ -508,10 +516,10 @@ const MobileZigZagRoad = ({ rowsCount }: { rowsCount: number }) => {
                 <g>
                     <Car color="#F97316" />
                     <animateMotion
-                        dur="40s"
+                        dur="55s"
                         repeatCount="indefinite"
                         calcMode="linear"
-                        begin="-2s"
+                        begin="-3s"
                     >
                         <mpath href="#mobileRoadPath" />
                     </animateMotion>
@@ -521,7 +529,7 @@ const MobileZigZagRoad = ({ rowsCount }: { rowsCount: number }) => {
                 <g>
                     <Car color="#3B82F6" />
                     <animateMotion
-                        dur="40s"
+                        dur="55s"
                         repeatCount="indefinite"
                         calcMode="linear"
                         begin="0s"
@@ -533,47 +541,48 @@ const MobileZigZagRoad = ({ rowsCount }: { rowsCount: number }) => {
 
             {/* Walker animation */}
             <g filter="url(#walkerShadow)">
-                <g>
-                    <VolunteerWoman />
-                    <animateTransform attributeName="transform" type="translate" values="-40,2; -40,0; -40,2" dur="0.43s" repeatCount="indefinite" />
-                </g>
-                <g>
-                    <VolunteerFlag />
-                    <animateTransform attributeName="transform" type="translate" values="-22,-2; -22,-4; -22,-2" dur="0.5s" repeatCount="indefinite" />
-                </g>
-                <g>
-                    <VolunteerChild />
-                    <animateTransform attributeName="transform" type="translate" values="-8,3; -8,1; -8,3" dur="0.38s" repeatCount="indefinite" />
-                </g>
-                <g>
-                    <VolunteerBroom />
-                    <animateTransform attributeName="transform" type="translate" values="5,-1; 5,-3; 5,-1" dur="0.4s" repeatCount="indefinite" />
-                </g>
-                <g>
-                    <VolunteerBag />
-                    <animateTransform attributeName="transform" type="translate" values="22,1; 22,-1; 22,1" dur="0.45s" repeatCount="indefinite" />
-                </g>
-                <g>
-                    <VolunteerChild2 />
-                    <animateTransform attributeName="transform" type="translate" values="35,4; 35,2; 35,4" dur="0.41s" repeatCount="indefinite" />
-                </g>
-                <g>
-                    <VolunteerKit />
-                    <animateTransform attributeName="transform" type="translate" values="46,-2; 46,-4; 46,-2" dur="0.42s" repeatCount="indefinite" />
-                </g>
-                <g>
-                    <VolunteerMan />
-                    <animateTransform attributeName="transform" type="translate" values="62,0; 62,-2; 62,0" dur="0.46s" repeatCount="indefinite" />
-                </g>
-
                 <animateMotion
-                    dur="40s"
+                    dur="55s"
                     repeatCount="indefinite"
                     calcMode="linear"
-                    begin="-7.5s"
+                    begin="-10.3s"
                 >
                     <mpath href="#mobileRoadPath" />
                 </animateMotion>
+
+                {/* Walkers tightly grouped to prevent clipping on mobile display edge loops. Removing scale ensures correct physical size drawing. */}
+                <g>
+                    <VolunteerWoman />
+                    <animateTransform attributeName="transform" type="translate" values="-25,2; -25,0; -25,2" dur="0.52s" repeatCount="indefinite" />
+                </g>
+                <g>
+                    <VolunteerFlag />
+                    <animateTransform attributeName="transform" type="translate" values="-14,-2; -14,-4; -14,-2" dur="0.6s" repeatCount="indefinite" />
+                </g>
+                <g>
+                    <VolunteerChild />
+                    <animateTransform attributeName="transform" type="translate" values="-5,3; -5,1; -5,3" dur="0.46s" repeatCount="indefinite" />
+                </g>
+                <g>
+                    <VolunteerBroom />
+                    <animateTransform attributeName="transform" type="translate" values="4,-1; 4,-3; 4,-1" dur="0.48s" repeatCount="indefinite" />
+                </g>
+                <g>
+                    <VolunteerBag />
+                    <animateTransform attributeName="transform" type="translate" values="12,1; 12,-1; 12,1" dur="0.54s" repeatCount="indefinite" />
+                </g>
+                <g>
+                    <VolunteerChild2 />
+                    <animateTransform attributeName="transform" type="translate" values="20,4; 20,2; 20,4" dur="0.49s" repeatCount="indefinite" />
+                </g>
+                <g>
+                    <VolunteerKit />
+                    <animateTransform attributeName="transform" type="translate" values="28,-2; 28,-4; 28,-2" dur="0.5s" repeatCount="indefinite" />
+                </g>
+                <g>
+                    <VolunteerMan />
+                    <animateTransform attributeName="transform" type="translate" values="38,0; 38,-2; 38,0" dur="0.55s" repeatCount="indefinite" />
+                </g>
             </g>
         </svg>
     );
