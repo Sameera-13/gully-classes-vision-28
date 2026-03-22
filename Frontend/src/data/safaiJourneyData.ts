@@ -9,6 +9,7 @@ import gcfLogo from "@/assets/g-c-f.jpg";
 import gurukulSchoolLogo from "@/assets/gurukul-school-logo.png";
 import environmentLifeLogo from "@/assets/environment-life-logo.png";
 import chakachakDadarLogo from "@/assets/chakachak-dadar-logo.png";
+import gullyClinicLogo from "@/assets/gully-clinic-logo.jpeg";
 
 export type CleanupCategory = 'Beach' | 'Garden' | 'Gully' | 'Lake' | 'Mangrove' | 'Railway Tracker';
 
@@ -32,6 +33,7 @@ export const categoryColors: Record<CleanupCategory, { border: string; bg: strin
     'Lake': { border: 'border-blue-500', bg: 'bg-white', text: 'text-blue-600', pin: 'bg-[#3B82F6]' }, // Blue
     'Gully': { border: 'border-orange-400', bg: 'bg-orange-50', text: 'text-orange-600', pin: 'bg-[#FB923C]' }, // Orange (Local)
     'Railway Tracker': { border: 'border-slate-500', bg: 'bg-slate-50', text: 'text-slate-600', pin: 'bg-[#64748B]' }, // Grey
+    'Ground': { border: 'border-amber-600', bg: 'bg-amber-50', text: 'text-amber-700', pin: 'bg-[#D97706]' }, // Brown/Earth
 };
 
 export const safaiJourneyData: SafaiJourneyDay[] = [
@@ -46,13 +48,13 @@ export const safaiJourneyData: SafaiJourneyDay[] = [
     { day: 9, date: "Apr 20, 2026", category: "Lake", locationName: "Powai Lake", partner: "Powai Forum", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 62, y: 34 }, status: 'upcoming' },
     { day: 10, date: "Apr 21, 2026", category: "Garden", locationName: "Ghatkopar", partner: "Gully Classes", partnerLogo: gcfLogo, volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 67, y: 45 }, status: 'upcoming' },
     { day: 11, date: "Apr 22, 2026", category: "Lake", locationName: "Thane", partner: "Thane Watch", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 65, y: 14 }, status: 'upcoming' },
-    { day: 12, date: "Apr 23, 2026", category: "Gully", locationName: "Mumbra", partner: "Mumbra Youth", partnerLogo: parchamLogo, volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 76, y: 22 }, status: 'upcoming' },
+    { day: 12, date: "Apr 23, 2026", category: "Gully", locationName: "Mumbra", partner: "Parcham Foundation", partnerLogo: parchamLogo, volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 76, y: 22 }, status: 'upcoming' },
     { day: 13, date: "Apr 24, 2026", category: "Gully", locationName: "Mankhurd", partner: "Mankhurd Rising", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 71, y: 63 }, status: 'upcoming' },
     { day: 14, date: "Apr 25, 2026", category: "Gully", locationName: "Govandi", partner: "Govandi Stars", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 67, y: 59 }, status: 'upcoming' },
     { day: 15, date: "Apr 26, 2026", category: "Mangrove", locationName: "Vashi Mangrove", partner: "Environment Life", partnerLogo: environmentLifeLogo, volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 77, y: 56 }, status: 'upcoming' },
     { day: 16, date: "Apr 27, 2026", category: "Railway Tracker", locationName: "Kurla Railway Track", partner: "Aadarsh Foundation", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 61, y: 50 }, status: 'upcoming' },
     { day: 17, date: "Apr 28, 2026", category: "Gully", locationName: "Wadala", partner: "Wadala Citizens", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 55, y: 62 }, status: 'upcoming' },
-    { day: 18, date: "Apr 29, 2026", category: "Gully", locationName: "Geeta Nagar", partner: "Gully Clinic", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 44, y: 92 }, status: 'upcoming' },
+    { day: 18, date: "Apr 29, 2026", category: "Gully", locationName: "Geeta Nagar", partner: "Gully Clinic", partnerLogo: gullyClinicLogo, volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 44, y: 92 }, status: 'upcoming' },
     { day: 19, date: "Apr 30, 2026", category: "Beach", locationName: "Girgaon Chowpatty", partner: "Change is us", partnerLogo: changeIsUsLogo, volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 43, y: 80 }, status: 'upcoming' },
     { day: 20, date: "May 1, 2026", category: "Beach", locationName: "Dadar Beach", partner: "ChakaChak Dadar", partnerLogo: chakachakDadarLogo, volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 43, y: 56 }, status: 'upcoming' },
     { day: 21, date: "May 2, 2026", category: "Gully", locationName: "Mahim / Dharavi", partner: "Dharavi Hope", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 47, y: 52 }, status: 'upcoming' },

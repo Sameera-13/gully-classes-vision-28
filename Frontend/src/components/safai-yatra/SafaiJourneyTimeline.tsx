@@ -471,10 +471,10 @@ const MobileZigZagRoad = ({ rowsCount }: { rowsCount: number }) => {
             viewBox={`0 0 ${M_VB_W} ${M_VB_H}`}
         >
             <defs>
-                <filter id="roadShadow" x="-5%" y="-5%" width="110%" height="110%">
+                <filter id="roadShadowMobile" x="-5%" y="-5%" width="110%" height="110%">
                     <feDropShadow dx="0" dy="2" stdDeviation="2" floodOpacity="0.08" />
                 </filter>
-                <filter id="walkerShadow" x="-50%" y="-50%" width="200%" height="200%">
+                <filter id="walkerShadowMobile" x="-50%" y="-50%" width="200%" height="200%">
                     <feDropShadow dx="0" dy="1.5" stdDeviation="1" floodOpacity="0.15" />
                 </filter>
             </defs>
@@ -486,6 +486,7 @@ const MobileZigZagRoad = ({ rowsCount }: { rowsCount: number }) => {
                 strokeWidth="20"
                 strokeLinecap="round"
                 strokeLinejoin="round"
+                filter="url(#roadShadowMobile)"
             />
             <path
                 d={pathD}
@@ -498,7 +499,7 @@ const MobileZigZagRoad = ({ rowsCount }: { rowsCount: number }) => {
             />
 
             {/* ═══ VEHICLES ANIMATION (MOBILE) ═══ */}
-            <g filter="url(#walkerShadow)">
+            <g filter="url(#walkerShadowMobile)">
                 {/* Minibus following people */}
                 <g>
                     <Minibus />
@@ -540,7 +541,7 @@ const MobileZigZagRoad = ({ rowsCount }: { rowsCount: number }) => {
             </g>
 
             {/* Walker animation */}
-            <g filter="url(#walkerShadow)">
+            <g filter="url(#walkerShadowMobile)">
                 <animateMotion
                     dur="55s"
                     repeatCount="indefinite"

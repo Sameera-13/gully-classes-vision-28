@@ -14,6 +14,7 @@ import changeIsUsLogo from "@/assets/change-is-us-logo.jpg";
 import ismSchoolLogo from "@/assets/ism-shl-logo.jpg";
 import chakachakDadarLogo from "@/assets/chakachak-dadar-logo.png";
 import shumeiLogo from "@/assets/Shumie-India.jpg";
+import gullyClinicLogo from "@/assets/gully-clinic-logo.jpeg";
 
 interface Partner {
     id: number;
@@ -40,6 +41,7 @@ const ngoPartners: Partner[] = [
     { id: 27, name: "ISM School", logo: ismSchoolLogo },
     { id: 28, name: "ChakaChak Dadar", logo: chakachakDadarLogo },
     { id: 29, name: "Shumie India", logo: shumeiLogo },
+    { id: 30, name: "Gully Clinic", logo: gullyClinicLogo },
 ];
 
 
