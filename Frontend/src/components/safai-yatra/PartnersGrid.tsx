@@ -12,14 +12,14 @@ import gurukulSchoolLogo from "@/assets/gurukul-school-logo.png";
 import environmentLifeLogo from "@/assets/environment-life-logo.png";
 import changeIsUsLogo from "@/assets/change-is-us-logo.jpg";
 import ismSchoolLogo from "@/assets/ism-shl-logo.jpg";
-import chakachakDadarLogo from "@/assets/chakachak-dadar-logo.png";
-import shumeiLogo from "@/assets/Shumie-India.jpg";
 import gullyClinicLogo from "@/assets/gully-clinic-logo.jpeg";
+import KaarwanLogo from "./KaarwanLogo";
 
 interface Partner {
     id: number;
     name: string;
     logo?: string;
+    customComponent?: React.ReactNode;
 }
 
 const corporatePartners: Partner[] = [
@@ -42,6 +42,7 @@ const ngoPartners: Partner[] = [
     { id: 28, name: "ChakaChak Dadar", logo: chakachakDadarLogo },
     { id: 29, name: "Shumie India", logo: shumeiLogo },
     { id: 30, name: "Gully Clinic", logo: gullyClinicLogo },
+    { id: 31, name: "Kaarwan Foundation", customComponent: <KaarwanLogo className="w-full h-full" /> },
 ];
 
 
@@ -112,7 +113,11 @@ const ScrollRow = ({ partners, direction }: { partners: Partner[], direction: 'l
                     >
                         <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col items-center justify-between text-center aspect-square hover:shadow-md hover:scale-[1.02] transition-all duration-300">
                             <div className="flex-1 w-full flex items-center justify-center p-2 h-[80px]">
-                                {partner.logo ? (
+                                {partner.customComponent ? (
+                                    <div className="w-full h-full flex items-center justify-center animate-in fade-in duration-500">
+                                        {partner.customComponent}
+                                    </div>
+                                ) : partner.logo ? (
                                     <img
                                         src={partner.logo}
                                         alt={partner.name}
@@ -175,7 +180,11 @@ const StaticPartnerSection = ({ title, partners }: { title: string; partners: Pa
                     >
                         <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col items-center justify-between text-center aspect-square hover:shadow-md hover:scale-[1.02] transition-all duration-300">
                             <div className="flex-1 w-full flex items-center justify-center p-2 h-[80px]">
-                                {partner.logo ? (
+                                {partner.customComponent ? (
+                                    <div className="w-full h-full flex items-center justify-center animate-in fade-in duration-500">
+                                        {partner.customComponent}
+                                    </div>
+                                ) : partner.logo ? (
                                     <img
                                         src={partner.logo}
                                         alt={partner.name}
