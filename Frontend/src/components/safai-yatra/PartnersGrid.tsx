@@ -42,7 +42,7 @@ const ngoPartners: Partner[] = [
     { id: 28, name: "ChakaChak Dadar", logo: chakachakDadarLogo },
     { id: 29, name: "Shumie India", logo: shumeiLogo },
     { id: 30, name: "Gully Clinic", logo: gullyClinicLogo },
-    { id: 31, name: "Kaarwan Foundation", customComponent: <KaarwanLogo className="w-full h-full" /> },
+    { id: 31, name: "Kaarwan Foundation" },
 ];
 
 
@@ -113,9 +113,9 @@ const ScrollRow = ({ partners, direction }: { partners: Partner[], direction: 'l
                     >
                         <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col items-center justify-between text-center aspect-square hover:shadow-md hover:scale-[1.02] transition-all duration-300">
                             <div className="flex-1 w-full flex items-center justify-center p-2 h-[80px]">
-                                {partner.customComponent ? (
+                                {partner.name === "Kaarwan Foundation" ? (
                                     <div className="w-full h-full flex items-center justify-center animate-in fade-in duration-500">
-                                        {partner.customComponent}
+                                        <KaarwanLogo className="w-full h-full" />
                                     </div>
                                 ) : partner.logo ? (
                                     <img
@@ -180,9 +180,9 @@ const StaticPartnerSection = ({ title, partners }: { title: string; partners: Pa
                     >
                         <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col items-center justify-between text-center aspect-square hover:shadow-md hover:scale-[1.02] transition-all duration-300">
                             <div className="flex-1 w-full flex items-center justify-center p-2 h-[80px]">
-                                {partner.customComponent ? (
-                                    <div className="w-full h-full flex items-center justify-center animate-in fade-in duration-500">
-                                        {partner.customComponent}
+                                {partner.name === "Kaarwan Foundation" ? (
+                                    <div className="w-[140%] h-[140%] flex items-center justify-center animate-in fade-in duration-500">
+                                        <KaarwanLogo className="w-full h-full" />
                                     </div>
                                 ) : partner.logo ? (
                                     <img
