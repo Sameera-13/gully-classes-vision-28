@@ -12,6 +12,8 @@ import gurukulSchoolLogo from "@/assets/gurukul-school-logo.png";
 import environmentLifeLogo from "@/assets/environment-life-logo.png";
 import changeIsUsLogo from "@/assets/change-is-us-logo.jpg";
 import ismSchoolLogo from "@/assets/ism-shl-logo.jpg";
+import chakachakDadarLogo from "@/assets/chakachak-dadar-logo.png";
+import shumeiLogo from "@/assets/Shumie-India.jpg";
 import gullyClinicLogo from "@/assets/gully-clinic-logo.jpeg";
 import KaarwanLogo from "./KaarwanLogo";
 

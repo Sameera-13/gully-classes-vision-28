@@ -1,19 +1,20 @@
 import React from 'react';
 
+// A stylized person shape to match the Kaarwan logo stars
+const Person = ({ color, x, y, scale = 1, rotate = 0 }: any) => (
+    <g transform={`translate(${x}, ${y}) scale(${scale}) rotate(${rotate})`}>
+        {/* Extended Arms */}
+        <path d="M -16,-2 C -18,-8 -12,-12 -8,-10 L 0,0 L 8,-10 C 12,-12 18,-8 16,-2 L 5,5 C 2,7 -2,7 -5,5 Z" fill={color} />
+        {/* Torso & Legs */}
+        <path d="M -8,18 C -10,22 -14,20 -12,16 L -4,4 L 4,4 L 12,16 C 14,20 10,22 8,18 L 0,10 Z" fill={color} />
+        {/* Torso core */}
+        <circle cx="0" cy="4" r="5" fill={color} />
+        {/* Head */}
+        <circle cx="0" cy="-14" r="5.5" fill={color} />
+    </g>
+);
+
 const KaarwanLogo = ({ className = "" }: { className?: string }) => {
-    // A stylized person shape to match the Kaarwan logo stars
-    const Person = ({ color, x, y, scale = 1, rotate = 0 }: any) => (
-        <g transform={`translate(${x}, ${y}) scale(${scale}) rotate(${rotate})`}>
-            {/* Extended Arms */}
-            <path d="M -16,-2 C -18,-8 -12,-12 -8,-10 L 0,0 L 8,-10 C 12,-12 18,-8 16,-2 L 5,5 C 2,7 -2,7 -5,5 Z" fill={color} />
-            {/* Torso & Legs */}
-            <path d="M -8,18 C -10,22 -14,20 -12,16 L -4,4 L 4,4 L 12,16 C 14,20 10,22 8,18 L 0,10 Z" fill={color} />
-            {/* Torso core */}
-            <circle cx="0" cy="4" r="5" fill={color} />
-            {/* Head */}
-            <circle cx="0" cy="-14" r="5.5" fill={color} />
-        </g>
-    );
 
     return (
         <svg viewBox="0 0 200 200" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
