@@ -49,6 +49,17 @@ const SelectedDayPanel = ({ day, onClose }: { day: SafaiJourneyDay; onClose: () 
                     <h3 className="text-[26px] font-black text-slate-900 leading-tight mt-1 tracking-tight">
                         {day.locationName}
                     </h3>
+                    {day.locationLink && (
+                        <a 
+                            href={day.locationLink} 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            className="text-[13px] text-[#F97316] hover:underline font-bold flex items-center gap-1 mt-1"
+                        >
+                            <MapPin className="w-3.5 h-3.5" />
+                            View on Google Maps
+                        </a>
+                    )}
                 </div>
             </div>
 

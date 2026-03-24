@@ -388,7 +388,20 @@ const Card = ({ day }: { day: SafaiJourneyDay }) => {
                     </div>
                     <h3 className="text-[18px] font-bold text-[#0F172A] leading-snug flex items-start gap-1.5">
                         <MapPin className="w-[18px] h-[18px] text-[#F97316] flex-shrink-0 mt-0.5" />
-                        {day.locationName}
+                        <div className="flex flex-col">
+                            {day.locationName}
+                            {day.locationLink && (
+                                <a 
+                                    href={day.locationLink} 
+                                    target="_blank" 
+                                    rel="noopener noreferrer"
+                                    className="text-[11px] text-[#F97316] hover:underline flex items-center gap-0.5 mt-0.5 font-bold"
+                                    onClick={(e) => e.stopPropagation()}
+                                >
+                                    View on Map
+                                </a>
+                            )}
+                        </div>
                     </h3>
                 </div>
 
@@ -612,6 +625,17 @@ const MobileCard = ({ day }: { day: SafaiJourneyDay }) => (
                 <h3 className="text-[13px] font-bold text-[#0F172A] text-center leading-tight line-clamp-2 px-1">
                     {day.locationName}
                 </h3>
+                {day.locationLink && (
+                    <a 
+                        href={day.locationLink} 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        className="text-[9px] text-[#F97316] hover:underline font-bold mt-0.5"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        View on Map
+                    </a>
+                )}
                 <p className="text-[10px] text-slate-500 font-medium mt-0.5">
                     {day.date}
                 </p>
