@@ -245,21 +245,21 @@ const SafaiYatraRegister = () => {
             </section>
 
             {/* Stats Strip */}
-            <div className="bg-[#0F172A] py-4">
-                <div className="container px-4 mx-auto flex items-center justify-center gap-8 md:gap-16 text-white">
-                    <div className="text-center">
-                        <div className="text-2xl md:text-3xl font-extrabold text-orange-400">{totalCount}</div>
-                        <div className="text-xs md:text-sm uppercase tracking-wider text-slate-400 font-semibold">Total Registrations</div>
+            <div className="bg-[#0F172A] py-6 md:py-4">
+                <div className="container px-4 mx-auto flex items-center justify-center gap-4 sm:gap-8 md:gap-16 text-white text-center">
+                    <div className="flex-1 md:flex-none flex flex-col items-center">
+                        <div className="text-2xl md:text-3xl font-extrabold text-orange-400 leading-tight">{totalCount}</div>
+                        <div className="text-[10px] sm:text-xs md:text-sm uppercase tracking-wider text-slate-400 font-semibold mt-1">Total Registrations</div>
                     </div>
-                    <div className="w-px h-10 bg-slate-700" />
-                    <div className="text-center">
-                        <div className="text-2xl md:text-3xl font-extrabold text-emerald-400">22</div>
-                        <div className="text-xs md:text-sm uppercase tracking-wider text-slate-400 font-semibold">Locations</div>
+                    <div className="w-px h-8 md:h-10 bg-slate-700 shrink-0" />
+                    <div className="flex-1 md:flex-none flex flex-col items-center">
+                        <div className="text-2xl md:text-3xl font-extrabold text-emerald-400 leading-tight">22</div>
+                        <div className="text-[10px] sm:text-xs md:text-sm uppercase tracking-wider text-slate-400 font-semibold mt-1">Locations</div>
                     </div>
-                    <div className="w-px h-10 bg-slate-700" />
-                    <div className="text-center">
-                        <div className="text-2xl md:text-3xl font-extrabold text-cyan-400">22</div>
-                        <div className="text-xs md:text-sm uppercase tracking-wider text-slate-400 font-semibold">Days</div>
+                    <div className="w-px h-8 md:h-10 bg-slate-700 shrink-0" />
+                    <div className="flex-1 md:flex-none flex flex-col items-center">
+                        <div className="text-2xl md:text-3xl font-extrabold text-cyan-400 leading-tight">22</div>
+                        <div className="text-[10px] sm:text-xs md:text-sm uppercase tracking-wider text-slate-400 font-semibold mt-1">Days</div>
                     </div>
                 </div>
             </div>
