@@ -612,8 +612,7 @@ const MobileCard = ({ day }: { day: SafaiJourneyDay }) => (
         <div className="absolute top-0 inset-x-1 h-1 bg-gradient-to-r from-[#F97316] to-[#10B981] rounded-t-xl z-[3]" />
 
         {/* Layer 3: Content */}
-        <Link
-            to={`/safai-yatra/day/${day.day}`}
+        <div
             className="absolute inset-0 z-[3] p-3 flex flex-col items-center justify-between"
         >
             <div className="w-9 h-9 bg-orange-500 rounded-lg flex flex-col items-center justify-center text-white shadow-sm shrink-0">
@@ -651,10 +650,13 @@ const MobileCard = ({ day }: { day: SafaiJourneyDay }) => (
                 )}
             </div>
 
-            <div className="w-full py-1.5 bg-slate-900 text-white text-[9px] font-bold rounded-lg text-center uppercase tracking-wider mt-auto">
+            <Link 
+                to={`/safai-yatra/day/${day.day}`}
+                className="w-full py-1.5 bg-slate-900 text-white text-[9px] font-bold rounded-lg text-center uppercase tracking-wider mt-auto hover:bg-slate-800 transition-colors"
+            >
                 Register
-            </div>
-        </Link>
+            </Link>
+        </div>
     </div>
 );
 
