@@ -2,17 +2,25 @@ import { motion } from "framer-motion";
 import { AtSign, MapPin, User } from "lucide-react";
 import salehaImg from "@/assets/saleh-fatma-influncer.jpg";
 import rehmanKhanImg from "@/assets/rehman-khan-img.jpeg";
+import kartikImg from "@/assets/kartik sadvij ambassador.jpeg";
 
 const influencersData = [
     {
         id: 1,
+        name: "Kartik Sadvij",
+        handle: "kartiksadvij",
+        location: "Mumbai",
+        image: kartikImg
+    },
+    {
+        id: 2,
         name: "Syed Saleha Fatma",
         handle: "salehasyeddd",
         location: "Malad, Mumbai",
         image: salehaImg
     },
     {
-        id: 2,
+        id: 3,
         name: "Rehman Khan",
         handle: "therehmankhan_",
         location: "Mumbai",
@@ -22,17 +30,17 @@ const influencersData = [
 
 const InfluencersGrid = () => {
     return (
-        <section className="py-12 lg:py-20 bg-white" id="influencers">
+        <section className="py-12 lg:py-20 bg-white" id="ambassadors">
             <div className="max-w-[1500px] mx-auto">
                 <div className="text-center mb-10 md:mb-16 px-4">
                     <span className="inline-block px-4 py-1.5 mb-4 text-sm font-semibold tracking-wider text-emerald-600 uppercase bg-emerald-50 border border-emerald-200 rounded-full">
                         Voices of the Movement
                     </span>
                     <h2 className="text-3xl md:text-5xl font-bold text-slate-900 mb-4 font-display">
-                        Influencer Partners
+                        Our Ambassadors
                     </h2>
                     <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-                        Top social media voices are stepping out from behind the screen and onto the sand to lead by example.
+                        Top social media voices and ambassadors are stepping out from behind the screen and onto the sand to lead by example.
                     </p>
                 </div>
 
@@ -90,7 +98,7 @@ const InfluencersGrid = () => {
                         href="#collaborate"
                         className="inline-flex items-center gap-2 px-8 py-4 text-base font-bold text-white transition-all bg-emerald-600 rounded-full hover:bg-emerald-700 hover:shadow-lg hover:shadow-emerald-500/25"
                     >
-                        Collaborate as an Influencer
+                        Collaborate as an Ambassador
                     </a>
                 </div>
             </div>

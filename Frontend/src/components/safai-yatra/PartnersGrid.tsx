@@ -7,7 +7,6 @@ import junoonFoundationLogo from "@/assets/junoon-foundation.jpg";
 import wagobaFoundationLogo from "@/assets/wagoba-foundation.png";
 import seedsOfBanyanLogo from "@/assets/seeds-of-banyan.png";
 import gcfLogo from "@/assets/g-c-f.jpg";
-import firstSourceLogo from "@/assets/firstsource-logo.png";
 import gurukulSchoolLogo from "@/assets/gurukul-school-logo.png";
 import environmentLifeLogo from "@/assets/environment-life-logo.png";
 import changeIsUsLogo from "@/assets/change-is-us-logo.jpg";
@@ -15,6 +14,8 @@ import ismSchoolLogo from "@/assets/ism-shl-logo.jpg";
 import chakachakDadarLogo from "@/assets/chakachak-dadar-logo.png";
 import shumeiLogo from "@/assets/Shumie-India.jpg";
 import gullyClinicLogo from "@/assets/gully-clinic-logo.jpeg";
+import pehchanLogo from "@/assets/pehchan logo.jpeg";
+import pankhLogo from "@/assets/pankh logo.jpeg";
 import KaarwanLogo from "./KaarwanLogo";
 
 interface Partner {
@@ -23,10 +24,6 @@ interface Partner {
     logo?: string;
     customComponent?: React.ReactNode;
 }
-
-const corporatePartners: Partner[] = [
-    { id: 1, name: "First Source", logo: firstSourceLogo }
-];
 
 const ngoPartners: Partner[] = [
     { id: 1, name: "Ocean Owe Foundation", logo: oceanOweLogo },
@@ -45,6 +42,8 @@ const ngoPartners: Partner[] = [
     { id: 29, name: "Shumie India", logo: shumeiLogo },
     { id: 30, name: "Gully Clinic", logo: gullyClinicLogo },
     { id: 31, name: "Kaarwan Foundation" },
+    { id: 32, name: "Pehchan Foundation", logo: pehchanLogo },
+    { id: 33, name: "Pankh Foundation", logo: pankhLogo },
 ];
 
 
@@ -208,7 +207,6 @@ const StaticPartnerSection = ({ title, partners }: { title: string; partners: Pa
         </div>
     );
 };
-
 const PartnersGrid = () => {
     return (
         <section className="py-12 lg:py-20 bg-slate-50 border-y border-slate-200" id="partners">
@@ -221,8 +219,6 @@ const PartnersGrid = () => {
                         A massive movement requires massive support. Meet the organizations powering the Safai Yatra.
                     </p>
                 </div>
-
-                <StaticPartnerSection title="Corporate Partners" partners={corporatePartners} />
                 <StaticPartnerSection title="NGO Partners" partners={ngoPartners} />
             </div>
         </section>

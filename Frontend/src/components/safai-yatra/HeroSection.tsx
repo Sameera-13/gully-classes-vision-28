@@ -85,7 +85,7 @@ const HeroSection = () => {
                         </a>
 
                         <a
-                            href="#influencers"
+                            href="#ambassadors"
                             className="flex items-center justify-center w-full sm:w-auto gap-2 px-8 py-4 text-base font-bold transition-all border-2 rounded-full text-slate-100 border-slate-100/30 hover:bg-slate-100/10 backdrop-blur-sm"
                         >
                             <Mic className="w-5 h-5" />

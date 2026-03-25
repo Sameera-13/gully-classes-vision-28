@@ -7,18 +7,10 @@ import { Link } from "react-router-dom";
 import { Handshake, Building, Users, Heart, ArrowRight, HeartHandshake } from "lucide-react";
 
 import aboutTeam from "@/assets/about-team.jpg";
-import firstsourceLogo from "@/assets/firstsource-logo.png";
-import svatantraLogo from "@/assets/svatantra-housing-logo.png";
-import futureGeneraliLogo from "@/assets/future-generali-logo.png";
-import relianceLogo from "@/assets/reliance-logo-new.png";
-import freePressJournalLogo from "@/assets/free-press-journal-logo.jpg";
-import shemarooLogo from "@/assets/shemaroo-logo.jpg";
-import lorealLogo from "@/assets/loreal-india-logo-v2.jpg";
 import connectForLogo from "@/assets/connect-for-logo.png";
 import chezubaLogo from "@/assets/chezuba-logo.jpg";
 import giveIndiaLogo from "@/assets/give-india-logo.jpg";
 import hurmatLogo from "@/assets/hurmat-e-taleem-logo.jpg";
-import tajTheTreesLogo from "@/assets/taj-the-trees-logo.jpg";
 import riverCleanupLogo from "@/assets/river-cleanup-logo.png";
 import unitedWayLogo from "@/assets/united_way_mumbai_logo.png";
 import plasticfreeLogo from "@/assets/plasticfree.png";
@@ -26,6 +18,8 @@ import plasticfreeLogo from "@/assets/plasticfree.png";
 import bhumiLogo from "@/assets/bhumi-logo.png";
 import shumeiLogo from "@/assets/Shumie-India.jpg";
 import earthdayLogo from "@/assets/earthday.png";
+import pehchanLogo from "@/assets/pehchan logo.jpeg";
+import pankhLogo from "@/assets/pankh logo.jpeg";
 
 import plasticFishermanLogo from "@/assets/plasticfisherman-logo.png";
 import bmcLogo from "@/assets/bmc-logo.jpg";
@@ -36,21 +30,6 @@ import kjSomaiyaLogo from "@/assets/Kj_somaiya_logo.png";
 
 
 const partnerCategories = [
-  {
-    title: "Corporate Partners",
-    description:
-      "Leading corporations supporting our mission through CSR initiatives and employee engagement programs.",
-    partners: [
-      { name: "Firstsource", logo: firstsourceLogo },
-      { name: "Svatantra Housing & Finance", logo: svatantraLogo },
-      { name: "Future Generali", logo: futureGeneraliLogo },
-      { name: "Reliance", logo: relianceLogo },
-      { name: "Taj The Trees Mumbai", logo: tajTheTreesLogo },
-      { name: "Free Press Journal", logo: freePressJournalLogo },
-      { name: "Shemaroo", logo: shemarooLogo },
-      { name: "Loreal India", logo: lorealLogo },
-    ],
-  },
   {
     title: "NGO Partners",
     description:
@@ -63,6 +42,8 @@ const partnerCategories = [
       { name: "United Way of Mumbai", logo: unitedWayLogo },
       { name: "TATA Mumbai Marathon", logo: tataMumbaiMarathonLogo },
       { name: "Bhumi", logo: bhumiLogo },
+      { name: "Pehchan Foundation", logo: pehchanLogo },
+      { name: "Pankh Foundation", logo: pankhLogo },
     ],
   },
   {
