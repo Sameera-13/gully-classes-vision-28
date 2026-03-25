@@ -66,6 +66,50 @@ app.post("/api/safai-yatra-register", async (req, res) => {
     }
 });
 
+// Route to get registration stats (Avoids RLS issues on frontend)
+app.get("/api/safai-yatra-stats", async (req, res) => {
+    try {
+        const supabaseUrl = process.env.VITE_SUPABASE_URL;
+        const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.VITE_SUPABASE_ANON_KEY;
+
+        if (!supabaseUrl || !supabaseKey) {
+            return res.status(500).json({ error: "Missing Supabase configuration" });
+        }
+
+        // We use fetch to avoid adding new dependencies to the server entry point if not already there
+        // and because supabase-js might not be initialized with service key here yet.
+        const fetchHeaders = {
+            "apikey": supabaseKey,
+            "Authorization": `Bearer ${supabaseKey}`,
+            "Content-Type": "application/json"
+        };
+
+        // 1. Get count from safai_yatra_registrations
+        const pResponse = await fetch(`${supabaseUrl}/rest/v1/safai_yatra_registrations?select=id`, {
+            method: 'HEAD',
+            headers: { ...fetchHeaders, "Prefer": "count=exact" }
+        });
+        const pCount = parseInt(pResponse.headers.get("content-range")?.split("/")?.[1] || "0");
+
+        // 2. Get count from volunteers
+        const fResponse = await fetch(`${supabaseUrl}/rest/v1/volunteers?interest=ilike.*Safai Yatra*&select=id`, {
+            method: 'HEAD',
+            headers: { ...fetchHeaders, "Prefer": "count=exact" }
+        });
+        const fCount = parseInt(fResponse.headers.get("content-range")?.split("/")?.[1] || "0");
+
+        res.json({
+            success: true,
+            total: pCount + fCount,
+            primary: pCount,
+            fallback: fCount
+        });
+    } catch (error) {
+        console.error("Error fetching stats:", error);
+        res.status(500).json({ error: "Failed to fetch stats" });
+    }
+});
+
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
 });

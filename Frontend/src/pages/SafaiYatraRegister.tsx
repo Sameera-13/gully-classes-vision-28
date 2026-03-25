@@ -57,10 +57,11 @@ const SafaiYatraRegister = () => {
 
     const fetchCounts = async () => {
         try {
+            console.log("Fetching registration counts...");
             let total = 0;
             let locCount = 0;
 
-            // 1. Try primary table
+            // 1. Try primary table (direct Supabase)
             const { count: pTotal, error: pErr } = await supabase
                 .from("safai_yatra_registrations")
                 .select("*", { count: "exact", head: true });
@@ -74,6 +75,8 @@ const SafaiYatraRegister = () => {
                         .eq("location", formData.location);
                     locCount += (pLoc || 0);
                 }
+            } else {
+                console.warn("Direct Supabase query failed (possibly RLS):", pErr);
             }
 
             // 2. Try fallback table (volunteers)
@@ -93,6 +96,26 @@ const SafaiYatraRegister = () => {
                 }
             }
 
+            // 3. ═══ API FALLBACK (Critical for live site where RLS blocks SELECT) ═══
+            // If direct Supabase returned zero or failed, try the backend API
+            if (total === 0) {
+                console.log("Supabase direct count returned 0, attempting API fallback...");
+                try {
+                    const statsUrl = getApiUrl("/api/safai-yatra-stats");
+                    const response = await fetch(statsUrl);
+                    if (response.ok) {
+                        const statsData = await response.json();
+                        console.log("API Stats data received:", statsData);
+                        if (statsData.success) {
+                            total = statsData.total;
+                        }
+                    }
+                } catch (apiErr) {
+                    console.error("API count fallback failed:", apiErr);
+                }
+            }
+
+            console.log(`Final counts: total=${total}, location=${locCount}`);
             setTotalCount(total);
             setRegistrationCount(locCount);
         } catch (err) {
