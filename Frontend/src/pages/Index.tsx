@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { getApiUrl } from "@/lib/api";
 import { motion, AnimatePresence } from "framer-motion";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
@@ -129,15 +130,34 @@ const testimonials = [
   },
 ];
 
+
 export default function Index() {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [volunteerCount, setVolunteerCount] = useState(0);
 
   useEffect(() => {
+    // Fetch live stats from API
+    const fetchStats = async () => {
+      try {
+        const statsUrl = getApiUrl("/api/safai-yatra-stats");
+        const response = await fetch(statsUrl);
+        const data = await response.json();
+        if (data.success && data.total !== undefined) {
+          setVolunteerCount(data.total);
+        }
+      } catch (error) {
+        console.error("Error fetching homepage stats:", error);
+      }
+    };
+
+    fetchStats();
+
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
     }, 5000);
     return () => clearInterval(timer);
   }, []);
+
   return (
     <div className="min-h-screen">
       <Helmet>
@@ -175,8 +195,7 @@ export default function Index() {
             }
           `}
         </script>
-      
-            </Helmet>
+      </Helmet>
       <Layout>
         {/* Hero Section */}
         <section className="relative h-[85vh] lg:h-[90vh] block overflow-hidden bg-gray-900 border-b border-white/10">
@@ -191,7 +210,7 @@ export default function Index() {
                 className="relative w-full h-full lg:absolute lg:inset-0 lg:h-full"
               >
                 <div className="relative w-full h-full bg-gray-900">
-                  <img
+                   <img
                     src={heroSlides[currentSlide].image}
                     alt={heroSlides[currentSlide].title}
                     className="w-full h-full object-cover object-center transition-transform duration-700"
@@ -201,8 +220,6 @@ export default function Index() {
               </motion.div>
             </AnimatePresence>
           </div>
-
-
 
           {/* Content Container */}
           <div className="absolute inset-0 container-tight flex flex-col justify-center items-start z-20 pointer-events-none px-5 md:px-0">
@@ -296,7 +313,7 @@ export default function Index() {
                 icon={<BookOpen className="w-8 h-8" />}
               />
               <AnimatedCounter
-                end={500}
+                end={volunteerCount}
                 suffix="+"
                 label="Active Volunteers"
                 icon={<Users className="w-8 h-8" />}

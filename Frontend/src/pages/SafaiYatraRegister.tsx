@@ -150,31 +150,75 @@ const SafaiYatraRegister = () => {
 
         try {
             const url = getApiUrl("/api/safai-yatra-register");
+            let success = false;
+            let resultData: any = null;
 
-            const response = await fetch(url, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify(formData),
-            });
+            // 1. Primary Attempt: Use Serverless API
+            try {
+                const response = await fetch(url, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(formData),
+                });
 
-            const result = await response.json();
-
-            if (!response.ok) {
-                throw new Error(result.error || "Failed to process registration");
+                if (response.ok) {
+                    resultData = await response.json();
+                    success = true;
+                    console.log("Registered via API:", resultData);
+                } else {
+                    console.warn(`API responded with ${response.status}. Trying frontend fallback...`);
+                }
+            } catch (apiErr) {
+                console.warn("API registration failed, attempting frontend fallback:", apiErr);
             }
 
-            console.log("Registration response:", result);
+            // 2. Fallback Attempt: Direct Supabase Insert (only if API failed)
+            if (!success) {
+                console.log("Directing registration to Supabase from frontend...");
+                const { error: pErr } = await supabase
+                    .from("safai_yatra_registrations")
+                    .insert([{
+                        full_name: formData.full_name.trim(),
+                        email: formData.email.trim(),
+                        phone: formData.phone.trim(),
+                        location: formData.location,
+                        day: formData.day,
+                        message: formData.message || "Public Registration (Frontend Fallback)"
+                    }]);
 
-            setIsSuccess(true);
-            fetchCounts();
-            toast({
-                title: "Registration Successful! 🎉",
-                description: `You have been registered for the cleanup at ${formData.location}.`,
-            });
+                if (pErr) {
+                    console.warn("Primary Supabase table failed, trying volunteers table...");
+                    const names = formData.full_name.trim().split(/\s+/);
+                    const { error: fErr } = await supabase
+                        .from("volunteers")
+                        .insert([{
+                            first_name: names[0] || "Volunteer",
+                            last_name: names.slice(1).join(" ") || "User",
+                            email: formData.email.trim(),
+                            phone: formData.phone.trim(),
+                            interest: `Safai Yatra: ${formData.location}`,
+                            message: formData.message || "Safai Yatra Registration (Manual Fallback)",
+                            status: 'pending'
+                        }]);
+
+                    if (fErr) throw new Error("Could not connect to registration server. Please check your internet or try again later.");
+                    console.log("Registered via frontend volunteers fallback");
+                } else {
+                    console.log("Registered via frontend primary fallback");
+                }
+                success = true;
+            }
+
+            if (success) {
+                setIsSuccess(true);
+                fetchCounts();
+                toast({
+                    title: "Registration Successful! 🎉",
+                    description: `You have been registered for the cleanup at ${formData.location}.`,
+                });
+            }
         } catch (err: unknown) {
-            console.error("Registration error:", err);
+            console.error("Critical registration error:", err);
             const errorMsg = err instanceof Error ? err.message : "Something went wrong. Please try again.";
             toast({
                 title: "Registration Failed",

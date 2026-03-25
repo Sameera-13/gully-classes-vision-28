@@ -22,6 +22,9 @@ module.exports = async (req, res) => {
     }
 
     try {
+        if (!req.body) {
+            return res.status(400).json({ error: "Missing request body" });
+        }
         const { full_name, email, phone, location, day, message } = req.body;
 
         if (!full_name || !email || !phone || !location) {
@@ -31,6 +34,12 @@ module.exports = async (req, res) => {
         // Initialize Supabase
         const supabaseUrl = process.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL;
         const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.VITE_SUPABASE_ANON_KEY;
+
+        if (!supabaseUrl || !supabaseKey) {
+            console.error("Missing Supabase configuration");
+            return res.status(500).json({ error: "Server configuration error: Database keys missing" });
+        }
+
         const supabase = createClient(supabaseUrl, supabaseKey);
 
         console.log(`Live registration: ${full_name} (${location})`);
@@ -39,10 +48,10 @@ module.exports = async (req, res) => {
         const { error: primaryError } = await supabase
             .from("safai_yatra_registrations")
             .insert([{
-                full_name,
-                email,
-                phone,
-                location,
+                full_name: full_name.trim(),
+                email: email.trim(),
+                phone: phone.trim(),
+                location: location.trim(),
                 day: day || null,
                 message: message || null,
             }]);
@@ -50,7 +59,7 @@ module.exports = async (req, res) => {
         if (primaryError) {
             console.warn("Primary table failed, falling back:", primaryError.message);
 
-            const names = full_name.trim().split(/\s+/);
+            const names = (full_name || "").trim().split(/\s+/);
             const firstName = names[0] || "Volunteer";
             const lastName = names.length > 1 ? names.slice(1).join(" ") : "User";
 
@@ -59,14 +68,17 @@ module.exports = async (req, res) => {
                 .insert([{
                     first_name: firstName,
                     last_name: lastName,
-                    email,
-                    phone,
+                    email: email.trim(),
+                    phone: phone.trim(),
                     interest: `Safai Yatra: ${location} (Day ${day})`,
                     message: message || "Safai Yatra Volunteer Registration",
                     status: 'pending'
                 }]);
 
-            if (fallbackError) throw fallbackError;
+            if (fallbackError) {
+                console.error("Fallback insert failed:", fallbackError);
+                throw new Error("Critical database failure on both primary and fallback tables.");
+            }
 
             return res.status(200).json({
                 success: true,
@@ -75,14 +87,17 @@ module.exports = async (req, res) => {
             });
         }
 
-        res.status(200).json({
+        return res.status(200).json({
             success: true,
             message: "Registered successfully",
             table: "safai_yatra_registrations"
         });
 
     } catch (error) {
-        console.error("Live registration error:", error);
-        res.status(500).json({ error: error.message || "Internal Server Error" });
+        console.error("Live registration error hook:", error);
+        return res.status(500).json({ 
+            error: error.message || "An internal error occurred during registration",
+            details: process.env.NODE_ENV === 'development' ? error.stack : undefined
+        });
     }
 };
