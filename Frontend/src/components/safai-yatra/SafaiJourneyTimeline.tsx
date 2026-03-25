@@ -171,7 +171,7 @@ const Minibus = () => (
         <rect x="2" y="2" width="6" height="5" rx="1" fill="#BAE6FD" />
         <rect x="10" y="2" width="6" height="5" rx="1" fill="#BAE6FD" />
         <rect x="18" y="2" width="6" height="5" rx="1" fill="#BAE6FD" />
-        
+
         <rect x="-8" y="8.5" width="37" height="4.5" fill="#FFFFFF" rx="0.5" />
         <text x="10.5" y="11.8" fill="#F97316" fontSize="3" fontWeight="900" textAnchor="middle" style={{ fontFamily: 'system-ui, sans-serif', letterSpacing: '0.4px' }}>SAFAI YATRA</text>
 
@@ -191,8 +191,8 @@ const Car = ({ color = "#10B981" }: { color?: string }) => (
     </g>
 );
 
-// ── SINGLE CONTINUOUS ROAD SVG ────────────────────────────
-const ContinuousRoad = () => {
+// ── ROAD BASE (BEHIND CARDS) ──────────────────────────────
+const RoadBase = () => {
     const pathD = [
         `M ${CX[0]},${RY[0]}`,
         `L ${CX[4]},${RY[0]}`,
@@ -209,20 +209,10 @@ const ContinuousRoad = () => {
     return (
         <svg
             className="absolute inset-0 w-full h-full pointer-events-none overflow-visible"
-            style={{ zIndex: 2 }}
+            style={{ zIndex: 20 }}
             preserveAspectRatio="none"
             viewBox={`0 0 ${VB_W} ${VB_H}`}
         >
-            <defs>
-                <filter id="roadShadow" x="-5%" y="-5%" width="110%" height="110%">
-                    <feDropShadow dx="0" dy="2" stdDeviation="2" floodOpacity="0.08" />
-                </filter>
-                <filter id="walkerShadow" x="-50%" y="-50%" width="200%" height="200%">
-                    <feDropShadow dx="0" dy="1.5" stdDeviation="1" floodOpacity="0.15" />
-                </filter>
-            </defs>
-
-            {/* Road base */}
             <path
                 id="roadPath"
                 d={pathD}
@@ -231,10 +221,7 @@ const ContinuousRoad = () => {
                 strokeWidth={ROAD_W}
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                filter="url(#roadShadow)"
             />
-
-            {/* Center dashed white line */}
             <path
                 d={pathD}
                 fill="none"
@@ -244,44 +231,42 @@ const ContinuousRoad = () => {
                 strokeLinecap="round"
                 opacity="0.9"
             />
+        </svg>
+    );
+};
+
+// ── ROAD ANIMATION (ON TOP OF CARDS) ──────────────────────
+const RoadAnimation = () => {
+    return (
+        <svg
+            className="absolute inset-0 w-full h-full pointer-events-none overflow-visible"
+            style={{ zIndex: 30 }}
+            preserveAspectRatio="none"
+            viewBox={`0 0 ${VB_W} ${VB_H}`}
+        >
+            <defs>
+                <filter id="walkerShadow" x="-50%" y="-50%" width="200%" height="200%">
+                    <feDropShadow dx="0" dy="1.5" stdDeviation="1" floodOpacity="0.15" />
+                </filter>
+            </defs>
 
             {/* ═══ VEHICLES ANIMATION ═══ */}
             <g filter="url(#walkerShadow)">
-                {/* Minibus following people */}
                 <g>
                     <Minibus />
-                    <animateMotion
-                        dur="60s"
-                        repeatCount="indefinite"
-                        calcMode="linear"
-                        begin="-6s"
-                    >
+                    <animateMotion dur="60s" repeatCount="indefinite" calcMode="linear" begin="-6s">
                         <mpath href="#roadPath" />
                     </animateMotion>
                 </g>
-
-                {/* Car 1 following minibus */}
                 <g>
                     <Car color="#F97316" />
-                    <animateMotion
-                        dur="60s"
-                        repeatCount="indefinite"
-                        calcMode="linear"
-                        begin="-3.3s"
-                    >
+                    <animateMotion dur="60s" repeatCount="indefinite" calcMode="linear" begin="-3.3s">
                         <mpath href="#roadPath" />
                     </animateMotion>
                 </g>
-
-                {/* Car 2 following car 1 */}
                 <g>
                     <Car color="#3B82F6" />
-                    <animateMotion
-                        dur="60s"
-                        repeatCount="indefinite"
-                        calcMode="linear"
-                        begin="0s"
-                    >
+                    <animateMotion dur="60s" repeatCount="indefinite" calcMode="linear" begin="0s">
                         <mpath href="#roadPath" />
                     </animateMotion>
                 </g>
@@ -322,13 +307,7 @@ const ContinuousRoad = () => {
                     <animateTransform attributeName="transform" type="translate" values="62,0; 62,-2; 62,0" dur="0.55s" repeatCount="indefinite" />
                 </g>
 
-                {/* Smooth motion along road — 60s, calm linear pace */}
-                <animateMotion
-                    dur="60s"
-                    repeatCount="indefinite"
-                    calcMode="linear"
-                    begin="-10.5s"
-                >
+                <animateMotion dur="60s" repeatCount="indefinite" calcMode="linear" begin="-10.5s">
                     <mpath href="#roadPath" />
                 </animateMotion>
             </g>
@@ -376,53 +355,64 @@ const Card = ({ day }: { day: SafaiJourneyDay }) => {
                 className="absolute inset-0 px-5 pt-7 pb-7 flex flex-col rounded-2xl"
                 style={{ zIndex: 3 }}
             >
-                {/* ── TOP SECTION: Day + Location ── */}
-                <div className="bg-white rounded-lg px-2 py-2">
-                    <div className="flex justify-between items-center mb-1.5">
-                        <span className="text-[15px] font-extrabold text-slate-600 flex items-center gap-1">
-                            <Calendar className="w-4 h-4 text-[#F97316]" /> Day {day.day}
-                        </span>
-                        <span className="text-[14px] font-semibold text-slate-500">
-                            {day.date}
+                <div>
+                    {/* ── TOP SECTION: Day + Location (Fixed Height for Alignment) ── */}
+                    <div className="bg-white rounded-lg px-2 py-2 min-h-[110px]">
+                        <div className="flex justify-between items-center mb-1.5">
+                            <span className="text-[14px] font-extrabold text-slate-500 uppercase tracking-wide">
+                                Day {day.day}
+                            </span>
+                            <span className="text-[13px] font-semibold text-slate-400">
+                                {day.date}
+                            </span>
+                        </div>
+                        
+                        <h3 className="text-[17px] font-bold text-[#0F172A] leading-tight flex items-start gap-1.5 min-h-[42px] mb-1">
+                            <MapPin className="w-[18px] h-[18px] text-[#F97316] flex-shrink-0 mt-0.5" />
+                            {day.locationName}
+                        </h3>
+
+                        {day.locationLink && (
+                            <a 
+                                href={day.locationLink} 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                className="text-[11px] text-[#F97316] hover:underline flex items-center gap-0.5 font-bold"
+                                onClick={(e) => e.stopPropagation()}
+                            >
+                                View on Map
+                            </a>
+                        )}
+                    </div>
+
+                    {/* ── CATEGORY SECTION: Aligned perfectly under the roadmap circle (148px) ── */}
+                    <div 
+                        className="absolute left-1/2 -translate-x-1/2 z-[4]"
+                        style={{ top: '172px' }}
+                    >
+                        <span 
+                            className="inline-block px-2.5 py-1 rounded bg-slate-50 text-slate-600 text-[11px] font-bold border border-slate-100 shadow-[0_2px_4px_rgba(0,0,0,0.02)] uppercase tracking-wider whitespace-nowrap"
+                        >
+                            {day.category}
                         </span>
                     </div>
-                    <h3 className="text-[18px] font-bold text-[#0F172A] leading-snug flex items-start gap-1.5">
-                        <MapPin className="w-[18px] h-[18px] text-[#F97316] flex-shrink-0 mt-0.5" />
-                        <div className="flex flex-col">
-                            {day.locationName}
-                            {day.locationLink && (
-                                <a 
-                                    href={day.locationLink} 
-                                    target="_blank" 
-                                    rel="noopener noreferrer"
-                                    className="text-[11px] text-[#F97316] hover:underline flex items-center gap-0.5 mt-0.5 font-bold"
-                                    onClick={(e) => e.stopPropagation()}
-                                >
-                                    View on Map
-                                </a>
-                            )}
-                        </div>
-                    </h3>
-                </div>
 
-                {/* ── SPACER (road passes through at 148px) ── */}
-                <div className="flex-grow min-h-[32px]" />
-
-                {/* ── MIDDLE SECTION: Category + Partner ── */}
-                <div className="bg-white rounded-lg px-2 py-2 mb-4">
-                    <span className="inline-block px-2.5 py-1 rounded bg-slate-50 text-slate-600 text-[14px] font-bold border border-slate-100 mb-1">
-                        {day.category}
-                    </span>
+                    {/* ── MIDDLE SECTION: Partner (Lowered to clear the category tag) ── */}
                     {day.partner && (
-                        <div className="flex items-center gap-1.5 mt-1">
-                            {day.partnerLogo ? (
-                                <img src={day.partnerLogo} alt={day.partner} className="w-5 h-5 object-contain rounded-sm" />
-                            ) : (
-                                <Users className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                            )}
-                            <p className="text-[14px] font-medium text-slate-600 leading-tight line-clamp-1">
-                                {day.partner}
-                            </p>
+                        <div className="mt-14 px-2 border-t border-slate-100 pt-3 flex items-center gap-3">
+                            <div className="w-9 h-9 rounded-md bg-slate-50 flex items-center justify-center border border-slate-100 p-1 shrink-0">
+                                {day.partnerLogo ? (
+                                    <img src={day.partnerLogo} alt={day.partner} className="w-full h-full object-contain" />
+                                ) : (
+                                    <Users className="w-5 h-5 text-slate-300" />
+                                )}
+                            </div>
+                            <div className="flex-1 min-w-0">
+                                <p className="text-[9px] text-slate-400 font-bold uppercase tracking-wider leading-none mb-0.5">Partner</p>
+                                <p className="text-[11px] font-bold text-[#475569] truncate">
+                                    {day.partner}
+                                </p>
+                            </div>
                         </div>
                     )}
                 </div>
@@ -446,8 +436,8 @@ const M_ROW_GAP = 60;
 const M_VB_W = 600;
 const MCX = [150, 450]; // Column centers in 600px viewbox
 
-// ── MOBILE ZIG-ZAG ROAD ───────────────────────────────────
-const MobileZigZagRoad = ({ rowsCount }: { rowsCount: number }) => {
+// ── MOBILE ROAD BASE (BEHIND CARDS) ──────────────────────
+const MobileRoadBase = ({ rowsCount }: { rowsCount: number }) => {
     const M_VB_H = rowsCount * M_CARD_H + (rowsCount - 1) * M_ROW_GAP;
     const RY_M = Array.from({ length: rowsCount }, (_, i) => i * (M_CARD_H + M_ROW_GAP) + M_ANCHOR_Y);
 
@@ -455,40 +445,33 @@ const MobileZigZagRoad = ({ rowsCount }: { rowsCount: number }) => {
     for (let i = 0; i < rowsCount; i++) {
         const y = RY_M[i];
         if (i % 2 === 0) {
-            // Left to Right
             points.push(`${i === 0 ? 'M' : 'L'} ${MCX[0]},${y}`);
             points.push(`L ${MCX[1]},${y}`);
-            // Curve to next row if exists
             if (i < rowsCount - 1) {
                 const nextY = RY_M[i + 1];
                 points.push(`C ${MCX[1] + 50},${y} ${MCX[1] + 50},${nextY} ${MCX[1]},${nextY}`);
             }
         } else {
-            // Right to Left
             points.push(`L ${MCX[0]},${y}`);
-            // Curve to next row if exists
             if (i < rowsCount - 1) {
                 const nextY = RY_M[i + 1];
                 points.push(`C ${MCX[0] - 50},${y} ${MCX[0] - 50},${nextY} ${MCX[0]},${nextY}`);
             }
         }
     }
-
     const pathD = points.join(" ");
 
     return (
         <svg
             className="absolute inset-0 w-full pointer-events-none overflow-visible"
-            style={{ height: `${M_VB_H}px`, zIndex: 2 }}
+            style={{ height: `${M_VB_H}px`, zIndex: 20 }}
             preserveAspectRatio="none"
             viewBox={`0 0 ${M_VB_W} ${M_VB_H}`}
         >
             <defs>
+                {/* This filter is for the road itself, not the walkers, so it stays with the base */}
                 <filter id="roadShadowMobile" x="-5%" y="-5%" width="110%" height="110%">
                     <feDropShadow dx="0" dy="2" stdDeviation="2" floodOpacity="0.08" />
-                </filter>
-                <filter id="walkerShadowMobile" x="-50%" y="-50%" width="200%" height="200%">
-                    <feDropShadow dx="0" dy="1.5" stdDeviation="1" floodOpacity="0.15" />
                 </filter>
             </defs>
             <path
@@ -510,7 +493,25 @@ const MobileZigZagRoad = ({ rowsCount }: { rowsCount: number }) => {
                 strokeLinecap="round"
                 opacity="0.8"
             />
+        </svg>
+    );
+};
 
+// ── MOBILE ROAD ANIMATION (ON TOP OF CARDS) ───────────────
+const MobileRoadAnimation = ({ rowsCount }: { rowsCount: number }) => {
+    const M_VB_H = rowsCount * M_CARD_H + (rowsCount - 1) * M_ROW_GAP;
+    return (
+        <svg
+            className="absolute inset-0 w-full pointer-events-none overflow-visible"
+            style={{ height: `${M_VB_H}px`, zIndex: 30 }}
+            preserveAspectRatio="none"
+            viewBox={`0 0 ${M_VB_W} ${M_VB_H}`}
+        >
+            <defs>
+                <filter id="walkerShadowMobile" x="-50%" y="-50%" width="200%" height="200%">
+                    <feDropShadow dx="0" dy="1.5" stdDeviation="1" floodOpacity="0.15" />
+                </filter>
+            </defs>
             {/* ═══ VEHICLES ANIMATION (MOBILE) ═══ */}
             <g filter="url(#walkerShadowMobile)">
                 {/* Minibus following people */}
@@ -525,7 +526,7 @@ const MobileZigZagRoad = ({ rowsCount }: { rowsCount: number }) => {
                         <mpath href="#mobileRoadPath" />
                     </animateMotion>
                 </g>
-                
+
                 {/* Car 1 following minibus */}
                 <g>
                     <Car color="#F97316" />
@@ -627,9 +628,9 @@ const MobileCard = ({ day }: { day: SafaiJourneyDay }) => (
                     {day.locationName}
                 </h3>
                 {day.locationLink && (
-                    <a 
-                        href={day.locationLink} 
-                        target="_blank" 
+                    <a
+                        href={day.locationLink}
+                        target="_blank"
                         rel="noopener noreferrer"
                         className="text-[10px] text-[#F97316] hover:underline font-bold mb-1"
                         onClick={(e) => e.stopPropagation()}
@@ -653,7 +654,7 @@ const MobileCard = ({ day }: { day: SafaiJourneyDay }) => (
             </div>
 
             {/* Bottom Button */}
-            <Link 
+            <Link
                 to={`/safai-yatra/day/${day.day}`}
                 className="w-full py-2 bg-slate-900 text-white text-[10px] font-bold rounded-lg text-center uppercase tracking-wider mt-2 hover:bg-slate-800 transition-colors shadow-sm"
             >
@@ -703,11 +704,11 @@ export const SafaiJourneyTimeline = () => {
             </div>
 
             {/* ═══ MOBILE VIEW (< lg) ═══ */}
-            <div className="lg:hidden px-3 max-w-sm mx-auto relative">
-                {/* Mobile Road Background */}
-                <MobileZigZagRoad rowsCount={mobileRows.length} />
+            <div className="lg:hidden px-3 max-w-sm mx-auto relative content-visibility-auto">
+                {/* Layer 1: Road Base (Behind) */}
+                <MobileRoadBase rowsCount={mobileRows.length} />
 
-                {/* Cards Grid */}
+                {/* Layer 2: Cards Grid (Middle) */}
                 <div className="relative z-10 flex flex-col" style={{ gap: `${M_ROW_GAP}px` }}>
                     {mobileRows.map((row, rowIdx) => (
                         <div key={rowIdx} className="grid grid-cols-2 gap-x-4">
@@ -718,18 +719,21 @@ export const SafaiJourneyTimeline = () => {
                         </div>
                     ))}
                 </div>
+
+                {/* Layer 3: Animation (Top) */}
+                <MobileRoadAnimation rowsCount={mobileRows.length} />
             </div>
 
             {/* ═══ DESKTOP VIEW (lg+) ═══ */}
             <div className="hidden lg:block w-full max-w-[1500px] mx-auto relative px-10" style={{ height: "auto" }}>
 
-                {/* Road layer */}
-                <div className="absolute inset-0 pointer-events-none" style={{ zIndex: 2 }}>
-                    <ContinuousRoad />
+                {/* Layer 1: Road Base (Middle) */}
+                <div className="absolute inset-0 pointer-events-none" style={{ zIndex: 20 }}>
+                    <RoadBase />
                 </div>
 
-                {/* Card grid */}
-                <div className="relative flex flex-col pt-3 pb-3" style={{ gap: `${ROW_GAP}px` }}>
+                {/* Layer 2: Card grid (Middle) */}
+                <div className="relative flex flex-col pt-3 pb-3" style={{ gap: `${ROW_GAP}px`, zIndex: 10 }}>
                     <div className={rowGrid}>
                         {row1.map((d) => <Card key={d.day} day={d} />)}
                     </div>
@@ -746,6 +750,11 @@ export const SafaiJourneyTimeline = () => {
                         {row5.map((d) => <Card key={d.day} day={d} />)}
                         <div className="col-span-3" />
                     </div>
+                </div>
+
+                {/* Layer 3: Road Animation (Top) */}
+                <div className="absolute inset-0 pointer-events-none" style={{ zIndex: 30 }}>
+                    <RoadAnimation />
                 </div>
             </div>
         </section>
