@@ -16,6 +16,7 @@ import shumeiLogo from "@/assets/Shumie-India.jpg";
 import gullyClinicLogo from "@/assets/gully-clinic-logo.jpeg";
 import pehchanLogo from "@/assets/pehchan logo.jpeg";
 import pankhLogo from "@/assets/pankh logo.jpeg";
+import aadarshLogo from "@/assets/aadarsh-logo.jpeg";
 import KaarwanLogo from "./KaarwanLogo";
 
 interface Partner {
@@ -44,6 +45,7 @@ const ngoPartners: Partner[] = [
     { id: 31, name: "Kaarwan Foundation" },
     { id: 32, name: "Pehchan Foundation", logo: pehchanLogo },
     { id: 33, name: "Pankh Foundation", logo: pankhLogo },
+    { id: 34, name: "Aadarsh Foundation", logo: aadarshLogo },
 ];
 
 

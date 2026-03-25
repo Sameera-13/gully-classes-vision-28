@@ -10,6 +10,8 @@ import gurukulSchoolLogo from "@/assets/gurukul-school-logo.png";
 import environmentLifeLogo from "@/assets/environment-life-logo.png";
 import chakachakDadarLogo from "@/assets/chakachak-dadar-logo.png";
 import gullyClinicLogo from "@/assets/gully-clinic-logo.jpeg";
+import oceanOweLogo from "@/assets/ocean-owe-logo.jpg";
+import aadarshLogo from "@/assets/aadarsh-logo.jpeg";
 
 export type CleanupCategory = 'Beach' | 'Garden' | 'Gully' | 'Lake' | 'Mangrove' | 'Railway Tracker';
 
@@ -38,7 +40,7 @@ export const categoryColors: Record<CleanupCategory, { border: string; bg: strin
 };
 
 export const safaiJourneyData: SafaiJourneyDay[] = [
-    { day: 1, date: "Apr 12, 2026", category: "Beach", locationName: "Velankanni Beach", locationLink: "https://maps.app.goo.gl/1AH7s17toVYUVqxC7", partner: "Ocean Owe Foundation", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 43, y: 10 }, status: 'upcoming' },
+    { day: 1, date: "Apr 12, 2026", category: "Beach", locationName: "Velankanni Beach", locationLink: "https://maps.app.goo.gl/1AH7s17toVYUVqxC7", partner: "Ocean Owe Foundation", partnerLogo: oceanOweLogo, volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 43, y: 10 }, status: 'upcoming' },
     { day: 2, date: "Apr 13, 2026", category: "Beach", locationName: "Uttan Beach", locationLink: "https://maps.app.goo.gl/CnqB4bzPU84ede2K8?g_st=ic", partner: "For Future India", partnerLogo: forFutureIndiaLogo, volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 42, y: 16 }, status: 'upcoming' },
     { day: 3, date: "Apr 14, 2026", category: "Garden", locationName: "Dahisar", locationLink: "https://maps.app.goo.gl/QaM5W3RHZYg1btyB8", partner: "Sparkling wings", partnerLogo: sparklingWingsLogo, volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 48, y: 14 }, status: 'upcoming' },
     { day: 4, date: "Apr 15, 2026", category: "Gully", locationName: "Borivali", locationLink: "https://maps.app.goo.gl/cFJjyP4t18uGx4Nv6?g_st=iw", partner: "Junoon Foundation", partnerLogo: junoonFoundationLogo, volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 44, y: 14 }, status: 'upcoming' },
@@ -53,7 +55,7 @@ export const safaiJourneyData: SafaiJourneyDay[] = [
     { day: 13, date: "Apr 24, 2026", category: "Gully", locationName: "Mankhurd", partner: "Mankhurd Rising", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 71, y: 63 }, status: 'upcoming' },
     { day: 14, date: "Apr 25, 2026", category: "Gully", locationName: "Govandi", partner: "Govandi Stars", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 67, y: 59 }, status: 'upcoming' },
     { day: 15, date: "Apr 26, 2026", category: "Mangrove", locationName: "Vashi Mangrove", locationLink: "https://share.google/GQp6XjeHUWwO4Mq4A", partner: "Environment Life", partnerLogo: environmentLifeLogo, volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 77, y: 56 }, status: 'upcoming' },
-    { day: 16, date: "Apr 27, 2026", category: "Railway Tracker", locationName: "Kurla Railway Track", partner: "Aadarsh Foundation", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 61, y: 50 }, status: 'upcoming' },
+    { day: 16, date: "Apr 27, 2026", category: "Railway Tracker", locationName: "Kurla Railway Track", partner: "Aadarsh Foundation", partnerLogo: aadarshLogo, volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 61, y: 50 }, status: 'upcoming' },
     { day: 17, date: "Apr 28, 2026", category: "Gully", locationName: "Wadala", partner: "Wadala Citizens", volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 55, y: 62 }, status: 'upcoming' },
     { day: 18, date: "Apr 29, 2026", category: "Gully", locationName: "Geeta Nagar", locationLink: "https://share.google/0D1mZHsC90QJU8ZwM", partner: "Gully Clinic", partnerLogo: gullyClinicLogo, volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 44, y: 92 }, status: 'upcoming' },
     { day: 19, date: "Apr 30, 2026", category: "Beach", locationName: "Girgaon Chowpatty", locationLink: "https://luma.com/v4aeturv", partner: "Change is us", partnerLogo: changeIsUsLogo, volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 43, y: 80 }, status: 'upcoming' },

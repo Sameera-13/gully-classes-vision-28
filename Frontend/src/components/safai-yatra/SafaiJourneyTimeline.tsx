@@ -366,16 +366,16 @@ const Card = ({ day }: { day: SafaiJourneyDay }) => {
                                 {day.date}
                             </span>
                         </div>
-                        
+
                         <h3 className="text-[17px] font-bold text-[#0F172A] leading-tight flex items-start gap-1.5 min-h-[42px] mb-1">
                             <MapPin className="w-[18px] h-[18px] text-[#F97316] flex-shrink-0 mt-0.5" />
                             {day.locationName}
                         </h3>
 
                         {day.locationLink && (
-                            <a 
-                                href={day.locationLink} 
-                                target="_blank" 
+                            <a
+                                href={day.locationLink}
+                                target="_blank"
                                 rel="noopener noreferrer"
                                 className="text-[11px] text-[#F97316] hover:underline flex items-center gap-0.5 font-bold"
                                 onClick={(e) => e.stopPropagation()}
@@ -386,11 +386,11 @@ const Card = ({ day }: { day: SafaiJourneyDay }) => {
                     </div>
 
                     {/* ── CATEGORY SECTION: Aligned perfectly under the roadmap circle (148px) ── */}
-                    <div 
+                    <div
                         className="absolute left-1/2 -translate-x-1/2 z-[4]"
                         style={{ top: '172px' }}
                     >
-                        <span 
+                        <span
                             className="inline-block px-2.5 py-1 rounded bg-slate-50 text-slate-600 text-[11px] font-bold border border-slate-100 shadow-[0_2px_4px_rgba(0,0,0,0.02)] uppercase tracking-wider whitespace-nowrap"
                         >
                             {day.category}
@@ -430,9 +430,9 @@ const Card = ({ day }: { day: SafaiJourneyDay }) => {
 };
 
 // ── MOBILE CONSTANTS ──────────────────────────────────────
-const M_CARD_H = 230;
-const M_ANCHOR_Y = 115;
-const M_ROW_GAP = 60;
+const M_CARD_H = 310;
+const M_ANCHOR_Y = 155;
+const M_ROW_GAP = 70;
 const M_VB_W = 600;
 const MCX = [150, 450]; // Column centers in 600px viewbox
 
@@ -464,7 +464,7 @@ const MobileRoadBase = ({ rowsCount }: { rowsCount: number }) => {
     return (
         <svg
             className="absolute inset-0 w-full pointer-events-none overflow-visible"
-            style={{ height: `${M_VB_H}px`, zIndex: 20 }}
+            style={{ height: `${M_VB_H}px`, zIndex: 1 }}
             preserveAspectRatio="none"
             viewBox={`0 0 ${M_VB_W} ${M_VB_H}`}
         >
@@ -614,7 +614,7 @@ const MobileCard = ({ day }: { day: SafaiJourneyDay }) => (
 
         {/* Layer 3: Content */}
         <div
-            className="absolute inset-0 z-[3] p-4 flex flex-col items-center h-full"
+            className="absolute inset-0 z-[3] p-4 flex flex-col items-center justify-between h-full"
         >
             {/* Day Badge */}
             <div className="w-10 h-10 bg-orange-500 rounded-lg flex flex-col items-center justify-center text-white shadow-sm shrink-0">
@@ -623,7 +623,7 @@ const MobileCard = ({ day }: { day: SafaiJourneyDay }) => (
             </div>
 
             {/* Main Info */}
-            <div className="flex-1 flex flex-col items-center justify-center py-3 min-w-0 w-full">
+            <div className="flex-1 flex flex-col items-center justify-center py-2 min-w-0 w-full">
                 <h3 className="text-[14px] font-bold text-[#0F172A] text-center leading-tight line-clamp-2 px-1 mb-1">
                     {day.locationName}
                 </h3>
@@ -638,15 +638,21 @@ const MobileCard = ({ day }: { day: SafaiJourneyDay }) => (
                         View on Map
                     </a>
                 )}
-                <p className="text-[11px] text-slate-500 font-medium mb-2">
+                <p className="text-[11px] text-slate-500 font-medium mb-1">
                     {day.date}
                 </p>
+                
+                {/* Category Tag */}
+                <span className="inline-block px-2 py-0.5 rounded bg-slate-50 text-slate-500 text-[9px] font-bold border border-slate-100 uppercase tracking-tighter mb-2">
+                    {day.category}
+                </span>
+
                 {day.partner && (
-                    <div className="flex flex-col items-center gap-1.5 w-full justify-center">
+                    <div className="flex flex-col items-center gap-1 w-full justify-center">
                         {day.partnerLogo && (
-                            <img src={day.partnerLogo} alt={day.partner} className="w-6 h-6 object-contain rounded-sm" />
+                            <img src={day.partnerLogo} alt={day.partner} className="w-5 h-5 object-contain rounded-sm" />
                         )}
-                        <p className="text-[9px] text-slate-400 font-bold uppercase tracking-tight truncate w-full text-center px-1">
+                        <p className="text-[8px] text-slate-400 font-bold uppercase tracking-tight truncate w-full text-center px-1">
                             {day.partner}
                         </p>
                     </div>
@@ -656,7 +662,7 @@ const MobileCard = ({ day }: { day: SafaiJourneyDay }) => (
             {/* Bottom Button */}
             <Link
                 to={`/safai-yatra/day/${day.day}`}
-                className="w-full py-2 bg-slate-900 text-white text-[10px] font-bold rounded-lg text-center uppercase tracking-wider mt-2 hover:bg-slate-800 transition-colors shadow-sm"
+                className="w-full py-2 bg-slate-900 text-white text-[10px] font-bold rounded-lg text-center uppercase tracking-wider hover:bg-slate-800 transition-colors shadow-sm"
             >
                 Register
             </Link>
