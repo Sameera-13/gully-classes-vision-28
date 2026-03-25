@@ -440,8 +440,8 @@ const Card = ({ day }: { day: SafaiJourneyDay }) => {
 };
 
 // ── MOBILE CONSTANTS ──────────────────────────────────────
-const M_CARD_H = 190;
-const M_ANCHOR_Y = 95;
+const M_CARD_H = 230;
+const M_ANCHOR_Y = 115;
 const M_ROW_GAP = 60;
 const M_VB_W = 600;
 const MCX = [150, 450]; // Column centers in 600px viewbox
@@ -606,22 +606,24 @@ const MobileZigZagRoad = ({ rowsCount }: { rowsCount: number }) => {
 const MobileCard = ({ day }: { day: SafaiJourneyDay }) => (
     <div className="relative w-full" style={{ height: `${M_CARD_H}px` }}>
         {/* Layer 1: Background */}
-        <div className="absolute inset-x-1 inset-y-0 bg-white border border-slate-200 rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.04)] z-[1]" />
+        <div className="absolute inset-x-1 inset-y-0 bg-white border border-slate-200 rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.06)] z-[1]" />
 
         {/* Layer 3: Top accent */}
-        <div className="absolute top-0 inset-x-1 h-1 bg-gradient-to-r from-[#F97316] to-[#10B981] rounded-t-xl z-[3]" />
+        <div className="absolute top-0 inset-x-1 h-1.5 bg-gradient-to-r from-[#F97316] to-[#10B981] rounded-t-xl z-[3]" />
 
         {/* Layer 3: Content */}
         <div
-            className="absolute inset-0 z-[3] p-3 flex flex-col items-center justify-between"
+            className="absolute inset-0 z-[3] p-4 flex flex-col items-center h-full"
         >
-            <div className="w-9 h-9 bg-orange-500 rounded-lg flex flex-col items-center justify-center text-white shadow-sm shrink-0">
+            {/* Day Badge */}
+            <div className="w-10 h-10 bg-orange-500 rounded-lg flex flex-col items-center justify-center text-white shadow-sm shrink-0">
                 <span className="text-[7px] font-bold uppercase leading-none">Day</span>
                 <span className="text-sm font-black leading-tight">{day.day}</span>
             </div>
 
-            <div className="flex-1 flex flex-col items-center justify-center py-2 min-w-0 w-full mt-7">
-                <h3 className="text-[13px] font-bold text-[#0F172A] text-center leading-tight line-clamp-2 px-1">
+            {/* Main Info */}
+            <div className="flex-1 flex flex-col items-center justify-center py-3 min-w-0 w-full">
+                <h3 className="text-[14px] font-bold text-[#0F172A] text-center leading-tight line-clamp-2 px-1 mb-1">
                     {day.locationName}
                 </h3>
                 {day.locationLink && (
@@ -629,30 +631,31 @@ const MobileCard = ({ day }: { day: SafaiJourneyDay }) => (
                         href={day.locationLink} 
                         target="_blank" 
                         rel="noopener noreferrer"
-                        className="text-[9px] text-[#F97316] hover:underline font-bold mt-0.5"
+                        className="text-[10px] text-[#F97316] hover:underline font-bold mb-1"
                         onClick={(e) => e.stopPropagation()}
                     >
                         View on Map
                     </a>
                 )}
-                <p className="text-[10px] text-slate-500 font-medium mt-0.5">
+                <p className="text-[11px] text-slate-500 font-medium mb-2">
                     {day.date}
                 </p>
                 {day.partner && (
-                    <div className="flex flex-col items-center gap-1 mt-1 w-full justify-center">
+                    <div className="flex flex-col items-center gap-1.5 w-full justify-center">
                         {day.partnerLogo && (
-                            <img src={day.partnerLogo} alt={day.partner} className="w-5 h-5 object-contain rounded-sm" />
+                            <img src={day.partnerLogo} alt={day.partner} className="w-6 h-6 object-contain rounded-sm" />
                         )}
-                        <p className="text-[9px] text-slate-400 font-bold uppercase tracking-tight truncate w-full text-center px-2">
+                        <p className="text-[9px] text-slate-400 font-bold uppercase tracking-tight truncate w-full text-center px-1">
                             {day.partner}
                         </p>
                     </div>
                 )}
             </div>
 
+            {/* Bottom Button */}
             <Link 
                 to={`/safai-yatra/day/${day.day}`}
-                className="w-full py-1.5 bg-slate-900 text-white text-[9px] font-bold rounded-lg text-center uppercase tracking-wider mt-auto hover:bg-slate-800 transition-colors"
+                className="w-full py-2 bg-slate-900 text-white text-[10px] font-bold rounded-lg text-center uppercase tracking-wider mt-2 hover:bg-slate-800 transition-colors shadow-sm"
             >
                 Register
             </Link>
