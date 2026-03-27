@@ -1,6 +1,7 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useEffect, useState } from "react";
 import { getApiUrl } from "@/lib/api";
+import { fetchTotalVolunteerCount } from "@/services/volunteerService";
 
 const StickyProgress = () => {
     const [vCount, setVCount] = useState(0);
@@ -8,15 +9,11 @@ const StickyProgress = () => {
     useEffect(() => {
         const fetchStats = async () => {
             try {
-                const statsUrl = getApiUrl("/api/volunteer-count");
-                const response = await fetch(statsUrl);
-                const data = await response.json();
-                if (data.total !== undefined) {
-                    setVCount(data.total);
-                    // Sync manually in case multiple bars exist
-                    const el = document.getElementById('vol-count-top');
-                    if (el) el.innerText = data.total;
-                }
+                const total = await fetchTotalVolunteerCount();
+                setVCount(total);
+                // Sync manually in case multiple bars exist
+                const el = document.getElementById('vol-count-top');
+                if (el) el.innerText = total.toString();
             } catch (err) {
                 console.error("StickyProgress fetch failed:", err);
             }

@@ -4,6 +4,7 @@ import { Menu, X, Heart, ChevronDown, User, Briefcase, Phone, Target, Users, Sca
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 import { getApiUrl } from "@/lib/api";
+import { fetchTotalVolunteerCount } from "@/services/volunteerService";
 import logo from "@/assets/gully-classes-logo-new.jpg";
 import empowerLogo from "@/assets/empower-logo.png";
 import gullyStrayCareLogo from "@/assets/gully_stray_care_logo_v2.jpg";
@@ -36,16 +37,12 @@ export function Header() {
     if (location.pathname === '/safai-yatra') {
       const fetchVCount = async () => {
         try {
-          const statsUrl = getApiUrl("/api/volunteer-count");
-          const response = await fetch(statsUrl);
-          const data = await response.json();
-          if (data.total !== undefined) {
-            setVCount(data.total);
-            const topEl = document.getElementById('vol-count-top');
-            const mainEl = document.getElementById('vol-count-main');
-            if (topEl) topEl.innerText = data.total.toString();
-            if (mainEl) mainEl.innerText = data.total.toString();
-          }
+          const total = await fetchTotalVolunteerCount();
+          setVCount(total);
+          const topEl = document.getElementById('vol-count-top');
+          const mainEl = document.getElementById('vol-count-main');
+          if (topEl) topEl.innerText = total.toString();
+          if (mainEl) mainEl.innerText = total.toString();
         } catch (err) {
           console.error("Header vCount fetch failed:", err);
         }

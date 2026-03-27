@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { getApiUrl } from "@/lib/api";
+import { fetchTotalVolunteerCount } from "@/services/volunteerService";
 
 const StatCounter = ({ end, label, suffix = "", duration = 2 }: { end: number, label: string, suffix?: string, duration?: number }) => {
     const [count, setCount] = useState(0);
@@ -44,19 +45,14 @@ const ImpactStats = () => {
     useEffect(() => {
         const fetchStats = async () => {
             try {
-                const statsUrl = getApiUrl("/api/volunteer-count");
-                const response = await fetch(statsUrl);
-                const data = await response.json();
-                if (data.total !== undefined) {
-                    const count = data.total;
-                    setVolunteerCount(count);
+                const total = await fetchTotalVolunteerCount();
+                setVolunteerCount(total);
 
-                    // Sync dengan elemen DOM untuk update instan di header/top bar
-                    const topEl = document.getElementById('vol-count-top');
-                    const mainEl = document.getElementById('vol-count-main');
-                    if (topEl) topEl.innerText = count;
-                    if (mainEl) mainEl.innerText = count;
-                }
+                // Sync with DOM elements for instant header updates
+                const topEl = document.getElementById('vol-count-top');
+                const mainEl = document.getElementById('vol-count-main');
+                if (topEl) topEl.innerText = total.toString();
+                if (mainEl) mainEl.innerText = total.toString();
             } catch (error) {
                 console.error("Error fetching Safai Yatra stats:", error);
             }
