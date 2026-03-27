@@ -139,11 +139,18 @@ export default function Index() {
     // Fetch live stats from API
     const fetchStats = async () => {
       try {
-        const statsUrl = getApiUrl("/api/safai-yatra-stats");
+        const statsUrl = getApiUrl("/api/volunteer-count");
         const response = await fetch(statsUrl);
         const data = await response.json();
-        if (data.success && data.total !== undefined) {
-          setVolunteerCount(data.total);
+        if (data.total !== undefined) {
+          const count = data.total;
+          setVolunteerCount(count);
+          
+          // Sync dengan elemen DOM untuk update instan di header/top bar
+          const topEl = document.getElementById('vol-count-top');
+          const mainEl = document.getElementById('vol-count-main');
+          if (topEl) topEl.innerText = count;
+          if (mainEl) mainEl.innerText = count;
         }
       } catch (error) {
         console.error("Error fetching homepage stats:", error);
@@ -151,11 +158,15 @@ export default function Index() {
     };
 
     fetchStats();
+    const statsInterval = setInterval(fetchStats, 5000); // Sinkronisasi setiap 5 detik
 
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
     }, 5000);
-    return () => clearInterval(timer);
+    return () => {
+      clearInterval(timer);
+      clearInterval(statsInterval);
+    };
   }, []);
 
   return (
@@ -312,12 +323,15 @@ export default function Index() {
                 label="Children Educated"
                 icon={<BookOpen className="w-8 h-8" />}
               />
-              <AnimatedCounter
-                end={volunteerCount}
-                suffix="+"
-                label="Active Volunteers"
-                icon={<Users className="w-8 h-8" />}
-              />
+              <div id="vol-count-main-wrapper">
+                <AnimatedCounter
+                  end={volunteerCount}
+                  suffix="+"
+                  label="Active Volunteers"
+                  icon={<Users className="w-8 h-8" />}
+                />
+                <span id="vol-count-main" className="sr-only">{volunteerCount}</span>
+              </div>
               <AnimatedCounter
                 end={5}
                 suffix="+"

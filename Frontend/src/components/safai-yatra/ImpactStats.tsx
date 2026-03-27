@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { motion, useInView } from "framer-motion";
+import { getApiUrl } from "@/lib/api";
 
 const StatCounter = ({ end, label, suffix = "", duration = 2 }: { end: number, label: string, suffix?: string, duration?: number }) => {
     const [count, setCount] = useState(0);
@@ -38,6 +39,31 @@ const StatCounter = ({ end, label, suffix = "", duration = 2 }: { end: number, l
 };
 
 const ImpactStats = () => {
+    const [volunteerCount, setVolunteerCount] = useState(0);
+
+    useEffect(() => {
+        const fetchStats = async () => {
+            try {
+                const statsUrl = getApiUrl("/api/volunteer-count");
+                const response = await fetch(statsUrl);
+                const data = await response.json();
+                if (data.total !== undefined) {
+                    const count = data.total;
+                    setVolunteerCount(count);
+
+                    // Sync dengan elemen DOM untuk update instan di header/top bar
+                    const topEl = document.getElementById('vol-count-top');
+                    const mainEl = document.getElementById('vol-count-main');
+                    if (topEl) topEl.innerText = count;
+                    if (mainEl) mainEl.innerText = count;
+                }
+            } catch (error) {
+                console.error("Error fetching Safai Yatra stats:", error);
+            }
+        };
+        fetchStats();
+    }, []);
+
     return (
         <section className="py-12 lg:py-20 bg-orange-50 relative">
             {/* Background elements */}
@@ -61,7 +87,10 @@ const ImpactStats = () => {
                     <StatCounter end={25} label="Partner NGOs" suffix="+" duration={2} />
                     <StatCounter end={30} label="Influencers" duration={2} />
                     <StatCounter end={22} label="Days Drive" duration={1.5} />
-                    <StatCounter end={5000} label="Volunteers" suffix="+" duration={2.5} />
+                    <div className="relative">
+                        <StatCounter end={volunteerCount || 53} label="Volunteers" suffix="+" duration={2.5} />
+                        <span id="vol-count-main" className="sr-only text-transparent opacity-0 pointer-events-none">{volunteerCount}</span>
+                    </div>
                 </div>
             </div>
         </section>

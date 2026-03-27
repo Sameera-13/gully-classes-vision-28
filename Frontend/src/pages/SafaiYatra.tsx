@@ -10,12 +10,14 @@ import CommunityPartnership from "@/components/safai-yatra/CommunityPartnership"
 import ImpactAwards from "@/components/safai-yatra/ImpactAwards";
 import PartnersGrid from "@/components/safai-yatra/PartnersGrid";
 import InfluencersGrid from "@/components/safai-yatra/InfluencersGrid";
+import InitiativeSection from "@/components/safai-yatra/InitiativeSection";
 import LiveTracker from "@/components/safai-yatra/LiveTracker";
 import JourneyGallery from "@/components/safai-yatra/JourneyGallery";
 import GetInvolved from "@/components/safai-yatra/GetInvolved";
 import CampaignFooter from "@/components/safai-yatra/CampaignFooter";
 import StickyProgress from "@/components/safai-yatra/StickyProgress";
 import { FloatingWhatsAppButton } from "@/components/safai-yatra/FloatingWhatsAppButton";
+import { FloatingInstagramButton } from "@/components/safai-yatra/FloatingInstagramButton";
 
 const SafaiYatra = () => {
     return (
@@ -87,12 +89,14 @@ const SafaiYatra = () => {
                 <SafaiJourneyMap />
                 <ImpactAwards />
                 <InfluencersGrid />
+                <InitiativeSection />
                 <PartnersGrid />
                 <LiveTracker />
                 <JourneyGallery />
                 <GetInvolved />
                 <CampaignFooter />
                 <FloatingWhatsAppButton />
+                <FloatingInstagramButton />
             </main>
 
             <Footer />

@@ -1,13 +1,36 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useEffect, useState } from "react";
+import { getApiUrl } from "@/lib/api";
 
 const StickyProgress = () => {
+    const [vCount, setVCount] = useState(0);
+
+    useEffect(() => {
+        const fetchStats = async () => {
+            try {
+                const statsUrl = getApiUrl("/api/volunteer-count");
+                const response = await fetch(statsUrl);
+                const data = await response.json();
+                if (data.total !== undefined) {
+                    setVCount(data.total);
+                    // Sync manually in case multiple bars exist
+                    const el = document.getElementById('vol-count-top');
+                    if (el) el.innerText = data.total;
+                }
+            } catch (err) {
+                console.error("StickyProgress fetch failed:", err);
+            }
+        };
+        fetchStats();
+        const interval = setInterval(fetchStats, 5000);
+        return () => clearInterval(interval);
+    }, []);
+
     // Campaign Live Stats (could be fetched from API)
     const stats = {
         daysCompleted: 10,
         totalDays: 100,
         wasteCollected: "0 KG",
-        volunteers: "0",
     };
 
     const completionPercent = (stats.daysCompleted / stats.totalDays) * 100;
@@ -40,7 +63,7 @@ const StickyProgress = () => {
                     <div className="w-px h-6 bg-slate-200 hidden md:block" />
                     <div className="flex flex-col md:flex-row items-end md:items-center gap-0.5 md:gap-2">
                         <span className="text-slate-500 text-xs md:text-sm uppercase tracking-wider font-semibold">Volunteers</span>
-                        <span className="font-bold text-cyan-600 leading-tight">{stats.volunteers}</span>
+                        <span id="vol-count-top" className="font-bold text-cyan-600 leading-tight">{vCount}</span>
                     </div>
                 </div>
 

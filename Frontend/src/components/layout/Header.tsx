@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Heart, ChevronDown, User, Briefcase, Phone, Target, Users, Scale, Landmark, FileText, Award, HeartHandshake } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
+import { getApiUrl } from "@/lib/api";
 import logo from "@/assets/gully-classes-logo-new.jpg";
 import empowerLogo from "@/assets/empower-logo.png";
 import gullyStrayCareLogo from "@/assets/gully_stray_care_logo_v2.jpg";
@@ -23,18 +24,49 @@ export function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [mobileAboutOpen, setMobileAboutOpen] = useState(false);
   const [mobileGetInvolvedOpen, setMobileGetInvolvedOpen] = useState(false);
+  const [vCount, setVCount] = useState(0);
   const location = useLocation();
 
   useEffect(() => {
+    // Dynamic volunteer count sync
+    const fetchVCount = async () => {
+      try {
+        const statsUrl = getApiUrl("/api/volunteer-count");
+        const response = await fetch(statsUrl);
+        const data = await response.json();
+        if (data.total !== undefined) {
+          setVCount(data.total);
+          // Sync dengan elemen DOM untuk update instan di header/top bar
+          const topEl = document.getElementById('vol-count-top');
+          const mainEl = document.getElementById('vol-count-main');
+          if (topEl) topEl.innerText = data.total;
+          if (mainEl) mainEl.innerText = data.total;
+        }
+      } catch (err) {
+        console.error("Header vCount fetch failed:", err);
+      }
+    };
+
+    fetchVCount();
+    const interval = setInterval(fetchVCount, 5000);
+
     setIsOpen(false);
     setMobileAboutOpen(false);
     setMobileGetInvolvedOpen(false);
+
+    return () => clearInterval(interval);
   }, [location]);
 
   return (
     <header
       className={`sticky top-0 left-0 right-0 z-[100] transition-all duration-300 shadow-md`}
     >
+      {/* Topmost Volunteer Counter Bar */}
+      <div className="bg-slate-900 text-white py-1 md:py-1.5 border-b border-slate-800 text-[10px] md:text-xs font-bold tracking-[0.2em] flex justify-center items-center gap-2">
+        <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
+        VOLUNTEERS <span id="vol-count-top" className="text-orange-400">{vCount}</span>
+      </div>
+
       {/* Top Section: Logo */}
       <div className="bg-white py-3 md:py-4 border-b border-gray-100">
         <div className="w-full pl-4 pr-[10px] md:px-8 flex items-center">
