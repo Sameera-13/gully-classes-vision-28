@@ -1,6 +1,7 @@
 import { Calendar, MapPin, Users } from "lucide-react";
 import { Link } from "react-router-dom";
 import { safaiJourneyData, SafaiJourneyDay } from "@/data/safaiJourneyData";
+import KaarwanLogo from "./KaarwanLogo";
 
 /*
   ╔══════════════════════════════════════════════════════════╗
@@ -401,7 +402,9 @@ const Card = ({ day }: { day: SafaiJourneyDay }) => {
                     {day.partner && (
                         <div className="mt-14 px-2 border-t border-slate-100 pt-3 flex items-center gap-3">
                             <div className="w-9 h-9 rounded-md bg-slate-50 flex items-center justify-center border border-slate-100 p-1 shrink-0">
-                                {day.partnerLogo ? (
+                                {day.partner === "Kaarwan Foundation" ? (
+                                    <KaarwanLogo className="w-full h-full" />
+                                ) : day.partnerLogo ? (
                                     <img src={day.partnerLogo} alt={day.partner} className="w-full h-full object-contain" />
                                 ) : (
                                     <Users className="w-5 h-5 text-slate-300" />
@@ -649,7 +652,9 @@ const MobileCard = ({ day }: { day: SafaiJourneyDay }) => (
 
                 {day.partner && (
                     <div className="flex flex-col items-center gap-1 w-full justify-center">
-                        {day.partnerLogo && (
+                        {(day.partner === "Kaarwan Foundation" || day.partner === "Karwaa Foundation") ? (
+                            <KaarwanLogo className="w-4 h-4" />
+                        ) : day.partnerLogo && (
                             <img src={day.partnerLogo} alt={day.partner} className="w-5 h-5 object-contain rounded-sm" />
                         )}
                         <p className="text-[8px] text-slate-400 font-bold uppercase tracking-tight truncate w-full text-center px-1">

@@ -14,9 +14,12 @@ import ismSchoolLogo from "@/assets/ism-shl-logo.jpg";
 import chakachakDadarLogo from "@/assets/chakachak-dadar-logo.png";
 import shumeiLogo from "@/assets/Shumie-India.jpg";
 import gullyClinicLogo from "@/assets/gully-clinic-logo.jpeg";
-import pehchanLogo from "@/assets/pehchan logo.jpeg";
-import pankhLogo from "@/assets/pankh logo.jpeg";
-import aadarshLogo from "@/assets/aadarsh-logo.jpeg";
+import pehchanLogo from "@/assets/Pehchan-logo.png";
+import pankhLogo from "@/assets/Pank-logo.png";
+import aadarshLogo from "@/assets/Aadarsh-logo.png";
+import govandiLogo from "@/assets/govandi-logo.jpeg";
+import thinkLogo from "@/assets/think-logo.jpeg";
+import rootsLogo from "@/assets/Roots-logo.jpeg";
 import KaarwanLogo from "./KaarwanLogo";
 
 interface Partner {
@@ -33,7 +36,7 @@ const ngoPartners: Partner[] = [
     { id: 4, name: "Junoon Foundation", logo: junoonFoundationLogo },
     { id: 6, name: "Wagoba Foundation", logo: wagobaFoundationLogo },
     { id: 8, name: "Seeds of Banyan", logo: seedsOfBanyanLogo },
-    { id: 10, name: "Gully Classes", logo: gcfLogo },
+    { id: 10, name: "Govandi Yuva Munch", logo: govandiLogo },
     { id: 23, name: "Gurukul School", logo: gurukulSchoolLogo },
     { id: 24, name: "Environment Life", logo: environmentLifeLogo },
     { id: 25, name: "Change is Us", logo: changeIsUsLogo },
@@ -46,6 +49,8 @@ const ngoPartners: Partner[] = [
     { id: 32, name: "Pehchan Foundation", logo: pehchanLogo },
     { id: 33, name: "Pankh Foundation", logo: pankhLogo },
     { id: 34, name: "Aadarsh Foundation", logo: aadarshLogo },
+    { id: 35, name: "Think New", logo: thinkLogo },
+    { id: 36, name: "Roots of Kindness", logo: rootsLogo },
 ];
 
 
