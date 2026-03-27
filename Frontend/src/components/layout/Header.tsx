@@ -28,44 +28,46 @@ export function Header() {
   const location = useLocation();
 
   useEffect(() => {
-    // Dynamic volunteer count sync
-    const fetchVCount = async () => {
-      try {
-        const statsUrl = getApiUrl("/api/volunteer-count");
-        const response = await fetch(statsUrl);
-        const data = await response.json();
-        if (data.total !== undefined) {
-          setVCount(data.total);
-          // Sync dengan elemen DOM untuk update instan di header/top bar
-          const topEl = document.getElementById('vol-count-top');
-          const mainEl = document.getElementById('vol-count-main');
-          if (topEl) topEl.innerText = data.total;
-          if (mainEl) mainEl.innerText = data.total;
-        }
-      } catch (err) {
-        console.error("Header vCount fetch failed:", err);
-      }
-    };
-
-    fetchVCount();
-    const interval = setInterval(fetchVCount, 5000);
-
     setIsOpen(false);
     setMobileAboutOpen(false);
     setMobileGetInvolvedOpen(false);
 
-    return () => clearInterval(interval);
+    // Dynamic volunteer count sync - Only run on Safai Yatra page
+    if (location.pathname === '/safai-yatra') {
+      const fetchVCount = async () => {
+        try {
+          const statsUrl = getApiUrl("/api/volunteer-count");
+          const response = await fetch(statsUrl);
+          const data = await response.json();
+          if (data.total !== undefined) {
+            setVCount(data.total);
+            const topEl = document.getElementById('vol-count-top');
+            const mainEl = document.getElementById('vol-count-main');
+            if (topEl) topEl.innerText = data.total.toString();
+            if (mainEl) mainEl.innerText = data.total.toString();
+          }
+        } catch (err) {
+          console.error("Header vCount fetch failed:", err);
+        }
+      };
+
+      fetchVCount();
+      const interval = setInterval(fetchVCount, 5000);
+      return () => clearInterval(interval);
+    }
   }, [location]);
 
   return (
     <header
       className={`sticky top-0 left-0 right-0 z-[100] transition-all duration-300 shadow-md`}
     >
-      {/* Topmost Volunteer Counter Bar */}
-      <div className="bg-slate-900 text-white py-1 md:py-1.5 border-b border-slate-800 text-[10px] md:text-xs font-bold tracking-[0.2em] flex justify-center items-center gap-2">
-        <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
-        VOLUNTEERS <span id="vol-count-top" className="text-orange-400">{vCount}</span>
-      </div>
+      {/* Topmost Volunteer Counter Bar - Only visible on Safai Yatra Page */}
+      {location.pathname === '/safai-yatra' && (
+        <div className="bg-slate-900 text-white py-1 md:py-1.5 border-b border-slate-800 text-[10px] md:text-xs font-bold tracking-[0.2em] flex justify-center items-center gap-2">
+          <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
+          VOLUNTEERS <span id="vol-count-top" className="text-orange-400">{vCount}</span>
+        </div>
+      )}
 
       {/* Top Section: Logo */}
       <div className="bg-white py-3 md:py-4 border-b border-gray-100">

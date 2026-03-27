@@ -318,20 +318,17 @@ export default function Index() {
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 mt-12 md:mt-16">
               <AnimatedCounter
-                end={100000}
+                end={30000}
                 suffix="+"
                 label="Children Educated"
                 icon={<BookOpen className="w-8 h-8" />}
               />
-              <div id="vol-count-main-wrapper">
-                <AnimatedCounter
-                  end={volunteerCount}
-                  suffix="+"
-                  label="Active Volunteers"
-                  icon={<Users className="w-8 h-8" />}
-                />
-                <span id="vol-count-main" className="sr-only">{volunteerCount}</span>
-              </div>
+              <AnimatedCounter
+                end={500}
+                suffix="+"
+                label="Active Volunteers"
+                icon={<Users className="w-8 h-8" />}
+              />
               <AnimatedCounter
                 end={5}
                 suffix="+"

@@ -36,7 +36,7 @@ const ngoPartners: Partner[] = [
     { id: 4, name: "Junoon Foundation", logo: junoonFoundationLogo },
     { id: 6, name: "Wagoba Foundation", logo: wagobaFoundationLogo },
     { id: 8, name: "Seeds of Banyan", logo: seedsOfBanyanLogo },
-    { id: 10, name: "Govandi Yuva Munch", logo: govandiLogo },
+    { id: 10, name: "Govandi Yuva Manch", logo: govandiLogo },
     { id: 23, name: "Gurukul School", logo: gurukulSchoolLogo },
     { id: 24, name: "Environment Life", logo: environmentLifeLogo },
     { id: 25, name: "Change is Us", logo: changeIsUsLogo },

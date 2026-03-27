@@ -9,6 +9,7 @@ import SafaiJourneyMap from "@/components/safai-yatra/SafaiJourneyMap";
 import CommunityPartnership from "@/components/safai-yatra/CommunityPartnership";
 import ImpactAwards from "@/components/safai-yatra/ImpactAwards";
 import PartnersGrid from "@/components/safai-yatra/PartnersGrid";
+import CommunityPartner from "@/components/safai-yatra/CommunityPartner";
 import InfluencersGrid from "@/components/safai-yatra/InfluencersGrid";
 import InitiativeSection from "@/components/safai-yatra/InitiativeSection";
 import LiveTracker from "@/components/safai-yatra/LiveTracker";
@@ -91,6 +92,7 @@ const SafaiYatra = () => {
                 <InfluencersGrid />
                 <InitiativeSection />
                 <PartnersGrid />
+                <CommunityPartner />
                 <LiveTracker />
                 <JourneyGallery />
                 <GetInvolved />
