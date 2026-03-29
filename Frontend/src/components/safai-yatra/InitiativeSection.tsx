@@ -29,7 +29,7 @@ const InitiativeSection = () => {
                     viewport={{ once: true }}
                     className="mb-12 inline-block"
                 >
-                    <div className="w-24 h-24 md:w-32 md:h-32 bg-white rounded-full p-2 shadow-md border border-slate-100 flex items-center justify-center overflow-hidden">
+                    <div className="w-32 h-32 md:w-44 md:h-44 bg-white rounded-full p-2 shadow-md border border-slate-100 flex items-center justify-center overflow-hidden">
                         <img 
                             src={gcfLogo} 
                             alt="Gully Classes Foundation" 
@@ -62,7 +62,7 @@ const InitiativeSection = () => {
                             transition={{ delay: index * 0.1 }}
                             className="flex flex-col items-center gap-3"
                         >
-                            <div className="w-32 h-32 md:w-36 md:h-36 bg-white shadow-sm border border-slate-100 p-4 shrink-0 flex items-center justify-center">
+                            <div className="w-32 h-32 md:w-44 md:h-44 bg-white shadow-sm border border-slate-100 p-4 shrink-0 flex items-center justify-center rounded-full overflow-hidden">
                                 <img 
                                     src={partner.logo} 
                                     alt={partner.name} 

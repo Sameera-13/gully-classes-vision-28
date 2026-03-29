@@ -7,17 +7,13 @@ import junoonFoundationLogo from "@/assets/junoon-foundation.jpg";
 import wagobaFoundationLogo from "@/assets/wagoba-foundation.png";
 import seedsOfBanyanLogo from "@/assets/seeds-of-banyan.png";
 import gcfLogo from "@/assets/g-c-f.jpg";
-import gurukulSchoolLogo from "@/assets/gurukul-school-logo.png";
 import environmentLifeLogo from "@/assets/environment-life-logo.png";
 import changeIsUsLogo from "@/assets/change-is-us-logo.jpg";
-import ismSchoolLogo from "@/assets/ism-shl-logo.jpg";
 import chakachakDadarLogo from "@/assets/chakachak-dadar-logo.png";
 import shumeiLogo from "@/assets/Shumie-India.jpg";
 import gullyClinicLogo from "@/assets/gully-clinic-logo.jpeg";
-import pehchanLogo from "@/assets/Pehchan-logo.png";
-import pankhLogo from "@/assets/Pank-logo.png";
+
 import aadarshLogo from "@/assets/Aadarsh-logo.png";
-import govandiLogo from "@/assets/govandi-logo.jpeg";
 import thinkLogo from "@/assets/think-logo.jpeg";
 import rootsLogo from "@/assets/Roots-logo.jpeg";
 import KaarwanLogo from "./KaarwanLogo";
@@ -36,18 +32,12 @@ const ngoPartners: Partner[] = [
     { id: 4, name: "Junoon Foundation", logo: junoonFoundationLogo },
     { id: 6, name: "Wagoba Foundation", logo: wagobaFoundationLogo },
     { id: 8, name: "Seeds of Banyan", logo: seedsOfBanyanLogo },
-    { id: 10, name: "Govandi Yuva Manch", logo: govandiLogo },
-    { id: 23, name: "Gurukul School", logo: gurukulSchoolLogo },
     { id: 24, name: "Environment Life", logo: environmentLifeLogo },
-    { id: 25, name: "Change is Us", logo: changeIsUsLogo },
     { id: 26, name: "Parcham Foundation", logo: parchamLogo },
-    { id: 27, name: "ISM School", logo: ismSchoolLogo },
     { id: 28, name: "ChakaChak Dadar", logo: chakachakDadarLogo },
     { id: 29, name: "Shumie India", logo: shumeiLogo },
     { id: 30, name: "Gully Clinic", logo: gullyClinicLogo },
     { id: 31, name: "Kaarwan Foundation" },
-    { id: 32, name: "Pehchan Foundation", logo: pehchanLogo },
-    { id: 33, name: "Pankh Foundation", logo: pankhLogo },
     { id: 34, name: "Aadarsh Foundation", logo: aadarshLogo },
     { id: 35, name: "Think New", logo: thinkLogo },
     { id: 36, name: "Roots of Kindness", logo: rootsLogo },
@@ -119,8 +109,8 @@ const ScrollRow = ({ partners, direction }: { partners: Partner[], direction: 'l
                         key={`${partner.id}-${idx}`}
                         className="w-[180px] sm:w-[200px] flex-shrink-0"
                     >
-                        <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col items-center justify-between text-center aspect-square hover:shadow-md hover:scale-[1.02] transition-all duration-300">
-                            <div className="flex-1 w-full flex items-center justify-center p-2 h-[80px]">
+                        <div className="bg-white p-5 rounded-full shadow-sm border border-slate-100 flex flex-col items-center justify-between text-center aspect-square hover:shadow-md hover:scale-[1.02] transition-all duration-300 overflow-hidden">
+                            <div className="flex-1 w-full flex items-center justify-center p-5 h-[84px]">
                                 {partner.name === "Kaarwan Foundation" ? (
                                     <div className="w-full h-full flex items-center justify-center animate-in fade-in duration-500">
                                         <KaarwanLogo className="w-full h-full" />
@@ -186,10 +176,10 @@ const StaticPartnerSection = ({ title, partners }: { title: string; partners: Pa
                         key={partner.id}
                         className="w-[220px] sm:w-[240px] flex-shrink-0"
                     >
-                        <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col items-center justify-between text-center aspect-square hover:shadow-md hover:scale-[1.02] transition-all duration-300">
-                            <div className="flex-1 w-full flex items-center justify-center p-2 h-[80px]">
+                        <div className="bg-white p-5 rounded-full shadow-sm border border-slate-100 flex flex-col items-center justify-between text-center aspect-square hover:shadow-md hover:scale-[1.02] transition-all duration-300 overflow-hidden">
+                            <div className="flex-1 w-full flex items-center justify-center p-5 h-[84px]">
                                 {partner.name === "Kaarwan Foundation" ? (
-                                    <div className="w-[140%] h-[140%] flex items-center justify-center animate-in fade-in duration-500">
+                                    <div className="w-full h-full flex items-center justify-center animate-in fade-in duration-500">
                                         <KaarwanLogo className="w-full h-full" />
                                     </div>
                                 ) : partner.logo ? (

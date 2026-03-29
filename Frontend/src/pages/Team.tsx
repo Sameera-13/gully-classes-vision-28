@@ -1,4 +1,4 @@
-
+import { Helmet } from "react-helmet-async";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Layout } from "@/components/layout/Layout";
@@ -585,7 +585,14 @@ export default function Team() {
     }
 
     return (
-        <Layout>
+        <>
+            <Helmet>
+                <title>Our Team | Founder & Directors | Gully Classes Foundation</title>
+                <meta name="description" content="Meet the dedicated team, founders, and directors behind Gully Classes Foundation's mission to empower underprivileged children in Mumbai." />
+                <meta property="og:title" content="Our Team | Founder & Directors | Gully Classes Foundation" />
+                <meta property="og:description" content="Meet the people driving change through education and community development at Gully Classes Foundation." />
+            </Helmet>
+            <Layout>
             <PageHero
                 title="Meet Our Team"
                 subtitle="The People Behind the Mission"
@@ -876,7 +883,8 @@ export default function Team() {
                     </div>
                 </section>
             </div>
-        </Layout >
+        </Layout>
+        </>
     );
 }
 

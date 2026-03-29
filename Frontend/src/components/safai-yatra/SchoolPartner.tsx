@@ -1,0 +1,64 @@
+import { motion } from "framer-motion";
+import gurukulSchoolLogo from "@/assets/gurukul-school-logo.png";
+import ismSchoolLogo from "@/assets/ism-shl-logo.jpg";
+
+const partners = [
+    {
+        name: "Gurukul School",
+        logo: gurukulSchoolLogo
+    },
+    {
+        name: "ISM School",
+        logo: ismSchoolLogo
+    }
+];
+
+const SchoolPartner = () => {
+    return (
+        <section className="py-20 bg-slate-50 school-partner-section">
+            <div className="container px-4 mx-auto text-center">
+                
+                {/* Section Title */}
+                <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-12 font-display">
+                    School Partners
+                </h2>
+
+                <div className="flex flex-wrap justify-center gap-12 md:gap-20">
+                    {partners.map((partner, index) => (
+                        <motion.div 
+                            key={partner.name}
+                            initial={{ opacity: 0, scale: 0.95 }}
+                            whileInView={{ opacity: 1, scale: 1 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.5, delay: index * 0.1 }}
+                            className="flex flex-col items-center gap-6"
+                        >
+                            {/* Logo Container */}
+                            <div className="w-32 h-32 md:w-44 md:h-44 bg-white rounded-full p-4 shadow-sm border border-slate-100 flex items-center justify-center overflow-hidden hover:shadow-md transition-shadow duration-300">
+                                <img 
+                                    src={partner.logo} 
+                                    alt={partner.name} 
+                                    className="w-full h-full object-contain"
+                                />
+                            </div>
+
+                            {/* Name */}
+                            <div className="space-y-2">
+                                <h3 className="text-xl md:text-2xl font-bold text-slate-800 tracking-tight">
+                                    {partner.name}
+                                </h3>
+                                <div className="flex h-1.5 w-32 mx-auto rounded-full overflow-hidden shadow-sm mt-3">
+                                    <div className="flex-1 bg-[#F97316]" />
+                                    <div className="flex-1 bg-white" />
+                                    <div className="flex-1 bg-[#10B981]" />
+                                </div>
+                            </div>
+                        </motion.div>
+                    ))}
+                </div>
+            </div>
+        </section>
+    );
+};
+
+export default SchoolPartner;

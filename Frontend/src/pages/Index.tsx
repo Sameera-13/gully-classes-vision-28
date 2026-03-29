@@ -42,16 +42,16 @@ const heroSlides = [
   {
     id: 0,
     image: safaiYatraHome,
-    title: "Safai Yatra 2026",
+    title: "Safaiyatra 2026 Mumbai",
     highlight: "Cleaner Mumbai, Greener Tomorrow",
     description: "Join our 22-day movement to clean up Mumbai's beaches, lakes, and gardens. Be the change our environment needs. Register and make an impact today!"
   },
   {
     id: 1,
     image: ramadanHeroFull,
-    title: "Ramadan 2026 Mumbai",
-    highlight: "Maximize Your Rewards",
-    description: "Support Mumbai's children through Zakat, Fitra, and Sadaqah. Your local charity provides education and meals to those in need in Dharavi, Kurla, and across Mumbai."
+    title: "Safaiyatra 2026 Mumbai",
+    highlight: "Join the Movement",
+    description: "Our mission to clean and preserve Mumbai's natural beauty. Join thousands of volunteers in Safaiyatra 2026 to clean beaches, lakes, and gardens across the city."
   },
   {
     id: 2,
@@ -168,12 +168,12 @@ export default function Index() {
   return (
     <div className="min-h-screen">
       <Helmet>
-        <title>Gully Classes Foundation | Ramadan 2026 Mumbai | Education & Zakat NGO</title>
-        <meta name="description" content="Gully Classes Foundation - Empowering Mumbai's children through education. Ramadan 2026: Support our mission through Zakat, Fitra, and Sadaqah al-Fitr in Mumbai." />
-        <meta name="keywords" content="Ramadan 2026 Mumbai, Zakat Donation Mumbai, Charity in Mumbai, NGO for Education Mumbai, Fitra Mumbai, Iftar Donation Mumbai, Gully Classes Foundation, Best Zakat NGO Mumbai" />
+        <title>Gully Classes Foundation | Safaiyatra 2026 Mumbai | Environment & Education NGO</title>
+        <meta name="description" content="Gully Classes Foundation - Empowering Mumbai's children through education and environmental initiatives. Safaiyatra 2026: Cleaning our coastlines and communities in Mumbai." />
+        <meta name="keywords" content="Safaiyatra 2026 Mumbai, Beach Clean Mumbai, Charity in Mumbai, NGO for Education Mumbai, Environmental NGO Mumbai, Gully Classes Foundation, Best Social Initiative Mumbai" />
         <link rel="canonical" href="https://www.gcfindia.in/" />
-        <meta property="og:title" content="Gully Classes Foundation | Ramadan 2026 Mumbai | Education & Zakat NGO" />
-        <meta property="og:description" content="Gully Classes Foundation - Empowering Mumbai's children through education. Ramadan 2026: Support our mission through Zakat, Fitra, and Sadaqah al-Fitr in Mumbai." />
+        <meta property="og:title" content="Gully Classes Foundation | Safaiyatra 2026 Mumbai | Environment & Education NGO" />
+        <meta property="og:description" content="Gully Classes Foundation - Empowering Mumbai's children through education and environmental initiatives. Safaiyatra 2026: Cleaning our coastlines and communities in Mumbai." />
         <meta property="og:site_name" content="Gully Classes Foundation" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.gcfindia.in/" />
@@ -183,8 +183,8 @@ export default function Index() {
 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@gullyclasses" />
-        <meta name="twitter:title" content="Gully Classes Foundation | Ramadan 2026 Mumbai | Education & Zakat NGO" />
-        <meta name="twitter:description" content="Gully Classes Foundation - Empowering Mumbai's children through education. Ramadan 2026: Support our mission through Zakat, Fitra, and Sadaqah al-Fitr in Mumbai." />
+        <meta name="twitter:title" content="Gully Classes Foundation | Safaiyatra 2026 Mumbai | Environment & Education NGO" />
+        <meta name="twitter:description" content="Gully Classes Foundation - Empowering Mumbai's children through education and environmental initiatives. Safaiyatra 2026: Cleaning our coastlines and communities in Mumbai." />
         <meta name="twitter:image" content="https://www.gcfindia.in/og-image.png" />
         <script type="application/ld+json">
           {`
