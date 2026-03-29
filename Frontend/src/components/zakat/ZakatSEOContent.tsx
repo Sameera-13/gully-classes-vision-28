@@ -16,20 +16,20 @@ export const ZakatSEOContent = () => {
                             Gully Classes Foundation (GCF) has emerged as a leading name for those looking for the <strong>best place to give Zakat in Mumbai</strong>. We bridge the gap between fortunate donors and the most marginalized sections of society, transforming your obligatory contributions into life-changing opportunities for children and families across the city.
                         </p>
 
-                        <h3 className="text-2xl font-bold mt-12 mb-6 text-emerald-800">Ramadan 2026 Mumbai: Maximize Your Rewards</h3>
+                        <h3 className="text-2xl font-bold mt-12 mb-6 text-emerald-800">Safaiyatra 2026 Mumbai: Maximize Your Rewards</h3>
                         <p>
-                            During the holy month of <strong>Ramadan 2026 in Mumbai</strong>, the rewards for charity are multiplied manifold. Gully Classes Foundation provides several avenues for you to maximize your impact:
+                            During the <strong>Safaiyatra 2026 in Mumbai</strong>, the rewards for charity are multiplied manifold. Gully Classes Foundation provides several avenues for you to maximize your impact:
                         </p>
                         <ul className="space-y-3 list-none p-0">
-                            <li>• <strong>Ramadan Food Packs (Ration Kits):</strong> Provide essential food items to families in Dharavi and Kurla, ensuring they have nutritious meals for Suhoor and Iftar.</li>
-                            <li>• <strong>Fitra (Sadaqat al-Fitr) Mumbai:</strong> Fulfill your Fitra obligation before Eid prayers. We ensure your Fitra reaches the most needy in Mumbai's western suburbs and central lines.</li>
-                            <li>• <strong>Iftar Donation Mumbai:</strong> Sponsor community Iftars for children at our learning centers, bringing joy and nutrition to those who need it most during <strong>Ramadan in Mumbai</strong>.</li>
-                            <li>• <strong>Ramadan Schooling Support:</strong> Use your Ramadan charity to sponsor a child's education for the upcoming academic year.</li>
+                            <li>• <strong>Safaiyatra Food Packs (Ration Kits):</strong> Provide essential food items to families in Dharavi and Kurla, ensuring they have nutritious meals.</li>
+                            <li>• <strong>Fitra (Sadaqat al-Fitr) Mumbai:</strong> Fulfill your Fitra obligation. We ensure your Fitra reaches the most needy in Mumbai's western suburbs and central lines.</li>
+                            <li>• <strong>Campaign Donation Mumbai:</strong> Sponsor community meals for children at our learning centers, bringing joy and nutrition to those who need it most during <strong>Safaiyatra 2026 in Mumbai</strong>.</li>
+                            <li>• <strong>Safaiyatra Schooling Support:</strong> Use your Safaiyatra charity to sponsor a child's education for the upcoming academic year.</li>
                         </ul>
 
                         <h3 className="text-2xl font-bold mt-12 mb-6">The Importance of Local Zakat in Mumbai</h3>
                         <p>
-                            Mumbai is a city of extreme parallels. While it houses some of the world's wealthiest individuals, it also contains some of the largest urban settlements facing poverty. Areas like <strong>Dharavi</strong>, <strong>Kurla</strong>, and <strong>Mankhurd</strong> are home to thousands of families who lack access to quality education, healthcare, and stable livelihoods during <strong>Ramadan 2026</strong>.
+                            Mumbai is a city of extreme parallels. While it houses some of the world's wealthiest individuals, it also contains some of the largest urban settlements facing poverty. Areas like <strong>Dharavi</strong>, <strong>Kurla</strong>, and <strong>Mankhurd</strong> are home to thousands of families who lack access to quality education, healthcare, and stable livelihoods during <strong>Safaiyatra 2026</strong>.
                         </p>
                         <p>
                             Islamic tradition emphasizes the priority of supporting one's local community. When you choose to <strong>pay Zakat online in Mumbai</strong> to a local organization like GCF, you are directly impacting the community you live in. Your <strong>Zakat donation in Mumbai</strong> helps a child in <strong>Andheri</strong> stay in school or a family in <strong>Bandra</strong> access medical care during a crisis.

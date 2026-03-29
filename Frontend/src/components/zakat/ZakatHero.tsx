@@ -39,7 +39,7 @@ export const ZakatHero = () => {
                     </motion.div>
 
                     <h1 className="mb-8 text-4xl md:text-6xl font-bold tracking-tight text-white font-display leading-[1.1] drop-shadow-[0_10px_10px_rgba(0,0,0,0.5)]">
-                        Ramadan 2026 <span className="text-emerald-400">Mumbai</span> - <br />
+                        Safaiyatra 2026 <span className="text-emerald-400">Mumbai</span> - <br />
                         <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-200 via-emerald-100 to-white relative inline-block filter drop-shadow-lg">
                             Trusted Zakat & Charity
                             {/* Decorative underline */}
@@ -50,7 +50,7 @@ export const ZakatHero = () => {
                     </h1>
 
                     <p className="max-w-2xl mx-auto mb-12 text-xl md:text-2xl text-emerald-50/90 leading-relaxed font-light drop-shadow-md">
-                        This Ramadan, empower Mumbai's underserved communities through your
+                        Through this campaign, empower Mumbai's underserved communities through your
                         <span className="text-emerald-300 font-semibold block">Zakat, Fitra, and Sadaqah al-Fitr.</span>
                         <span className="block mt-4 text-emerald-400 font-bold tracking-wide text-lg text-glow">100% Transparency • 100% Local Impact</span>
                     </p>
