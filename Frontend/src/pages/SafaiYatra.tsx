@@ -91,8 +91,8 @@ const SafaiYatra = () => {
                 <SafaiJourneyMap />
                 <ImpactAwards />
                 <InfluencersGrid />
-                <InitiativeSection />
                 <PartnersGrid />
+                <InitiativeSection />
                 <CommunityPartner />
                 <SchoolPartner />
                 <LiveTracker />
