@@ -115,7 +115,7 @@ const adjustedCoordinates: Record<number, { x: number; y: number }> = {
     5: { x: 42.5, y: 27.5 }, // Malwani, Malad — Malad West coastal area
     6: { x: 40.0, y: 32.5 }, // Versova Beach — Andheri West coast
     7: { x: 41.5, y: 38.5 }, // Juhu Beach — Juhu coastal strip
-    8: { x: 54.0, y: 24.5 }, // Aarey Forest — Aarey Colony near Powai
+    8: { x: 54.0, y: 24.5 }, // Aarey Colony — Smashan Bhumi area near Powai Lake
     9: { x: 62.5, y: 33.5 }, // Powai Lake — Powai area lake
     10: { x: 67.5, y: 45.5 }, // Ghatkopar — east of Powai Lake
     11: { x: 65.0, y: 14.5 }, // Thane Lake / Thane city area
