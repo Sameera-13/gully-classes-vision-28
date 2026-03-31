@@ -80,7 +80,7 @@ const Zakat = () => {
             <Helmet>
                 <title>Where to Pay Zakat in Mumbai | Gully Classes Foundation</title>
                 <meta name="description" content="Pay Zakat in Mumbai with Gully Classes Foundation. Trusted Zakat NGO serving Andheri, Bandra, Kurla & Dharavi." />
-                <meta name="keywords" content="Zakat Mumbai, Zakat Donation Mumbai, Fitra Mumbai, Iftar Donation Mumbai, Feed the Fasting Mumbai, Ramadan Charity Mumbai, Best NGO for Zakat in Mumbai, Gully Classes Foundation" />
+                <meta name="keywords" content="Zakat Mumbai, Zakat Donation Mumbai, Fitra Mumbai, Iftar Donation Mumbai, Feed the Fasting Mumbai, Team Charity Mumbai, Best NGO for Zakat in Mumbai, Gully Classes Foundation" />
                 <link rel="canonical" href="https://www.gcfindia.in/zakat" />
                 <meta property="og:title" content="Where to Pay Zakat in Mumbai | Gully Classes Foundation" />
                 <meta property="og:description" content="Pay Zakat in Mumbai with Gully Classes Foundation. Trusted Zakat NGO serving Andheri, Bandra, Kurla & Dharavi." />

@@ -12,6 +12,7 @@ import safaiYatraLogo from "@/assets/safai-yatra.png";
 
 const navigation = [
   { name: "Home", href: "/" },
+  { name: "Our Team", href: "/team" },
   { name: "About Us", href: "/about" },
   { name: "Our Work", href: "/our-work" },
   { name: "Partners", href: "/partners" },

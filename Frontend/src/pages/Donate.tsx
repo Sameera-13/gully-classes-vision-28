@@ -381,12 +381,12 @@ export default function Donate() {
   return (
     <div className="min-h-screen">
       <Helmet>
-        <title>{isZakat ? "Donate Zakat in Mumbai | Safaiyatra 2026 Mumbai" : "Donate Now | Gully Classes Foundation"}</title>
+        <title>{isZakat ? "Donate Zakat in Mumbai | Team" : "Donate Now | Gully Classes Foundation"}</title>
         <meta name="description" content={isZakat
-          ? "Pay Zakat in Mumbai for Safaiyatra 2026 Mumbai. Empower underprivileged children through your Zakat & Fitra. Trusted NGO with 100% Transparency."
-          : "Support education in Mumbai. Donate for Safaiyatra 2026 Mumbai and help transform the lives of children in slums."
+          ? "Pay Zakat in Mumbai with our Team. Empower underprivileged children through your Zakat & Fitra. Trusted NGO with 100% Transparency."
+          : "Support education in Mumbai. Donate and help transform the lives of children in slums through our Team."
         } />
-        <meta name="keywords" content={`Safaiyatra 2026 Mumbai, Zakat Mumbai, Donate to NGO Mumbai, Safaiyatra 2026 Campaign, Clean Mumbai Initiative, ${isZakat ? 'Zakat al-Fitr Mumbai, Zakat al-Mal' : 'Charity Mumbai'}`} />
+        <meta name="keywords" content={`Team, Zakat Mumbai, Donate to NGO Mumbai, Clean Mumbai Initiative, ${isZakat ? 'Zakat al-Fitr Mumbai, Zakat al-Mal' : 'Charity Mumbai'}`} />
       </Helmet>
       <Layout>
         <LiveDonationTicker />

@@ -11,8 +11,8 @@ const INDEX_HTML = path.join(DIST_DIR, 'index.html');
 const metaConfigs = [
     {
         route: '/',
-        title: 'Gully Classes Foundation | Team | Education & Zakat NGO',
-        description: "Gully Classes Foundation - Empowering Mumbai's children through education. Safaiyatra 2026: Support our mission through Zakat, Fitra, and Sadaqah al-Fitr in Mumbai.",
+        title: 'Gully Classes Foundation | Team',
+        description: "Gully Classes Foundation - Empowering underprivileged children through education. Our Team: Dedicated individuals building a better future.",
         image: 'https://www.gcfindia.in/og-image.png',
         url: 'https://www.gcfindia.in/'
     },
@@ -50,6 +50,13 @@ const metaConfigs = [
         description: 'Read insights, stories, and updates from the ground at Gully Classes Foundation. Learn about our initiatives in education, community development, and more.',
         image: 'https://www.gcfindia.in/og-image.png',
         url: 'https://www.gcfindia.in/blog'
+    },
+    {
+        route: '/team',
+        title: 'Our Team | Founder & Directors | Gully Classes Foundation',
+        description: 'Meet the dedicated team, founders, and directors behind Gully Classes Foundation mission to empower underprivileged children in Mumbai.',
+        image: 'https://www.gcfindia.in/og-image.png',
+        url: 'https://www.gcfindia.in/team'
     }
 ];
 

@@ -39,7 +39,7 @@ export interface BlogPost {
     slug: string;
     content: string;
     excerpt?: string;
-    category: 'Zakat' | 'Ramadan' | 'Education' | 'Community Stories' | 'General' | 'Animal Welfare' | 'Environment' | 'Women Empowerment' | 'Celebrations' | string;
+    category: 'Zakat' | 'Education' | 'Community Stories' | 'General' | 'Animal Welfare' | 'Environment' | 'Women Empowerment' | 'Celebrations' | string;
     featured_image?: string;
     status: 'draft' | 'published';
     meta_title?: string;

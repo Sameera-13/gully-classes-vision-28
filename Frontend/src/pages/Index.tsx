@@ -32,6 +32,8 @@ import heroRiver from "@/assets/hero-river-cleanup.jpg";
 import womenEmpowerment from "@/assets/women-empowerment-new.jpg";
 import educationGroup from "@/assets/education-group.jpg";
 import safaiYatraHome from "@/assets/beach-cleanup-group.jpg";
+import founder from "@/assets/founder-aligned-final.png";
+import majidKhan from "@/assets/majid-khan-cropped.png";
 
 // Restoring missing imports for other sections
 import aboutStudent from "@/assets/education-class.jpg";
@@ -42,16 +44,16 @@ const heroSlides = [
   {
     id: 0,
     image: safaiYatraHome,
-    title: "Safaiyatra 2026 Mumbai",
-    highlight: "Cleaner Mumbai, Greener Tomorrow",
-    description: "Join our 22-day movement to clean up Mumbai's beaches, lakes, and gardens. Be the change our environment needs. Register and make an impact today!"
+    title: "Team",
+    highlight: "Dedicated to Change",
+    description: "Join our movement to build a better future. Meet the dedicated team behind Gully Classes Foundation."
   },
   {
     id: 1,
     image: ramadanHeroFull,
-    title: "Safaiyatra 2026 Mumbai",
-    highlight: "Join the Movement",
-    description: "Our mission to clean and preserve Mumbai's natural beauty. Join thousands of volunteers in Safaiyatra 2026 to clean beaches, lakes, and gardens across the city."
+    title: "Team",
+    highlight: "Empowering Mumbai",
+    description: "Our team is working tirelessly to clean beaches, lakes, and gardens across Mumbai. Join us in making an impact."
   },
   {
     id: 2,
@@ -168,12 +170,12 @@ export default function Index() {
   return (
     <div className="min-h-screen">
       <Helmet>
-        <title>Gully Classes Foundation | Safaiyatra 2026 Mumbai | Environment & Education NGO</title>
-        <meta name="description" content="Gully Classes Foundation - Empowering Mumbai's children through education and environmental initiatives. Safaiyatra 2026: Cleaning our coastlines and communities in Mumbai." />
-        <meta name="keywords" content="Safaiyatra 2026 Mumbai, Beach Clean Mumbai, Charity in Mumbai, NGO for Education Mumbai, Environmental NGO Mumbai, Gully Classes Foundation, Best Social Initiative Mumbai" />
+        <title>Gully Classes Foundation | Team | Environment & Education NGO</title>
+        <meta name="description" content="Gully Classes Foundation - Empowering Mumbai's children through education and environmental initiatives. Join our Team in cleaning our coastlines and communities in Mumbai." />
+        <meta name="keywords" content="Team, Beach Clean Mumbai, Charity in Mumbai, NGO for Education Mumbai, Environmental NGO Mumbai, Gully Classes Foundation, Best Social Initiative Mumbai" />
         <link rel="canonical" href="https://www.gcfindia.in/" />
-        <meta property="og:title" content="Gully Classes Foundation | Safaiyatra 2026 Mumbai | Environment & Education NGO" />
-        <meta property="og:description" content="Gully Classes Foundation - Empowering Mumbai's children through education and environmental initiatives. Safaiyatra 2026: Cleaning our coastlines and communities in Mumbai." />
+        <meta property="og:title" content="Gully Classes Foundation | Team | Environment & Education NGO" />
+        <meta property="og:description" content="Gully Classes Foundation - Empowering Mumbai's children through education and environmental initiatives. Join our Team in cleaning our coastlines and communities in Mumbai." />
         <meta property="og:site_name" content="Gully Classes Foundation" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.gcfindia.in/" />
@@ -183,8 +185,8 @@ export default function Index() {
 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@gullyclasses" />
-        <meta name="twitter:title" content="Gully Classes Foundation | Safaiyatra 2026 Mumbai | Environment & Education NGO" />
-        <meta name="twitter:description" content="Gully Classes Foundation - Empowering Mumbai's children through education and environmental initiatives. Safaiyatra 2026: Cleaning our coastlines and communities in Mumbai." />
+        <meta name="twitter:title" content="Gully Classes Foundation | Team | Environment & Education NGO" />
+        <meta name="twitter:description" content="Gully Classes Foundation - Empowering Mumbai's children through education and environmental initiatives. Join our Team in cleaning our coastlines and communities in Mumbai." />
         <meta name="twitter:image" content="https://www.gcfindia.in/og-image.png" />
         <script type="application/ld+json">
           {`
@@ -414,6 +416,61 @@ export default function Index() {
                   </Button>
                 </Link>
               </motion.div>
+            </div>
+          </div>
+        </section>
+
+        {/* Team Section */}
+        <section className="section-padding bg-muted/30">
+          <div className="container-tight">
+            <SectionTitle
+              subtitle="Our Team"
+              title="Meet the Visionaries"
+              description="Guided by a shared mission to empower underprivileged children and build a better Mumbai."
+            />
+
+            <div className="grid md:grid-cols-2 gap-12 mt-16 max-w-4xl mx-auto">
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="group card-elevated p-8 text-center"
+              >
+                <div className="w-48 h-48 rounded-full overflow-hidden border-4 border-white shadow-xl mx-auto mb-6">
+                  <img src={founder} alt="Abdul Munaf" className="w-full h-full object-cover object-top hover:scale-110 transition-transform duration-500" />
+                </div>
+                <h3 className="text-2xl font-bold font-display text-foreground mb-1">Abdul Munaf</h3>
+                <p className="text-primary font-semibold mb-4 uppercase tracking-wider text-sm">Founder & Director</p>
+                <p className="text-muted-foreground text-sm italic">
+                  "Every child carries dreams as big as the sky. Our job is simply to give them the tools to reach those dreams."
+                </p>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.1 }}
+                className="group card-elevated p-8 text-center"
+              >
+                <div className="w-48 h-48 rounded-full overflow-hidden border-4 border-white shadow-xl mx-auto mb-6">
+                  <img src={majidKhan} alt="Majid Khan" className="w-full h-full object-cover object-top hover:scale-110 transition-transform duration-500" />
+                </div>
+                <h3 className="text-2xl font-bold font-display text-foreground mb-1">Majid Khan</h3>
+                <p className="text-primary font-semibold mb-4 uppercase tracking-wider text-sm">Director</p>
+                <p className="text-muted-foreground text-sm italic">
+                  "Leadership is about empowering others to see their potential. We are building a foundation of strength."
+                </p>
+              </motion.div>
+            </div>
+
+            <div className="text-center mt-12">
+              <Link to="/team">
+                <Button className="btn-primary gap-2 h-12 px-8 text-base">
+                  Meet Our Full Team
+                  <ArrowRight className="w-5 h-5" />
+                </Button>
+              </Link>
             </div>
           </div>
         </section>
