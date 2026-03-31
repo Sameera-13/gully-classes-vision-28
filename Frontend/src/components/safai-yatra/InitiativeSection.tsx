@@ -41,7 +41,7 @@ const InitiativeSection = () => {
                 {/* Subheading */}
                 <div className="mb-8">
                     <h3 className="text-xl md:text-2xl font-semibold text-slate-700 font-display italic">
-                        In Partnership With
+                        supported by
                     </h3>
                     <div className="flex h-1.5 w-32 mx-auto mt-4 rounded-full overflow-hidden shadow-sm">
                         <div className="flex-1 bg-[#F97316]" />
