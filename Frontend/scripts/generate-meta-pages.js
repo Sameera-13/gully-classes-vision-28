@@ -11,8 +11,8 @@ const INDEX_HTML = path.join(DIST_DIR, 'index.html');
 const metaConfigs = [
     {
         route: '/',
-        title: 'Gully Classes Foundation | Ramadan 2026 Mumbai | Education & Zakat NGO',
-        description: "Gully Classes Foundation - Empowering Mumbai's children through education. Ramadan 2026: Support our mission through Zakat, Fitra, and Sadaqah al-Fitr in Mumbai.",
+        title: 'Gully Classes Foundation | Team | Education & Zakat NGO',
+        description: "Gully Classes Foundation - Empowering Mumbai's children through education. Safaiyatra 2026: Support our mission through Zakat, Fitra, and Sadaqah al-Fitr in Mumbai.",
         image: 'https://www.gcfindia.in/og-image.png',
         url: 'https://www.gcfindia.in/'
     },
@@ -32,8 +32,8 @@ const metaConfigs = [
     },
     {
         route: '/zakat',
-        title: 'Where to Pay Zakat in Mumbai | Ramadan 2026 | Gully Classes Foundation',
-        description: 'Pay Zakat in Mumbai for Ramadan 2026. Trusted Zakat NGO serving Andheri, Bandra, Kurla & Dharavi. Fulfill your Sadaqah, Fitra & Zakat al-Mal online securely.',
+        title: 'Where to Pay Zakat in Mumbai | Safaiyatra 2026 | Gully Classes Foundation',
+        description: 'Pay Zakat in Mumbai for Safaiyatra 2026. Trusted Zakat NGO serving Andheri, Bandra, Kurla & Dharavi. Fulfill your Sadaqah, Fitra & Zakat al-Mal online securely.',
         image: 'https://www.gcfindia.in/og-image.png',
         url: 'https://www.gcfindia.in/zakat'
     },
