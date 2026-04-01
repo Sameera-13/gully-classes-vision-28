@@ -51,9 +51,9 @@ const heroSlides = [
   {
     id: 1,
     image: ramadanHeroFull,
-    title: "Eco Action",
-    highlight: "Mumbai Clean",
-    description: "Our dedicated volunteers are cleaning beaches, lakes, and gardens across Mumbai. Join Safaiyatra 2026 today."
+    title: "Ramadan 2026",
+    highlight: "Maximize Your Impact",
+    description: "Your Zakat can provide education and community support for children in Dharavi, Kurla, and across Mumbai."
   },
   {
     id: 2,
