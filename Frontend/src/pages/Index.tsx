@@ -44,16 +44,16 @@ const heroSlides = [
   {
     id: 0,
     image: safaiYatraHome,
-    title: "Team",
-    highlight: "Dedicated to Change",
-    description: "Join our movement to build a better future. Meet the dedicated team behind Gully Classes Foundation."
+    title: "Safaiyatra 2026",
+    highlight: "Mumbai",
+    description: "Join our movement for a cleaner, greener Mumbai. Gully Classes Foundation is on a mission to restore our coastlines."
   },
   {
     id: 1,
     image: ramadanHeroFull,
-    title: "Team",
-    highlight: "Empowering Mumbai",
-    description: "Our team is working tirelessly to clean beaches, lakes, and gardens across Mumbai. Join us in making an impact."
+    title: "Eco Action",
+    highlight: "Mumbai Clean",
+    description: "Our dedicated volunteers are cleaning beaches, lakes, and gardens across Mumbai. Join Safaiyatra 2026 today."
   },
   {
     id: 2,
@@ -170,12 +170,12 @@ export default function Index() {
   return (
     <div className="min-h-screen">
       <Helmet>
-        <title>Gully Classes Foundation | Team | Environment & Education NGO</title>
-        <meta name="description" content="Gully Classes Foundation - Empowering Mumbai's children through education and environmental initiatives. Join our Team in cleaning our coastlines and communities in Mumbai." />
-        <meta name="keywords" content="Team, Beach Clean Mumbai, Charity in Mumbai, NGO for Education Mumbai, Environmental NGO Mumbai, Gully Classes Foundation, Best Social Initiative Mumbai" />
+        <title>Gully Classes Foundation | Safaiyatra 2026 Mumbai</title>
+        <meta name="description" content="Providing free quality education to underprivileged children in urban slums, empowering them with knowledge and skills for a better future. Join Safaiyatra 2026 Mumbai for a cleaner Mumbai." />
+        <meta name="keywords" content="Safaiyatra 2026 Mumbai, Beach Clean Mumbai, Charity in Mumbai, NGO for Education Mumbai, Environmental NGO Mumbai, Gully Classes Foundation, Best Social Initiative Mumbai" />
         <link rel="canonical" href="https://www.gcfindia.in/" />
-        <meta property="og:title" content="Gully Classes Foundation | Team | Environment & Education NGO" />
-        <meta property="og:description" content="Gully Classes Foundation - Empowering Mumbai's children through education and environmental initiatives. Join our Team in cleaning our coastlines and communities in Mumbai." />
+        <meta property="og:title" content="Gully Classes Foundation | Safaiyatra 2026 Mumbai" />
+        <meta property="og:description" content="Providing free quality education to underprivileged children in urban slums, empowering them with knowledge and skills for a better future. Join Safaiyatra 2026 Mumbai for a cleaner Mumbai." />
         <meta property="og:site_name" content="Gully Classes Foundation" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.gcfindia.in/" />
@@ -185,8 +185,8 @@ export default function Index() {
 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@gullyclasses" />
-        <meta name="twitter:title" content="Gully Classes Foundation | Team | Environment & Education NGO" />
-        <meta name="twitter:description" content="Gully Classes Foundation - Empowering Mumbai's children through education and environmental initiatives. Join our Team in cleaning our coastlines and communities in Mumbai." />
+        <meta name="twitter:title" content="Gully Classes Foundation | Safaiyatra 2026 Mumbai" />
+        <meta name="twitter:description" content="Providing free quality education to underprivileged children in urban slums, empowering them with knowledge and skills for a better future. Join Safaiyatra 2026 Mumbai for a cleaner Mumbai." />
         <meta name="twitter:image" content="https://www.gcfindia.in/og-image.png" />
         <script type="application/ld+json">
           {`
