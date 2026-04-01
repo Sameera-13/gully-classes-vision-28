@@ -154,21 +154,33 @@ export const contentService = {
     async addBlogPost(post: Omit<BlogPost, 'id' | 'created_at' | 'updated_at'>) {
         const { data, error } = await supabase
             .from('blog_posts')
-            .insert(post)
+            .insert({
+                ...post,
+                gallery_images: post.gallery_images || []
+            })
             .select()
             .single();
-        if (error) throw error;
+        if (error) {
+            console.error("Supabase Error (addBlogPost):", error);
+            throw error;
+        }
         return data as BlogPost;
     },
 
     async updateBlogPost(id: string, post: Partial<BlogPost>) {
         const { data, error } = await supabase
             .from('blog_posts')
-            .update(post)
+            .update({
+                ...post,
+                gallery_images: post.gallery_images || []
+            })
             .eq('id', id)
             .select()
             .single();
-        if (error) throw error;
+        if (error) {
+            console.error("Supabase Error (updateBlogPost):", error);
+            throw error;
+        }
         return data as BlogPost;
     },
 
