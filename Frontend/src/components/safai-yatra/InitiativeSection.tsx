@@ -10,25 +10,26 @@ import jannahLogo from "@/assets/jannah-logo.png";
 const InitiativeSection = () => {
     const partners = [
         { name: "Roots of Kindness", logo: RootsLogo },
+        { name: "Jannah: Home At Last", logo: jannahLogo },
     ];
 
     return (
         <section className="py-16 bg-slate-50 border-y border-slate-100 initiative-section">
             <div className="container px-4 mx-auto text-center">
                 {/* Heading & Logo */}
-                <div className="flex flex-wrap items-center justify-center gap-4 mb-12">
+                <div className="flex flex-col items-center justify-center gap-6 mb-12">
                     <h2 className="text-2xl md:text-4xl font-bold text-slate-900 font-display leading-tight">
                         An Initiative by Gully Classes Foundation
                     </h2>
                     
                     <motion.div 
-                        initial={{ opacity: 0, x: 20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.5 }}
                         className="inline-block"
                     >
-                        <div className="w-20 h-20 md:w-28 md:h-28 bg-white rounded-full p-2 shadow-md border border-slate-100 flex items-center justify-center overflow-hidden">
+                        <div className="w-32 h-32 md:w-48 md:h-48 bg-white rounded-full p-3 md:p-4 shadow-md border border-slate-100 flex items-center justify-center overflow-hidden">
                             <img 
                                 src={gcfLogo} 
                                 alt="Gully Classes Foundation" 
@@ -39,9 +40,9 @@ const InitiativeSection = () => {
                 </div>
 
                 {/* Subheading & Partner Logos */}
-                <div className="flex flex-wrap items-center justify-center gap-6 mt-16 pt-8 border-t border-slate-100">
-                    <div className="flex flex-col items-center sm:items-end">
-                        <h3 className="text-xl md:text-2xl font-semibold text-slate-700 font-display italic">
+                <div className="flex flex-col items-center justify-center gap-6 mt-16 pt-8 border-t border-slate-100">
+                    <div className="flex flex-col items-center">
+                        <h3 className="text-2xl md:text-3xl font-semibold text-slate-700 font-display italic">
                             supported by
                         </h3>
                         <div className="flex h-1.5 w-full max-w-[120px] mt-2 rounded-full overflow-hidden shadow-sm">
@@ -55,14 +56,14 @@ const InitiativeSection = () => {
                         {partners.map((partner, index) => (
                             <motion.div
                                 key={index}
-                                initial={{ opacity: 0, x: 20 }}
-                                whileInView={{ opacity: 1, x: 0 }}
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
                                 whileHover={{ scale: 1.05 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: index * 0.1 }}
                                 className="flex flex-col items-center gap-2"
                             >
-                                <div className="w-16 h-16 md:w-24 md:h-24 bg-white shadow-sm border border-slate-100 p-2 shrink-0 flex items-center justify-center rounded-full overflow-hidden">
+                                <div className="w-32 h-32 md:w-48 md:h-48 bg-white shadow-sm border border-slate-100 p-3 md:p-4 shrink-0 flex items-center justify-center rounded-full overflow-hidden">
                                     <img 
                                         src={partner.logo} 
                                         alt={partner.name} 
