@@ -4,7 +4,7 @@ import oceanOweLogo from "@/assets/ocean-owe-logo.jpg";
 import forFutureIndiaLogo from "@/assets/for-future-india.png";
 import sparklingWingsLogo from "@/assets/sparkling-wings.png";
 import junoonFoundationLogo from "@/assets/junoon-foundation.jpg";
-import wagobaFoundationLogo from "@/assets/wagoba-foundation.png";
+import aashrayLogo from "@/assets/aashray-logo.png";
 import seedsOfBanyanLogo from "@/assets/seeds-of-banyan.png";
 import gcfLogo from "@/assets/g-c-f.jpg";
 import environmentLifeLogo from "@/assets/environment-life-logo.png";
@@ -14,6 +14,7 @@ import shumeiLogo from "@/assets/Shumie-India.jpg";
 import gullyClinicLogo from "@/assets/gully-clinic-logo.jpeg";
 
 import aadarshLogo from "@/assets/Aadarsh-logo.png";
+import bhumiLogo from "@/assets/bhumi-logo.png";
 import thinkLogo from "@/assets/think-logo.jpeg";
 import rootsLogo from "@/assets/Roots-logo.jpeg";
 import KaarwanLogo from "./KaarwanLogo";
@@ -30,7 +31,7 @@ const ngoPartners: Partner[] = [
     { id: 2, name: "For Future India", logo: forFutureIndiaLogo },
     { id: 3, name: "Sparkling wings", logo: sparklingWingsLogo },
     { id: 4, name: "Junoon Foundation", logo: junoonFoundationLogo },
-    { id: 6, name: "Wagoba Foundation", logo: wagobaFoundationLogo },
+    { id: 6, name: "Aashray Foundation", logo: aashrayLogo },
     { id: 8, name: "Seeds of Banyan", logo: seedsOfBanyanLogo },
     { id: 24, name: "Environment Life", logo: environmentLifeLogo },
     { id: 26, name: "Parcham Foundation", logo: parchamLogo },
@@ -41,6 +42,7 @@ const ngoPartners: Partner[] = [
     { id: 34, name: "Aadarsh Foundation", logo: aadarshLogo },
     { id: 35, name: "Think New", logo: thinkLogo },
     { id: 36, name: "Roots of Kindness", logo: rootsLogo },
+    { id: 37, name: "Bhumi Foundation", logo: bhumiLogo },
 ];
 
 
