@@ -5,12 +5,10 @@ import forFutureIndiaLogo from "@/assets/for-future-india.png";
 import sparklingWingsLogo from "@/assets/sparkling-wings.png";
 import junoonFoundationLogo from "@/assets/junoon-foundation.jpg";
 import RootsLogo from "@/assets/Roots-logo.jpeg";
-import jannahLogo from "@/assets/jannah-logo.png";
 
 const InitiativeSection = () => {
     const partners = [
         { name: "Roots of Kindness", logo: RootsLogo },
-        { name: "Jannah: Home At Last", logo: jannahLogo },
     ];
 
     return (
