@@ -16,7 +16,7 @@ import gullyClinicLogo from "@/assets/gully-clinic-logo.jpeg";
 import aadarshLogo from "@/assets/Aadarsh-logo.png";
 import bhumiLogo from "@/assets/bhumi-logo.png";
 import thinkLogo from "@/assets/think-logo.jpeg";
-import rootsLogo from "@/assets/Roots-logo.jpeg";
+import jannahLogo from "@/assets/jannah-logo.png";
 import KaarwanLogo from "./KaarwanLogo";
 
 interface Partner {
@@ -41,7 +41,7 @@ const ngoPartners: Partner[] = [
     { id: 31, name: "Kaarwan Foundation" },
     { id: 34, name: "Aadarsh Foundation", logo: aadarshLogo },
     { id: 35, name: "Think New", logo: thinkLogo },
-    { id: 36, name: "Roots of Kindness", logo: rootsLogo },
+    { id: 36, name: "Jannah: Home At Last", logo: jannahLogo },
     { id: 37, name: "Bhumi Foundation", logo: bhumiLogo },
 ];
 
