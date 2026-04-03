@@ -17,6 +17,7 @@ import aadarshLogo from "@/assets/Aadarsh-logo.png";
 import bhumiLogo from "@/assets/bhumi-logo.png";
 import thinkLogo from "@/assets/think-logo.jpeg";
 import jannahLogo from "@/assets/jannah-logo.png";
+import connectForLogo from "@/assets/connect-for-logo.png";
 import KaarwanLogo from "./KaarwanLogo";
 
 interface Partner {
@@ -43,6 +44,7 @@ const ngoPartners: Partner[] = [
     { id: 35, name: "Think New", logo: thinkLogo },
     { id: 36, name: "Jannah: Home At Last", logo: jannahLogo },
     { id: 37, name: "Bhumi Foundation", logo: bhumiLogo },
+    { id: 38, name: "Connect For", logo: connectForLogo },
 ];
 
 

@@ -3,6 +3,8 @@ import { AtSign, MapPin, User } from "lucide-react";
 import salehaImg from "@/assets/saleh-fatma-influncer.jpg";
 import rehmanKhanImg from "@/assets/rehman-khan-img.jpeg";
 import kartikImg from "@/assets/kartik sadvij ambassador.jpeg";
+import rohanImg from "@/assets/dr-rohan-rajput.jpg";
+import prajwalImg from "@/assets/dr-prajwal-kather.jpg";
 
 const influencersData = [
     {
@@ -25,6 +27,20 @@ const influencersData = [
         handle: "therehmankhan_",
         location: "Mumbai",
         image: rehmanKhanImg
+    },
+    {
+        id: 4,
+        name: "Dr. Rohan Rajput",
+        handle: "drrohanrajput",
+        location: "Mumbai",
+        image: rohanImg
+    },
+    {
+        id: 5,
+        name: "Dr. Prajwal Kather",
+        handle: "drprajwalkather",
+        location: "Mumbai",
+        image: prajwalImg
     }
 ];
 
