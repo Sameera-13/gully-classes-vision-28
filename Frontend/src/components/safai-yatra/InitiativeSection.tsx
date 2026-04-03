@@ -3,7 +3,7 @@ import gcfLogo from "@/assets/g-c-f.jpg";
 import oceanOweLogo from "@/assets/ocean-owe-logo.jpg";
 import forFutureIndiaLogo from "@/assets/for-future-india.png";
 import sparklingWingsLogo from "@/assets/sparkling-wings.png";
-import junoonFoundationLogo from "@/assets/junoon-foundation.jpg";
+import junoonFoundationLogo from "@/assets/junoon-foundation.png";
 import RootsLogo from "@/assets/Roots-logo.jpeg";
 
 const InitiativeSection = () => {

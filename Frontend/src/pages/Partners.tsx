@@ -26,6 +26,7 @@ import bmcLogo from "@/assets/bmc-logo.jpg";
 import tataMumbaiMarathonLogo from "@/assets/tata-mumbai-marathon-logo.png";
 import rjclgLogo from "@/assets/rj_clg_logo.png";
 import kjSomaiyaLogo from "@/assets/Kj_somaiya_logo.png";
+import iVolunteerLogo from "@/assets/i-volunteer-logo.png";
 
 
 
@@ -44,6 +45,7 @@ const partnerCategories = [
       { name: "Bhumi", logo: bhumiLogo },
       { name: "Pehchan Foundation", logo: pehchanLogo },
       { name: "Pankh Foundation", logo: pankhLogo },
+      { name: "iVolunteer", logo: iVolunteerLogo },
     ],
   },
   {

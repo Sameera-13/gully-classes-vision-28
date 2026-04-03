@@ -8,6 +8,29 @@ import prajwalImg from "@/assets/dr-prajwal-kather.jpg";
 
 const influencersData = [
     {
+        id: 3,
+        name: "Rehman Khan",
+        handle: "therehmankhan_",
+        location: "Mumbai",
+        image: rehmanKhanImg
+    },
+    {
+        id: 4,
+        name: "Dr. Rohan Rajput",
+        handle: "drrohanrajput",
+        location: "Mumbai",
+        image: rohanImg,
+        objectPosition: "center 10%"
+    },
+    {
+        id: 5,
+        name: "Dr. Prajwal Kather",
+        handle: "drprajwalkather",
+        location: "Mumbai",
+        image: prajwalImg,
+        objectPosition: "center 15%"
+    },
+    {
         id: 1,
         name: "Kartik Sadvij",
         handle: "kartiksadvij",
@@ -20,27 +43,6 @@ const influencersData = [
         handle: "salehasyeddd",
         location: "Malad, Mumbai",
         image: salehaImg
-    },
-    {
-        id: 3,
-        name: "Rehman Khan",
-        handle: "therehmankhan_",
-        location: "Mumbai",
-        image: rehmanKhanImg
-    },
-    {
-        id: 4,
-        name: "Dr. Rohan Rajput",
-        handle: "drrohanrajput",
-        location: "Mumbai",
-        image: rohanImg
-    },
-    {
-        id: 5,
-        name: "Dr. Prajwal Kather",
-        handle: "drprajwalkather",
-        location: "Mumbai",
-        image: prajwalImg
     }
 ];
 
@@ -60,13 +62,13 @@ const InfluencersGrid = () => {
                     </p>
                 </div>
 
-                <div className="flex flex-wrap justify-center items-center gap-6 px-4 py-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 px-4 py-8 max-w-7xl mx-auto">
                     {influencersData.map((infl) => (
                         <div
                             key={infl.id}
-                            className="w-[320px] sm:w-[350px] flex-shrink-0"
+                            className="flex h-auto"
                         >
-                            <div className="relative h-full group bg-white p-8 rounded-[2rem] border border-slate-100 shadow-xl shadow-slate-200/40 hover:shadow-2xl hover:shadow-emerald-500/15 hover:-translate-y-2 transition-all duration-500 text-center flex flex-col items-center overflow-hidden">
+                            <div className="relative w-full h-full group bg-white p-8 rounded-[2rem] border border-slate-100 shadow-xl shadow-slate-200/40 hover:shadow-2xl hover:shadow-emerald-500/15 hover:-translate-y-2 transition-all duration-500 text-center flex flex-col items-center overflow-hidden">
                                 {/* Seamless Gradient Top Border */}
                                 <div className="absolute top-0 inset-x-0 h-2 bg-gradient-to-r from-orange-500 to-emerald-500 z-20" />
 
@@ -77,7 +79,12 @@ const InfluencersGrid = () => {
                                 <div className="relative z-10 w-36 h-36 mb-6 rounded-full p-1 bg-gradient-to-br from-emerald-400 to-teal-600 shadow-md group-hover:shadow-lg transition-transform duration-500 group-hover:scale-105">
                                     <div className="w-full h-full rounded-full bg-white border-4 border-white overflow-hidden flex items-center justify-center">
                                         {infl.image ? (
-                                            <img src={infl.image} alt={infl.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                                            <img 
+                                                src={infl.image} 
+                                                alt={infl.name} 
+                                                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" 
+                                                style={{ objectPosition: (infl as any).objectPosition || 'center' }}
+                                            />
                                         ) : (
                                             <User className="w-16 h-16 text-slate-300" />
                                         )}

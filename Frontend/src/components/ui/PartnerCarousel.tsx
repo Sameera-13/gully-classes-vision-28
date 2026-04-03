@@ -23,6 +23,7 @@ import shumeiLogo from "@/assets/Shumie-India.jpg";
 import bmcLogo from "@/assets/bmc-logo.jpg";
 import rjclgLogo from "@/assets/rj_clg_logo.png";
 import kjSomaiyaLogo from "@/assets/Kj_somaiya_logo.png";
+import iVolunteerLogo from "@/assets/i-volunteer-logo.png";
 
 
 const partners = [
@@ -49,6 +50,7 @@ const partners = [
   { name: "BMC", logo: bmcLogo },
   { name: "RJ College", logo: rjclgLogo },
   { name: "KJ Somaiya", logo: kjSomaiyaLogo },
+  { name: "iVolunteer", logo: iVolunteerLogo },
 ];
 
 export function PartnerCarousel() {

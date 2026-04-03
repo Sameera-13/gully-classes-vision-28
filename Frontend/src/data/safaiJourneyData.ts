@@ -2,7 +2,7 @@ import changeIsUsLogo from "@/assets/change-is-us-logo.jpg";
 import parchamLogo from "@/assets/parcham-logo.jpg";
 import forFutureIndiaLogo from "@/assets/for-future-india.png";
 import sparklingWingsLogo from "@/assets/sparkling-wings.png";
-import junoonFoundationLogo from "@/assets/junoon-foundation.jpg";
+import junoonFoundationLogo from "@/assets/junoon-foundation.png";
 import wagobaFoundationLogo from "@/assets/wagoba-foundation.png";
 import seedsOfBanyanLogo from "@/assets/seeds-of-banyan.png";
 import gcfLogo from "@/assets/g-c-f.jpg";

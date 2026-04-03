@@ -3,7 +3,7 @@ import parchamLogo from "@/assets/parcham-logo.jpg";
 import oceanOweLogo from "@/assets/ocean-owe-logo.jpg";
 import forFutureIndiaLogo from "@/assets/for-future-india.png";
 import sparklingWingsLogo from "@/assets/sparkling-wings.png";
-import junoonFoundationLogo from "@/assets/junoon-foundation.jpg";
+import junoonFoundationLogo from "@/assets/junoon-foundation.png";
 import aashrayLogo from "@/assets/aashray-logo.png";
 import seedsOfBanyanLogo from "@/assets/seeds-of-banyan.png";
 import gcfLogo from "@/assets/g-c-f.jpg";
@@ -18,6 +18,7 @@ import bhumiLogo from "@/assets/bhumi-logo.png";
 import thinkLogo from "@/assets/think-logo.jpeg";
 import jannahLogo from "@/assets/jannah-logo.png";
 import connectForLogo from "@/assets/connect-for-logo.png";
+import iVolunteerLogo from "@/assets/i-volunteer-logo.png";
 import KaarwanLogo from "./KaarwanLogo";
 
 interface Partner {
@@ -45,6 +46,7 @@ const ngoPartners: Partner[] = [
     { id: 36, name: "Jannah: Home At Last", logo: jannahLogo },
     { id: 37, name: "Bhumi Foundation", logo: bhumiLogo },
     { id: 38, name: "Connect For", logo: connectForLogo },
+    { id: 39, name: "iVolunteer", logo: iVolunteerLogo },
 ];
 
 
