@@ -127,7 +127,7 @@ const ScrollRow = ({ partners, direction }: { partners: Partner[], direction: 'l
                         key={`${partner.id}-${idx}`}
                         className="w-[180px] sm:w-[200px] flex-shrink-0"
                     >
-                        <div className="bg-white p-5 rounded-full shadow-sm border border-slate-100 flex flex-col items-center justify-between text-center aspect-square hover:shadow-md hover:scale-[1.02] transition-all duration-300 overflow-hidden">
+                        <div className="bg-white p-4 rounded-[2rem] shadow-sm border border-slate-100 flex flex-col items-center justify-between text-center aspect-square hover:shadow-md hover:scale-[1.02] transition-all duration-300 overflow-hidden">
                             <div className="flex-1 w-full flex items-center justify-center p-5 h-[84px]">
                                 {partner.name === "Kaarwan Foundation" ? (
                                     <div className="w-full h-full flex items-center justify-center animate-in fade-in duration-500">
@@ -145,7 +145,7 @@ const ScrollRow = ({ partners, direction }: { partners: Partner[], direction: 'l
                                     </div>
                                 )}
                             </div>
-                            <span className="font-bold text-slate-800 text-[13px] leading-tight flex items-center justify-center pt-2 h-[40px] select-none">
+                            <span className="font-bold text-slate-800 text-[12px] leading-tight flex items-center justify-center pt-1 px-3 h-[45px] select-none">
                                 {partner.name}
                             </span>
                         </div>
@@ -194,7 +194,7 @@ const StaticPartnerSection = ({ title, partners }: { title: string; partners: Pa
                         key={partner.id}
                         className="w-[220px] sm:w-[240px] flex-shrink-0"
                     >
-                        <div className="bg-white p-5 rounded-full shadow-sm border border-slate-100 flex flex-col items-center justify-between text-center aspect-square hover:shadow-md hover:scale-[1.02] transition-all duration-300 overflow-hidden">
+                        <div className="bg-white p-4 rounded-[2.5rem] shadow-sm border border-slate-100 flex flex-col items-center justify-between text-center aspect-square hover:shadow-md hover:scale-[1.02] transition-all duration-300 overflow-hidden">
                             <div className="flex-1 w-full flex items-center justify-center p-5 h-[84px]">
                                 {partner.name === "Kaarwan Foundation" ? (
                                     <div className="w-full h-full flex items-center justify-center animate-in fade-in duration-500">
@@ -212,7 +212,7 @@ const StaticPartnerSection = ({ title, partners }: { title: string; partners: Pa
                                     </div>
                                 )}
                             </div>
-                            <span className="font-bold text-slate-800 text-[14px] leading-tight flex items-center justify-center pt-2 h-[40px] select-none">
+                            <span className="font-bold text-slate-800 text-[13px] leading-tight flex items-center justify-center pt-1 px-4 h-[45px] select-none">
                                 {partner.name}
                             </span>
                         </div>
