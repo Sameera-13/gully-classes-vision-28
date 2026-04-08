@@ -30,7 +30,7 @@ import iVolunteerLogo from "@/assets/i-volunteer-logo.png";
 import firstsourceLogo from "@/assets/firstsource-logo.png";
 import prashantTuitionLogo from "@/assets/prashant tution classes.jpeg";
 import swanLogo from "@/assets/swan logo.jpeg";
-import sgcLogo from "@/assets/SGC logo.jpeg";
+import sgcLogo from "@/assets/SGC-logo-white.png";
 
 
 
