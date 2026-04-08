@@ -27,7 +27,7 @@ import tataMumbaiMarathonLogo from "@/assets/tata-mumbai-marathon-logo.png";
 import rjclgLogo from "@/assets/rj_clg_logo.png";
 import kjSomaiyaLogo from "@/assets/Kj_somaiya_logo.png";
 import iVolunteerLogo from "@/assets/i-volunteer-logo.png";
-import firstsourceLogo from "@/assets/firstsource-logo.png";
+import fscLogo from "@/assets/FSC Logo.jpeg";
 import prashantTuitionLogo from "@/assets/prashant tution classes.jpeg";
 import swanLogo from "@/assets/swan logo.jpeg";
 import sgcLogo from "@/assets/SGC-logo-white.png";
@@ -50,7 +50,7 @@ const partnerCategories = [
       { name: "Pehchan Foundation", logo: pehchanLogo },
       { name: "Pankh Foundation", logo: pankhLogo },
       { name: "iVolunteer", logo: iVolunteerLogo },
-      { name: "Firstsource", logo: firstsourceLogo },
+      { name: "Family Service Centre (FSC)", logo: fscLogo },
       { name: "Prashant Tuition Classes", logo: prashantTuitionLogo },
       { name: "SWAN", logo: swanLogo },
       { name: "SGC", logo: sgcLogo },
