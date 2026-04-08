@@ -23,6 +23,7 @@ import prashantTuitionLogo from "@/assets/prashant tution classes.jpeg";
 import swanLogo from "@/assets/swan logo.jpeg";
 import sgcLogo from "@/assets/SGC-logo-white.png";
 import fscLogo from "@/assets/FSC Logo.jpeg";
+import robinHoodLogo from "@/assets/robin hood army.jpeg";
 import redFoundationLogo from "@/assets/red-foundation.png";
 import KaarwanLogo from "./KaarwanLogo";
 
@@ -57,6 +58,7 @@ const ngoPartners: Partner[] = [
     { id: 42, name: "Prashant Tuition Classes", logo: prashantTuitionLogo },
     { id: 43, name: "SWAN", logo: swanLogo },
     { id: 44, name: "SGC", logo: sgcLogo },
+    { id: 45, name: "Robin Hood Army", logo: robinHoodLogo },
 ];
 
 
