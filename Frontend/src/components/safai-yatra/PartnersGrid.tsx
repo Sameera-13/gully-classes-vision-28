@@ -25,7 +25,6 @@ import sgcLogo from "@/assets/SGC-logo-white.png";
 import fscLogo from "@/assets/FSC Logo.jpeg";
 import robinHoodLogo from "@/assets/robin hood army.jpeg";
 import redFoundationLogo from "@/assets/red-foundation.png";
-import mahimBayLogo from "@/assets/mahim-bay-beach-logo.jpeg";
 import KaarwanLogo from "./KaarwanLogo";
 
 interface Partner {
@@ -60,7 +59,6 @@ const ngoPartners: Partner[] = [
     { id: 43, name: "SWAN", logo: swanLogo },
     { id: 44, name: "SGC", logo: sgcLogo },
     { id: 45, name: "Robin Hood Army", logo: robinHoodLogo },
-    { id: 46, name: "Mahim Bay Beach Clean up", logo: mahimBayLogo },
 ];
 
 
