@@ -32,6 +32,7 @@ import prashantTuitionLogo from "@/assets/prashant tution classes.jpeg";
 import swanLogo from "@/assets/swan logo.jpeg";
 import sgcLogo from "@/assets/SGC-logo-white.png";
 import robinHoodLogo from "@/assets/robin hood army.jpeg";
+import mahimBayLogo from "@/assets/mahim bay beach logo.jpeg";
 
 
 
@@ -56,6 +57,7 @@ const partnerCategories = [
       { name: "SWAN", logo: swanLogo },
       { name: "SGC", logo: sgcLogo },
       { name: "Robin Hood Army", logo: robinHoodLogo },
+      { name: "Mahim Bay Beach Clean up", logo: mahimBayLogo },
     ],
   },
   {

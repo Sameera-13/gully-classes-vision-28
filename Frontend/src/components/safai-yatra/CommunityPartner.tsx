@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import govandiLogo from "@/assets/govandi-logo.jpeg";
 import pehchanLogo from "@/assets/Pehchan-logo.png";
 import pankhLogo from "@/assets/Pank-logo.png";
+import mahimBayLogo from "@/assets/mahim bay beach logo.jpeg";
 
 const partners = [
     {
@@ -15,6 +16,10 @@ const partners = [
     {
         name: "Pankh Foundation",
         logo: pankhLogo
+    },
+    {
+        name: "Mahim Bay Beach Clean up",
+        logo: mahimBayLogo
     }
 ];
 
