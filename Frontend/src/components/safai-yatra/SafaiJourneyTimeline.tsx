@@ -401,11 +401,11 @@ const Card = ({ day }: { day: SafaiJourneyDay }) => {
                     {/* ── MIDDLE SECTION: Partner (Lowered to clear the category tag) ── */}
                     {day.partner && (
                         <div className="mt-14 px-2 border-t border-slate-100 pt-3 flex items-center gap-3">
-                            <div className="w-9 h-9 rounded-full bg-slate-50 flex items-center justify-center border border-slate-100 p-1 shrink-0 overflow-hidden">
+                            <div className="w-9 h-9 rounded-md bg-slate-50 flex items-center justify-center border border-slate-100 p-1 shrink-0">
                                 {day.partner === "Kaarwan Foundation" ? (
                                     <KaarwanLogo className="w-full h-full" />
                                 ) : day.partnerLogo ? (
-                                    <img src={day.partnerLogo} alt={day.partner} className="w-full h-full object-cover" />
+                                    <img src={day.partnerLogo} alt={day.partner} className="w-full h-full object-contain" />
                                 ) : (
                                     <Users className="w-5 h-5 text-slate-300" />
                                 )}
@@ -655,9 +655,7 @@ const MobileCard = ({ day }: { day: SafaiJourneyDay }) => (
                         {(day.partner === "Kaarwan Foundation" || day.partner === "Karwaa Foundation") ? (
                             <KaarwanLogo className="w-4 h-4" />
                         ) : day.partnerLogo && (
-                            <div className="w-5 h-5 rounded-full overflow-hidden shrink-0">
-                                <img src={day.partnerLogo} alt={day.partner} className="w-full h-full object-cover" />
-                            </div>
+                            <img src={day.partnerLogo} alt={day.partner} className="w-5 h-5 object-contain rounded-sm" />
                         )}
                         <p className="text-[8px] text-slate-400 font-bold uppercase tracking-tight truncate w-full text-center px-1">
                             {day.partner}
