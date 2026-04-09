@@ -25,7 +25,7 @@ import sgcLogo from "@/assets/SGC-logo-white.png";
 import fscLogo from "@/assets/FSC Logo.jpeg";
 import robinHoodLogo from "@/assets/robin hood army.jpeg";
 import redFoundationLogo from "@/assets/red-foundation.png";
-import mahimBayLogo from "@/assets/mahim bay beach logo.jpeg";
+import mahimBayLogo from "@/assets/mahim-bay-beach-logo.jpeg";
 import KaarwanLogo from "./KaarwanLogo";
 
 interface Partner {

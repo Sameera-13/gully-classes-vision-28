@@ -32,7 +32,7 @@ import prashantTuitionLogo from "@/assets/prashant tution classes.jpeg";
 import swanLogo from "@/assets/swan logo.jpeg";
 import sgcLogo from "@/assets/SGC-logo-white.png";
 import robinHoodLogo from "@/assets/robin hood army.jpeg";
-import mahimBayLogo from "@/assets/mahim bay beach logo.jpeg";
+import mahimBayLogo from "@/assets/mahim-bay-beach-logo.jpeg";
 
 
 
