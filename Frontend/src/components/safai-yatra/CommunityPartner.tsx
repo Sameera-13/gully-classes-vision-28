@@ -3,7 +3,7 @@ import govandiLogo from "@/assets/govandi-logo.jpeg";
 import pehchanLogo from "@/assets/Pehchan-logo.png";
 import pankhLogo from "@/assets/Pank-logo.png";
 import mahimBayLogo from "@/assets/mahim-bay-beach-logo.jpeg";
-import sgcLogo from "@/assets/SGC logo.jpeg";
+import sgcLogo from "@/assets/SGC-logo-white.png";
 
 const partners = [
     {
@@ -37,7 +37,7 @@ const CommunityPartner = () => {
                 <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-12 font-display">
                     Community Partners
                 </h2>
-|
+
                 <div className="flex flex-wrap justify-center gap-12 md:gap-20">
                     {partners.map((partner, index) => (
                         <motion.div 
@@ -53,7 +53,7 @@ const CommunityPartner = () => {
                                 <img 
                                     src={partner.logo} 
                                     alt={partner.name} 
-                                    className={`w-full h-full object-contain ${partner.name.includes("SGC") ? "mix-blend-screen contrast-125" : ""}`}
+                                    className="w-full h-full object-contain"
                                 />
                             </div>
 
