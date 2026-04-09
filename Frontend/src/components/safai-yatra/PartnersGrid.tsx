@@ -124,22 +124,24 @@ const ScrollRow = ({ partners, direction }: { partners: Partner[], direction: 'l
                         className="w-[180px] sm:w-[200px] flex-shrink-0"
                     >
                         <div className="bg-white p-4 rounded-[2rem] shadow-sm border border-slate-100 flex flex-col items-center justify-between text-center aspect-square hover:shadow-md hover:scale-[1.02] transition-all duration-300 overflow-hidden">
-                            <div className="flex-1 w-full flex items-center justify-center p-5 h-[84px]">
-                                {partner.name === "Kaarwan Foundation" ? (
-                                    <div className="w-full h-full flex items-center justify-center animate-in fade-in duration-500">
-                                        <KaarwanLogo className="w-full h-full" />
-                                    </div>
-                                ) : partner.logo ? (
-                                    <img
-                                        src={partner.logo}
-                                        alt={partner.name}
-                                        className="w-full h-full object-contain"
-                                    />
-                                ) : (
-                                    <div className="w-full h-[80px] bg-slate-50 flex items-center justify-center rounded-xl border border-slate-100 mb-2">
-                                        <span className="font-bold text-slate-300 text-xl uppercase select-none">Logo</span>
-                                    </div>
-                                )}
+                            <div className="flex-1 w-full flex items-center justify-center p-2 mb-2">
+                                <div className="w-20 h-20 rounded-full overflow-hidden border border-slate-50 shadow-sm flex items-center justify-center bg-white">
+                                    {partner.name === "Kaarwan Foundation" ? (
+                                        <div className="w-full h-full p-2 flex items-center justify-center animate-in fade-in duration-500">
+                                            <KaarwanLogo className="w-full h-full" />
+                                        </div>
+                                    ) : partner.logo ? (
+                                        <img
+                                            src={partner.logo}
+                                            alt={partner.name}
+                                            className="w-full h-full object-cover"
+                                        />
+                                    ) : (
+                                        <div className="w-full h-full bg-slate-50 flex items-center justify-center select-none">
+                                            <span className="font-bold text-slate-300 text-[10px] uppercase">Logo</span>
+                                        </div>
+                                    )}
+                                </div>
                             </div>
                             <span className="font-bold text-slate-800 text-[12px] leading-tight flex items-center justify-center pt-1 px-3 h-[45px] select-none">
                                 {partner.name}
@@ -191,22 +193,24 @@ const StaticPartnerSection = ({ title, partners }: { title: string; partners: Pa
                         className="w-[220px] sm:w-[240px] flex-shrink-0"
                     >
                         <div className="bg-white p-4 rounded-[2.5rem] shadow-sm border border-slate-100 flex flex-col items-center justify-between text-center aspect-square hover:shadow-md hover:scale-[1.02] transition-all duration-300 overflow-hidden">
-                            <div className="flex-1 w-full flex items-center justify-center p-5 h-[84px]">
-                                {partner.name === "Kaarwan Foundation" ? (
-                                    <div className="w-full h-full flex items-center justify-center animate-in fade-in duration-500">
-                                        <KaarwanLogo className="w-full h-full" />
-                                    </div>
-                                ) : partner.logo ? (
-                                    <img
-                                        src={partner.logo}
-                                        alt={partner.name}
-                                        className="w-full h-full object-contain"
-                                    />
-                                ) : (
-                                    <div className="w-full h-[80px] bg-slate-50 flex items-center justify-center rounded-xl border border-slate-100 mb-2">
-                                        <span className="font-bold text-slate-300 text-xl uppercase select-none">Logo</span>
-                                    </div>
-                                )}
+                            <div className="flex-1 w-full flex items-center justify-center p-2 mb-2">
+                                <div className="w-24 h-24 rounded-full overflow-hidden border border-slate-100 shadow-sm flex items-center justify-center bg-white">
+                                    {partner.name === "Kaarwan Foundation" ? (
+                                        <div className="w-full h-full p-3 flex items-center justify-center animate-in fade-in duration-500">
+                                            <KaarwanLogo className="w-full h-full" />
+                                        </div>
+                                    ) : partner.logo ? (
+                                        <img
+                                            src={partner.logo}
+                                            alt={partner.name}
+                                            className="w-full h-full object-cover"
+                                        />
+                                    ) : (
+                                        <div className="w-full h-full bg-slate-50 flex items-center justify-center select-none">
+                                            <span className="font-bold text-slate-300 text-[10px] uppercase">Logo</span>
+                                        </div>
+                                    )}
+                                </div>
                             </div>
                             <span className="font-bold text-slate-800 text-[13px] leading-tight flex items-center justify-center pt-1 px-4 h-[45px] select-none">
                                 {partner.name}
