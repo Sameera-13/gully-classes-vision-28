@@ -156,7 +156,7 @@ export default function Partners() {
                       <img
                         src={partner.logo}
                         alt={partner.name}
-                        className="h-16 w-auto object-contain partner-logo mb-4"
+                        className="h-16 w-16 object-contain rounded-full mb-4"
                       />
                     ) : (
                       <div className="h-16 w-16 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
