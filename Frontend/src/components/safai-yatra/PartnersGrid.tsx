@@ -135,7 +135,7 @@ const ScrollRow = ({ partners, direction }: { partners: Partner[], direction: 'l
                                     <img
                                         src={partner.logo}
                                         alt={partner.name}
-                                        className="w-full h-full object-contain"
+                                        className="w-full h-full object-contain rounded-full"
                                     />
                                 ) : (
                                     <div className="w-full h-[80px] bg-slate-50 flex items-center justify-center rounded-xl border border-slate-100 mb-2">
@@ -202,7 +202,7 @@ const StaticPartnerSection = ({ title, partners }: { title: string; partners: Pa
                                     <img
                                         src={partner.logo}
                                         alt={partner.name}
-                                        className="w-full h-full object-contain"
+                                        className="w-full h-full object-contain rounded-full"
                                     />
                                 ) : (
                                     <div className="w-full h-[80px] bg-slate-50 flex items-center justify-center rounded-xl border border-slate-100 mb-2">
