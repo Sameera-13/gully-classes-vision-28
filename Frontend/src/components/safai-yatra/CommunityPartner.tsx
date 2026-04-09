@@ -49,7 +49,7 @@ const CommunityPartner = () => {
                             className="flex flex-col items-center gap-6"
                         >
                             {/* Logo Container */}
-                            <div className="w-32 h-32 md:w-44 md:h-44 bg-white rounded-full p-4 shadow-sm border border-slate-100 flex items-center justify-center overflow-hidden hover:shadow-md transition-shadow duration-300">
+                            <div className="w-36 h-36 md:w-52 md:h-52 bg-white rounded-full p-4 shadow-sm border border-slate-100 flex items-center justify-center overflow-hidden hover:shadow-md transition-shadow duration-300">
                                 <img 
                                     src={partner.logo} 
                                     alt={partner.name} 
