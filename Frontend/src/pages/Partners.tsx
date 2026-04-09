@@ -30,7 +30,6 @@ import iVolunteerLogo from "@/assets/i-volunteer-logo.png";
 import fscLogo from "@/assets/FSC Logo.jpeg";
 import prashantTuitionLogo from "@/assets/prashant tution classes.jpeg";
 import swanLogo from "@/assets/swan logo.jpeg";
-import sgcLogo from "@/assets/SGC-logo-white.png";
 import robinHoodLogo from "@/assets/robin hood army.jpeg";
 
 
@@ -54,7 +53,6 @@ const partnerCategories = [
       { name: "Family Service Centre (FSC)", logo: fscLogo },
       { name: "Prashant Tuition Classes", logo: prashantTuitionLogo },
       { name: "SWAN", logo: swanLogo },
-      { name: "SGC", logo: sgcLogo },
       { name: "Robin Hood Army", logo: robinHoodLogo },
     ],
   },

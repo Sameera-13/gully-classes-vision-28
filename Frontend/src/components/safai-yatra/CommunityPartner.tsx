@@ -3,6 +3,7 @@ import govandiLogo from "@/assets/govandi-logo.jpeg";
 import pehchanLogo from "@/assets/Pehchan-logo.png";
 import pankhLogo from "@/assets/Pank-logo.png";
 import mahimBayLogo from "@/assets/mahim-bay-beach-logo.jpeg";
+import sgcLogo from "@/assets/SGC logo.jpeg";
 
 const partners = [
     {
@@ -20,6 +21,10 @@ const partners = [
     {
         name: "Mahim Bay Beach Clean up",
         logo: mahimBayLogo
+    },
+    {
+        name: "Salvation Green Cell (SGC)",
+        logo: sgcLogo
     }
 ];
 
