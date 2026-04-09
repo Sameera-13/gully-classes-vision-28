@@ -19,7 +19,7 @@ const partners = [
         logo: pankhLogo
     },
     {
-        name: "Mahim Bay Beach Clean up",
+        name: "Mahim Bay Beach",
         logo: mahimBayLogo
     },
     {
