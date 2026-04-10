@@ -22,8 +22,9 @@ import iVolunteerLogo from "@/assets/i-volunteer-logo.png";
 import prashantTuitionLogo from "@/assets/prashant tution classes.jpeg";
 import swanLogo from "@/assets/swan logo.jpeg";
 import fscLogo from "@/assets/FSC Logo.jpeg";
-import robinHoodLogo from "@/assets/robin hood army.jpeg";
+import robinHoodLogo from "@/assets/robin hood army.png";
 import redFoundationLogo from "@/assets/red-foundation.png";
+import waghobaLogo from "@/assets/Waghoba_logo.jpeg";
 import KaarwanLogo from "./KaarwanLogo";
 
 interface Partner {
@@ -57,6 +58,7 @@ const ngoPartners: Partner[] = [
     { id: 42, name: "Prashant Tuition Classes", logo: prashantTuitionLogo },
     { id: 43, name: "SWAN", logo: swanLogo },
     { id: 45, name: "Robin Hood Army", logo: robinHoodLogo },
+    { id: 46, name: "Waghoba Foundation", logo: waghobaLogo },
 ];
 
 const ScrollRow = ({ partners, direction }: { partners: Partner[], direction: 'left-to-right' | 'right-to-left' }) => {

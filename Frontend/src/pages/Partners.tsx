@@ -30,7 +30,10 @@ import iVolunteerLogo from "@/assets/i-volunteer-logo.png";
 import fscLogo from "@/assets/FSC Logo.jpeg";
 import prashantTuitionLogo from "@/assets/prashant tution classes.jpeg";
 import swanLogo from "@/assets/swan logo.jpeg";
-import robinHoodLogo from "@/assets/robin hood army.jpeg";
+import robinHoodLogo from "@/assets/robin hood army.png";
+import waghobaLogo from "@/assets/Waghoba_logo.jpeg";
+import gullyClinicLogo from "@/assets/gully-clinic-logo.jpeg";
+import hiranandaniLogo from "@/assets/Hiranandani_college.jpeg";
 
 
 
@@ -54,6 +57,8 @@ const partnerCategories = [
       { name: "Prashant Tuition Classes", logo: prashantTuitionLogo },
       { name: "SWAN", logo: swanLogo },
       { name: "Robin Hood Army", logo: robinHoodLogo },
+      { name: "Waghoba Foundation", logo: waghobaLogo },
+      { name: "Gully Clinic", logo: gullyClinicLogo },
     ],
   },
   {
@@ -75,6 +80,7 @@ const partnerCategories = [
     partners: [
       { name: "Ramniranjan Jhunjhunwala College (RJ College)", logo: rjclgLogo },
       { name: "K. J. Somaiya College", logo: kjSomaiyaLogo },
+      { name: "Hiranandani College", logo: hiranandaniLogo },
     ],
   },
   {
