@@ -34,6 +34,8 @@ import robinHoodLogo from "@/assets/robin hood army.png";
 import waghobaLogo from "@/assets/Waghoba_logo.jpeg";
 import gullyClinicLogo from "@/assets/gully-clinic-logo.jpeg";
 import hiranandaniLogo from "@/assets/Hiranandani_college.jpeg";
+import vasundraLogo from "@/assets/Vasundra_logo.png";
+import nssLogo from "@/assets/NSS_logo.png";
 
 
 
@@ -59,6 +61,8 @@ const partnerCategories = [
       { name: "Robin Hood Army", logo: robinHoodLogo },
       { name: "Waghoba Foundation", logo: waghobaLogo },
       { name: "Gully Clinic", logo: gullyClinicLogo },
+      { name: "Vasundra", logo: vasundraLogo },
+      { name: "National Service Scheme (NSS)", logo: nssLogo },
     ],
   },
   {

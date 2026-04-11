@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import gurukulSchoolLogo from "@/assets/gurukul-school-logo.png";
 import ismSchoolLogo from "@/assets/ism-shl-logo.jpg";
 import hiranandaniLogo from "@/assets/Hiranandani_college.jpeg";
+import rjclgLogo from "@/assets/rj_clg_logo.png";
 
 const partners = [
     {
@@ -15,6 +16,10 @@ const partners = [
     {
         name: "Hiranandani College",
         logo: hiranandaniLogo
+    },
+    {
+        name: "RJ College",
+        logo: rjclgLogo
     }
 ];
 

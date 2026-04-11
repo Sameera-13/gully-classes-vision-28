@@ -31,7 +31,7 @@ import heroGroup from "@/assets/hero-group-photo.jpg";
 import heroRiver from "@/assets/hero-river-cleanup.jpg";
 import womenEmpowerment from "@/assets/women-empowerment-new.jpg";
 import educationGroup from "@/assets/education-group.jpg";
-import safaiYatraHome from "@/assets/beach-cleanup-group.jpg";
+import safaiYatraHome from "@/assets/safai-yatra banner.jpeg";
 import founder from "@/assets/founder-aligned-final.png";
 import majidKhan from "@/assets/majid-khan-cropped.png";
 

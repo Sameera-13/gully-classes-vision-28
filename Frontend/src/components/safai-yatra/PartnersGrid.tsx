@@ -25,6 +25,8 @@ import fscLogo from "@/assets/FSC Logo.jpeg";
 import robinHoodLogo from "@/assets/robin hood army.png";
 import redFoundationLogo from "@/assets/red-foundation.png";
 import waghobaLogo from "@/assets/Waghoba_logo.jpeg";
+import vasundraLogo from "@/assets/Vasundra_logo.png";
+import nssLogo from "@/assets/NSS_logo.png";
 import KaarwanLogo from "./KaarwanLogo";
 
 interface Partner {
@@ -59,6 +61,8 @@ const ngoPartners: Partner[] = [
     { id: 43, name: "SWAN", logo: swanLogo },
     { id: 45, name: "Robin Hood Army", logo: robinHoodLogo },
     { id: 46, name: "Waghoba Foundation", logo: waghobaLogo },
+    { id: 47, name: "Vasundra", logo: vasundraLogo },
+    { id: 48, name: "National Service Scheme (NSS)", logo: nssLogo },
 ];
 
 const ScrollRow = ({ partners, direction }: { partners: Partner[], direction: 'left-to-right' | 'right-to-left' }) => {
