@@ -36,8 +36,8 @@ import gullyClinicLogo from "@/assets/gully-clinic-logo.jpeg";
 import hiranandaniLogo from "@/assets/Hiranandani_college.jpeg";
 import vasundraLogo from "@/assets/Vasundra_logo.png";
 import nssLogo from "@/assets/NSS_logo.png";
-import maaFoundationLogo from "@/assets/maa-foundation-logo.jpeg";
-
+import maaFoundationLogo from "@/assets/maa-foundation-logo-white.png";
+import twinLogo from "@/assets/twin-logo-white.png";
 
 
 const partnerCategories = [
@@ -65,6 +65,7 @@ const partnerCategories = [
       { name: "Vasundra", logo: vasundraLogo },
       { name: "National Service Scheme (NSS)", logo: nssLogo },
       { name: "Maa Foundation", logo: maaFoundationLogo },
+      { name: "Twin", logo: twinLogo },
     ],
   },
   {
@@ -168,7 +169,7 @@ export default function Partners() {
                       <img
                         src={partner.logo}
                         alt={partner.name}
-                        className="h-16 w-auto object-contain partner-logo mb-4"
+                        className={`h-16 w-auto object-contain partner-logo mb-4 ${partner.name === "Maa Foundation" ? "scale-[1.35]" : ""}`}
                       />
                     ) : (
                       <div className="h-16 w-16 bg-primary/10 rounded-xl flex items-center justify-center mb-4">

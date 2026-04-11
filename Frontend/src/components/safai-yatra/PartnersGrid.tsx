@@ -27,7 +27,8 @@ import redFoundationLogo from "@/assets/red-foundation.png";
 import waghobaLogo from "@/assets/Waghoba_logo.jpeg";
 import vasundraLogo from "@/assets/Vasundra_logo.png";
 import nssLogo from "@/assets/NSS_logo.png";
-import maaFoundationLogo from "@/assets/maa-foundation-logo.jpeg";
+import maaFoundationLogo from "@/assets/maa-foundation-logo-white.png";
+import twinLogo from "@/assets/twin-logo-white.png";
 import KaarwanLogo from "./KaarwanLogo";
 
 interface Partner {
@@ -65,6 +66,7 @@ const ngoPartners: Partner[] = [
     { id: 47, name: "Vasundra", logo: vasundraLogo },
     { id: 48, name: "National Service Scheme (NSS)", logo: nssLogo },
     { id: 49, name: "Maa Foundation", logo: maaFoundationLogo },
+    { id: 50, name: "Twin", logo: twinLogo },
 ];
 
 const ScrollRow = ({ partners, direction }: { partners: Partner[], direction: 'left-to-right' | 'right-to-left' }) => {
@@ -141,7 +143,7 @@ const ScrollRow = ({ partners, direction }: { partners: Partner[], direction: 'l
                                     <img
                                         src={partner.logo}
                                         alt={partner.name}
-                                        className="w-full h-full object-contain"
+                                        className={`w-full h-full object-contain ${partner.name === "Maa Foundation" ? "scale-[1.35]" : ""}`}
                                     />
                                 ) : (
                                     <div className="w-full h-[80px] bg-slate-50 flex items-center justify-center rounded-xl border border-slate-100 mb-2">
@@ -208,7 +210,7 @@ const StaticPartnerSection = ({ title, partners }: { title: string; partners: Pa
                                     <img
                                         src={partner.logo}
                                         alt={partner.name}
-                                        className="w-full h-full object-contain"
+                                        className={`w-full h-full object-contain ${partner.name === "Maa Foundation" ? "scale-[1.35]" : ""}`}
                                     />
                                 ) : (
                                     <div className="w-full h-[80px] bg-slate-50 flex items-center justify-center rounded-xl border border-slate-100 mb-2">

@@ -47,20 +47,6 @@ const TimeUnit = ({ value, label, max, color, glowColor }: TimeUnitProps) => {
                 <div className="text-3xl md:text-5xl font-black text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.4)] tabular-nums">
                     {value.toString().padStart(2, '0')}
                 </div>
-
-                {/* Sparkling dots */}
-                <motion.div 
-                    className="absolute w-2.5 h-2.5 bg-white rounded-full blur-[1px]"
-                    animate={{
-                        rotate: 360 * (value / max) - 90,
-                        boxShadow: `0 0 15px ${color}`
-                    }}
-                    transition={{ duration: 0 }}
-                    style={{
-                        transformOrigin: "center",
-                        translate: `0 -${radius}%`
-                    }}
-                />
             </div>
             <span 
                 className="text-xs md:text-sm font-bold uppercase tracking-[0.2em] transition-colors duration-300"
