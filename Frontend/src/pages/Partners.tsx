@@ -36,6 +36,7 @@ import gullyClinicLogo from "@/assets/gully-clinic-logo.jpeg";
 import hiranandaniLogo from "@/assets/Hiranandani_college.jpeg";
 import vasundraLogo from "@/assets/Vasundra_logo.png";
 import nssLogo from "@/assets/NSS_logo.png";
+import maaFoundationLogo from "@/assets/maa-foundation-logo.jpeg";
 
 
 
@@ -63,6 +64,7 @@ const partnerCategories = [
       { name: "Gully Clinic", logo: gullyClinicLogo },
       { name: "Vasundra", logo: vasundraLogo },
       { name: "National Service Scheme (NSS)", logo: nssLogo },
+      { name: "Maa Foundation", logo: maaFoundationLogo },
     ],
   },
   {

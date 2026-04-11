@@ -105,7 +105,7 @@ const SafaiCountdown = () => {
     // Color Palette
     const colors = {
         days: { hex: "#F5511E", glow: "rgba(245,81,30,0.7)" },     // Orange
-        hours: { hex: "#3B82F6", glow: "rgba(59,130,246,0.7)" },    // Blue
+        hours: { hex: "#38BDF8", glow: "rgba(56,189,248,0.7)" },    // Sky Blue (Vibrant)
         minutes: { hex: "#10B981", glow: "rgba(16,185,129,0.7)" },  // Green
         seconds: { hex: "#FFFFFF", glow: "rgba(255,255,255,0.7)" }  // White
     };
