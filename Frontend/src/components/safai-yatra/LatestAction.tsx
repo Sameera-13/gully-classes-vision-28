@@ -1,8 +1,23 @@
-import { motion } from "framer-motion";
-import { Play, Calendar, MapPin, CheckCircle2 } from "lucide-react";
+import { useState, useRef } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Play, Pause, MapPin, CheckCircle2 } from "lucide-react";
 import videoSrc from "@/assets/1st velkanni beach video.mp4";
 
 const LatestAction = () => {
+    const [isPlaying, setIsPlaying] = useState(true);
+    const videoRef = useRef<HTMLVideoElement>(null);
+
+    const togglePlay = () => {
+        if (videoRef.current) {
+            if (isPlaying) {
+                videoRef.current.pause();
+            } else {
+                videoRef.current.play();
+            }
+            setIsPlaying(!isPlaying);
+        }
+    };
+
     return (
         <section className="py-12 lg:py-24 bg-slate-900 overflow-hidden" id="latest-action">
             <div className="container px-4 mx-auto">
@@ -38,24 +53,41 @@ const LatestAction = () => {
                             className="relative aspect-video rounded-3xl overflow-hidden shadow-[0_0_80px_rgba(249,115,22,0.1)] group bg-black border border-white/10"
                         >
                             <video 
+                                ref={videoRef}
                                 src={videoSrc} 
                                 className="w-full h-full object-contain bg-black"
                                 autoPlay 
                                 loop 
                                 playsInline
-                                controls
+                                onClick={togglePlay}
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent pointer-events-none" />
+                            <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 via-transparent to-transparent pointer-events-none" />
+                            
+                            {/* Play/Pause Toggle Button */}
+                            <div className="absolute inset-0 flex items-center justify-center">
+                                <motion.button
+                                    onClick={togglePlay}
+                                    whileHover={{ scale: 1.1 }}
+                                    whileTap={{ scale: 0.9 }}
+                                    className="w-20 h-20 flex items-center justify-center rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white shadow-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                                >
+                                    {isPlaying ? (
+                                        <Pause className="w-8 h-8 fill-white" />
+                                    ) : (
+                                        <Play className="w-8 h-8 fill-white ml-1" />
+                                    )}
+                                </motion.button>
+                            </div>
                             
                             {/* Bottom Info Bar */}
-                            <div className="absolute bottom-8 left-8 right-8 p-8 bg-black/40 backdrop-blur-3xl border border-white/10 rounded-[2rem] flex flex-col md:flex-row items-center justify-between gap-6">
+                            <div className="absolute bottom-8 left-8 right-8 p-6 bg-black/40 backdrop-blur-3xl border border-white/10 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-6">
                                 <div className="flex items-center gap-6">
                                     <div className="flex flex-col">
                                         <span className="text-orange-500 text-[10px] font-black uppercase tracking-[0.2em] mb-1">Current Milestone</span>
                                         <span className="text-white text-2xl font-black tracking-tighter">Day 01 Complete</span>
                                     </div>
                                     <div className="h-10 w-px bg-white/10" />
-                                    <div className="flex flex-col">
+                                    <div className="flex flex-col text-left">
                                         <span className="text-white/40 text-[10px] font-black uppercase tracking-[0.2em] mb-1">Impact Location</span>
                                         <span className="text-white font-bold flex items-center gap-2">
                                             <MapPin className="w-4 h-4 text-emerald-400" /> Velkanni Beach
@@ -66,9 +98,12 @@ const LatestAction = () => {
                                     <div className="px-6 py-3 bg-white/5 rounded-2xl text-xs font-bold text-white border border-white/10 flex items-center gap-2">
                                         <CheckCircle2 className="w-4 h-4 text-orange-500" /> 100+ Volunteers
                                     </div>
-                                    <div className="px-6 py-3 bg-white/5 rounded-2xl text-xs font-bold text-white border border-white/10">
-                                        4K QUALITY
-                                    </div>
+                                    <button 
+                                        onClick={togglePlay}
+                                        className="px-6 py-3 bg-orange-500 hover:bg-orange-600 rounded-2xl text-xs font-black text-white transition-colors uppercase tracking-widest shadow-lg shadow-orange-500/20"
+                                    >
+                                        {isPlaying ? "Pause Video" : "Play Video"}
+                                    </button>
                                 </div>
                             </div>
                         </motion.div>
