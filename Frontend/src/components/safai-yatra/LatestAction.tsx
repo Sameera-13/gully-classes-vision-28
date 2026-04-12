@@ -41,9 +41,9 @@ const LatestAction = () => {
                                 src={videoSrc} 
                                 className="w-full h-full object-cover"
                                 autoPlay 
-                                muted 
                                 loop 
                                 playsInline
+                                controls
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent pointer-events-none" />
                             
