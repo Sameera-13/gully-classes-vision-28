@@ -28,18 +28,18 @@ const LatestAction = () => {
                         </motion.div>
                     </div>
 
-                    {/* Video Side - Larger Size */}
-                    <div className="w-full max-w-6xl mx-auto">
+                    {/* Video Side - Adjusted Size */}
+                    <div className="w-full max-w-4xl mx-auto">
                         <motion.div
                             initial={{ opacity: 0, scale: 0.98 }}
                             whileInView={{ opacity: 1, scale: 1 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.8 }}
-                            className="relative aspect-video lg:aspect-[21/9] rounded-[3rem] overflow-hidden shadow-[0_0_100px_rgba(249,115,22,0.15)] group bg-slate-800 border-[1px] border-white/10"
+                            className="relative aspect-video rounded-3xl overflow-hidden shadow-[0_0_80px_rgba(249,115,22,0.1)] group bg-black border border-white/10"
                         >
                             <video 
                                 src={videoSrc} 
-                                className="w-full h-full object-cover"
+                                className="w-full h-full object-contain bg-black"
                                 autoPlay 
                                 loop 
                                 playsInline
