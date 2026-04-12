@@ -1,4 +1,4 @@
-import { Calendar, MapPin, Users } from "lucide-react";
+import { Calendar, MapPin, Users, CheckCircle2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { safaiJourneyData, SafaiJourneyDay } from "@/data/safaiJourneyData";
 import KaarwanLogo from "./KaarwanLogo";
