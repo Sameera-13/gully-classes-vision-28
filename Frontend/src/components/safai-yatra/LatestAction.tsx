@@ -40,8 +40,8 @@ const LatestAction = () => {
                             viewport={{ once: true }}
                             transition={{ duration: 0.6 }}
                         >
-                            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-100 text-orange-700 text-[9px] font-black tracking-[0.3em] uppercase mb-5 border border-orange-200">
-                                <CheckCircle2 className="w-3 h-3" /> 1st Cleanup Done
+                            <span className="inline-flex items-center gap-2 px-6 py-2 rounded-full bg-orange-500 text-white text-[11px] font-black tracking-[0.2em] uppercase mb-5 shadow-lg shadow-orange-500/30">
+                                <CheckCircle2 className="w-4 h-4 fill-white text-orange-500" /> 1st Cleanup Done
                             </span>
                             <h2 className="text-3xl md:text-5xl font-black text-slate-900 mb-3 font-display tracking-tighter leading-none">
                                 Velkanni Beach <br />
