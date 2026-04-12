@@ -58,64 +58,66 @@ const LatestAction = () => {
                         </motion.div>
                     </div>
 
-                    {/* Video Side - Adjusted for Light Background */}
-                    <div className="w-full max-w-2xl mx-auto">
+                    {/* Video Side - Responsive Aspect Ratio */}
+                    <div className="w-full max-w-sm md:max-w-2xl mx-auto">
                         <motion.div
                             initial={{ opacity: 0, scale: 0.98 }}
                             whileInView={{ opacity: 1, scale: 1 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.8 }}
-                            className="relative aspect-video rounded-xl overflow-hidden shadow-2xl shadow-slate-200 group bg-black border-4 border-white"
+                            className="flex flex-col md:relative rounded-xl overflow-hidden shadow-2xl shadow-slate-200 group bg-white md:bg-black border-4 border-white"
                         >
-                            <video 
-                                ref={videoRef}
-                                src={videoSrc} 
-                                className="w-full h-full object-contain bg-black"
-                                autoPlay 
-                                loop 
-                                playsInline
-                                onClick={togglePlay}
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
-                            
-                            {/* Play/Pause Toggle Button */}
-                            <div className="absolute inset-0 flex items-center justify-center">
-                                <motion.button
+                            <div className="relative aspect-[9/16] md:aspect-video bg-black overflow-hidden">
+                                <video 
+                                    ref={videoRef}
+                                    src={videoSrc} 
+                                    className="w-full h-full object-contain"
+                                    autoPlay 
+                                    loop 
+                                    playsInline
                                     onClick={togglePlay}
-                                    whileHover={{ scale: 1.1 }}
-                                    whileTap={{ scale: 0.9 }}
-                                    className="w-16 h-16 flex items-center justify-center rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white shadow-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                                >
-                                    {isPlaying ? (
-                                        <Pause className="w-6 h-6 fill-white" />
-                                    ) : (
-                                        <Play className="w-6 h-6 fill-white ml-1" />
-                                    )}
-                                </motion.button>
+                                />
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
+                                
+                                {/* Play/Pause Toggle Button (Always Overlay) */}
+                                <div className="absolute inset-0 flex items-center justify-center">
+                                    <motion.button
+                                        onClick={togglePlay}
+                                        whileHover={{ scale: 1.1 }}
+                                        whileTap={{ scale: 0.9 }}
+                                        className="w-14 h-14 md:w-16 md:h-16 flex items-center justify-center rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white shadow-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                                    >
+                                        {isPlaying ? (
+                                            <Pause className="w-5 h-5 md:w-6 md:h-6 fill-white" />
+                                        ) : (
+                                            <Play className="w-5 h-5 md:w-6 md:h-6 fill-white ml-1" />
+                                        )}
+                                    </motion.button>
+                                </div>
                             </div>
 
-                            {/* Bottom Info Bar - Minimal Dark Version */}
-                            <div className="absolute bottom-3 left-3 right-3 p-3 bg-black/70 backdrop-blur-xl border border-white/10 rounded-lg flex flex-col md:flex-row items-center justify-between gap-3">
-                                <div className="flex items-center gap-4">
+                            {/* Info Bar - Dynamic Positioning (Below on mobile, Floating on desktop) */}
+                            <div className="p-3 md:absolute md:bottom-3 md:left-3 md:right-3 md:p-3 bg-slate-900 md:bg-black/70 md:backdrop-blur-xl border-t md:border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3">
+                                <div className="flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-start">
                                     <div className="flex flex-col">
                                         <span className="text-orange-400 text-[7px] font-black uppercase tracking-[0.2em] mb-0.5">Milestone</span>
-                                        <span className="text-white text-base font-black tracking-tighter">Day 01 Complete</span>
+                                        <span className="text-white text-sm md:text-base font-black tracking-tighter">Day 01 Complete</span>
                                     </div>
-                                    <div className="h-6 w-px bg-white/20" />
+                                    <div className="h-6 w-px bg-white/20 hidden sm:block" />
                                     <div className="flex flex-col text-left">
                                         <span className="text-white/40 text-[7px] font-black uppercase tracking-[0.2em] mb-0.5">Location</span>
-                                        <span className="text-white text-xs font-bold flex items-center gap-1.5">
-                                            <MapPin className="w-3 h-3 text-emerald-400" /> Velkanni Beach
+                                        <span className="text-white text-[10px] md:text-xs font-bold flex items-center gap-1.5">
+                                            <MapPin className="w-2.5 h-2.5 md:w-3 md:h-3 text-emerald-400" /> Velkanni Beach
                                         </span>
                                     </div>
                                 </div>
-                                <div className="flex gap-2">
-                                    <div className="px-2.5 py-1 bg-white/5 rounded-md text-[9px] font-bold text-white border border-white/5 flex items-center gap-1.5">
+                                <div className="flex gap-2 w-full sm:w-auto">
+                                    <div className="flex-1 sm:flex-none px-2.5 py-1 bg-white/5 rounded-md text-[8px] md:text-[9px] font-bold text-white border border-white/5 flex items-center justify-center gap-1.5">
                                         <CheckCircle2 className="w-2.5 h-2.5 text-orange-500" /> 100+ Volunteers
                                     </div>
                                     <button 
                                         onClick={togglePlay}
-                                        className="px-3 py-1 bg-orange-500 hover:bg-orange-600 rounded-md text-[9px] font-black text-white transition-colors uppercase tracking-widest shadow-lg"
+                                        className="flex-1 sm:flex-none px-3 py-1 bg-orange-500 hover:bg-orange-600 rounded-md text-[8px] md:text-[9px] font-black text-white transition-colors uppercase tracking-widest shadow-lg"
                                     >
                                         {isPlaying ? "Pause" : "Play"}
                                     </button>
