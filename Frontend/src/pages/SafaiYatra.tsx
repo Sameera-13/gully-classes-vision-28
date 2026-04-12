@@ -18,7 +18,7 @@ import JourneyGallery from "@/components/safai-yatra/JourneyGallery";
 import GetInvolved from "@/components/safai-yatra/GetInvolved";
 import CampaignFooter from "@/components/safai-yatra/CampaignFooter";
 import StickyProgress from "@/components/safai-yatra/StickyProgress";
-
+import LatestAction from "@/components/safai-yatra/LatestAction";
 import { FloatingWhatsAppButton } from "@/components/safai-yatra/FloatingWhatsAppButton";
 import { FloatingInstagramButton } from "@/components/safai-yatra/FloatingInstagramButton";
 
@@ -86,6 +86,7 @@ const SafaiYatra = () => {
                 <HeroSection />
 
                 <StickyProgress />
+                <LatestAction />
                 <AboutSection />
                 <ImpactStats />
                 <SafaiJourneyTimeline />

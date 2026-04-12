@@ -44,7 +44,7 @@ export const categoryColors: Record<CleanupCategory, { border: string; bg: strin
 };
 
 export const safaiJourneyData: SafaiJourneyDay[] = [
-    { day: 1, date: "Apr 12, 2026", category: "Beach", locationName: "Velankanni Beach", locationLink: "https://maps.app.goo.gl/1AH7s17toVYUVqxC7", partner: "Ocean Owe Foundation", partnerLogo: oceanOweLogo, volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 43, y: 10 }, status: 'upcoming' },
+    { day: 1, date: "Apr 12, 2026", category: "Beach", locationName: "Velankanni Beach", locationLink: "https://maps.app.goo.gl/1AH7s17toVYUVqxC7", partner: "Ocean Owe Foundation", partnerLogo: oceanOweLogo, volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 43, y: 10 }, status: 'completed' },
     { day: 2, date: "Apr 13, 2026", category: "Beach", locationName: "Uttan Beach", locationLink: "https://maps.app.goo.gl/CnqB4bzPU84ede2K8?g_st=ic", partner: "For Future India", partnerLogo: forFutureIndiaLogo, volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 42, y: 16 }, status: 'upcoming' },
     { day: 3, date: "Apr 14, 2026", category: "Garden", locationName: "Dahisar", locationLink: "https://maps.app.goo.gl/QaM5W3RHZYg1btyB8", partner: "Sparkling wings", partnerLogo: sparklingWingsLogo, volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 48, y: 14 }, status: 'upcoming' },
     { day: 4, date: "Apr 15, 2026", category: "Gully", locationName: "Borivali", locationLink: "https://maps.app.goo.gl/cFJjyP4t18uGx4Nv6?g_st=iw", partner: "Junoon Foundation", partnerLogo: junoonFoundationLogo, volunteers: 0, wasteCollectedKg: 0, coordinates: { x: 44, y: 14 }, status: 'upcoming' },

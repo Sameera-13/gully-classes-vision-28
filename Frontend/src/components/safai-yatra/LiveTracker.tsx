@@ -28,11 +28,11 @@ export const LiveTracker = () => {
                         Track our real-time progress as we move across the country making our beaches cleaner.
                     </p>
 
-                    {/* Pre-launch Status Banner */}
-                    <div className="inline-flex items-center gap-3 px-6 py-3 bg-gradient-to-r from-orange-500/20 via-slate-800/80 to-emerald-500/20 border border-slate-700 rounded-2xl shadow-xl shadow-black/50 backdrop-blur-md animate-pulse">
-                        <div className="w-3 h-3 bg-orange-500 rounded-full animate-ping absolute" />
-                        <div className="w-3 h-3 bg-orange-500 rounded-full relative" />
-                        <span className="font-bold text-lg md:text-xl tracking-wide text-white">Status: Mission Starting Soon</span>
+                    {/* Live Status Banner */}
+                    <div className="inline-flex items-center gap-3 px-6 py-3 bg-gradient-to-r from-emerald-500/20 via-slate-800/80 to-emerald-500/20 border border-emerald-500/30 rounded-2xl shadow-xl shadow-black/50 backdrop-blur-md">
+                        <div className="w-3 h-3 bg-emerald-500 rounded-full animate-ping absolute" />
+                        <div className="w-3 h-3 bg-emerald-500 rounded-full relative" />
+                        <span className="font-bold text-lg md:text-xl tracking-wide text-white">Status: Mission In Progress</span>
                     </div>
                 </div>
 
