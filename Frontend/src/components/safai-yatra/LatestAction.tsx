@@ -50,9 +50,11 @@ const LatestAction = () => {
                             <p className="text-base text-slate-600 mb-1 leading-relaxed max-w-xl mx-auto font-medium">
                                 Our mission has officially kicked off! The first cleanup at Velkanni Beach brought together hands to restore our coastline.
                             </p>
-                            <p className="text-emerald-700 font-black uppercase tracking-[0.4em] text-[10px] mb-6">
-                                Small steps to a cleaner tomorrow
-                            </p>
+                            <div className="flex justify-center mt-4 mb-8">
+                                <p className="inline-block px-4 py-1 bg-emerald-600 text-white font-black uppercase tracking-[0.2em] text-[10px] rounded-full shadow-lg shadow-emerald-500/20">
+                                    Small steps to a cleaner tomorrow
+                                </p>
+                            </div>
                         </motion.div>
                     </div>
 
