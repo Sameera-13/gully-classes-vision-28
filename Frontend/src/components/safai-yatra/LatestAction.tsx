@@ -67,7 +67,7 @@ const LatestAction = () => {
                             transition={{ duration: 0.8 }}
                             className="flex flex-col md:relative rounded-2xl overflow-hidden shadow-2xl shadow-slate-200 group bg-white md:bg-black border-2 md:border-4 border-white"
                         >
-                            <div className="relative aspect-[9/16] md:aspect-video bg-black overflow-hidden">
+                            <div className="relative aspect-[4/5] md:aspect-video bg-black overflow-hidden">
                                 <video 
                                     ref={videoRef}
                                     src={videoSrc} 
