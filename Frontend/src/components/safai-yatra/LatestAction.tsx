@@ -47,22 +47,6 @@ const LatestAction = () => {
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent pointer-events-none" />
                             
-                            {/* Centered Play Label */}
-                            <div className="absolute inset-0 flex items-center justify-center">
-                                <motion.div 
-                                    className="px-8 py-4 bg-white/10 backdrop-blur-2xl rounded-3xl border border-white/20 shadow-2xl flex items-center gap-3"
-                                    whileHover={{ scale: 1.05 }}
-                                >
-                                    <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center shadow-lg">
-                                        <Play className="w-5 h-5 text-orange-500 fill-orange-500 ml-1" />
-                                    </div>
-                                    <div className="flex flex-col items-start pr-4">
-                                        <span className="text-white font-black uppercase tracking-widest text-xs">Mission Started</span>
-                                        <span className="text-white/60 text-[10px] font-bold">Watch Cleanup Highlights</span>
-                                    </div>
-                                </motion.div>
-                            </div>
-
                             {/* Bottom Info Bar */}
                             <div className="absolute bottom-8 left-8 right-8 p-8 bg-black/40 backdrop-blur-3xl border border-white/10 rounded-[2rem] flex flex-col md:flex-row items-center justify-between gap-6">
                                 <div className="flex items-center gap-6">
