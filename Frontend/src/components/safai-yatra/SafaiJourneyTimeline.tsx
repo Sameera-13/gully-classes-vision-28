@@ -363,9 +363,15 @@ const Card = ({ day }: { day: SafaiJourneyDay }) => {
                             <span className="text-[14px] font-extrabold text-slate-500 uppercase tracking-wide">
                                 Day {day.day}
                             </span>
-                            <span className="text-[13px] font-semibold text-slate-400">
-                                {day.date}
-                            </span>
+                            {day.status === 'completed' ? (
+                                <span className="text-[11px] font-black bg-emerald-500 text-white px-2 py-0.5 rounded-md shadow-sm animate-pulse">
+                                    DONE
+                                </span>
+                            ) : (
+                                <span className="text-[13px] font-semibold text-slate-400">
+                                    {day.date}
+                                </span>
+                            )}
                         </div>
 
                         <h3 className="text-[17px] font-bold text-[#0F172A] leading-tight flex items-start gap-1.5 min-h-[42px] mb-1">
@@ -421,12 +427,18 @@ const Card = ({ day }: { day: SafaiJourneyDay }) => {
                 </div>
 
                 {/* ── BOTTOM SECTION: Register button ── */}
-                <Link
-                    to={`/safai-yatra/day/${day.day}`}
-                    className="w-full py-3 bg-[#0F172A] hover:bg-slate-800 text-white font-bold rounded-xl shadow-sm transition-colors text-[13px] flex items-center justify-center uppercase tracking-wider"
-                >
-                    Register
-                </Link>
+                {day.status === 'completed' ? (
+                    <div className="w-full py-3 bg-emerald-50 text-emerald-600 border border-emerald-100 font-extrabold rounded-xl shadow-sm transition-colors text-[13px] flex items-center justify-center uppercase tracking-wider gap-2">
+                        <CheckCircle2 className="w-4 h-4" /> COMPLETED
+                    </div>
+                ) : (
+                    <Link
+                        to={`/safai-yatra/day/${day.day}`}
+                        className="w-full py-3 bg-[#0F172A] hover:bg-slate-800 text-white font-bold rounded-xl shadow-sm transition-colors text-[13px] flex items-center justify-center uppercase tracking-wider"
+                    >
+                        Register
+                    </Link>
+                )}
             </div>
         </div>
     );
@@ -641,9 +653,15 @@ const MobileCard = ({ day }: { day: SafaiJourneyDay }) => (
                         View on Map
                     </a>
                 )}
-                <p className="text-[11px] text-slate-500 font-medium mb-1">
-                    {day.date}
-                </p>
+                {day.status === 'completed' ? (
+                    <p className="text-[11px] bg-emerald-600 text-white font-black px-2 py-0.5 rounded-full mb-1 animate-pulse">
+                        DONE
+                    </p>
+                ) : (
+                    <p className="text-[11px] text-slate-500 font-medium mb-1">
+                        {day.date}
+                    </p>
+                )}
                 
                 {/* Category Tag */}
                 <span className="inline-block px-2 py-0.5 rounded bg-slate-50 text-slate-500 text-[9px] font-bold border border-slate-100 uppercase tracking-tighter mb-2">
@@ -665,12 +683,18 @@ const MobileCard = ({ day }: { day: SafaiJourneyDay }) => (
             </div>
 
             {/* Bottom Button */}
-            <Link
-                to={`/safai-yatra/day/${day.day}`}
-                className="w-full py-2 bg-slate-900 text-white text-[10px] font-bold rounded-lg text-center uppercase tracking-wider hover:bg-slate-800 transition-colors shadow-sm"
-            >
-                Register
-            </Link>
+            {day.status === 'completed' ? (
+                <div className="w-full py-2 bg-emerald-50 text-emerald-600 border border-emerald-100 text-[10px] font-black rounded-lg text-center uppercase tracking-wider flex items-center justify-center gap-1.5">
+                    <CheckCircle2 className="w-3.5 h-3.5" /> DONE
+                </div>
+            ) : (
+                <Link
+                    to={`/safai-yatra/day/${day.day}`}
+                    className="w-full py-2 bg-slate-900 text-white text-[10px] font-bold rounded-lg text-center uppercase tracking-wider hover:bg-slate-800 transition-colors shadow-sm"
+                >
+                    Register
+                </Link>
+            )}
         </div>
     </div>
 );
