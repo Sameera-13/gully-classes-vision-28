@@ -83,29 +83,29 @@ const LatestAction = () => {
                             </div>
                             
                             {/* Bottom Info Bar */}
-                            <div className="absolute bottom-8 left-8 right-8 p-6 bg-black/40 backdrop-blur-3xl border border-white/10 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-6">
-                                <div className="flex items-center gap-6">
+                            <div className="absolute bottom-4 left-4 right-4 p-4 bg-black/60 backdrop-blur-2xl border border-white/5 rounded-xl flex flex-col md:flex-row items-center justify-between gap-4">
+                                <div className="flex items-center gap-4">
                                     <div className="flex flex-col">
-                                        <span className="text-orange-500 text-[10px] font-black uppercase tracking-[0.2em] mb-1">Current Milestone</span>
-                                        <span className="text-white text-2xl font-black tracking-tighter">Day 01 Complete</span>
+                                        <span className="text-orange-500 text-[8px] font-black uppercase tracking-[0.2em] mb-0.5">Milestone</span>
+                                        <span className="text-white text-lg font-black tracking-tighter">Day 01 Complete</span>
                                     </div>
-                                    <div className="h-10 w-px bg-white/10" />
+                                    <div className="h-8 w-px bg-white/10" />
                                     <div className="flex flex-col text-left">
-                                        <span className="text-white/40 text-[10px] font-black uppercase tracking-[0.2em] mb-1">Impact Location</span>
-                                        <span className="text-white font-bold flex items-center gap-2">
-                                            <MapPin className="w-4 h-4 text-emerald-400" /> Velkanni Beach
+                                        <span className="text-white/40 text-[8px] font-black uppercase tracking-[0.2em] mb-0.5">Location</span>
+                                        <span className="text-white text-sm font-bold flex items-center gap-1.5">
+                                            <MapPin className="w-3 h-3 text-emerald-400" /> Velkanni Beach
                                         </span>
                                     </div>
                                 </div>
-                                <div className="flex gap-4">
-                                    <div className="px-6 py-3 bg-white/5 rounded-2xl text-xs font-bold text-white border border-white/10 flex items-center gap-2">
-                                        <CheckCircle2 className="w-4 h-4 text-orange-500" /> 100+ Volunteers
+                                <div className="flex gap-2">
+                                    <div className="px-3 py-1.5 bg-white/5 rounded-lg text-[10px] font-bold text-white border border-white/5 flex items-center gap-2">
+                                        <CheckCircle2 className="w-3 h-3 text-orange-500" /> 100+ Volunteers
                                     </div>
                                     <button 
                                         onClick={togglePlay}
-                                        className="px-6 py-3 bg-orange-500 hover:bg-orange-600 rounded-2xl text-xs font-black text-white transition-colors uppercase tracking-widest shadow-lg shadow-orange-500/20"
+                                        className="px-4 py-1.5 bg-orange-500 hover:bg-orange-600 rounded-lg text-[10px] font-black text-white transition-colors uppercase tracking-widest shadow-lg shadow-orange-500/10"
                                     >
-                                        {isPlaying ? "Pause Video" : "Play Video"}
+                                        {isPlaying ? "Pause" : "Play"}
                                     </button>
                                 </div>
                             </div>
