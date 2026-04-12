@@ -19,38 +19,41 @@ const LatestAction = () => {
     };
 
     return (
-        <section className="py-12 lg:py-24 bg-slate-900 overflow-hidden" id="latest-action">
+        <section className="py-10 lg:py-16 bg-slate-900 overflow-hidden" id="latest-action">
             <div className="container px-4 mx-auto">
-                <div className="flex flex-col gap-12 items-center">
+                <div className="flex flex-col gap-8 items-center">
                     {/* Header Side */}
-                    <div className="w-full text-center mb-4">
+                    <div className="w-full text-center mb-0">
                         <motion.div
                             initial={{ opacity: 0, y: -20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.6 }}
                         >
-                            <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-black tracking-[0.3em] uppercase mb-8 border border-emerald-500/20 backdrop-blur-md">
-                                <CheckCircle2 className="w-4 h-4" /> 1st Cleanup Successfully Done
+                            <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-emerald-500/10 text-emerald-400 text-[10px] font-black tracking-[0.3em] uppercase mb-6 border border-emerald-500/20 backdrop-blur-md">
+                                <CheckCircle2 className="w-3.5 h-3.5" /> 1st Cleanup Successfully Done
                             </span>
-                            <h2 className="text-5xl md:text-8xl font-black text-white mb-8 font-display tracking-tighter leading-none">
+                            <h2 className="text-4xl md:text-6xl font-black text-white mb-4 font-display tracking-tighter leading-none">
                                 Velkanni Beach <br />
                                 <span className="text-orange-500">Restoration Hub</span>
                             </h2>
-                            <p className="text-xl text-white/60 mb-10 leading-relaxed max-w-3xl mx-auto font-medium">
-                                Our mission has officially kicked off with an incredible impact! The first cleanup at Velkanni Beach brought together hundreds of hands to restore our coastline.
+                            <p className="text-lg text-white/60 mb-2 leading-relaxed max-w-2xl mx-auto font-medium">
+                                Our mission has officially kicked off! The first cleanup at Velkanni Beach brought together hands to restore our coastline.
+                            </p>
+                            <p className="text-orange-400 font-black uppercase tracking-[0.4em] text-[11px] mb-8">
+                                Small steps to a cleaner tomorrow
                             </p>
                         </motion.div>
                     </div>
 
-                    {/* Video Side - Adjusted Size */}
-                    <div className="w-full max-w-4xl mx-auto">
+                    {/* Video Side - Decreased Size */}
+                    <div className="w-full max-w-3xl mx-auto">
                         <motion.div
                             initial={{ opacity: 0, scale: 0.98 }}
                             whileInView={{ opacity: 1, scale: 1 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.8 }}
-                            className="relative aspect-video rounded-3xl overflow-hidden shadow-[0_0_80px_rgba(249,115,22,0.1)] group bg-black border border-white/10"
+                            className="relative aspect-video rounded-2xl overflow-hidden shadow-[0_0_60px_rgba(249,115,22,0.1)] group bg-black border border-white/5"
                         >
                             <video 
                                 ref={videoRef}
