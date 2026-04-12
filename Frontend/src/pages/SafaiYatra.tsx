@@ -18,7 +18,7 @@ import JourneyGallery from "@/components/safai-yatra/JourneyGallery";
 import GetInvolved from "@/components/safai-yatra/GetInvolved";
 import CampaignFooter from "@/components/safai-yatra/CampaignFooter";
 import StickyProgress from "@/components/safai-yatra/StickyProgress";
-import SafaiCountdown from "@/components/safai-yatra/SafaiCountdown";
+
 import { FloatingWhatsAppButton } from "@/components/safai-yatra/FloatingWhatsAppButton";
 import { FloatingInstagramButton } from "@/components/safai-yatra/FloatingInstagramButton";
 
@@ -84,7 +84,7 @@ const SafaiYatra = () => {
             <main className="flex-1 overflow-hidden relative">
                 <h1 className="sr-only">Safai Yatra - Environmental Movement</h1>
                 <HeroSection />
-                <SafaiCountdown />
+
                 <StickyProgress />
                 <AboutSection />
                 <ImpactStats />

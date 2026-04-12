@@ -46,7 +46,8 @@ const heroSlides = [
     image: safaiYatraHome,
     title: "Safaiyatra 2026",
     highlight: "Mumbai",
-    description: "Join our movement for a cleaner, greener Mumbai. Gully Classes Foundation is on a mission to restore our coastlines."
+    description: "Join our movement for a cleaner, greener Mumbai. Gully Classes Foundation is on a mission to restore our coastlines.",
+    isFullBanner: true
   },
   {
     id: 1,
@@ -218,21 +219,21 @@ export default function Index() {
                 transition={{ duration: 1 }}
                 className="relative w-full h-full lg:absolute lg:inset-0 lg:h-full"
               >
-                <div className="relative w-full h-full bg-gray-900">
+                <div className="relative w-full h-full bg-slate-950">
                    <img
                     src={heroSlides[currentSlide].image}
                     alt={heroSlides[currentSlide].title}
-                    className="w-full h-full object-cover object-center transition-transform duration-700"
+                    className={`w-full h-full ${heroSlides[currentSlide].isFullBanner ? 'object-contain' : 'object-cover'} object-center transition-transform duration-700`}
                   />
-                  <div className="absolute inset-0 bg-black/30 lg:bg-gradient-to-r lg:from-black/80 lg:via-black/50 lg:to-transparent" />
+                  <div className="absolute inset-0 bg-black/40 lg:bg-gradient-to-r lg:from-black/80 lg:via-black/40 lg:to-transparent" />
                 </div>
               </motion.div>
             </AnimatePresence>
           </div>
 
           {/* Content Container */}
-          <div className="absolute inset-0 container-tight flex flex-col justify-center items-start z-20 pointer-events-none px-5 md:px-0">
-            <div className="max-w-full lg:max-w-3xl pointer-events-auto w-full text-left">
+          <div className="absolute inset-0 container-tight flex flex-col justify-center items-start z-20 pointer-events-none px-5 md:px-0 mt-20 lg:mt-0">
+            <div className={`max-w-full lg:max-w-3xl pointer-events-auto w-full text-left ${heroSlides[currentSlide].isFullBanner ? '' : 'bg-black/20 backdrop-blur-[2px] p-6 lg:p-0 rounded-2xl border border-white/5 lg:bg-transparent lg:backdrop-blur-none lg:border-none shadow-2xl lg:shadow-none'}`}>
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentSlide}
@@ -248,12 +249,12 @@ export default function Index() {
                     </span>
                   </div>
 
-                  <h1 className="text-[32px] md:text-5xl lg:text-7xl font-bold font-display text-white mb-5 lg:mb-6 leading-tight drop-shadow-2xl text-left">
+                  <h1 className="text-[32px] md:text-5xl lg:text-7xl font-bold font-display text-white mb-5 lg:mb-6 leading-tight drop-shadow-[0_4px_25px_rgba(0,0,0,0.5)] text-left">
                     {heroSlides[currentSlide].title}
-                    <span className="block text-secondary drop-shadow-md mt-2">{heroSlides[currentSlide].highlight}</span>
+                    <span className="block text-secondary drop-shadow-[0_2px_15px_rgba(0,0,0,0.3)] mt-2">{heroSlides[currentSlide].highlight}</span>
                   </h1>
 
-                  <p className="text-base md:text-xl text-white/95 mb-8 md:mb-8 max-w-2xl drop-shadow-lg leading-relaxed font-medium text-left">
+                  <p className="text-base md:text-xl text-white mb-6 md:mb-8 max-w-2xl drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)] leading-relaxed font-semibold text-left">
                     {heroSlides[currentSlide].description}
                   </p>
 

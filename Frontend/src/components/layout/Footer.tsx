@@ -194,7 +194,7 @@ export function Footer() {
 
       {/* Bottom Bar */}
       <div className="border-t border-white/10 bg-black/20">
-        <div className="container-tight pt-8 pb-32 md:pb-12">
+        <div className="container-tight pt-8 pb-16 md:pb-12">
           <div className="flex flex-col md:flex-row items-center justify-between gap-8 text-xs md:text-sm text-primary-foreground/70">
             <div className="flex flex-col items-center md:items-start gap-2">
               <p className="text-center md:text-left font-medium">
