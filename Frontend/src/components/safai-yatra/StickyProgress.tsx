@@ -25,7 +25,7 @@ const StickyProgress = () => {
 
     // Campaign Live Stats (could be fetched from API)
     const stats = {
-        daysCompleted: 10,
+        daysCompleted: 20,
         totalDays: 100,
         wasteCollected: "0 KG",
     };
