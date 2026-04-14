@@ -14,6 +14,7 @@ import hurmatLogo from "@/assets/hurmat-e-taleem-logo.jpg";
 import riverCleanupLogo from "@/assets/river-cleanup-logo.png";
 import unitedWayLogo from "@/assets/united_way_mumbai_logo.png";
 import plasticfreeLogo from "@/assets/plasticfree.png";
+import changeIsUsLogo from "@/assets/change-is-us-logo.jpg";
 
 import bhumiLogo from "@/assets/bhumi-logo.png";
 import shumeiLogo from "@/assets/Shumie-India.jpg";
@@ -66,6 +67,7 @@ const partnerCategories = [
       { name: "National Service Scheme (NSS)", logo: nssLogo },
       { name: "Maa Foundation", logo: maaFoundationLogo },
       { name: "Twin", logo: twinLogo },
+      { name: "Change is us", logo: changeIsUsLogo },
     ],
   },
   {

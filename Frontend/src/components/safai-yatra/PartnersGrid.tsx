@@ -67,6 +67,7 @@ const ngoPartners: Partner[] = [
     { id: 48, name: "National Service Scheme (NSS)", logo: nssLogo },
     { id: 49, name: "Maa Foundation", logo: maaFoundationLogo },
     { id: 50, name: "Twin", logo: twinLogo },
+    { id: 51, name: "Change is us", logo: changeIsUsLogo },
 ];
 
 const ScrollRow = ({ partners, direction }: { partners: Partner[], direction: 'left-to-right' | 'right-to-left' }) => {
