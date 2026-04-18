@@ -15,6 +15,7 @@ import riverCleanupLogo from "@/assets/river-cleanup-logo.png";
 import unitedWayLogo from "@/assets/united_way_mumbai_logo.png";
 import plasticfreeLogo from "@/assets/plasticfree.png";
 import changeIsUsLogo from "@/assets/change-is-us-logo.jpg";
+import mumbaiPloggersLogo from "@/assets/mumbai-ploggers-logo-white.png";
 
 import bhumiLogo from "@/assets/bhumi-logo.png";
 import shumeiLogo from "@/assets/Shumie-India.jpg";
@@ -48,6 +49,7 @@ const partnerCategories = [
       "Fellow organizations collaborating to amplify impact and share best practices.",
     partners: [
       { name: "Connect for", logo: connectForLogo },
+      { name: "Mumbai Ploggers", logo: mumbaiPloggersLogo },
       { name: "Chezuba", logo: chezubaLogo },
       { name: "Give India", logo: giveIndiaLogo },
       { name: "Hurmat-e-Taleem Foundation", logo: hurmatLogo },

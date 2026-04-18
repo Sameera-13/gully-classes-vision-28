@@ -4,11 +4,16 @@ import pehchanLogo from "@/assets/Pehchan-logo.png";
 import pankhLogo from "@/assets/Pank-logo.png";
 import mahimBayLogo from "@/assets/mahim-bay-beach-logo.jpeg";
 import sgcLogo from "@/assets/SGC-logo-white.png";
+import mumbaiPloggersLogo from "@/assets/mumbai-ploggers-logo-white.png";
 
 const partners = [
     {
         name: "Govandi Yuva Manch",
         logo: govandiLogo
+    },
+    {
+        name: "Mumbai Ploggers",
+        logo: mumbaiPloggersLogo
     },
     {
         name: "Pehchan Foundation",
