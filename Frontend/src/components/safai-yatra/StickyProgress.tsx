@@ -1,6 +1,6 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useEffect, useState } from "react";
-import { getApiUrl } from "@/lib/api";
+import { safaiJourneyData } from "@/data/safaiJourneyData";
 import { fetchTotalVolunteerCount } from "@/services/volunteerService";
 
 const StickyProgress = () => {
@@ -23,14 +23,20 @@ const StickyProgress = () => {
         return () => clearInterval(interval);
     }, []);
 
-    // Campaign Live Stats (could be fetched from API)
-    const stats = {
-        daysCompleted: 20,
-        totalDays: 100,
-        wasteCollected: "0 KG",
-    };
+    // Calculate actual progress from data
+    const completedDays = safaiJourneyData.filter(day => day.status === 'completed').length;
+    const totalDays = safaiJourneyData.length;
+    
+    // Total waste collected calculation
+    const totalWasteKg = safaiJourneyData.reduce((sum, day) => sum + (day.wasteCollectedKg || 0), 0);
 
-    const completionPercent = (stats.daysCompleted / stats.totalDays) * 100;
+    const completionPercent = (completedDays / totalDays) * 100;
+
+    const stats = {
+        daysCompleted: completedDays,
+        totalDays: totalDays,
+        wasteCollected: totalWasteKg > 0 ? `${totalWasteKg} KG` : "0 KG",
+    };
 
     return (
         <div className="sticky top-16 md:top-20 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 py-3 shadow-sm">
