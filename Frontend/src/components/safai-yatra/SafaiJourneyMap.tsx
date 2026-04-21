@@ -168,7 +168,7 @@ export const SafaiJourneyMap = () => {
                 <div className="w-full max-w-4xl mx-auto">
 
                     {/* Map Card */}
-                    <div className="relative bg-white rounded-3xl shadow-[0_8px_40px_rgb(0,0,0,0.08)] border border-slate-200/80 overflow-hidden">
+                    <div className="relative bg-white rounded-3xl shadow-[0_8px_40px_rgb(0,0,0,0.08)] border border-slate-200/80">
 
                         {/* Top gradient accent */}
                         <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#F97316] via-[#3B82F6] to-[#10B981] z-10" />
@@ -178,11 +178,11 @@ export const SafaiJourneyMap = () => {
                             <img
                                 src={mumbaiMap}
                                 alt="Mumbai City Map showing Safai Yatra cleanup locations"
-                                className="w-full h-auto block"
+                                className="w-full h-auto block rounded-3xl"
                             />
 
                             {/* Dark overlay for better pin visibility */}
-                            <div className="absolute inset-0 bg-slate-900/[0.03]" />
+                            <div className="absolute inset-0 bg-slate-900/[0.03] rounded-3xl" />
 
                             {/* Map Pins */}
                             <div className="absolute inset-0 z-10">
