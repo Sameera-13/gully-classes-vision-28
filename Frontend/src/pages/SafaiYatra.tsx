@@ -87,7 +87,6 @@ const SafaiYatra = () => {
                 <HeroSection />
 
                 <StickyProgress />
-                <LatestAction />
                 <AboutSection />
                 <ImpactStats />
                 <SafaiJourneyTimeline />
