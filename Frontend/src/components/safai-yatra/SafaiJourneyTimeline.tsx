@@ -34,9 +34,9 @@ import KaarwanLogo from "./KaarwanLogo";
 */
 
 // ── CONSTANTS ─────────────────────────────────────────────
-const CARD_H = 295;
-const ANCHOR_Y_OFFSET = 148; // exact 50% vertical center
-const ROW_GAP = 70;
+const CARD_H = 405; // Total card height
+const ANCHOR_Y_OFFSET = 185; // Fixed vertical mid-point on the card where the road anchor is
+const ROW_GAP = 85;
 const FLEX_PAD = 12;
 const ROAD_W = 18;
 const VB_W = 1500;
@@ -353,12 +353,12 @@ const Card = ({ day }: { day: SafaiJourneyDay }) => {
 
             {/* ═══ LAYER 3: Card content ═══ */}
             <div
-                className="absolute inset-0 px-5 pt-7 pb-7 flex flex-col rounded-2xl"
+                className="absolute inset-x-0 top-0 bottom-2 px-5 pt-6 pb-6 flex flex-col"
                 style={{ zIndex: 3 }}
             >
                 <div>
                     {/* ── TOP SECTION: Day + Location (Fixed Height for Alignment) ── */}
-                    <div className="bg-white rounded-lg px-2 py-2 min-h-[110px]">
+                    <div className="bg-white rounded-lg px-2 py-2 min-h-[95px]">
                         <div className="flex justify-between items-center mb-1.5">
                             <span className="text-[14px] font-extrabold text-slate-500 uppercase tracking-wide">
                                 Day {day.day}
@@ -396,7 +396,7 @@ const Card = ({ day }: { day: SafaiJourneyDay }) => {
                     {/* ── CATEGORY SECTION: Aligned perfectly under the roadmap circle (148px) ── */}
                     <div
                         className="absolute left-1/2 -translate-x-1/2 z-[4]"
-                        style={{ top: '172px' }}
+                        style={{ top: `${ANCHOR_Y_OFFSET + 24}px` }}
                     >
                         <span
                             className="inline-block px-2.5 py-1 rounded bg-slate-50 text-slate-600 text-[11px] font-bold border border-slate-100 shadow-[0_2px_4px_rgba(0,0,0,0.02)] uppercase tracking-wider whitespace-nowrap"
@@ -407,7 +407,7 @@ const Card = ({ day }: { day: SafaiJourneyDay }) => {
 
                     {/* ── MIDDLE SECTION: Partner (Lowered to clear the category tag) ── */}
                     {day.partner && (
-                        <div className="mt-14 px-2 border-t border-slate-100 pt-3 flex items-center gap-3">
+                        <div className="mt-10 px-2 border-t border-slate-100 pt-3 flex items-center gap-3">
                             <div className="w-9 h-9 rounded-md bg-slate-50 flex items-center justify-center border border-slate-100 p-1 shrink-0">
                                 {day.partner === "Kaarwan Foundation" ? (
                                     <KaarwanLogo className="w-full h-full" />
@@ -426,9 +426,8 @@ const Card = ({ day }: { day: SafaiJourneyDay }) => {
                         </div>
                     )}
 
-                    {/* ── STATS SECTION: Only for completed days ── */}
                     {day.status === 'completed' && (
-                        <div className="px-2 mt-4 grid grid-cols-2 gap-2 pb-1">
+                        <div className="px-2 mt-4 grid grid-cols-2 gap-2">
                             <div className="bg-emerald-50/50 p-2.5 rounded-xl border border-emerald-100/50 flex flex-col items-center">
                                 <span className="text-[9px] font-bold text-emerald-800/60 uppercase tracking-wider">Volunteers</span>
                                 <span className="text-[15px] font-black text-emerald-700 leading-none mt-1">{day.volunteers}+</span>
@@ -442,8 +441,9 @@ const Card = ({ day }: { day: SafaiJourneyDay }) => {
                 </div>
 
                 {/* ── BOTTOM SECTION: Register button ── */}
-                {day.status === 'completed' ? (
-                    <div className="w-full py-3 bg-emerald-50 text-emerald-600 border border-emerald-100 font-extrabold rounded-xl shadow-sm transition-colors text-[13px] flex items-center justify-center uppercase tracking-wider gap-2">
+                <div className="mt-auto">
+                    {day.status === 'completed' ? (
+                        <div className="w-full py-3 bg-emerald-50 text-emerald-600 border border-emerald-100 font-extrabold rounded-xl shadow-sm transition-colors text-[13px] flex items-center justify-center uppercase tracking-wider gap-2">
                         <CheckCircle2 className="w-4 h-4" /> COMPLETED
                     </div>
                 ) : (
