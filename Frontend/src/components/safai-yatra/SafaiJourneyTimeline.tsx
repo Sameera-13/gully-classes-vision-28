@@ -1,4 +1,4 @@
-import { Calendar, MapPin, Users, CheckCircle2 } from "lucide-react";
+import { Calendar, MapPin, Users, CheckCircle2, ExternalLink } from "lucide-react";
 import { Link } from "react-router-dom";
 import { safaiJourneyData, SafaiJourneyDay } from "@/data/safaiJourneyData";
 import KaarwanLogo from "./KaarwanLogo";
@@ -384,9 +384,10 @@ const Card = ({ day }: { day: SafaiJourneyDay }) => {
                                 href={day.locationLink}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-[11px] text-[#F97316] hover:underline flex items-center gap-0.5 font-bold"
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-orange-50 text-[#F97316] rounded-lg text-[12px] font-bold hover:bg-orange-100 transition-colors shadow-sm mt-1"
                                 onClick={(e) => e.stopPropagation()}
                             >
+                                <ExternalLink className="w-3.5 h-3.5" />
                                 View on Map
                             </a>
                         )}
@@ -647,9 +648,10 @@ const MobileCard = ({ day }: { day: SafaiJourneyDay }) => (
                         href={day.locationLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[10px] text-[#F97316] hover:underline font-bold mb-1"
+                        className="inline-flex items-center gap-1 px-2 py-1 bg-orange-50 text-[#F97316] rounded-md text-[10px] font-bold hover:bg-orange-100 transition-colors mb-1.5"
                         onClick={(e) => e.stopPropagation()}
                     >
+                        <ExternalLink className="w-3 h-3" />
                         View on Map
                     </a>
                 )}
@@ -762,13 +764,13 @@ export const SafaiJourneyTimeline = () => {
             {/* ═══ DESKTOP VIEW (lg+) ═══ */}
             <div className="hidden lg:block w-full max-w-[1500px] mx-auto relative px-10" style={{ height: "auto" }}>
 
-                {/* Layer 1: Road Base (Middle) */}
-                <div className="absolute inset-0 pointer-events-none" style={{ zIndex: 20 }}>
+                {/* Layer 1: Road Base (Behind cards) */}
+                <div className="absolute inset-0 pointer-events-none" style={{ zIndex: 5 }}>
                     <RoadBase />
                 </div>
 
-                {/* Layer 2: Card grid (Middle) */}
-                <div className="relative flex flex-col pt-3 pb-3" style={{ gap: `${ROW_GAP}px`, zIndex: 10 }}>
+                {/* Layer 2: Card grid (Above road base) */}
+                <div className="relative flex flex-col pt-3 pb-3" style={{ gap: `${ROW_GAP}px`, zIndex: 20 }}>
                     <div className={rowGrid}>
                         {row1.map((d) => <Card key={d.day} day={d} />)}
                     </div>
