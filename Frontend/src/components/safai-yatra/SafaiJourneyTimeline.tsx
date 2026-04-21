@@ -425,6 +425,20 @@ const Card = ({ day }: { day: SafaiJourneyDay }) => {
                             </div>
                         </div>
                     )}
+
+                    {/* ── STATS SECTION: Only for completed days ── */}
+                    {day.status === 'completed' && (
+                        <div className="px-2 mt-4 grid grid-cols-2 gap-2 pb-1">
+                            <div className="bg-emerald-50/50 p-2.5 rounded-xl border border-emerald-100/50 flex flex-col items-center">
+                                <span className="text-[9px] font-bold text-emerald-800/60 uppercase tracking-wider">Volunteers</span>
+                                <span className="text-[15px] font-black text-emerald-700 leading-none mt-1">{day.volunteers}+</span>
+                            </div>
+                            <div className="bg-orange-50/50 p-2.5 rounded-xl border border-orange-100/50 flex flex-col items-center">
+                                <span className="text-[9px] font-bold text-orange-810/60 uppercase tracking-wider">Garbage</span>
+                                <span className="text-[15px] font-black text-orange-700 leading-none mt-1">{day.wasteCollectedKg}kg</span>
+                            </div>
+                        </div>
+                    )}
                 </div>
 
                 {/* ── BOTTOM SECTION: Register button ── */}
