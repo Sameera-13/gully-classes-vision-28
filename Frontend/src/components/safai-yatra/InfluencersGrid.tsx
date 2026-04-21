@@ -5,8 +5,17 @@ import rehmanKhanImg from "@/assets/rehman-khan-img.jpeg";
 import kartikImg from "@/assets/kartik sadvij ambassador.jpeg";
 import rohanImg from "@/assets/dr-rohan-rajput.jpg";
 import prajwalImg from "@/assets/dr-prajwal-kather.jpg";
+import avikagramImg from "@/assets/Avikagram.jpeg";
 
 const influencersData = [
+    {
+        id: 6,
+        name: "Avikagram",
+        handle: "avikagram",
+        location: "Mumbai",
+        image: avikagramImg,
+        objectPosition: "center 20%"
+    },
     {
         id: 3,
         name: "Rehman Khan",
