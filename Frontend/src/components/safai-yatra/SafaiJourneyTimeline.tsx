@@ -35,7 +35,7 @@ import KaarwanLogo from "./KaarwanLogo";
 
 // ── CONSTANTS ─────────────────────────────────────────────
 const CARD_H = 405; // Total card height
-const ANCHOR_Y_OFFSET = 185; // Fixed vertical mid-point on the card where the road anchor is
+const ANCHOR_Y_OFFSET = 202; // Exactly centered horizontally (405/2 ≈ 202)
 const ROW_GAP = 85;
 const FLEX_PAD = 12;
 const ROAD_W = 18;
@@ -405,9 +405,9 @@ const Card = ({ day }: { day: SafaiJourneyDay }) => {
                         </span>
                     </div>
 
-                    {/* ── MIDDLE SECTION: Partner (Lowered to clear the category tag) ── */}
+                    {/* ── MIDDLE SECTION: Partner (Lowered enough to clear tag but keep space for bottom elements) ── */}
                     {day.partner && (
-                        <div className="mt-10 px-2 border-t border-slate-100 pt-3 flex items-center gap-3">
+                        <div className="mt-[120px] px-2 border-t border-slate-100 pt-3 flex items-center gap-3">
                             <div className="w-9 h-9 rounded-md bg-slate-50 flex items-center justify-center border border-slate-100 p-1 shrink-0">
                                 {day.partner === "Kaarwan Foundation" ? (
                                     <KaarwanLogo className="w-full h-full" />
@@ -418,8 +418,8 @@ const Card = ({ day }: { day: SafaiJourneyDay }) => {
                                 )}
                             </div>
                             <div className="flex-1 min-w-0">
-                                <p className="text-[9px] text-slate-400 font-bold uppercase tracking-wider leading-none mb-0.5">Partner</p>
-                                <p className="text-[11px] font-bold text-[#475569] truncate">
+                                <p className="text-[10px] text-slate-400 font-extrabold uppercase tracking-widest leading-none mb-1">Partner</p>
+                                <p className="text-[14px] font-black text-slate-800 truncate">
                                     {day.partner}
                                 </p>
                             </div>
@@ -427,33 +427,34 @@ const Card = ({ day }: { day: SafaiJourneyDay }) => {
                     )}
 
                     {day.status === 'completed' && (
-                        <div className="px-2 mt-4 grid grid-cols-2 gap-2">
-                            <div className="bg-emerald-50/50 p-2.5 rounded-xl border border-emerald-100/50 flex flex-col items-center">
+                        <div className="px-2 mt-2.5 grid grid-cols-2 gap-2">
+                            <div className="bg-emerald-50/50 p-1.5 rounded-xl border border-emerald-100/50 flex flex-col items-center">
                                 <span className="text-[9px] font-bold text-emerald-800/60 uppercase tracking-wider">Volunteers</span>
-                                <span className="text-[15px] font-black text-emerald-700 leading-none mt-1">{day.volunteers}+</span>
+                                <span className="text-[14px] font-black text-emerald-700 leading-none mt-1">{day.volunteers}+</span>
                             </div>
-                            <div className="bg-orange-50/50 p-2.5 rounded-xl border border-orange-100/50 flex flex-col items-center">
+                            <div className="bg-orange-50/50 p-1.5 rounded-xl border border-orange-100/50 flex flex-col items-center">
                                 <span className="text-[9px] font-bold text-orange-810/60 uppercase tracking-wider">Garbage</span>
-                                <span className="text-[15px] font-black text-orange-700 leading-none mt-1">{day.wasteCollectedKg}kg</span>
+                                <span className="text-[14px] font-black text-orange-700 leading-none mt-1">{day.wasteCollectedKg}kg</span>
                             </div>
                         </div>
                     )}
                 </div>
 
-                {/* ── BOTTOM SECTION: Register button ── */}
-                <div className="mt-auto">
+                {/* ── BOTTOM SECTION: Action button (Compact) ── */}
+                <div className="mt-auto px-2 pb-2">
                     {day.status === 'completed' ? (
-                        <div className="w-full py-3 bg-emerald-50 text-emerald-600 border border-emerald-100 font-extrabold rounded-xl shadow-sm transition-colors text-[13px] flex items-center justify-center uppercase tracking-wider gap-2">
-                        <CheckCircle2 className="w-4 h-4" /> COMPLETED
-                    </div>
-                ) : (
-                    <Link
-                        to={`/safai-yatra/day/${day.day}`}
-                        className="w-full py-3 bg-[#0F172A] hover:bg-slate-800 text-white font-bold rounded-xl shadow-sm transition-colors text-[13px] flex items-center justify-center uppercase tracking-wider"
-                    >
-                        Register
-                    </Link>
-                )}
+                        <div className="w-full py-3 bg-emerald-50 text-emerald-600 border border-emerald-100 font-extrabold rounded-xl shadow-sm transition-colors text-[12px] flex items-center justify-center uppercase tracking-wider gap-2">
+                            <CheckCircle2 className="w-4 h-4" /> COMPLETED
+                        </div>
+                    ) : (
+                        <Link
+                            to={`/safai-yatra/day/${day.day}`}
+                            className="w-full py-3 bg-[#0F172A] hover:bg-slate-800 text-white font-bold rounded-xl shadow-sm transition-colors text-[12px] flex items-center justify-center uppercase tracking-wider"
+                        >
+                            Register
+                        </Link>
+                    )}
+                </div>
             </div>
         </div>
     );
@@ -691,7 +692,7 @@ const MobileCard = ({ day }: { day: SafaiJourneyDay }) => (
                         ) : day.partnerLogo && (
                             <img src={day.partnerLogo} alt={day.partner} className="w-5 h-5 object-contain rounded-sm" />
                         )}
-                        <p className="text-[8px] text-slate-400 font-bold uppercase tracking-tight truncate w-full text-center px-1">
+                        <p className="text-[11px] text-slate-600 font-black uppercase tracking-tight truncate w-full text-center px-1">
                             {day.partner}
                         </p>
                     </div>

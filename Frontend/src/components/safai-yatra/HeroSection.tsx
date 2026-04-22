@@ -34,6 +34,27 @@ const HeroSection = () => {
                             animate={{ scale: 1, opacity: 1 }}
                             transition={{ duration: 0.5 }}
                         />
+
+                        {/* SUCCESS ANNOUNCEMENT BANNER */}
+                        <motion.div
+                            initial={{ opacity: 0, scale: 0.9 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            transition={{ duration: 0.5, delay: 0.4 }}
+                            className="mb-8 px-6 py-4 bg-emerald-500/20 backdrop-blur-lg border border-emerald-500/30 rounded-3xl flex flex-col md:flex-row items-center gap-4 shadow-[0_8px_32px_rgba(16,185,129,0.15)] ring-1 ring-emerald-500/10"
+                        >
+                            <div className="flex items-center gap-3">
+                                <div className="flex h-4 w-4 relative">
+                                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                    <span className="relative inline-flex rounded-full h-4 w-4 bg-emerald-500"></span>
+                                </div>
+                                <span className="text-emerald-400 font-black text-xl md:text-2xl uppercase tracking-[0.02em] font-display">11 Days Completed!</span>
+                            </div>
+                            <div className="h-6 w-[2px] bg-emerald-500/20 hidden md:block" />
+                            <p className="text-emerald-50 font-semibold text-sm md:text-lg tracking-tight">
+                                We are proud to announce the successful completion of 11 days of Safai Yatra.
+                            </p>
+                        </motion.div>
+
                         <span className="inline-block max-w-[260px] sm:max-w-none px-3 py-1.5 sm:px-4 md:py-1.5 mb-4 md:mb-6 text-[11px] sm:text-sm leading-snug font-semibold tracking-wider text-center text-orange-400 uppercase bg-orange-500/10 border border-orange-500/20 rounded-full backdrop-blur-sm">
                             A Citywide Movement for Environmental Responsibility.
                         </span>
