@@ -441,15 +441,15 @@ const Card = ({ day }: { day: SafaiJourneyDay }) => {
                 </div>
 
                 {/* ── BOTTOM SECTION: Action button (Compact) ── */}
-                <div className="mt-auto px-2 pb-2">
+                <div className="mt-auto pt-4">
                     {day.status === 'completed' ? (
-                        <div className="w-full py-3 bg-emerald-50 text-emerald-600 border border-emerald-100 font-extrabold rounded-xl shadow-sm transition-colors text-[12px] flex items-center justify-center uppercase tracking-wider gap-2">
-                            <CheckCircle2 className="w-4 h-4" /> COMPLETED
+                        <div className="w-full py-3 bg-emerald-50/80 text-emerald-700 border border-emerald-200/60 font-black rounded-full shadow-[0_2px_12px_rgba(16,185,129,0.08)] transition-all text-[11px] flex items-center justify-center uppercase tracking-[0.1em] gap-2">
+                            <CheckCircle2 className="w-3.5 h-3.5" /> COMPLETED
                         </div>
                     ) : (
                         <Link
                             to={`/safai-yatra/day/${day.day}`}
-                            className="w-full py-3 bg-[#0F172A] hover:bg-slate-800 text-white font-bold rounded-xl shadow-sm transition-colors text-[12px] flex items-center justify-center uppercase tracking-wider"
+                            className="w-full py-3 bg-[#0F172A] hover:bg-slate-800 text-white font-bold rounded-full shadow-md hover:shadow-lg transition-all text-[11px] flex items-center justify-center uppercase tracking-[0.1em]"
                         >
                             Register
                         </Link>
@@ -700,18 +700,20 @@ const MobileCard = ({ day }: { day: SafaiJourneyDay }) => (
             </div>
 
             {/* Bottom Button */}
-            {day.status === 'completed' ? (
-                <div className="w-full py-2 bg-emerald-50 text-emerald-600 border border-emerald-100 text-[10px] font-black rounded-lg text-center uppercase tracking-wider flex items-center justify-center gap-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5" /> DONE
-                </div>
-            ) : (
-                <Link
-                    to={`/safai-yatra/day/${day.day}`}
-                    className="w-full py-2 bg-slate-900 text-white text-[10px] font-bold rounded-lg text-center uppercase tracking-wider hover:bg-slate-800 transition-colors shadow-sm"
-                >
-                    Register
-                </Link>
-            )}
+            <div className="w-full mt-auto pt-2">
+                {day.status === 'completed' ? (
+                    <div className="w-full py-2.5 bg-emerald-50/80 text-emerald-700 border border-emerald-200/60 text-[10px] font-black rounded-full text-center uppercase tracking-widest flex items-center justify-center gap-1.5 shadow-[0_2px_8px_rgba(16,185,129,0.06)]">
+                        <CheckCircle2 className="w-3 h-3" /> COMPLETED
+                    </div>
+                ) : (
+                    <Link
+                        to={`/safai-yatra/day/${day.day}`}
+                        className="w-full py-2.5 bg-slate-900 text-white text-[10px] font-bold rounded-full text-center uppercase tracking-widest hover:bg-slate-800 transition-colors shadow-md"
+                    >
+                        Register
+                    </Link>
+                )}
+            </div>
         </div>
     </div>
 );

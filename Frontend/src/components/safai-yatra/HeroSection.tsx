@@ -7,7 +7,7 @@ import safaiYatraLogo from "@/assets/safai-yatra-logo.jpg";
 
 const HeroSection = () => {
     return (
-        <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
+        <section className="relative min-h-screen flex items-center justify-center overflow-hidden pb-16 md:pb-24">
             {/* Background Image & Overlay */}
             <div className="absolute inset-0 z-0">
                 <img
@@ -19,7 +19,7 @@ const HeroSection = () => {
             </div>
 
             <div className="container relative z-10 px-4 mx-auto text-white flex flex-col items-center text-center">
-                <div className="max-w-4xl pt-6 md:pt-20 flex flex-col items-center">
+                <div className="max-w-4xl pt-12 md:pt-24 flex flex-col items-center">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -40,18 +40,20 @@ const HeroSection = () => {
                             initial={{ opacity: 0, scale: 0.9 }}
                             animate={{ opacity: 1, scale: 1 }}
                             transition={{ duration: 0.5, delay: 0.4 }}
-                            className="mb-8 px-6 py-4 bg-emerald-500/20 backdrop-blur-lg border border-emerald-500/30 rounded-3xl flex flex-col md:flex-row items-center gap-4 shadow-[0_8px_32px_rgba(16,185,129,0.15)] ring-1 ring-emerald-500/10"
+                            className="mb-6 px-4 py-2.5 sm:px-6 sm:py-4 bg-emerald-500/20 backdrop-blur-lg border border-emerald-500/30 rounded-full sm:rounded-3xl flex flex-row items-center justify-center gap-2 sm:gap-4 shadow-[0_8px_32px_rgba(16,185,129,0.15)] ring-1 ring-emerald-500/10 max-w-full overflow-hidden"
                         >
-                            <div className="flex items-center gap-3">
-                                <div className="flex h-4 w-4 relative">
+                            <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+                                <div className="flex h-3 w-3 sm:h-4 sm:w-4 relative">
                                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                                    <span className="relative inline-flex rounded-full h-4 w-4 bg-emerald-500"></span>
+                                    <span className="relative inline-flex rounded-full h-3 w-3 sm:h-4 sm:w-4 bg-emerald-500"></span>
                                 </div>
-                                <span className="text-emerald-400 font-black text-xl md:text-2xl uppercase tracking-[0.02em] font-display">11 Days Completed!</span>
+                                <span className="text-emerald-400 font-black text-[10px] min-[400px]:text-xs sm:text-lg md:text-2xl uppercase tracking-[0.02em] font-display whitespace-nowrap">
+                                    12 Days Completed!
+                                </span>
                             </div>
-                            <div className="h-6 w-[2px] bg-emerald-500/20 hidden md:block" />
-                            <p className="text-emerald-50 font-semibold text-sm md:text-lg tracking-tight">
-                                We are proud to announce the successful completion of 11 days of Safai Yatra.
+                            <div className="h-4 sm:h-6 w-[2px] bg-emerald-500/20 shrink-0" />
+                            <p className="text-emerald-50 font-semibold text-[9px] min-[400px]:text-[11px] sm:text-base md:text-lg tracking-tight whitespace-nowrap">
+                                We are proud to announce the successful completion of 12 days of Safai Yatra.
                             </p>
                         </motion.div>
 
@@ -73,7 +75,7 @@ const HeroSection = () => {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: 0.2 }}
-                        className="mb-8 md:mb-10 text-[13px] min-[375px]:text-sm sm:text-xl font-medium md:text-2xl text-slate-200 lg:text-3xl max-w-3xl whitespace-nowrap w-full text-center flex items-center justify-center"
+                        className="mb-6 md:mb-8 text-[13px] min-[375px]:text-sm sm:text-xl font-medium md:text-2xl text-slate-200 lg:text-3xl max-w-3xl whitespace-nowrap w-full text-center flex items-center justify-center"
                     >
                         <span className="text-orange-400">22 Days</span>
                         <span className="mx-1.5 sm:mx-3">•</span>
@@ -86,7 +88,7 @@ const HeroSection = () => {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: 0.3 }}
-                        className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center w-full sm:w-auto px-6 sm:px-0"
+                        className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center w-full sm:w-auto px-6 sm:px-0 relative -top-2"
                     >
                         <Link
                             to="/safai-yatra/register"
