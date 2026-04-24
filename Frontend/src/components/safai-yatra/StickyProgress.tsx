@@ -30,13 +30,13 @@ const StickyProgress = () => {
     // Total waste collected calculation
     const totalWasteKg = safaiJourneyData.reduce((sum, day) => sum + (day.wasteCollectedKg || 0), 0);
 
-    // Manual override to 60% as requested by USER
-    const completionPercent = 60;
+    // Manual override to 65% as requested by USER
+    const completionPercent = 65;
 
     const stats = {
-        daysCompleted: 60, // Hardcoded to 60 as per request
+        daysCompleted: 65, // Hardcoded to 65 as per request
         totalDays: 100,
-        wasteCollected: "4100 KG",
+        wasteCollected: "4500 KG",
     };
 
     return (

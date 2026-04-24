@@ -33,8 +33,8 @@ const SafaiYatra = () => {
                 />
                 <meta name="keywords" content="Safai Yatra 2026, Mumbai Cleanup, Beach Cleanup Mumbai, Environmental Movement, NGO Cleanup Drive" />
                 <link rel="canonical" href="https://www.gcfindia.in/safai-yatra" />
-                <meta property="og:title" content="Safai Yatra" />
-                <meta property="og:description" content="A citywide movement for environmental responsibility." />
+                <meta property="og:title" content="Safai Yatra - Environmental Movement | Gully Classes Foundation" />
+                <meta property="og:description" content="Join the Safai Yatra, a citywide movement for environmental responsibility across 22 days, 22 locations, and 22 cleanups in Mumbai." />
                 <meta property="og:site_name" content="Gully Classes Foundation" />
                 <meta property="og:type" content="website" />
                 <meta property="og:url" content="https://www.gcfindia.in/safai-yatra" />
@@ -44,8 +44,8 @@ const SafaiYatra = () => {
 
                 <meta name="twitter:card" content="summary_large_image" />
                 <meta name="twitter:site" content="@gullyclasses" />
-                <meta name="twitter:title" content="Safai Yatra" />
-                <meta name="twitter:description" content="A citywide movement for environmental responsibility." />
+                <meta name="twitter:title" content="Safai Yatra - Environmental Movement | Gully Classes Foundation" />
+                <meta name="twitter:description" content="Join the Safai Yatra, a citywide movement for environmental responsibility across 22 days, 22 locations, and 22 cleanups in Mumbai." />
                 <meta name="twitter:image" content="https://www.gcfindia.in/assets/safai-yatra-preview.jpg" />
                 <script type="application/ld+json">
                     {`
