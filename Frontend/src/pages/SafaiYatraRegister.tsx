@@ -10,6 +10,7 @@ import { safaiJourneyData } from "@/data/safaiJourneyData";
 import { useToast } from "@/hooks/use-toast";
 import { getApiUrl } from "@/lib/api";
 import heroImg from "@/assets/beach-cleanup-group.jpg";
+import SafaiEventCard from "@/components/safai-yatra/SafaiEventCard";
 
 const SafaiYatraRegister = () => {
     const { dayNumber } = useParams();
@@ -275,14 +276,28 @@ const SafaiYatraRegister = () => {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.5 }}
                     >
-                        <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-4 font-display">
-                            Register for{" "}
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-emerald-400">
-                                Safai Yatra
-                            </span>
-                        </h1>
-                        <p className="text-lg md:text-xl text-slate-300 max-max-2xl mx-auto">
-                            Join thousands of volunteers in the biggest environmental movement across Mumbai, Navi Mumbai, and Thane.
+                        {selectedDayInfo ? (
+                            <>
+                                <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-orange-500/20 backdrop-blur-md rounded-full border border-orange-500/30 mb-6 text-orange-400 font-black text-xs uppercase tracking-[0.2em]">
+                                    <Calendar className="w-4 h-4" />
+                                    Day {selectedDayInfo.day} Mission
+                                </div>
+                                <h1 className="text-4xl md:text-6xl lg:text-7xl font-black tracking-tight mb-4 font-display leading-none">
+                                    {selectedDayInfo.locationName}
+                                </h1>
+                            </>
+                        ) : (
+                            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-4 font-display">
+                                Register for{" "}
+                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-emerald-400">
+                                    Safai Yatra
+                                </span>
+                            </h1>
+                        )}
+                        <p className="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto font-medium">
+                            {selectedDayInfo 
+                                ? `Join the biggest environmental movement at ${selectedDayInfo.locationName} for a cleaner city.`
+                                : "Join thousands of volunteers in the biggest environmental movement across Mumbai, Navi Mumbai, and Thane."}
                         </p>
                     </motion.div>
                 </div>
@@ -513,7 +528,7 @@ const SafaiYatraRegister = () => {
                                         ) : (
                                             <>
                                                 <Users className="w-5 h-5" />
-                                                Register as Volunteer
+                                                {formData.day ? `Join Day ${formData.day} Drive` : "Join the Movement"}
                                             </>
                                         )}
                                     </button>
@@ -530,64 +545,7 @@ const SafaiYatraRegister = () => {
                         >
                             {/* Selected Location Card */}
                             {selectedDayInfo && (
-                                <div className="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
-                                    <div className="flex items-center gap-2 mb-4">
-                                        <div className="w-10 h-10 bg-orange-100 rounded-xl flex items-center justify-center">
-                                            <MapPin className="w-5 h-5 text-orange-600" />
-                                        </div>
-                                        <div>
-                                            <h3 className="font-bold text-slate-900 uppercase tracking-tight">
-                                                {selectedDayInfo.locationName}
-                                            </h3>
-                                            <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">
-                                                Day {selectedDayInfo.day} Cleanup
-                                            </p>
-                                        </div>
-                                    </div>
-                                    <div className="space-y-3 text-sm mb-4">
-                                        <div className="flex justify-between py-2 border-b border-slate-100">
-                                            <span className="text-slate-500 font-medium">Date</span>
-                                            <span className="font-bold text-slate-900">
-                                                {selectedDayInfo.date}
-                                            </span>
-                                        </div>
-                                        <div className="flex justify-between py-2 border-b border-slate-100">
-                                            <span className="text-slate-500 font-medium">Type</span>
-                                            <span className="font-bold text-slate-900">
-                                                {selectedDayInfo.category}
-                                            </span>
-                                        </div>
-                                        <div className="flex justify-between py-2 border-b border-slate-100">
-                                            <span className="text-slate-500 font-medium">Partner</span>
-                                            <span className="font-bold text-slate-900">
-                                                {selectedDayInfo.partner}
-                                            </span>
-                                        </div>
-                                    </div>
-
-                                    {/* Action Buttons */}
-                                    <div className="pt-4 border-t border-slate-100 space-y-3">
-                                        <h4 className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-3">Location Tools</h4>
-                                        <a
-                                            href={selectedDayInfo.locationLink || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${selectedDayInfo.locationName}, Mumbai, Maharashtra, India`)}`}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="w-full py-3 px-4 bg-orange-50 hover:bg-orange-100 text-orange-600 font-black text-xs rounded-xl transition-all flex items-center justify-center gap-2 border border-orange-100 uppercase tracking-wider"
-                                        >
-                                            <MapPin className="w-4 h-4" />
-                                            Open Map Location
-                                        </a>
-                                        <a
-                                            href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${selectedDayInfo.locationName}, Mumbai, Maharashtra, India`)}`}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="w-full py-3 px-4 border-2 border-slate-100 hover:border-orange-200 hover:bg-slate-50 text-slate-700 font-black text-xs rounded-xl transition-all flex items-center justify-center gap-2 uppercase tracking-wider"
-                                        >
-                                            <Navigation className="w-4 h-4" />
-                                            Get Directions
-                                        </a>
-                                    </div>
-                                </div>
+                                <SafaiEventCard dayData={selectedDayInfo} />
                             )}
 
                             {/* Why Join Card */}
