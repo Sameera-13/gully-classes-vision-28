@@ -53,7 +53,7 @@ const HeroSection = () => {
                             </div>
                             <div className="h-4 sm:h-6 w-[2px] bg-emerald-500/20 shrink-0" />
                             <p className="text-emerald-50 font-semibold text-[9px] min-[400px]:text-[11px] sm:text-base md:text-lg tracking-tight whitespace-nowrap">
-                                We are proud to announce the successful completion of 15 days of Safai Yatra.
+                                 15 Days Successful! Join us Tomorrow at Kurla Railway Track.
                             </p>
                         </motion.div>
 
