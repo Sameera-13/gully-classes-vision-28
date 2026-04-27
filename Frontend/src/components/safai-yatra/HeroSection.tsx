@@ -48,12 +48,12 @@ const HeroSection = () => {
                                     <span className="relative inline-flex rounded-full h-3 w-3 sm:h-4 sm:w-4 bg-emerald-500"></span>
                                 </div>
                                 <span className="text-emerald-400 font-black text-[10px] min-[400px]:text-xs sm:text-lg md:text-2xl uppercase tracking-[0.02em] font-display whitespace-nowrap">
-                                    15 Days Completed!
+                                    16 Days Completed!
                                 </span>
                             </div>
                             <div className="h-4 sm:h-6 w-[2px] bg-emerald-500/20 shrink-0" />
                             <p className="text-emerald-50 font-semibold text-[9px] min-[400px]:text-[11px] sm:text-base md:text-lg tracking-tight whitespace-nowrap">
-                                 15 Days Successful! Join us Tomorrow at Kurla Railway Track.
+                                 16 Days Successful! Join us Tomorrow at Wadala.
                             </p>
                         </motion.div>
 
