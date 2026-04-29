@@ -36,7 +36,7 @@ const StickyProgress = () => {
     const stats = {
         daysCompleted: 82, // Updated to 82 as per Day 18 completion
         totalDays: 100,
-        wasteCollected: "6250 KG",
+        wasteCollected: "6550 KG",
     };
 
     return (
