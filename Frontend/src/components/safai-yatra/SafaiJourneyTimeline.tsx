@@ -426,18 +426,7 @@ const Card = ({ day }: { day: SafaiJourneyDay }) => {
                         </div>
                     )}
 
-                    {day.status === 'completed' && (
-                        <div className="px-2 mt-2.5 grid grid-cols-2 gap-2">
-                            <div className="bg-emerald-50/50 p-1.5 rounded-xl border border-emerald-100/50 flex flex-col items-center">
-                                <span className="text-[9px] font-bold text-emerald-800/60 uppercase tracking-wider">Volunteers</span>
-                                <span className="text-[14px] font-black text-emerald-700 leading-none mt-1">{day.volunteers}+</span>
-                            </div>
-                            <div className="bg-orange-50/50 p-1.5 rounded-xl border border-orange-100/50 flex flex-col items-center">
-                                <span className="text-[9px] font-bold text-orange-810/60 uppercase tracking-wider">Garbage</span>
-                                <span className="text-[14px] font-black text-orange-700 leading-none mt-1">{day.wasteCollectedKg}kg</span>
-                            </div>
-                        </div>
-                    )}
+
                 </div>
 
                 {/* ── BOTTOM SECTION: Action button (Compact) ── */}

@@ -4,8 +4,13 @@ import { Link } from "react-router-dom";
 import heroImg from "@/assets/beach-cleanup-group.jpg";
 
 import safaiYatraLogo from "@/assets/safai-yatra-logo.jpg";
+import { safaiJourneyData } from "@/data/safaiJourneyData";
 
 const HeroSection = () => {
+    // Calculate total volunteers and total waste collected from all completed days
+    const totalVolunteers = safaiJourneyData.reduce((sum, day) => sum + (day.volunteers || 0), 0);
+    const totalWasteKg = safaiJourneyData.reduce((sum, day) => sum + (day.wasteCollectedKg || 0), 0);
+
     return (
         <section className="relative min-h-screen flex items-center justify-center overflow-hidden pb-16 md:pb-24">
             {/* Background Image & Overlay */}
@@ -48,12 +53,12 @@ const HeroSection = () => {
                                     <span className="relative inline-flex rounded-full h-3 w-3 sm:h-4 sm:w-4 bg-emerald-500"></span>
                                 </div>
                                 <span className="text-emerald-400 font-black text-[10px] min-[400px]:text-xs sm:text-lg md:text-2xl uppercase tracking-[0.02em] font-display whitespace-nowrap">
-                                    21 Days Completed!
+                                    22 Days Completed!
                                 </span>
                             </div>
                             <div className="h-4 sm:h-6 w-[2px] bg-emerald-500/20 shrink-0" />
                             <p className="text-emerald-50 font-semibold text-[9px] min-[400px]:text-[11px] sm:text-base md:text-lg tracking-tight whitespace-nowrap">
-                                 21 Days Successful! Tomorrow is the LAST DAY—Join us at Carter Road!
+                                 22 Days Successful! Thank you for joining us on this amazing journey!
                             </p>
                         </motion.div>
 
@@ -75,13 +80,15 @@ const HeroSection = () => {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: 0.2 }}
-                        className="mb-6 md:mb-8 text-[13px] min-[375px]:text-sm sm:text-xl font-medium md:text-2xl text-slate-200 lg:text-3xl max-w-3xl whitespace-nowrap w-full text-center flex items-center justify-center"
+                        className="mb-6 md:mb-8 text-[13px] min-[375px]:text-sm sm:text-xl font-medium md:text-2xl text-slate-200 lg:text-3xl max-w-5xl flex-wrap justify-center flex items-center gap-x-3 gap-y-2 text-center"
                     >
                         <span className="text-orange-400">22 Days</span>
-                        <span className="mx-1.5 sm:mx-3">•</span>
+                        <span className="hidden sm:inline-block text-slate-400">•</span>
                         <span className="text-cyan-400">22 Locations</span>
-                        <span className="mx-1.5 sm:mx-3">•</span>
-                        <span className="text-emerald-400">22 Cleanups</span>
+                        <span className="hidden sm:inline-block text-slate-400">•</span>
+                        <span className="text-emerald-400">{totalVolunteers} Volunteers</span>
+                        <span className="hidden sm:inline-block text-slate-400">•</span>
+                        <span className="text-pink-400">{totalWasteKg} KG Waste</span>
                     </motion.p>
 
                     <motion.div

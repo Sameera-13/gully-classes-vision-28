@@ -73,22 +73,7 @@ const SelectedDayPanel = ({ day, onClose }: { day: SafaiJourneyDay; onClose: () 
                     </p>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3 mb-1">
-                    <div className="bg-emerald-50/50 p-4 rounded-2xl border border-emerald-100 flex flex-col justify-between">
-                        <div>
-                            <Users className="w-4.5 h-4.5 text-emerald-600 mb-1.5" />
-                            <p className="text-[10px] text-emerald-800/60 font-black uppercase tracking-wider mb-1">Volunteers</p>
-                        </div>
-                        <p className="text-2xl font-black text-emerald-700 tabular-nums leading-none">{day.volunteers || '--'}</p>
-                    </div>
-                    <div className="bg-orange-50/50 p-4 rounded-2xl border border-orange-100 flex flex-col justify-between">
-                        <div>
-                            <Trash2 className="w-4.5 h-4.5 text-orange-600 mb-1.5" />
-                            <p className="text-[10px] text-orange-800/60 font-black uppercase tracking-wider mb-1">Waste Goal</p>
-                        </div>
-                        <p className="text-2xl font-black text-orange-700 tabular-nums leading-none">TBD</p>
-                    </div>
-                </div>
+
 
                 {day.status === 'upcoming' && (
                     <Link
