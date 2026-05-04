@@ -45,14 +45,14 @@ const ImpactStats = () => {
     useEffect(() => {
         const fetchStats = async () => {
             try {
-                const total = await fetchTotalVolunteerCount();
-                setVolunteerCount(total);
+                // Hardcode volunteer count to 1500+ as requested
+                setVolunteerCount(1500 as any);
 
                 // Sync with DOM elements for instant header updates
                 const topEl = document.getElementById('vol-count-top');
                 const mainEl = document.getElementById('vol-count-main');
-                if (topEl) topEl.innerText = total.toString();
-                if (mainEl) mainEl.innerText = total.toString();
+                if (topEl) topEl.innerText = "1500+";
+                if (mainEl) mainEl.innerText = "1500+";
             } catch (error) {
                 console.error("Error fetching Safai Yatra stats:", error);
             }
@@ -78,15 +78,16 @@ const ImpactStats = () => {
                     </p>
                 </div>
 
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
                     <StatCounter end={22} label="Locations" suffix="+" duration={1.5} />
                     <StatCounter end={25} label="Partner NGOs" suffix="+" duration={2} />
                     <StatCounter end={30} label="Influencers" duration={2} />
                     <StatCounter end={22} label="Days Drive" duration={1.5} />
                     <div className="relative">
-                        <StatCounter end={volunteerCount || 53} label="Volunteers" suffix="+" duration={2.5} />
-                        <span id="vol-count-main" className="sr-only text-transparent opacity-0 pointer-events-none">{volunteerCount}</span>
+                        <StatCounter end={1500} label="Volunteers" suffix="+" duration={2.5} />
+                        <span id="vol-count-main" className="sr-only text-transparent opacity-0 pointer-events-none">1500+</span>
                     </div>
+                    <StatCounter end={12000} label="KG Waste" suffix="+" duration={2.5} />
                 </div>
             </div>
         </section>

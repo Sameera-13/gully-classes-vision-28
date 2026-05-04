@@ -8,8 +8,8 @@ import { safaiJourneyData } from "@/data/safaiJourneyData";
 
 const HeroSection = () => {
     // Calculate total volunteers and total waste collected from all completed days
-    const totalVolunteers = safaiJourneyData.reduce((sum, day) => sum + (day.volunteers || 0), 0);
-    const totalWasteKg = safaiJourneyData.reduce((sum, day) => sum + (day.wasteCollectedKg || 0), 0);
+    const totalVolunteers = "1500+";
+    const totalWasteKg = "12000";
 
     return (
         <section className="relative min-h-screen flex items-center justify-center overflow-hidden pb-16 md:pb-24">

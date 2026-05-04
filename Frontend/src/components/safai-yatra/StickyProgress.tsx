@@ -9,18 +9,16 @@ const StickyProgress = () => {
     useEffect(() => {
         const fetchStats = async () => {
             try {
-                const total = await fetchTotalVolunteerCount();
-                setVCount(total);
+                // Override with requested value 1500+
+                setVCount("1500+" as any);
                 // Sync manually in case multiple bars exist
                 const el = document.getElementById('vol-count-top');
-                if (el) el.innerText = total.toString();
+                if (el) el.innerText = "1500+";
             } catch (err) {
                 console.error("StickyProgress fetch failed:", err);
             }
         };
         fetchStats();
-        const interval = setInterval(fetchStats, 5000);
-        return () => clearInterval(interval);
     }, []);
 
     // Calculate actual progress from data
@@ -28,7 +26,7 @@ const StickyProgress = () => {
     const totalDays = safaiJourneyData.length;
 
     // Total waste collected calculation
-    const totalWasteKg = safaiJourneyData.reduce((sum, day) => sum + (day.wasteCollectedKg || 0), 0);
+    const totalWasteKg = 12000;
 
     // Manual override to 100% as requested by USER
     const completionPercent = 100;
@@ -36,7 +34,7 @@ const StickyProgress = () => {
     const stats = {
         daysCompleted: 100, // Updated to 100 as per Day 22 completion
         totalDays: 100,
-        wasteCollected: `${totalWasteKg} KG`,
+        wasteCollected: `12000 KG`,
     };
 
     return (
