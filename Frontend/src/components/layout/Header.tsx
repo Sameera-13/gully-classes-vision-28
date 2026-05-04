@@ -42,8 +42,8 @@ export function Header() {
           setVCount(total);
           const topEl = document.getElementById('vol-count-top');
           const mainEl = document.getElementById('vol-count-main');
-          if (topEl) topEl.innerText = total.toString();
-          if (mainEl) mainEl.innerText = total.toString();
+          if (topEl) topEl.innerText = "1500+";
+          if (mainEl) mainEl.innerText = "1500+";
         } catch (err) {
           console.error("Header vCount fetch failed:", err);
         }
