@@ -79,7 +79,7 @@ const ImpactStats = () => {
                 </div>
 
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-                    <StatCounter end={22} label="Locations" suffix="+" duration={1.5} />
+                    <StatCounter end={22} label="Locations" duration={1.5} />
                     <StatCounter end={22} label="Days Drive" duration={1.5} />
                     <div className="relative">
                         <StatCounter end={1500} label="Volunteers" suffix="+" duration={2.5} />
