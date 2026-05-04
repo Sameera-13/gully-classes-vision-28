@@ -78,16 +78,18 @@ const ImpactStats = () => {
                     </p>
                 </div>
 
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
                     <StatCounter end={22} label="Locations" suffix="+" duration={1.5} />
-                    <StatCounter end={25} label="Partner NGOs" suffix="+" duration={2} />
-                    <StatCounter end={30} label="Influencers" duration={2} />
                     <StatCounter end={22} label="Days Drive" duration={1.5} />
                     <div className="relative">
                         <StatCounter end={1500} label="Volunteers" suffix="+" duration={2.5} />
                         <span id="vol-count-main" className="sr-only text-transparent opacity-0 pointer-events-none">1500+</span>
                     </div>
                     <StatCounter end={12000} label="KG Waste" suffix="+" duration={2.5} />
+                    <StatCounter end={43} label="Organisations" duration={2} />
+                    <StatCounter end={36} label="NGO Partners" duration={2} />
+                    <StatCounter end={7} label="Educational Institutions" duration={2} />
+                    <StatCounter end={10} label="Influencers" suffix="+" duration={2} />
                 </div>
             </div>
         </section>
