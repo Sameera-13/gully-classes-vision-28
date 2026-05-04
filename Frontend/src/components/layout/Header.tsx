@@ -59,13 +59,6 @@ export function Header() {
     <header
       className={`sticky top-0 left-0 right-0 z-[100] transition-all duration-300 shadow-md bg-white`}
     >
-      {/* Topmost Volunteer Counter Bar - Visible on Home and Safai Yatra Page */}
-      {(location.pathname === '/safai-yatra' || location.pathname === '/') && (
-        <div className="bg-slate-900 text-white py-1 md:py-1.5 border-b border-slate-800 text-[10px] md:text-xs font-bold tracking-[0.2em] flex justify-center items-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
-          VOLUNTEERS <span id="vol-count-top" className="text-orange-400">{vCount}</span>
-        </div>
-      )}
 
       {/* Top Section: Logo */}
       <div className="bg-white py-3 md:py-4 border-b border-gray-100">
