@@ -295,7 +295,11 @@ export default function Donate() {
         const { data, error } = await supabase.functions.invoke('payment', {
           body: {
             action: 'create-order',
-            amount: parseInt(amount.toString())
+            amount: parseInt(amount.toString()),
+            is_zakat: isZakat,
+            purpose: donationType,
+            subtype: searchParams.get("subtype") || null,
+            donor_name: donorDetails.fullName
           }
         });
 
@@ -336,9 +340,12 @@ export default function Donate() {
               amount: parseInt(amount.toString()),
               donor_details: {
                 ...donorDetails,
-                frequency: paymentFrequency
+                frequency: paymentFrequency,
+                purpose: donationType,
+                subtype: searchParams.get("subtype") || null
               },
-              is_zakat: isZakat
+              is_zakat: isZakat,
+              purpose: donationType
             };
 
             const { data: verifyData, error: verifyError } = await supabase.functions.invoke('payment', {

@@ -65,7 +65,13 @@ Deno.serve(async (req) => {
                     amount: Math.round(amount * 100), // Ensure integer paisa
                     currency: "INR",
                     receipt: "receipt_" + Math.random().toString(36).substring(7),
-                    payment_capture: 1
+                    payment_capture: 1,
+                    notes: {
+                        is_zakat: payload.is_zakat || false,
+                        purpose: payload.purpose || "General",
+                        subtype: payload.subtype || null,
+                        donor_name: payload.donor_name || "Unknown"
+                    }
                 })
             });
 
@@ -131,13 +137,15 @@ Deno.serve(async (req) => {
                 razorpay_subscription_id,
                 amount,
                 donor_details,
-                is_zakat
+                is_zakat,
+                purpose
             } = payload;
 
             const body = razorpay_subscription_id
                 ? `${razorpay_payment_id}|${razorpay_subscription_id}`
                 : `${razorpay_order_id}|${razorpay_payment_id}`;
-
+// ... (rest of signature logic)
+// I'll just replace the whole section for clarity and to include the DB insert update
             const encoder = new TextEncoder();
             const keyData = encoder.encode(RAZORPAY_SECRET);
             const key = await crypto.subtle.importKey(
@@ -175,6 +183,8 @@ Deno.serve(async (req) => {
                         donor_address: donor_details.address || "",
                         donor_pan: donor_details.pan || "",
                         is_zakat: !!is_zakat,
+                        purpose: purpose || (is_zakat ? "Zakat" : "General"),
+                        subtype: donor_details.subtype || null,
                         notes: donor_details
                     });
 
