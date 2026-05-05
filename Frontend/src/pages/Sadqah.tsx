@@ -26,14 +26,6 @@ const causes = [
     icon: <BookOpen className="w-5 h-5" />
   },
   {
-    title: "Water for Villages",
-    description: "Install handpumps and clean drinking water facilities in remote areas.",
-    image: "https://images.unsplash.com/photo-1541888040224-1779fb609758?w=800&q=80",
-    goal: 75000,
-    raised: 60000,
-    icon: <Droplets className="w-5 h-5" />
-  },
-  {
     title: "Medical Emergency",
     description: "Support critical medical treatments for those who cannot afford hospital bills.",
     image: "https://images.unsplash.com/photo-1516549655169-df83a0774514?w=800&q=80",
