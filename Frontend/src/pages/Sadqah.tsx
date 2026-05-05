@@ -22,7 +22,9 @@ import {
   Wallet,
   HandHeart,
   TrendingUp,
-  Star
+  Star,
+  Truck,
+  ClipboardCheck
 } from "lucide-react";
 import feedFamilies from "@/assets/feed-families.png";
 import { IslamicPatternBackground } from "@/components/zakat/IslamicPatternBackground";
@@ -407,6 +409,45 @@ export default function Sadqah() {
                   </div>
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 6. JOURNEY SECTION - AS REQUESTED */}
+        <section className="py-24 bg-white border-t border-slate-100">
+          <div className="container">
+            <div className="text-center max-w-2xl mx-auto mb-20">
+              <span className="text-emerald-600 font-bold uppercase tracking-widest text-xs mb-4 block">The Process</span>
+              <h2 className="text-4xl font-display font-bold text-slate-900 mb-6">Your Sadqah Journey</h2>
+              <div className="w-24 h-1 bg-emerald-100 mx-auto rounded-full" />
+            </div>
+
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-8 md:gap-4 items-start">
+              {[
+                { title: "Donate", desc: "You make a secure Sadqah contribution.", icon: Coins },
+                { title: "Verification", desc: "We identify eligible beneficiaries.", icon: ShieldCheck },
+                { title: "Allocation", desc: "Funds are allocated to specific programs.", icon: Users },
+                { title: "Distribution", desc: "Aid reaches those in need directly.", icon: Truck },
+                { title: "Impact Report", desc: "You receive an update on the impact.", icon: ClipboardCheck }
+              ].map((step, i) => (
+                <motion.div 
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.1 }}
+                  className="text-center group"
+                >
+                  <div className="mb-6 relative mx-auto w-20 h-20 md:w-24 md:h-24">
+                    <div className="absolute inset-0 bg-emerald-50 rounded-[2rem] border border-emerald-100/50 group-hover:scale-110 group-hover:bg-emerald-100 transition-all duration-500" />
+                    <div className="absolute inset-0 flex items-center justify-center text-emerald-600">
+                      <step.icon className="w-8 h-8 md:w-10 md:h-10" />
+                    </div>
+                  </div>
+                  <h3 className="font-bold text-lg text-slate-900 mb-2">{step.title}</h3>
+                  <p className="text-slate-500 text-sm leading-relaxed px-2">{step.desc}</p>
+                </motion.div>
+              ))}
             </div>
           </div>
         </section>
