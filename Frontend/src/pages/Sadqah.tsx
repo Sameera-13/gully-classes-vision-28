@@ -133,13 +133,14 @@ export default function Sadqah() {
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                <Button 
-                  onClick={() => document.getElementById('donate-form')?.scrollIntoView({ behavior: 'smooth' })}
-                  size="lg"
-                  className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white text-lg px-10 py-7 rounded-full font-bold shadow-[0_0_30px_-5px_rgba(16,185,129,0.4)] transition-all transform hover:-translate-y-1 border border-emerald-500/50"
-                >
-                  Donate Sadqah <HandHeart className="ml-2 w-6 h-6" />
-                </Button>
+                <Link to="/donate?type=sadqah" className="w-full sm:w-auto">
+                  <Button 
+                    size="lg"
+                    className="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-lg px-10 py-7 rounded-full font-bold shadow-[0_0_30px_-5px_rgba(16,185,129,0.4)] transition-all transform hover:-translate-y-1 border border-emerald-500/50"
+                  >
+                    Donate Sadqah <HandHeart className="ml-2 w-6 h-6" />
+                  </Button>
+                </Link>
                 <Button 
                   variant="outline" 
                   onClick={() => document.getElementById('featured-causes')?.scrollIntoView({ behavior: 'smooth' })}
