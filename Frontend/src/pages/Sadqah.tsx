@@ -15,7 +15,7 @@ const causes = [
     description: "Provide monthly ration kits to families struggling to afford daily meals.",
     image: feedFamilies,
     goal: 50000,
-    raised: 35000,
+    raised: 0,
     icon: <Heart className="w-5 h-5" />
   },
   {
@@ -23,7 +23,7 @@ const causes = [
     description: "Sponsor education kits, fees, and school supplies for underprivileged kids.",
     image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&q=80",
     goal: 100000,
-    raised: 45000,
+    raised: 0,
     icon: <BookOpen className="w-5 h-5" />
   },
   {
@@ -31,7 +31,7 @@ const causes = [
     description: "Support critical medical treatments for those who cannot afford hospital bills.",
     image: "https://images.unsplash.com/photo-1516549655169-df83a0774514?w=800&q=80",
     goal: 150000,
-    raised: 25000,
+    raised: 0,
     icon: <Stethoscope className="w-5 h-5" />
   }
 ];
@@ -118,20 +118,20 @@ export default function Sadqah() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center text-center md:text-left">
               <div>
                 <p className="text-sm text-slate-500 font-medium uppercase tracking-wider mb-1">Total Raised</p>
-                <h3 className="text-3xl md:text-4xl font-bold text-emerald-800">₹1,25,000</h3>
+                <h3 className="text-3xl md:text-4xl font-bold text-emerald-800">₹0</h3>
               </div>
               
               <div className="flex flex-col justify-center">
                 <div className="flex justify-between text-sm mb-2 font-medium">
-                  <span className="text-emerald-700">62% Funded</span>
+                  <span className="text-emerald-700">0% Funded</span>
                   <span className="text-slate-500">Goal: ₹2,00,000</span>
                 </div>
-                <Progress value={62} className="h-3 bg-emerald-100" indicatorColor="bg-emerald-600" />
+                <Progress value={0} className="h-3 bg-emerald-100" indicatorColor="bg-emerald-600" />
               </div>
               
               <div className="md:text-right">
                 <p className="text-sm text-slate-500 font-medium uppercase tracking-wider mb-1">Generous Donors</p>
-                <h3 className="text-3xl md:text-4xl font-bold text-emerald-800">842</h3>
+                <h3 className="text-3xl md:text-4xl font-bold text-emerald-800">0</h3>
               </div>
             </div>
           </div>
