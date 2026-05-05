@@ -7,12 +7,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
 import { Heart, Droplets, BookOpen, Stethoscope, ArrowRight, ShieldCheck, PieChart, Users, CheckCircle2 } from "lucide-react";
+import feedFamilies from "@/assets/feed-families.png";
 
 const causes = [
   {
-    title: "Feed 100 Families",
+    title: "Feed Families",
     description: "Provide monthly ration kits to families struggling to afford daily meals.",
-    image: "https://images.unsplash.com/photo-1593113514676-5922ebfa88a8?w=800&q=80",
+    image: feedFamilies,
     goal: 50000,
     raised: 35000,
     icon: <Heart className="w-5 h-5" />
