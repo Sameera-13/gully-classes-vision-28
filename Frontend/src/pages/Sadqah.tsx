@@ -159,8 +159,8 @@ export default function Sadqah() {
           <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-slate-50 to-transparent z-20" />
         </section>
 
-        {/* 2. STATS SECTION - CLEAN CARDS */}
-        <section className="relative z-30 -mt-16 container px-4">
+        {/* 2. STATS SECTION - CLEAN OVERLAP CARDS */}
+        <section className="relative z-40 -mt-24 container px-4 pb-12">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
             {[
               { label: "Total Impact", value: "₹0", icon: TrendingUp, color: "emerald" },
@@ -173,14 +173,14 @@ export default function Sadqah() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="bg-white border border-slate-100 p-8 rounded-3xl shadow-xl flex items-center gap-6 group hover:shadow-2xl hover:border-emerald-100 transition-all cursor-default"
+                className="bg-white border border-slate-100 p-8 rounded-[2rem] shadow-[0_20px_50px_-15px_rgba(0,0,0,0.1)] flex items-center gap-6 group hover:shadow-[0_30px_60px_-15px_rgba(0,0,0,0.15)] transition-all duration-500"
               >
-                <div className={`p-4 rounded-2xl bg-${stat.color}-50 text-${stat.color}-600 group-hover:scale-110 transition-transform`}>
+                <div className={`w-16 h-16 shrink-0 rounded-2xl flex items-center justify-center transition-transform duration-500 group-hover:scale-110 bg-${stat.color}-50 text-${stat.color}-600`}>
                   <stat.icon className="w-8 h-8" />
                 </div>
                 <div>
-                  <p className="text-slate-400 text-sm font-medium uppercase tracking-wider mb-1">{stat.label}</p>
-                  <h3 className="text-3xl font-bold text-slate-900">{stat.value}</h3>
+                  <p className="text-slate-400 text-[10px] font-bold uppercase tracking-[0.2em] mb-1">{stat.label}</p>
+                  <h3 className="text-3xl font-black text-slate-900 font-display">{stat.value}</h3>
                 </div>
               </motion.div>
             ))}
