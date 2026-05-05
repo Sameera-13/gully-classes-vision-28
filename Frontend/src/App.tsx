@@ -23,6 +23,7 @@ import AnnualReport from "./pages/AnnualReport";
 import Awards from "./pages/Awards";
 import NotFound from "./pages/NotFound";
 import SafaiYatra from "./pages/SafaiYatra";
+import Sadqah from "./pages/Sadqah";
 import SafaiYatraRegister from "./pages/SafaiYatraRegister";
 import Login from "./pages/admin/Login";
 import AdminLayout from "./components/layout/AdminLayout";
@@ -75,6 +76,7 @@ const App = () => (
             <Route path="/internship" element={<Internship />} />
             <Route path="/donate" element={<Donate />} />
             <Route path="/zakat" element={<Zakat />} />
+            <Route path="/sadqah" element={<Sadqah />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogPostDetail />} />
             <Route path="/contact" element={<Contact />} />

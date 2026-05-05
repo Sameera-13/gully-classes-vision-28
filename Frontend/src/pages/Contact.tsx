@@ -85,9 +85,9 @@ export default function Contact() {
                                     <div>
                                         <h3 className="font-semibold text-lg mb-2">Our Location</h3>
                                         <p className="text-muted-foreground">
-                                            Behind Nagori Madina Sweets, Azad Nagar,
-                                            <br />
-                                            Ghatkopar West, Mumbai 400086
+                                            Behind Nagori Madina Sweets,<br />
+                                            Azad Nagar, Ghatkopar West,<br />
+                                            Mumbai 400086
                                         </p>
                                     </div>
                                 </CardContent>

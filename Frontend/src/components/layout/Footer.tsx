@@ -25,6 +25,8 @@ const getInvolved = [
   { name: "Volunteer", href: "/get-involved" },
   { name: "Partner With Us", href: "/partners" },
   { name: "Donate", href: "/donate" },
+  { name: "Zakat", href: "/zakat" },
+  { name: "Sadqah", href: "/sadqah" },
   { name: "Contact Us", href: "/contact" },
 ];
 
@@ -155,8 +157,9 @@ export function Footer() {
                   <MapPin className="w-6 h-6 text-secondary shrink-0 md:mt-1" />
                   <span className="text-primary-foreground/80 text-sm leading-relaxed font-medium">
                     Gully Classes Foundation,<br />
-                    Akbarlala Compound, Azad Nagar,<br />
-                    Ghatkopar West, Mumbai 400086
+                    Akbarlala Compound,<br />
+                    Azad Nagar, Ghatkopar West,<br />
+                    Mumbai 400086
                   </span>
                 </li>
                 <li className="flex flex-col md:flex-row items-center md:items-start gap-4">

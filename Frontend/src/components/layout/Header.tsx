@@ -119,10 +119,10 @@ export function Header() {
                 className="h-16 w-auto object-contain"
               />
             </Link>
-            <Link to="/zakat">
-              <Button className="gap-2 py-2 px-6 h-auto text-sm shadow-md hover:shadow-lg transition-all duration-300 bg-emerald-600 hover:bg-emerald-700 text-white border-none">
-                <HeartHandshake className="w-4 h-4" />
-                Zakat
+            <Link to="/sadqah">
+              <Button className="gap-2 py-2 px-6 h-auto text-sm shadow-md hover:shadow-lg transition-all duration-300 bg-emerald-700 hover:bg-emerald-800 text-white border-none">
+                <Heart className="w-4 h-4" />
+                Sadqah
               </Button>
             </Link>
             <Link to="/donate">
@@ -257,6 +257,13 @@ export function Header() {
                           >
                             <Phone className="w-4 h-4" />
                             Contact Us
+                          </Link>
+                          <Link
+                            to="/zakat"
+                            className="block px-4 py-2 text-sm text-gray-700 hover:bg-primary/5 hover:text-primary transition-colors flex items-center gap-2"
+                          >
+                            <HeartHandshake className="w-4 h-4" />
+                            Zakat
                           </Link>
                         </div>
                       </div>
@@ -434,6 +441,15 @@ export function Header() {
                               >
                                 Contact Us
                               </Link>
+                                <Link
+                                  to="/zakat"
+                                  className={`block w-full text-center px-4 py-2 text-sm rounded-lg transition-colors ${location.pathname === "/zakat"
+                                    ? "bg-white text-primary"
+                                    : "text-white/80 hover:bg-white/10"
+                                    }`}
+                                >
+                                  Zakat
+                                </Link>
                             </div>
                           </motion.div>
                         )}
@@ -455,10 +471,10 @@ export function Header() {
                   </Link>
                 )
               })}
-              <Link to="/zakat" className="block pt-4">
-                <Button className="w-full gap-2 bg-emerald-600 hover:bg-emerald-700 text-white border-none shadow-md">
-                  <HeartHandshake className="w-4 h-4" />
-                  Zakat
+              <Link to="/sadqah" className="block pt-2">
+                <Button className="w-full gap-2 bg-emerald-700 hover:bg-emerald-800 text-white border-none shadow-md">
+                  <Heart className="w-4 h-4" />
+                  Sadqah
                 </Button>
               </Link>
               <Link to="/donate" className="block pt-2">

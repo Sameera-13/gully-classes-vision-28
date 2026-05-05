@@ -3,6 +3,7 @@ import { Layout } from "@/components/layout/Layout";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
@@ -22,6 +23,7 @@ import {
   MapPin,
   Calendar,
   CheckCircle,
+  HeartHandshake,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -59,6 +61,15 @@ const opportunities = [
       "Help organize and execute fundraising events, awareness campaigns, and celebrations.",
     commitment: "Event-based",
     location: "Various",
+  },
+  {
+    icon: HeartHandshake,
+    title: "Zakat Contribution",
+    description:
+      "Fulfill your religious obligation and transform lives by contributing your Zakat to our education and community projects.",
+    commitment: "One-time or Periodic",
+    location: "Online / Bank Transfer",
+    href: "/zakat",
   },
 ];
 
@@ -157,6 +168,13 @@ export default function GetInvolved() {
                         {opportunity.location}
                       </div>
                     </div>
+                    {opportunity.href && (
+                      <Link to={opportunity.href} className="mt-6 block">
+                        <Button variant="outline" className="w-full group-hover:bg-primary group-hover:text-white transition-colors">
+                          Learn More & Contribute
+                        </Button>
+                      </Link>
+                    )}
                   </div>
                 </div>
               </motion.div>
