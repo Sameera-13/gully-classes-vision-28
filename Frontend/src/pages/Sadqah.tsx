@@ -132,10 +132,11 @@ export default function Sadqah() {
                 Your Sadqah is more than just a donation—it's a lifeline for families, a future for children, and a weight off the shoulders of the needy.
               </p>
               
-              <div className="flex flex-col sm:flex-row gap-6 justify-center items-center mt-12 mb-20">
+              <div className="flex flex-col sm:flex-row gap-6 justify-center items-center mt-12 mb-20 relative z-[999] pointer-events-auto">
                 <Link 
                   to="/donate?type=sadqah" 
-                  className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white text-lg px-12 py-5 rounded-full font-bold shadow-[0_20px_50px_-10px_rgba(16,185,129,0.5)] transition-all transform hover:-translate-y-1 border border-emerald-400/30 flex items-center justify-center gap-3 cursor-pointer relative z-50"
+                  className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white text-lg px-12 py-5 rounded-full font-bold shadow-[0_20px_50px_-10px_rgba(16,185,129,0.5)] transition-all transform hover:-translate-y-1 border border-emerald-400/30 flex items-center justify-center gap-3 cursor-pointer pointer-events-auto"
+                  style={{ pointerEvents: 'auto', isolation: 'isolate' }}
                 >
                   Donate Sadqah <HandHeart className="w-6 h-6" />
                 </Link>
@@ -148,7 +149,8 @@ export default function Sadqah() {
                       window.scrollTo({ top: y, behavior: 'smooth' });
                     }
                   }}
-                  className="w-full sm:w-auto text-white border border-white/20 bg-white/10 hover:bg-white/20 text-lg px-12 py-5 rounded-full font-semibold backdrop-blur-xl transition-all flex items-center justify-center gap-3 cursor-pointer relative z-50 hover:border-white/40"
+                  className="w-full sm:w-auto text-white border border-white/20 bg-white/10 hover:bg-white/20 text-lg px-12 py-5 rounded-full font-semibold backdrop-blur-xl transition-all flex items-center justify-center gap-3 cursor-pointer pointer-events-auto hover:border-white/40"
+                  style={{ pointerEvents: 'auto', isolation: 'isolate' }}
                 >
                   View Causes <ArrowRight className="w-5 h-5" />
                 </button>
