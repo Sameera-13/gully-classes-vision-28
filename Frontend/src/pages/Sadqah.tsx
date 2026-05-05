@@ -143,7 +143,14 @@ export default function Sadqah() {
                 </Link>
                 <Button 
                   variant="outline" 
-                  onClick={() => document.getElementById('featured-causes')?.scrollIntoView({ behavior: 'smooth' })}
+                  onClick={() => {
+                    const el = document.getElementById('featured-causes');
+                    if (el) {
+                      const yOffset = -80; // Adjusted for header height
+                      const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
+                      window.scrollTo({ top: y, behavior: 'smooth' });
+                    }
+                  }}
                   size="lg"
                   className="w-full sm:w-auto text-white border-white/20 bg-white/5 hover:bg-white/10 text-lg px-10 py-7 rounded-full font-semibold backdrop-blur-md transition-all"
                 >
