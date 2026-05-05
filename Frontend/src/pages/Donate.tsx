@@ -163,7 +163,7 @@ export default function Donate() {
   );
   const [customAmount, setCustomAmount] = useState("");
   const [paymentFrequency, setPaymentFrequency] = useState(
-    isZakat ? "One-time" : rawFreq === "monthly" ? "Monthly" : "One-time"
+    isZakat ? "One-time" : rawFreq === "daily" ? "Daily" : rawFreq === "monthly" ? "Monthly" : "One-time"
   );
 
   const handleTypeToggle = (type: string) => {
@@ -259,14 +259,14 @@ export default function Donate() {
     try {
       let order: any;
 
-      if (paymentFrequency === "Monthly") {
-        // Monthly Flow — use standard order with monthly frequency note
+      if (paymentFrequency === "Monthly" || paymentFrequency === "Daily") {
+        // Recurring Flow — use standard order with frequency note
         const { data, error } = await supabase.functions.invoke('payment', {
           body: {
             action: 'create-order',
             amount: parseInt(amount.toString()),
             notes: {
-              frequency: 'monthly',
+              frequency: paymentFrequency.toLowerCase(),
               is_zakat: isZakat,
               donor_name: donorDetails.fullName,
               donor_email: donorDetails.email
@@ -463,7 +463,7 @@ export default function Donate() {
                       Donation Frequency
                     </label>
                     <div className="flex p-1 bg-muted rounded-xl gap-1">
-                      {["Monthly", "One-time"].map((freq) => (
+                      {(isSadqah ? ["One-time", "Daily", "Monthly"] : ["One-time", "Monthly"]).map((freq) => (
                         <button
                           key={freq}
                           onClick={() => setPaymentFrequency(freq)}
