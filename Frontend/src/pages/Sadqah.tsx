@@ -94,16 +94,17 @@ export default function Sadqah() {
       </Helmet>
       
       <Layout>
-        {/* 1. HERO SECTION - LIGHT PREMIUM DESIGN */}
-        <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden bg-white">
+        {/* 1. HERO SECTION - DEEP GREEN PREMIUM DESIGN */}
+        <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden bg-emerald-950">
           <div className="absolute inset-0 z-0">
             <img 
               src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1600&q=80" 
               alt="Charity" 
-              className="w-full h-full object-cover object-center opacity-10"
+              className="w-full h-full object-cover object-center opacity-20 mix-blend-overlay"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-white via-white/80 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-emerald-950 via-emerald-950/80 to-transparent" />
           </div>
+          <IslamicPatternBackground />
           
           <div className="container relative z-20 px-4">
             <motion.div
@@ -116,18 +117,18 @@ export default function Sadqah() {
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.2, duration: 0.5 }}
-                className="inline-flex items-center gap-2 px-6 py-2.5 mb-8 text-sm font-bold tracking-widest text-emerald-700 uppercase bg-emerald-50 rounded-full border border-emerald-100 shadow-sm"
+                className="inline-flex items-center gap-2 px-6 py-2.5 mb-8 text-sm font-bold tracking-widest text-emerald-100 uppercase bg-emerald-900/40 rounded-full border border-emerald-500/30 backdrop-blur-md shadow-lg"
               >
                 <span className="font-arabic text-xl leading-none pt-1">صدقة جارية</span>
-                <span className="ml-2 border-l border-emerald-200 pl-3">Sadaqah Jariyah</span>
+                <span className="ml-2 border-l border-emerald-500/30 pl-3">Sadaqah Jariyah</span>
               </motion.div>
 
-              <h1 className="text-4xl md:text-7xl font-bold text-slate-900 mb-8 font-display leading-[1.1]">
+              <h1 className="text-4xl md:text-7xl font-bold text-white mb-8 font-display leading-[1.1] drop-shadow-2xl">
                 Small Acts. <br className="hidden md:block" />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-emerald-500 to-emerald-600">Infinite Blessings.</span>
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-200 via-emerald-100 to-emerald-200">Infinite Blessings.</span>
               </h1>
               
-              <p className="text-lg md:text-2xl text-slate-600 mb-12 font-light max-w-2xl mx-auto leading-relaxed">
+              <p className="text-lg md:text-2xl text-emerald-50/80 mb-12 font-light max-w-2xl mx-auto leading-relaxed">
                 Your Sadqah is more than just a donation—it's a lifeline for families, a future for children, and a weight off the shoulders of the needy.
               </p>
               
@@ -135,7 +136,7 @@ export default function Sadqah() {
                 <Button 
                   onClick={() => document.getElementById('donate-form')?.scrollIntoView({ behavior: 'smooth' })}
                   size="lg"
-                  className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white text-lg px-10 py-7 rounded-full font-bold shadow-xl shadow-emerald-200 transition-all transform hover:-translate-y-1"
+                  className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white text-lg px-10 py-7 rounded-full font-bold shadow-[0_0_30px_-5px_rgba(16,185,129,0.4)] transition-all transform hover:-translate-y-1 border border-emerald-500/50"
                 >
                   Donate Sadqah <HandHeart className="ml-2 w-6 h-6" />
                 </Button>
@@ -143,7 +144,7 @@ export default function Sadqah() {
                   variant="outline" 
                   onClick={() => document.getElementById('featured-causes')?.scrollIntoView({ behavior: 'smooth' })}
                   size="lg"
-                  className="w-full sm:w-auto text-emerald-700 border-emerald-200 bg-emerald-50/50 hover:bg-emerald-50 text-lg px-10 py-7 rounded-full font-semibold transition-all"
+                  className="w-full sm:w-auto text-white border-white/20 bg-white/5 hover:bg-white/10 text-lg px-10 py-7 rounded-full font-semibold backdrop-blur-md transition-all"
                 >
                   View Causes <ArrowRight className="ml-2 w-5 h-5" />
                 </Button>
