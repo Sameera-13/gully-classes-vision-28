@@ -132,29 +132,26 @@ export default function Sadqah() {
                 Your Sadqah is more than just a donation—it's a lifeline for families, a future for children, and a weight off the shoulders of the needy.
               </p>
               
-              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                <Button 
-                  onClick={() => navigate('/donate?type=sadqah')}
-                  size="lg"
-                  className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white text-lg px-10 py-7 rounded-full font-bold shadow-[0_0_30px_-5px_rgba(16,185,129,0.4)] transition-all transform hover:-translate-y-1 border border-emerald-500/50"
+              <div className="flex flex-col sm:flex-row gap-6 justify-center items-center mt-4">
+                <Link 
+                  to="/donate?type=sadqah" 
+                  className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white text-lg px-12 py-5 rounded-full font-bold shadow-[0_20px_50px_-10px_rgba(16,185,129,0.5)] transition-all transform hover:-translate-y-1 border border-emerald-400/30 flex items-center justify-center gap-3 cursor-pointer relative z-50"
                 >
-                  Donate Sadqah <HandHeart className="ml-2 w-6 h-6" />
-                </Button>
-                <Button 
-                  variant="outline" 
+                  Donate Sadqah <HandHeart className="w-6 h-6" />
+                </Link>
+                <button 
                   onClick={() => {
                     const el = document.getElementById('featured-causes');
                     if (el) {
-                      const yOffset = -80; // Adjusted for header height
+                      const yOffset = -100;
                       const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
                       window.scrollTo({ top: y, behavior: 'smooth' });
                     }
                   }}
-                  size="lg"
-                  className="w-full sm:w-auto text-white border-white/20 bg-white/5 hover:bg-white/10 text-lg px-10 py-7 rounded-full font-semibold backdrop-blur-md transition-all"
+                  className="w-full sm:w-auto text-white border border-white/20 bg-white/10 hover:bg-white/20 text-lg px-12 py-5 rounded-full font-semibold backdrop-blur-xl transition-all flex items-center justify-center gap-3 cursor-pointer relative z-50 hover:border-white/40"
                 >
-                  View Causes <ArrowRight className="ml-2 w-5 h-5" />
-                </Button>
+                  View Causes <ArrowRight className="w-5 h-5" />
+                </button>
               </div>
             </motion.div>
           </div>
