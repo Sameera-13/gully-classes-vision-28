@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -37,6 +37,7 @@ const causes = [
 ];
 
 export default function Sadqah() {
+  const navigate = useNavigate();
   const [sadaqahType, setSadaqahType] = useState<"nafl" | "wajib">("nafl");
   const [donationType, setDonationType] = useState<"one-time" | "monthly">("one-time");
   const [selectedAmount, setSelectedAmount] = useState<number | null>(1000);
@@ -90,10 +91,17 @@ export default function Sadqah() {
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button className="bg-amber-500 hover:bg-amber-600 text-emerald-950 text-lg px-8 py-6 rounded-full font-semibold transition-all hover:scale-105">
+                <Button 
+                  onClick={() => document.getElementById('donate-form')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="bg-amber-500 hover:bg-amber-600 text-emerald-950 text-lg px-8 py-6 rounded-full font-semibold transition-all hover:scale-105"
+                >
                   Donate Now
                 </Button>
-                <Button variant="outline" className="bg-white/10 hover:bg-white/20 text-white border-white/30 text-lg px-8 py-6 rounded-full font-semibold transition-all backdrop-blur-md">
+                <Button 
+                  variant="outline" 
+                  onClick={() => document.getElementById('featured-causes')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="bg-white/10 hover:bg-white/20 text-white border-white/30 text-lg px-8 py-6 rounded-full font-semibold transition-all backdrop-blur-md"
+                >
                   View Causes
                 </Button>
               </div>
@@ -130,7 +138,7 @@ export default function Sadqah() {
         </section>
 
         {/* 4. QUICK DONATION SECTION */}
-        <section className="py-20 bg-slate-50">
+        <section id="donate-form" className="py-20 bg-slate-50">
           <div className="container max-w-4xl">
             <div className="bg-white rounded-3xl shadow-xl overflow-hidden border border-emerald-100">
               <div className="bg-emerald-900 px-8 py-6 text-center">
@@ -204,7 +212,13 @@ export default function Sadqah() {
                   </div>
                 )}
 
-                <Button className="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-lg py-6 rounded-xl font-bold transition-all shadow-lg shadow-emerald-200">
+                <Button 
+                  onClick={() => {
+                    const amount = customAmount || selectedAmount;
+                    navigate(`/donate?amount=${amount}&type=sadqah&subtype=${sadaqahType}&frequency=${donationType}`);
+                  }}
+                  className="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-lg py-6 rounded-xl font-bold transition-all shadow-lg shadow-emerald-200"
+                >
                   Donate {selectedAmount ? `₹${selectedAmount}` : customAmount ? `₹${customAmount}` : ""} as {sadaqahType === "nafl" ? "Nafl" : "Wajib"} Sadaqah
                 </Button>
                 
@@ -218,7 +232,7 @@ export default function Sadqah() {
         </section>
 
         {/* 2. FEATURED CAUSES */}
-        <section className="py-20 bg-white">
+        <section id="featured-causes" className="py-20 bg-white">
           <div className="container">
             <div className="text-center max-w-2xl mx-auto mb-16">
               <span className="text-amber-500 font-semibold uppercase tracking-wider text-sm mb-2 block">Where It Goes</span>
@@ -254,7 +268,14 @@ export default function Sadqah() {
                       <Progress value={(cause.raised / cause.goal) * 100} className="h-2 bg-slate-100" indicatorColor="bg-amber-500" />
                     </div>
                     
-                    <Button variant="outline" className="w-full border-emerald-200 text-emerald-700 hover:bg-emerald-50 hover:text-emerald-800 font-semibold rounded-lg">
+                    <Button 
+                      onClick={() => {
+                        setSelectedAmount(cause.goal - cause.raised > 0 ? cause.goal - cause.raised : 1000);
+                        document.getElementById('donate-form')?.scrollIntoView({ behavior: 'smooth' });
+                      }}
+                      variant="outline" 
+                      className="w-full border-emerald-200 text-emerald-700 hover:bg-emerald-50 hover:text-emerald-800 font-semibold rounded-lg"
+                    >
                       Donate to Cause
                     </Button>
                   </div>
@@ -412,7 +433,10 @@ export default function Sadqah() {
             <p className="text-xl text-emerald-100 mb-10 font-light">
               Start your Sadqah journey today and bring light into someone's life.
             </p>
-            <Button className="bg-amber-500 hover:bg-amber-600 text-emerald-950 text-xl px-12 py-8 rounded-full font-bold transition-all hover:scale-105 shadow-xl shadow-amber-500/20">
+            <Button 
+              onClick={() => document.getElementById('donate-form')?.scrollIntoView({ behavior: 'smooth' })}
+              className="bg-amber-500 hover:bg-amber-600 text-emerald-950 text-xl px-12 py-8 rounded-full font-bold transition-all hover:scale-105 shadow-xl shadow-amber-500/20"
+            >
               Donate Now
             </Button>
           </div>
