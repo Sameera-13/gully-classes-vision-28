@@ -19,7 +19,7 @@ const causes = [
     icon: <Heart className="w-5 h-5" />
   },
   {
-    title: "Educate 50 Children",
+    title: "Educate Children",
     description: "Sponsor education kits, fees, and school supplies for underprivileged kids.",
     image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&q=80",
     goal: 100000,
