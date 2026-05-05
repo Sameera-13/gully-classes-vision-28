@@ -1,13 +1,31 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Link, useNavigate } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
-import { Heart, Droplets, BookOpen, Stethoscope, ArrowRight, ShieldCheck, PieChart, Users, CheckCircle2 } from "lucide-react";
+import { 
+  Heart, 
+  Droplets, 
+  BookOpen, 
+  Stethoscope, 
+  ArrowRight, 
+  ShieldCheck, 
+  Users, 
+  CheckCircle2, 
+  Coins, 
+  Quote, 
+  Info,
+  Calendar,
+  Wallet,
+  HandHeart,
+  TrendingUp,
+  Star
+} from "lucide-react";
 import feedFamilies from "@/assets/feed-families.png";
+import { IslamicPatternBackground } from "@/components/zakat/IslamicPatternBackground";
 
 const causes = [
   {
@@ -36,12 +54,20 @@ const causes = [
   }
 ];
 
+const impactTiers = [
+  { amount: 100, label: "Nutritious Meal", desc: "Provides 1 healthy meal to a hungry child." },
+  { amount: 500, label: "Family Support", desc: "Supports a family's needs for an entire week." },
+  { amount: 1000, label: "Child Education", desc: "Sponsors essential school supplies and fees." },
+  { amount: 5000, label: "Community Kit", desc: "Provides full ration kits for 5 families." }
+];
+
 export default function Sadqah() {
   const navigate = useNavigate();
   const [sadaqahType, setSadaqahType] = useState<"nafl" | "wajib">("nafl");
   const [donationType, setDonationType] = useState<"one-time" | "monthly">("one-time");
   const [selectedAmount, setSelectedAmount] = useState<number | null>(1000);
   const [customAmount, setCustomAmount] = useState<string>("");
+  const [activeTab, setActiveTab] = useState(0);
 
   const handleAmountClick = (amount: number) => {
     setSelectedAmount(amount);
@@ -53,231 +79,286 @@ export default function Sadqah() {
     setSelectedAmount(null);
   };
 
+  const handleNavigateToDonate = () => {
+    const amount = customAmount || selectedAmount;
+    navigate(`/donate?amount=${amount}&type=sadqah&subtype=${sadaqahType}&frequency=${donationType}`);
+  };
+
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-[#020617] selection:bg-amber-500/30 selection:text-amber-200">
       <Helmet>
-        <title>Sadqah Donation | Gully Classes Foundation</title>
-        <meta name="description" content="Give Sadqah and change lives. Support our causes to feed families, educate children, and bring hope." />
+        <title>Give Sadqah | Transform Lives | Gully Classes Foundation</title>
+        <meta name="description" content="Give Sadqah and change lives. Your contribution provides food, education, and medical support to those in need. 100% transparent impact." />
       </Helmet>
       
       <Layout>
-        {/* 1. HERO SECTION */}
-        <section className="relative h-[80vh] flex items-center justify-center overflow-hidden">
-          <div className="absolute inset-0">
-            <div className="absolute inset-0 bg-emerald-950/80 z-10" />
+        {/* 1. HERO SECTION - PREMIUM DESIGN */}
+        <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
+          <div className="absolute inset-0 z-0">
             <img 
               src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1600&q=80" 
               alt="Charity" 
-              className="w-full h-full object-cover object-center"
+              className="w-full h-full object-cover object-center opacity-40 mix-blend-luminosity"
             />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#020617] via-[#020617]/80 to-transparent" />
           </div>
+          <IslamicPatternBackground />
           
-          <div className="container relative z-20 text-center px-4 md:px-0">
+          <div className="container relative z-20 px-4">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
-              className="max-w-4xl mx-auto"
+              className="max-w-4xl mx-auto text-center"
             >
-              <div className="inline-block mb-6 px-4 py-1.5 bg-amber-500/20 border border-amber-400/50 rounded-full backdrop-blur-sm">
-                <span className="text-amber-400 font-medium tracking-wide uppercase text-sm">Sadaqah Jariyah</span>
-              </div>
-              <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 font-display leading-tight">
-                Give Sadqah. <br className="hidden md:block" />
-                <span className="text-amber-400">Change Lives Today.</span>
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.2, duration: 0.5 }}
+                className="inline-flex items-center gap-2 px-6 py-2.5 mb-8 text-sm font-medium tracking-widest text-amber-100 uppercase bg-amber-900/30 rounded-full border border-amber-500/30 backdrop-blur-md shadow-lg"
+              >
+                <span className="font-arabic text-xl leading-none pt-1">صدقة جارية</span>
+                <span className="ml-2 border-l border-amber-500/30 pl-3">Sadaqah Jariyah</span>
+              </motion.div>
+
+              <h1 className="text-4xl md:text-7xl font-bold text-white mb-8 font-display leading-[1.1] drop-shadow-2xl">
+                Small Acts. <br className="hidden md:block" />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-amber-200">Infinite Blessings.</span>
               </h1>
-              <p className="text-lg md:text-2xl text-slate-200 mb-10 font-light max-w-2xl mx-auto leading-relaxed">
-                Your small contribution can feed families, support education, and bring lasting hope to those in need.
+              
+              <p className="text-lg md:text-2xl text-slate-300 mb-12 font-light max-w-2xl mx-auto leading-relaxed">
+                Your Sadqah is more than just a donation—it's a lifeline for families, a future for children, and a weight off the shoulders of the needy.
               </p>
               
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
                 <Button 
                   onClick={() => document.getElementById('donate-form')?.scrollIntoView({ behavior: 'smooth' })}
-                  className="bg-amber-500 hover:bg-amber-600 text-emerald-950 text-lg px-8 py-6 rounded-full font-semibold transition-all hover:scale-105"
+                  size="lg"
+                  className="w-full sm:w-auto bg-amber-500 hover:bg-amber-600 text-slate-950 text-lg px-10 py-7 rounded-full font-bold shadow-[0_0_30px_-5px_rgba(245,158,11,0.5)] hover:shadow-[0_0_50px_-10px_rgba(245,158,11,0.7)] transition-all transform hover:-translate-y-1"
                 >
-                  Donate Now
+                  Donate Sadqah <HandHeart className="ml-2 w-6 h-6" />
                 </Button>
                 <Button 
                   variant="outline" 
                   onClick={() => document.getElementById('featured-causes')?.scrollIntoView({ behavior: 'smooth' })}
-                  className="bg-white/10 hover:bg-white/20 text-white border-white/30 text-lg px-8 py-6 rounded-full font-semibold transition-all backdrop-blur-md"
+                  size="lg"
+                  className="w-full sm:w-auto text-white border-white/20 bg-white/5 hover:bg-white/10 text-lg px-10 py-7 rounded-full font-semibold backdrop-blur-md transition-all"
                 >
-                  View Causes
+                  View Causes <ArrowRight className="ml-2 w-5 h-5" />
                 </Button>
               </div>
             </motion.div>
           </div>
           
-          {/* Islamic geometric pattern overlay */}
-          <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-slate-50 to-transparent z-20 pointer-events-none" />
+          <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#020617] to-transparent z-20" />
         </section>
 
-        {/* 3. DONATION PROGRESS SECTION */}
-        <section className="py-12 bg-white border-b border-slate-200 relative -mt-16 z-30 mx-4 md:mx-auto max-w-5xl rounded-2xl shadow-xl">
-          <div className="px-6 md:px-12">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center text-center md:text-left">
-              <div>
-                <p className="text-sm text-slate-500 font-medium uppercase tracking-wider mb-1">Total Raised</p>
-                <h3 className="text-3xl md:text-4xl font-bold text-emerald-800">₹0</h3>
-              </div>
-              
-              <div className="flex flex-col justify-center">
-                <div className="flex justify-between text-sm mb-2 font-medium">
-                  <span className="text-emerald-700">0% Funded</span>
-                  <span className="text-slate-500">Goal: ₹2,00,000</span>
+        {/* 2. STATS SECTION - GLASSMORPHISM */}
+        <section className="relative z-30 -mt-16 container px-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            {[
+              { label: "Total Impact", value: "₹0", icon: TrendingUp, color: "emerald" },
+              { label: "Active Causes", value: "3", icon: Star, color: "amber" },
+              { label: "Support Given", value: "0", icon: Users, color: "blue" }
+            ].map((stat, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="bg-white/5 backdrop-blur-xl border border-white/10 p-8 rounded-3xl shadow-2xl flex items-center gap-6 group hover:bg-white/10 transition-all cursor-default"
+              >
+                <div className={`p-4 rounded-2xl bg-${stat.color}-500/20 text-${stat.color}-400 group-hover:scale-110 transition-transform`}>
+                  <stat.icon className="w-8 h-8" />
                 </div>
-                <Progress value={0} className="h-3 bg-emerald-100" indicatorColor="bg-emerald-600" />
-              </div>
-              
-              <div className="md:text-right">
-                <p className="text-sm text-slate-500 font-medium uppercase tracking-wider mb-1">Generous Donors</p>
-                <h3 className="text-3xl md:text-4xl font-bold text-emerald-800">0</h3>
-              </div>
-            </div>
+                <div>
+                  <p className="text-slate-400 text-sm font-medium uppercase tracking-wider mb-1">{stat.label}</p>
+                  <h3 className="text-3xl font-bold text-white">{stat.value}</h3>
+                </div>
+              </motion.div>
+            ))}
           </div>
         </section>
 
-        {/* 4. QUICK DONATION SECTION */}
-        <section id="donate-form" className="py-20 bg-slate-50">
-          <div className="container max-w-4xl">
-            <div className="bg-white rounded-3xl shadow-xl overflow-hidden border border-emerald-100">
-              <div className="bg-emerald-900 px-8 py-6 text-center">
-                <h2 className="text-2xl md:text-3xl font-display font-bold text-white mb-2">Make a Quick Donation</h2>
-                <p className="text-emerald-100">Every rupee counts towards a better tomorrow.</p>
-              </div>
-              
-              <div className="p-8 md:p-12">
-                <div className="flex flex-col sm:flex-row justify-center items-center gap-4 mb-8">
-                  <div className="inline-flex bg-slate-100 p-1 rounded-full w-full sm:w-auto">
-                    <button 
-                      onClick={() => setSadaqahType("nafl")}
-                      className={`flex-1 sm:flex-none px-6 py-2.5 rounded-full text-sm font-semibold transition-all ${sadaqahType === "nafl" ? "bg-white shadow-md text-emerald-800" : "text-slate-500 hover:text-slate-700"}`}
-                    >
-                      Nafl (Voluntary)
-                    </button>
-                    <button 
-                      onClick={() => setSadaqahType("wajib")}
-                      className={`flex-1 sm:flex-none px-6 py-2.5 rounded-full text-sm font-semibold transition-all ${sadaqahType === "wajib" ? "bg-white shadow-md text-emerald-800" : "text-slate-500 hover:text-slate-700"}`}
-                    >
-                      Wajib (Obligatory)
-                    </button>
-                  </div>
+        {/* 3. QUICK DONATION SECTION - PREMIUM MODULE */}
+        <section id="donate-form" className="py-24 relative">
+          <div className="container max-w-5xl">
+            <div className="text-center mb-16">
+              <h2 className="text-3xl md:text-5xl font-display font-bold text-white mb-4">Start Your Journey of Giving</h2>
+              <p className="text-slate-400 max-w-xl mx-auto text-lg">Every rupee you contribute is documented, verified, and delivered to the most deserving categories.</p>
+            </div>
 
-                  <div className="hidden sm:block w-px h-8 bg-slate-200"></div>
-
-                  <div className="inline-flex bg-slate-100 p-1 rounded-full w-full sm:w-auto">
-                    <button 
-                      onClick={() => setDonationType("one-time")}
-                      className={`flex-1 sm:flex-none px-6 py-2.5 rounded-full text-sm font-semibold transition-all ${donationType === "one-time" ? "bg-white shadow-md text-emerald-800" : "text-slate-500 hover:text-slate-700"}`}
-                    >
-                      One-Time
-                    </button>
-                    <button 
-                      onClick={() => setDonationType("monthly")}
-                      className={`flex-1 sm:flex-none px-6 py-2.5 rounded-full text-sm font-semibold transition-all ${donationType === "monthly" ? "bg-white shadow-md text-emerald-800" : "text-slate-500 hover:text-slate-700"}`}
-                    >
-                      Monthly
-                    </button>
+            <div className="grid lg:grid-cols-12 gap-12 items-start">
+              {/* Info Column */}
+              <div className="lg:col-span-5 space-y-8">
+                <div className="bg-emerald-950/30 border border-emerald-500/20 p-8 rounded-3xl backdrop-blur-md">
+                  <h3 className="text-xl font-bold text-emerald-400 mb-4 flex items-center gap-2">
+                    <Info className="w-5 h-5" /> Types of Sadqah
+                  </h3>
+                  <div className="space-y-4">
+                    <div className="pb-4 border-b border-white/5">
+                      <p className="text-white font-semibold mb-1">Nafl Sadaqah</p>
+                      <p className="text-slate-400 text-sm italic">Voluntary charity given at any time to seek blessings and ward off trials.</p>
+                    </div>
+                    <div>
+                      <p className="text-white font-semibold mb-1">Wajib Sadaqah</p>
+                      <p className="text-slate-400 text-sm italic">Obligatory charity including Sadqah al-Fitr, Fidyah, and Kaffarah.</p>
+                    </div>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-                  {[100, 500, 1000, 5000].map((amount) => (
-                    <button
-                      key={amount}
-                      onClick={() => handleAmountClick(amount)}
-                      className={`py-4 rounded-xl font-bold text-lg transition-all border-2 ${selectedAmount === amount ? "border-emerald-600 bg-emerald-50 text-emerald-800" : "border-slate-200 text-slate-600 hover:border-emerald-300 hover:bg-emerald-50/50"}`}
-                    >
-                      ₹{amount}
-                    </button>
+                <div className="grid grid-cols-1 gap-4">
+                  {impactTiers.map((tier, i) => (
+                    <div key={i} className="flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/5 hover:bg-white/10 transition-colors">
+                      <div className="w-12 h-12 rounded-xl bg-amber-500/20 flex items-center justify-center text-amber-400 font-bold">
+                        ₹{tier.amount}
+                      </div>
+                      <div>
+                        <p className="text-white font-semibold text-sm">{tier.label}</p>
+                        <p className="text-slate-500 text-xs">{tier.desc}</p>
+                      </div>
+                    </div>
                   ))}
                 </div>
+              </div>
 
-                <div className="mb-8">
-                  <div className="relative">
-                    <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 font-semibold text-lg">₹</span>
+              {/* Donation Module */}
+              <div className="lg:col-span-7 bg-white/5 backdrop-blur-2xl border border-white/10 rounded-[2.5rem] shadow-3xl overflow-hidden">
+                <div className="bg-amber-500/10 border-b border-white/5 px-8 py-6 text-center">
+                  <h2 className="text-2xl font-display font-bold text-amber-400">Quick Donation</h2>
+                </div>
+                
+                <div className="p-8 md:p-10 space-y-8">
+                  {/* Toggles */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="bg-white/5 p-1 rounded-2xl flex gap-1 border border-white/5">
+                      {["nafl", "wajib"].map((t) => (
+                        <button 
+                          key={t}
+                          onClick={() => setSadaqahType(t as any)}
+                          className={`flex-1 py-3 rounded-xl text-sm font-bold transition-all ${sadaqahType === t ? "bg-amber-500 text-slate-950 shadow-lg" : "text-slate-400 hover:text-white"}`}
+                        >
+                          {t.toUpperCase()}
+                        </button>
+                      ))}
+                    </div>
+                    <div className="bg-white/5 p-1 rounded-2xl flex gap-1 border border-white/5">
+                      {["one-time", "monthly"].map((f) => (
+                        <button 
+                          key={f}
+                          onClick={() => setDonationType(f as any)}
+                          className={`flex-1 py-3 rounded-xl text-sm font-bold transition-all ${donationType === f ? "bg-white text-slate-900 shadow-lg" : "text-slate-400 hover:text-white"}`}
+                        >
+                          {f.replace("-", " ").toUpperCase()}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Amount Grid */}
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    {[100, 500, 1000, 5000].map((amount) => (
+                      <button
+                        key={amount}
+                        onClick={() => handleAmountClick(amount)}
+                        className={`py-6 rounded-2xl font-bold text-xl transition-all border-2 relative overflow-hidden group ${selectedAmount === amount ? "border-amber-500 bg-amber-500/10 text-amber-400" : "border-white/5 text-slate-400 hover:border-white/20 hover:bg-white/5"}`}
+                      >
+                        ₹{amount}
+                        {selectedAmount === amount && (
+                          <motion.div layoutId="amountGlow" className="absolute inset-0 bg-amber-500/5 blur-xl" />
+                        )}
+                      </button>
+                    ))}
+                  </div>
+
+                  {/* Custom Input */}
+                  <div className="relative group">
+                    <span className="absolute left-6 top-1/2 -translate-y-1/2 text-amber-400 font-bold text-xl">₹</span>
                     <Input 
                       type="number" 
-                      placeholder="Custom Amount" 
+                      placeholder="Enter other amount" 
                       value={customAmount}
                       onChange={handleCustomAmountChange}
-                      className="pl-8 py-6 text-lg rounded-xl border-2 focus-visible:ring-emerald-600"
+                      className="pl-12 py-8 text-xl rounded-2xl border-white/10 bg-white/5 text-white focus-visible:ring-amber-500 focus-visible:border-amber-500 placeholder:text-slate-600 transition-all"
                     />
                   </div>
-                </div>
 
-                {sadaqahType === "wajib" && (
-                  <div className="mb-6 p-4 bg-amber-50 border border-amber-200 rounded-xl text-amber-800 text-sm text-center">
-                    <strong>Wajib Sadaqah</strong> includes obligatory donations such as Fitrana (Zakat al-Fitr), Kaffarah, and Fidya.
+                  <Button 
+                    onClick={handleNavigateToDonate}
+                    className="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 text-xl py-8 rounded-2xl font-black transition-all shadow-xl shadow-amber-500/10 hover:shadow-amber-500/20 active:scale-[0.98]"
+                  >
+                    Donate {selectedAmount ? `₹${selectedAmount}` : customAmount ? `₹${customAmount}` : ""} Now
+                  </Button>
+                  
+                  <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-slate-500 pt-2 font-medium">
+                    <div className="flex items-center gap-2">
+                      <ShieldCheck className="w-4 h-4 text-amber-500" /> Secure Encryption
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-amber-500" /> 80G Tax Exemption
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Wallet className="w-4 h-4 text-amber-500" /> Instant Receipt
+                    </div>
                   </div>
-                )}
-
-                <Button 
-                  onClick={() => {
-                    const amount = customAmount || selectedAmount;
-                    navigate(`/donate?amount=${amount}&type=sadqah&subtype=${sadaqahType}&frequency=${donationType}`);
-                  }}
-                  className="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-lg py-6 rounded-xl font-bold transition-all shadow-lg shadow-emerald-200"
-                >
-                  Donate {selectedAmount ? `₹${selectedAmount}` : customAmount ? `₹${customAmount}` : ""} as {sadaqahType === "nafl" ? "Nafl" : "Wajib"} Sadaqah
-                </Button>
-                
-                <div className="mt-6 flex items-center justify-center gap-2 text-sm text-slate-500">
-                  <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                  <span>100% Secure Payment. 80G Tax Exemption Available.</span>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 2. FEATURED CAUSES */}
-        <section id="featured-causes" className="py-20 bg-white">
-          <div className="container">
-            <div className="text-center max-w-2xl mx-auto mb-16">
-              <span className="text-amber-500 font-semibold uppercase tracking-wider text-sm mb-2 block">Where It Goes</span>
-              <h2 className="text-3xl md:text-5xl font-display font-bold text-slate-900 mb-4">Featured Causes</h2>
-              <div className="w-24 h-1 bg-amber-400 mx-auto rounded-full" />
+        {/* 4. FEATURED CAUSES - PREMIUM CARDS */}
+        <section id="featured-causes" className="py-24 bg-white/2 overflow-hidden">
+          <div className="container relative">
+            <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/5 blur-[120px] rounded-full -z-10" />
+            <div className="absolute bottom-0 left-0 w-96 h-96 bg-emerald-500/5 blur-[120px] rounded-full -z-10" />
+
+            <div className="text-center max-w-2xl mx-auto mb-20">
+              <span className="text-amber-500 font-bold uppercase tracking-[0.2em] text-xs mb-4 block">Our Initiatives</span>
+              <h2 className="text-4xl md:text-6xl font-display font-bold text-white mb-6">Ways to Contribute</h2>
+              <div className="w-24 h-1 bg-gradient-to-r from-transparent via-amber-400 to-transparent mx-auto rounded-full" />
             </div>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
               {causes.map((cause, idx) => (
                 <motion.div 
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: idx * 0.1 }}
                   key={idx} 
-                  className="bg-white rounded-2xl overflow-hidden shadow-lg border border-slate-100 hover:shadow-xl transition-all group"
+                  className="bg-white/5 rounded-[2rem] overflow-hidden border border-white/10 hover:border-white/20 transition-all group flex flex-col h-full shadow-2xl"
                 >
-                  <div className="relative h-48 overflow-hidden">
-                    <img src={cause.image} alt={cause.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                    <div className="absolute top-4 right-4 bg-white/90 backdrop-blur text-emerald-800 p-2 rounded-full shadow-sm">
+                  <div className="relative h-64 overflow-hidden">
+                    <img src={cause.image} alt={cause.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 brightness-75 group-hover:brightness-100" />
+                    <div className="absolute top-6 right-6 bg-white/10 backdrop-blur-xl text-amber-400 p-4 rounded-2xl border border-white/20 shadow-lg group-hover:scale-110 transition-transform">
                       {cause.icon}
                     </div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#020617] via-transparent to-transparent" />
                   </div>
-                  <div className="p-6">
-                    <h3 className="font-bold text-xl mb-2 text-slate-900">{cause.title}</h3>
-                    <p className="text-slate-600 text-sm mb-6 line-clamp-2">{cause.description}</p>
+                  <div className="p-8 flex flex-col flex-1">
+                    <h3 className="font-bold text-2xl mb-3 text-white font-display group-hover:text-amber-400 transition-colors">{cause.title}</h3>
+                    <p className="text-slate-400 text-sm mb-8 leading-relaxed line-clamp-3">{cause.description}</p>
                     
-                    <div className="mb-4">
-                      <div className="flex justify-between text-xs font-semibold mb-2">
-                        <span className="text-emerald-700">₹{cause.raised.toLocaleString()}</span>
-                        <span className="text-slate-500">₹{cause.goal.toLocaleString()}</span>
+                    <div className="mt-auto space-y-4">
+                      <div className="flex justify-between text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">
+                        <span>Progress</span>
+                        <span className="text-amber-400">0% Collected</span>
                       </div>
-                      <Progress value={(cause.raised / cause.goal) * 100} className="h-2 bg-slate-100" indicatorColor="bg-amber-500" />
+                      <Progress value={0} className="h-2 bg-white/5" indicatorColor="bg-gradient-to-r from-amber-600 to-amber-400" />
+                      
+                      <Button 
+                        onClick={() => {
+                          setSelectedAmount(cause.goal > 0 ? 1000 : 1000);
+                          document.getElementById('donate-form')?.scrollIntoView({ behavior: 'smooth' });
+                        }}
+                        variant="outline" 
+                        className="w-full mt-6 py-6 border-white/10 text-white hover:bg-amber-500 hover:text-slate-900 hover:border-amber-500 font-bold rounded-xl transition-all"
+                      >
+                        Donate to Cause
+                      </Button>
                     </div>
-                    
-                    <Button 
-                      onClick={() => {
-                        setSelectedAmount(cause.goal - cause.raised > 0 ? cause.goal - cause.raised : 1000);
-                        document.getElementById('donate-form')?.scrollIntoView({ behavior: 'smooth' });
-                      }}
-                      variant="outline" 
-                      className="w-full border-emerald-200 text-emerald-700 hover:bg-emerald-50 hover:text-emerald-800 font-semibold rounded-lg"
-                    >
-                      Donate to Cause
-                    </Button>
                   </div>
                 </motion.div>
               ))}
@@ -285,137 +366,79 @@ export default function Sadqah() {
           </div>
         </section>
 
-        {/* 7. IMPACT NUMBERS */}
-        <section className="py-16 bg-emerald-900 text-white relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-800 rounded-full blur-3xl opacity-50" />
-          <div className="absolute bottom-0 left-0 w-64 h-64 bg-amber-500/20 rounded-full blur-3xl opacity-50" />
-          
-          <div className="container relative z-10">
-            <div className="grid md:grid-cols-3 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-emerald-800">
-              <div className="py-4">
-                <div className="text-amber-400 font-bold text-4xl mb-2">₹100</div>
-                <div className="text-emerald-100 font-medium">Provides 1 Nutritious Meal</div>
-              </div>
-              <div className="py-4">
-                <div className="text-amber-400 font-bold text-4xl mb-2">₹500</div>
-                <div className="text-emerald-100 font-medium">Supports 1 Family for a Week</div>
-              </div>
-              <div className="py-4">
-                <div className="text-amber-400 font-bold text-4xl mb-2">₹1000</div>
-                <div className="text-emerald-100 font-medium">Sponsors 1 Child's Education</div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 5. IMPACT STORY */}
-        <section className="py-20 bg-slate-50">
+        {/* 5. TRANSPARENCY SECTION - REDESIGNED */}
+        <section className="py-24 border-t border-white/5">
           <div className="container">
-            <div className="grid md:grid-cols-2 gap-12 items-center">
-              <div className="rounded-3xl overflow-hidden shadow-2xl relative">
-                <img src="https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?w=800&q=80" alt="Impact Story" className="w-full h-full object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-8">
-                  <p className="text-white font-medium text-lg leading-relaxed">
-                    "With your support, we helped 80 families with food and essentials in local communities during the hardest times."
-                  </p>
-                </div>
-              </div>
-              
+            <div className="grid lg:grid-cols-2 gap-20 items-center">
               <div>
-                <span className="text-emerald-600 font-bold uppercase tracking-wider text-sm mb-2 block">Real Impact</span>
-                <h2 className="text-3xl md:text-5xl font-display font-bold text-slate-900 mb-6">See How Your Sadqah Transforms Lives</h2>
-                <p className="text-slate-600 text-lg mb-6 leading-relaxed">
-                  Every contribution you make goes directly towards creating a sustainable change. Our volunteers work tirelessly on the ground to ensure your Sadqah reaches those who need it the most, exactly when they need it.
+                <span className="text-emerald-400 font-bold uppercase tracking-widest text-xs mb-4 block">Trust & Verification</span>
+                <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-8">100% Transparency in Every Donation</h2>
+                <p className="text-slate-400 text-lg mb-10 leading-relaxed">
+                  We maintain a rigorous auditing process to ensure your Sadqah creates the maximum possible impact. We believe transparency is the foundation of trust.
                 </p>
-                <ul className="space-y-4 mb-8">
-                  {[
-                    "Zero administrative fee deduction from Sadqah funds",
-                    "Direct delivery to verified beneficiaries",
-                    "Regular impact reports sent to donors"
-                  ].map((item, i) => (
-                    <li key={i} className="flex items-center gap-3 text-slate-700 font-medium">
-                      <CheckCircle2 className="w-5 h-5 text-emerald-500" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <Button className="bg-emerald-600 hover:bg-emerald-700 text-white rounded-full px-8 py-6 font-semibold">
-                  Read More Stories <ArrowRight className="w-4 h-4 ml-2" />
-                </Button>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 6. TRANSPARENCY & 9. TRUST */}
-        <section className="py-20 bg-white">
-          <div className="container">
-            <div className="text-center max-w-2xl mx-auto mb-16">
-              <h2 className="text-3xl md:text-4xl font-display font-bold text-slate-900 mb-4">100% Transparency</h2>
-              <p className="text-slate-600">We believe in complete openness about where your money goes.</p>
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-16 items-center">
-              <div>
+                
                 <div className="space-y-8">
-                  <div>
-                    <div className="flex justify-between mb-2">
-                      <span className="font-semibold text-slate-800">Program Execution (Direct Aid)</span>
-                      <span className="font-bold text-emerald-600">85%</span>
+                  {[
+                    { label: "Direct Aid Execution", value: 85, color: "emerald" },
+                    { label: "Ground Logistics", value: 10, color: "amber" },
+                    { label: "Administrative Costs", value: 5, color: "slate" }
+                  ].map((item, i) => (
+                    <div key={i}>
+                      <div className="flex justify-between mb-3">
+                        <span className="font-bold text-slate-300">{item.label}</span>
+                        <span className={`font-black text-${item.color}-400`}>{item.value}%</span>
+                      </div>
+                      <Progress value={item.value} className="h-2 bg-white/5" indicatorColor={`bg-${item.color}-500`} />
                     </div>
-                    <Progress value={85} className="h-2 bg-slate-100" indicatorColor="bg-emerald-500" />
-                  </div>
-                  <div>
-                    <div className="flex justify-between mb-2">
-                      <span className="font-semibold text-slate-800">Logistics & Ground Operations</span>
-                      <span className="font-bold text-amber-500">10%</span>
-                    </div>
-                    <Progress value={10} className="h-2 bg-slate-100" indicatorColor="bg-amber-400" />
-                  </div>
-                  <div>
-                    <div className="flex justify-between mb-2">
-                      <span className="font-semibold text-slate-800">Administrative</span>
-                      <span className="font-bold text-slate-500">5%</span>
-                    </div>
-                    <Progress value={5} className="h-2 bg-slate-100" indicatorColor="bg-slate-400" />
-                  </div>
+                  ))}
                 </div>
               </div>
               
-              <div className="bg-slate-50 p-8 rounded-3xl border border-slate-200">
-                <ShieldCheck className="w-12 h-12 text-emerald-600 mb-6" />
-                <h3 className="text-2xl font-bold text-slate-900 mb-4">Secure & Verified</h3>
-                <p className="text-slate-600 mb-8">
-                  All transactions are secured with industry-standard 256-bit encryption. We are a registered NGO under the Societies Registration Act and hold a valid 80G certificate for tax exemptions.
-                </p>
-                <div className="flex gap-4 items-center opacity-70 grayscale">
-                  {/* Payment Icons Placeholder */}
-                  <div className="h-8 w-16 bg-slate-300 rounded"></div>
-                  <div className="h-8 w-16 bg-slate-300 rounded"></div>
-                  <div className="h-8 w-16 bg-slate-300 rounded"></div>
-                  <div className="h-8 w-16 bg-slate-300 rounded"></div>
+              <div className="relative">
+                <div className="absolute inset-0 bg-amber-500/10 blur-[100px] rounded-full -z-10" />
+                <div className="bg-white/5 backdrop-blur-xl p-10 rounded-[2.5rem] border border-white/10 shadow-3xl">
+                  <ShieldCheck className="w-16 h-16 text-amber-500 mb-8" />
+                  <h3 className="text-3xl font-bold text-white mb-6">Registered & Verified</h3>
+                  <p className="text-slate-400 text-lg leading-relaxed mb-8">
+                    Gully Classes Foundation is a registered NGO under the Societies Registration Act. We are also eligible for tax exemptions under Section 80G.
+                  </p>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="bg-white/5 p-4 rounded-2xl border border-white/5 flex flex-col items-center">
+                      <span className="text-white font-bold">80G Certificate</span>
+                      <span className="text-slate-500 text-xs mt-1">Tax Exemption</span>
+                    </div>
+                    <div className="bg-white/5 p-4 rounded-2xl border border-white/5 flex flex-col items-center">
+                      <span className="text-white font-bold">12A Registered</span>
+                      <span className="text-slate-500 text-xs mt-1">Charity Status</span>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 8. TESTIMONIALS */}
-        <section className="py-20 bg-emerald-50">
+        {/* 6. TESTIMONIALS SECTION */}
+        <section className="py-24 bg-white/2">
           <div className="container">
-            <h2 className="text-3xl font-display font-bold text-center text-slate-900 mb-12">Voices of Gratitude</h2>
+            <h2 className="text-3xl md:text-5xl font-display font-bold text-center text-white mb-20">Voices of Gratitude</h2>
             <div className="grid md:grid-cols-3 gap-8">
               {[
                 { name: "Fatima B.", role: "Beneficiary", quote: "The monthly ration kit has been a blessing. My children no longer sleep hungry." },
                 { name: "Abdul R.", role: "Student", quote: "Thanks to the education sponsorship, I can attend school and dream of becoming a teacher." },
                 { name: "Zainab M.", role: "Volunteer", quote: "Seeing the smiles on the faces of families when we distribute the kits is the best reward." }
               ].map((testimonial, i) => (
-                <div key={i} className="bg-white p-8 rounded-2xl shadow-sm border border-emerald-100 relative">
-                  <div className="text-amber-400 text-4xl absolute top-4 right-6 font-serif">"</div>
-                  <p className="text-slate-700 italic mb-6 relative z-10">{testimonial.quote}</p>
-                  <div>
-                    <h4 className="font-bold text-emerald-900">{testimonial.name}</h4>
-                    <span className="text-sm text-emerald-600">{testimonial.role}</span>
+                <div key={i} className="bg-white/5 p-10 rounded-3xl border border-white/5 hover:bg-white/10 transition-all relative group shadow-xl">
+                  <Quote className="w-12 h-12 text-amber-500/20 absolute top-8 right-8 group-hover:text-amber-500/40 transition-colors" />
+                  <p className="text-slate-300 italic text-lg leading-relaxed mb-8 relative z-10">"{testimonial.quote}"</p>
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 rounded-full bg-amber-500/20 flex items-center justify-center text-amber-400 font-bold">
+                      {testimonial.name[0]}
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-white text-lg">{testimonial.name}</h4>
+                      <p className="text-sm text-slate-500">{testimonial.role}</p>
+                    </div>
                   </div>
                 </div>
               ))}
@@ -423,22 +446,30 @@ export default function Sadqah() {
           </div>
         </section>
 
-        {/* 10. FINAL CTA */}
-        <section className="py-24 bg-emerald-900 relative overflow-hidden text-center">
-          <div className="absolute inset-0 opacity-10">
-             <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1542838132-92c53300491e?w=1600&q=80')] bg-cover bg-center" />
+        {/* 7. FINAL CTA - HIGH IMPACT */}
+        <section className="py-32 relative overflow-hidden text-center">
+          <div className="absolute inset-0 z-0">
+             <div className="absolute inset-0 bg-[#020617]/80 z-10" />
+             <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1542838132-92c53300491e?w=1600&q=80')] bg-cover bg-fixed" />
           </div>
-          <div className="container relative z-10 max-w-3xl">
-            <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-6">Even ₹10 can make a difference.</h2>
-            <p className="text-xl text-emerald-100 mb-10 font-light">
-              Start your Sadqah journey today and bring light into someone's life.
-            </p>
-            <Button 
-              onClick={() => document.getElementById('donate-form')?.scrollIntoView({ behavior: 'smooth' })}
-              className="bg-amber-500 hover:bg-amber-600 text-emerald-950 text-xl px-12 py-8 rounded-full font-bold transition-all hover:scale-105 shadow-xl shadow-amber-500/20"
+          <div className="container relative z-20 max-w-4xl px-4">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
             >
-              Donate Now
-            </Button>
+              <h2 className="text-4xl md:text-7xl font-display font-bold text-white mb-8">Change a Destiny.</h2>
+              <p className="text-xl md:text-2xl text-slate-300 mb-12 font-light leading-relaxed">
+                Start your journey of Sadqah today. Bring hope to those who have none.
+              </p>
+              <Button 
+                onClick={() => document.getElementById('donate-form')?.scrollIntoView({ behavior: 'smooth' })}
+                size="lg"
+                className="bg-amber-500 hover:bg-amber-600 text-slate-950 text-2xl px-16 py-10 rounded-full font-black transition-all hover:scale-105 shadow-2xl shadow-amber-500/30"
+              >
+                Donate Now <Coins className="ml-3 w-8 h-8" />
+              </Button>
+            </motion.div>
           </div>
         </section>
       </Layout>
