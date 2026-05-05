@@ -133,14 +133,13 @@ export default function Sadqah() {
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                <Link to="/donate?type=sadqah" className="w-full sm:w-auto">
-                  <Button 
-                    size="lg"
-                    className="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-lg px-10 py-7 rounded-full font-bold shadow-[0_0_30px_-5px_rgba(16,185,129,0.4)] transition-all transform hover:-translate-y-1 border border-emerald-500/50"
-                  >
-                    Donate Sadqah <HandHeart className="ml-2 w-6 h-6" />
-                  </Button>
-                </Link>
+                <Button 
+                  onClick={() => navigate('/donate?type=sadqah')}
+                  size="lg"
+                  className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white text-lg px-10 py-7 rounded-full font-bold shadow-[0_0_30px_-5px_rgba(16,185,129,0.4)] transition-all transform hover:-translate-y-1 border border-emerald-500/50"
+                >
+                  Donate Sadqah <HandHeart className="ml-2 w-6 h-6" />
+                </Button>
                 <Button 
                   variant="outline" 
                   onClick={() => {
@@ -354,10 +353,7 @@ export default function Sadqah() {
                       <Progress value={0} className="h-2 bg-slate-100" indicatorColor="bg-gradient-to-r from-emerald-600 to-emerald-400" />
                       
                       <Button 
-                        onClick={() => {
-                          setSelectedAmount(1000);
-                          document.getElementById('donate-form')?.scrollIntoView({ behavior: 'smooth' });
-                        }}
+                        onClick={() => navigate(`/donate?amount=1000&type=sadqah&subtype=${cause.title.toLowerCase().replace(' ', '-')}`)}
                         variant="outline" 
                         className="w-full mt-6 py-6 border-emerald-100 text-emerald-700 hover:bg-emerald-600 hover:text-white hover:border-emerald-600 font-bold rounded-xl transition-all"
                       >
@@ -506,7 +502,7 @@ export default function Sadqah() {
                 Start your journey of Sadqah today. Bring hope to those who have none.
               </p>
               <Button 
-                onClick={() => document.getElementById('donate-form')?.scrollIntoView({ behavior: 'smooth' })}
+                onClick={() => navigate('/donate?type=sadqah')}
                 size="lg"
                 className="bg-white hover:bg-emerald-50 text-emerald-900 text-2xl px-16 py-10 rounded-full font-black transition-all hover:scale-105 shadow-2xl"
               >
