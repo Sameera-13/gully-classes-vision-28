@@ -66,7 +66,7 @@ const impactTiers = [
 export default function Sadqah() {
   const navigate = useNavigate();
   const [sadaqahType, setSadaqahType] = useState<"nafl" | "wajib">("nafl");
-  const [donationType, setDonationType] = useState<"one-time" | "monthly">("one-time");
+  const [donationType, setDonationType] = useState<"one-time" | "daily" | "monthly">("one-time");
   const [selectedAmount, setSelectedAmount] = useState<number | null>(1000);
   const [customAmount, setCustomAmount] = useState<string>("");
   const [activeTab, setActiveTab] = useState(0);
@@ -253,11 +253,11 @@ export default function Sadqah() {
                       ))}
                     </div>
                     <div className="bg-slate-100 p-1 rounded-2xl flex gap-1 border border-slate-200">
-                      {["one-time", "monthly"].map((f) => (
+                      {["one-time", "daily", "monthly"].map((f) => (
                         <button 
                           key={f}
                           onClick={() => setDonationType(f as any)}
-                          className={`flex-1 py-3 rounded-xl text-sm font-bold transition-all ${donationType === f ? "bg-white text-emerald-700 shadow-md" : "text-slate-500 hover:text-slate-700"}`}
+                          className={`flex-1 py-3 rounded-xl text-xs sm:text-sm font-bold transition-all ${donationType === f ? "bg-white text-emerald-700 shadow-md" : "text-slate-500 hover:text-slate-700"}`}
                         >
                           {f.replace("-", " ").toUpperCase()}
                         </button>
