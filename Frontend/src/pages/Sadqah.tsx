@@ -26,14 +26,15 @@ import {
   Truck,
   ClipboardCheck
 } from "lucide-react";
-import feedFamilies from "@/assets/feed-families.png";
+import sadaqahImage from "@/assets/sadaqah image.jpeg";
+import sadaqahImage1 from "@/assets/sadaqah image1.jpeg";
 import { IslamicPatternBackground } from "@/components/zakat/IslamicPatternBackground";
 
 const causes = [
   {
     title: "Feed Families",
     description: "Provide monthly ration kits to families struggling to afford daily meals.",
-    image: feedFamilies,
+    image: sadaqahImage,
     goal: 50000,
     raised: 0,
     icon: <Heart className="w-5 h-5" />
@@ -41,7 +42,7 @@ const causes = [
   {
     title: "Educate Children",
     description: "Sponsor education kits, fees, and school supplies for underprivileged kids.",
-    image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&q=80",
+    image: sadaqahImage1,
     goal: 100000,
     raised: 0,
     icon: <BookOpen className="w-5 h-5" />
