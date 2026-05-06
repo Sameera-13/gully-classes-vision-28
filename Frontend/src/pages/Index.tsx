@@ -34,6 +34,7 @@ import educationGroup from "@/assets/education-group.jpg";
 import safaiYatraHome from "@/assets/safai-yatra banner.jpeg";
 import founder from "@/assets/founder-aligned-final.png";
 import majidKhan from "@/assets/majid-khan-cropped.png";
+import sadaqahImage from "@/assets/sadaqah image.jpeg";
 
 // Restoring missing imports for other sections
 import aboutStudent from "@/assets/education-class.jpg";
@@ -504,6 +505,89 @@ export default function Index() {
                 </Button>
               </Link>
             </motion.div>
+          </div>
+        </section>
+
+        {/* Sadaqah Section - NEW */}
+        <section className="section-padding bg-emerald-50 relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-1/3 h-full bg-emerald-100/50 -skew-x-12 translate-x-1/2" />
+          <div className="container-tight relative">
+            <div className="grid lg:grid-cols-2 gap-16 items-center">
+              <motion.div
+                initial={{ opacity: 0, x: -30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6 }}
+              >
+                <span className="inline-flex items-center gap-2 px-4 py-1.5 bg-emerald-100 text-emerald-700 rounded-full text-sm font-bold mb-6">
+                  <Heart className="w-4 h-4 fill-emerald-600" /> Sadaqah Jariyah
+                </span>
+                <h2 className="text-3xl md:text-5xl font-bold font-display text-slate-900 mb-8 leading-tight">
+                  Small Acts. <br />
+                  <span className="text-emerald-600">Infinite Blessings.</span>
+                </h2>
+                <p className="text-slate-600 text-lg mb-10 leading-relaxed max-w-xl">
+                  Your Sadaqah is more than just a donation—it's a lifeline for families struggling for meals and a future for children waiting to learn. Join our mission to bring hope to the underserved.
+                </p>
+                
+                <div className="space-y-6 mb-10">
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center shadow-sm border border-emerald-100">
+                      <Shield className="w-6 h-6 text-emerald-600" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-slate-900">100% Transparent</h4>
+                      <p className="text-sm text-slate-500">Every rupee is accounted for and documented.</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center shadow-sm border border-emerald-100">
+                      <Target className="w-6 h-6 text-emerald-600" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-slate-900">Direct Ground Impact</h4>
+                      <p className="text-sm text-slate-500">Distributed directly to the most deserving categories.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <Link to="/sadqah">
+                  <Button className="bg-emerald-600 hover:bg-emerald-700 text-white gap-2 h-14 px-10 text-lg rounded-full shadow-xl shadow-emerald-200 transition-all transform hover:-translate-y-1">
+                    Start Your Journey of Giving
+                    <ArrowRight className="w-5 h-5" />
+                  </Button>
+                </Link>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6 }}
+                className="relative"
+              >
+                <div className="relative z-10 rounded-[2.5rem] overflow-hidden shadow-2xl border-8 border-white">
+                  <img
+                    src={sadaqahImage}
+                    alt="Sadaqah Distribution"
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/40 to-transparent" />
+                </div>
+                
+                {/* Float Card */}
+                <div className="absolute -bottom-8 -left-8 md:bottom-12 md:-left-12 bg-white p-8 rounded-3xl shadow-2xl z-20 border border-emerald-50 hidden sm:block">
+                  <div className="text-center">
+                    <p className="text-4xl font-black text-emerald-600 mb-1 leading-none">0%</p>
+                    <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">Admin Fees</p>
+                  </div>
+                </div>
+
+                {/* Decorative Elements */}
+                <div className="absolute -top-6 -right-6 w-32 h-32 bg-emerald-200/50 rounded-full blur-3xl -z-10" />
+                <div className="absolute -bottom-10 -right-10 w-48 h-48 bg-emerald-100 rounded-[3rem] -z-10 rotate-12" />
+              </motion.div>
+            </div>
           </div>
         </section>
 
