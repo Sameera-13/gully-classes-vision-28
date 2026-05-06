@@ -55,7 +55,7 @@ const heroSlides = [
     image: ramadanHeroFull,
     title: "Ramadan 2026",
     highlight: "Maximize Your Impact",
-    description: "Your Zakat can provide education and community support for children in Dharavi, Kurla, and across Mumbai."
+    description: "Your Sadaqah can provide education and community support for children in Dharavi, Kurla, and across Mumbai."
   },
   {
     id: 2,
@@ -276,11 +276,11 @@ export default function Index() {
                         </Button>
                       </Link>
                     ) : (
-                      <Link to="/zakat" className="w-full sm:w-auto">
+                      <Link to="/sadqah" className="w-full sm:w-auto">
                         <Button
                           className="w-full sm:w-auto btn-hero bg-emerald-600 text-white border-2 border-emerald-600 hover:bg-emerald-700 hover:border-emerald-700 transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-xl hover:shadow-2xl group text-base lg:text-lg px-6 py-3 min-h-[48px] h-auto"
                         >
-                          Zakat
+                          Sadaqah
                           <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
                         </Button>
                       </Link>
