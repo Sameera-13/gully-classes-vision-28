@@ -260,16 +260,17 @@ export default function Donate() {
       let order: any;
 
       if (paymentFrequency === "Monthly" || paymentFrequency === "Daily") {
-        // Recurring Flow — use standard order with frequency note
+        // Recurring Flow — use standard subscription
         const { data, error } = await supabase.functions.invoke('payment', {
           body: {
-            action: 'create-order',
+            action: 'create-subscription',
             amount: parseInt(amount.toString()),
+            frequency: paymentFrequency.toLowerCase(),
+            donor_details: donorDetails,
             notes: {
-              frequency: paymentFrequency.toLowerCase(),
               is_zakat: isZakat,
-              donor_name: donorDetails.fullName,
-              donor_email: donorDetails.email
+              purpose: donationType,
+              subtype: searchParams.get("subtype") || null
             }
           }
         });
@@ -286,9 +287,9 @@ export default function Donate() {
 
           throw new Error(detailedError);
         }
-        if (!data) throw new Error("Failed to create order");
+        if (!data) throw new Error("Failed to create subscription");
 
-        order = data;
+        order = data; // This will actually be a subscription object
 
       } else {
         // One-time Payment Flow
@@ -320,22 +321,26 @@ export default function Donate() {
         order = data;
       }
 
+      const isSubscription = paymentFrequency === "Monthly" || paymentFrequency === "Daily";
+
       const options = {
         key: import.meta.env.VITE_RAZORPAY_KEY_ID,
-        amount: order.amount,
+        amount: isSubscription ? undefined : order.amount,
         currency: "INR",
         name: "Gully Classes Foundation",
         description: isZakat
           ? "Zakat Donation"
           : (paymentFrequency === "Monthly" ? "Monthly Donation" : "Donation for Education"),
         image: logo,
-        order_id: order.id,
+        order_id: isSubscription ? undefined : order.id,
+        subscription_id: isSubscription ? order.id : undefined,
         handler: async function (response: any) {
           try {
             const verifyPayload = {
               action: 'verify-payment',
               razorpay_payment_id: response.razorpay_payment_id,
               razorpay_order_id: response.razorpay_order_id,
+              razorpay_subscription_id: response.razorpay_subscription_id,
               razorpay_signature: response.razorpay_signature,
               amount: parseInt(amount.toString()),
               donor_details: {

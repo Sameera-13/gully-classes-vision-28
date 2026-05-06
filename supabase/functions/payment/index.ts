@@ -93,37 +93,75 @@ Deno.serve(async (req) => {
         }
 
         if (action === "create-subscription") {
-            const { plan_id, total_count, quantity, customer_notify, notes } = payload;
-            console.log("Creating Subscription...");
+            const { amount, frequency, notes, donor_details } = payload;
+            console.log(`Creating Subscription for ${amount} (${frequency})...`);
 
-            const resp = await fetch("https://api.razorpay.com/v1/subscriptions", {
+            // 1. Create a Plan for this specific amount and frequency
+            // Note: Creating a plan for every unique amount is fine for a few, 
+            // but for a large-scale donation site, you might want to reuse plans.
+            // For now, we'll create a plan to ensure the exact amount is captured.
+            
+            const planResp = await fetch("https://api.razorpay.com/v1/plans", {
                 method: "POST",
                 headers: {
                     "Authorization": `Basic ${RAZORPAY_AUTH}`,
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                    plan_id: plan_id || "plan_PkyKvLH1C2iD2K",
-                    total_count: total_count || 12,
-                    quantity: quantity || 1,
-                    customer_notify: customer_notify || 1,
-                    notes: notes
+                    period: frequency === "daily" ? "daily" : "monthly",
+                    interval: 1,
+                    item: {
+                        name: `Donation Plan - ${frequency} - ₹${amount}`,
+                        amount: Math.round(amount * 100),
+                        currency: "INR",
+                        description: `Recurring donation for Gully Classes Foundation`
+                    }
                 })
             });
 
-            const data = await resp.json();
-            if (!resp.ok) {
-                console.error("Razorpay API Error (Subscription):", JSON.stringify(data));
+            const planData = await planResp.json();
+            if (!planResp.ok) {
+                console.error("Razorpay Plan Creation Error:", JSON.stringify(planData));
+                throw new Error(planData.error?.description || "Failed to create payment plan");
+            }
+
+            const plan_id = planData.id;
+
+            // 2. Create the Subscription
+            const subResp = await fetch("https://api.razorpay.com/v1/subscriptions", {
+                method: "POST",
+                headers: {
+                    "Authorization": `Basic ${RAZORPAY_AUTH}`,
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    plan_id: plan_id,
+                    total_count: frequency === "daily" ? 365 : 120, // 1 year for daily, 10 years for monthly
+                    quantity: 1,
+                    customer_notify: 1,
+                    notes: {
+                        ...notes,
+                        donor_name: donor_details?.fullName,
+                        donor_email: donor_details?.email,
+                        donor_phone: donor_details?.phone,
+                        frequency: frequency
+                    }
+                })
+            });
+
+            const subData = await subResp.json();
+            if (!subResp.ok) {
+                console.error("Razorpay Subscription Error:", JSON.stringify(subData));
                 return new Response(JSON.stringify({
-                    error: data.error?.description || "Failed to create subscription",
-                    code: data.error?.code
+                    error: subData.error?.description || "Failed to create subscription",
+                    code: subData.error?.code
                 }), {
-                    status: resp.status,
+                    status: subResp.status,
                     headers: { ...corsHeaders, "Content-Type": "application/json" },
                 });
             }
 
-            return new Response(JSON.stringify(data), {
+            return new Response(JSON.stringify(subData), {
                 headers: { ...corsHeaders, "Content-Type": "application/json" },
             });
         }
