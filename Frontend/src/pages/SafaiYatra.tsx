@@ -38,7 +38,7 @@ const SafaiYatra = () => {
                 <meta property="og:site_name" content="Gully Classes Foundation" />
                 <meta property="og:type" content="website" />
                 <meta property="og:url" content="https://www.gcfindia.in/safai-yatra" />
-                <meta property="og:image" content="https://www.gcfindia.in/assets/safai-yatra-preview.jpg" />
+                <meta property="og:image" content="https://www.gcfindia.in/education-share.jpg" />
                 <meta property="og:image:width" content="1200" />
                 <meta property="og:image:height" content="630" />
 
@@ -46,7 +46,7 @@ const SafaiYatra = () => {
                 <meta name="twitter:site" content="@gullyclasses" />
                 <meta name="twitter:title" content="Safai Yatra - Environmental Movement | Gully Classes Foundation" />
                 <meta name="twitter:description" content="Join the Safai Yatra, a citywide movement for environmental responsibility across 22 days, 22 locations, and 22 cleanups in Mumbai." />
-                <meta name="twitter:image" content="https://www.gcfindia.in/assets/safai-yatra-preview.jpg" />
+                <meta name="twitter:image" content="https://www.gcfindia.in/education-share.jpg" />
                 <script type="application/ld+json">
                     {`
                         {
