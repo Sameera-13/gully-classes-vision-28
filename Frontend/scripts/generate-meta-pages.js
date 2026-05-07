@@ -13,49 +13,49 @@ const metaConfigs = [
         route: '/',
         title: 'Gully Classes Foundation | Safaiyatra 2026 Mumbai',
         description: "Providing free quality education to underprivileged children in urban slums, empowering them with knowledge and skills for a better future. Join Safaiyatra 2026 Mumbai for a cleaner city.",
-        image: 'https://www.gcfindia.in/og-image.png',
+        image: 'https://www.gcfindia.in/authentic-share-v1.jpg',
         url: 'https://www.gcfindia.in/'
     },
     {
         route: '/safai-yatra',
         title: 'Safai Yatra - Environmental Movement | Gully Classes Foundation',
         description: 'Join the Safai Yatra, a citywide movement for environmental responsibility across 22 days, 22 locations, and 22 cleanups in Mumbai.',
-        image: 'https://www.gcfindia.in/safai-yatra-preview.png',
+        image: 'https://www.gcfindia.in/authentic-share-v1.jpg',
         url: 'https://www.gcfindia.in/safai-yatra'
     },
     {
         route: '/safai-yatra/register',
         title: 'Register for Safai Yatra | Gully Classes Foundation',
         description: 'Register as a volunteer for the Safai Yatra environmental movement. Join the journey for a cleaner Mumbai, Navi Mumbai, and Thane.',
-        image: 'https://www.gcfindia.in/og-image.png',
+        image: 'https://www.gcfindia.in/authentic-share-v1.jpg',
         url: 'https://www.gcfindia.in/safai-yatra/register'
     },
     {
         route: '/zakat',
         title: 'Where to Pay Zakat in Mumbai | Safaiyatra 2026 | Gully Classes Foundation',
         description: 'Pay Zakat in Mumbai for Safaiyatra 2026. Trusted Zakat NGO serving Andheri, Bandra, Kurla & Dharavi. Fulfill your Sadaqah, Fitra & Zakat al-Mal online securely.',
-        image: 'https://www.gcfindia.in/og-image.png',
+        image: 'https://www.gcfindia.in/authentic-share-v1.jpg',
         url: 'https://www.gcfindia.in/zakat'
     },
     {
         route: '/about',
         title: 'About Us | Gully Classes Foundation',
         description: "Learn about Gully Classes Foundation's mission to empower underprivileged children through quality education, women empowerment, and environmental action in Mumbai.",
-        image: 'https://www.gcfindia.in/og-image.png',
+        image: 'https://www.gcfindia.in/authentic-share-v1.jpg',
         url: 'https://www.gcfindia.in/about'
     },
     {
         route: '/blog',
         title: 'Our Blog | Gully Classes Foundation',
         description: 'Read insights, stories, and updates from the ground at Gully Classes Foundation. Learn about our initiatives in education, community development, and more.',
-        image: 'https://www.gcfindia.in/og-image.png',
+        image: 'https://www.gcfindia.in/authentic-share-v1.jpg',
         url: 'https://www.gcfindia.in/blog'
     },
     {
         route: '/team',
         title: 'Our Team | Founder & Directors | Gully Classes Foundation',
         description: 'Meet the dedicated team, founders, and directors behind Gully Classes Foundation mission to empower underprivileged children in Mumbai.',
-        image: 'https://www.gcfindia.in/og-image.png',
+        image: 'https://www.gcfindia.in/authentic-share-v1.jpg',
         url: 'https://www.gcfindia.in/team'
     }
 ];
