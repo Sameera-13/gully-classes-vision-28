@@ -2,7 +2,7 @@ import { Layout } from "@/components/layout/Layout";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { motion } from "framer-motion";
-import educationGroup from "@/assets/education-class.jpg";
+import educationGroup from "@/assets/children-group-joy.jpg";
 
 export default function MediaCoverage() {
     const mediaItems = [

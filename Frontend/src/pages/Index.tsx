@@ -37,8 +37,8 @@ import majidKhan from "@/assets/majid-khan-cropped.png";
 import sadaqahImage from "@/assets/sadaqah image.jpeg";
 
 // Restoring missing imports for other sections
-import aboutStudent from "@/assets/education-class.jpg";
-import classroomTeaching from "@/assets/classroom-teaching.jpg";
+import aboutStudent from "@/assets/children-group-joy.jpg";
+import classroomTeaching from "@/assets/education-class.jpg";
 import communityProgram from "@/assets/community-development-new.jpg";
 import childDevelopment from "@/assets/child-development-new.jpg";
 

@@ -6,7 +6,7 @@ import { ProgramCard } from "@/components/ui/ProgramCard";
 import { Link } from "react-router-dom";
 import { Heart, ArrowRight } from "lucide-react";
 
-import educationGroup from "@/assets/education-class.jpg";
+import educationGroup from "@/assets/children-group-joy.jpg";
 import womenEmpowerment from "@/assets/women-empowerment-new.jpg";
 import animalWelfare from "@/assets/animal-welfare.jpg";
 import beachCleanup from "@/assets/beach-cleanup.jpg";
