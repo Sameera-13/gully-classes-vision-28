@@ -531,8 +531,8 @@ export default function Index() {
                   <Heart className="w-4 h-4 fill-emerald-600" /> Sadaqah Jariyah
                 </span>
                 <h2 className="text-3xl md:text-5xl font-bold font-display text-slate-900 mb-8 leading-tight">
-                  Small Acts. <br />
-                  <span className="text-emerald-600">Infinite Blessings.</span>
+                  Where to Pay <br />
+                  <span className="text-emerald-600">Sadaqah in Mumbai</span>
                 </h2>
                 <p className="text-slate-600 text-lg mb-10 leading-relaxed max-w-xl">
                   Your Sadaqah is more than just a donation—it's a lifeline for families struggling for meals and a future for children waiting to learn. Join our mission to bring hope to the underserved.

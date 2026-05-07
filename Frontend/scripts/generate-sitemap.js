@@ -33,7 +33,8 @@ const staticRoutes = [
   { url: '/gallery', priority: '0.8', changefreq: 'monthly' },
   { url: '/get-involved', priority: '0.8', changefreq: 'monthly' },
   { url: '/safai-yatra', priority: '0.9', changefreq: 'weekly' },
-  { url: '/zakat', priority: '0.9', changefreq: 'weekly' }
+  { url: '/zakat', priority: '0.9', changefreq: 'weekly' },
+  { url: '/sadqah', priority: '0.9', changefreq: 'weekly' }
 ];
 
 async function generateSitemap() {

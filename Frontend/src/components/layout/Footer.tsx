@@ -25,8 +25,8 @@ const getInvolved = [
   { name: "Volunteer", href: "/get-involved" },
   { name: "Partner With Us", href: "/partners" },
   { name: "Donate", href: "/donate" },
-  { name: "Zakat", href: "/zakat" },
-  { name: "Sadqah", href: "/sadqah" },
+  { name: "Pay Zakat Online", href: "/zakat" },
+  { name: "Pay Sadaqah Mumbai", href: "/sadqah" },
   { name: "Contact Us", href: "/contact" },
 ];
 
