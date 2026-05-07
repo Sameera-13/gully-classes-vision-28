@@ -40,7 +40,7 @@ const metaConfigs = [
     {
         route: '/sadqah',
         title: 'Where to Pay Sadaqah in Mumbai | Gully Classes Foundation',
-        description: 'Pay Sadaqah in Mumbai with Gully Classes Foundation. Trusted Sadaqah NGO providing food, education & medical support in Dharavi, Kurla & Mankhurd.',
+        description: 'Pay Sadaqah in Mumbai for Safaiyatra 2026. Trusted Sadaqah NGO serving Andheri, Bandra, Kurla & Dharavi. Fulfill your Sadaqah, Fitra & Fidyah online securely.',
         image: 'https://www.gcfindia.in/authentic-share-v1.jpg',
         url: 'https://www.gcfindia.in/sadqah'
     },
