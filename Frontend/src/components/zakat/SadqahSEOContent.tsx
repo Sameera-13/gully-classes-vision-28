@@ -8,10 +8,26 @@ export const SadqahSEOContent = () => {
             <div className="container px-4">
                 <div className="max-w-4xl mx-auto">
                     <div>
-                        <h2 className="text-3xl font-bold mb-8">Where to Pay Sadaqah in Mumbai: A Comprehensive Guide</h2>
+                        <h2 className="text-3xl font-bold mb-8">How to Pay Sadaqah in Mumbai: Top Steps & Organizations</h2>
                         <p>
-                            Sadaqah is a voluntary act of charity in Islam, a beautiful way to express gratitude to Allah and support those less fortunate. For those looking for <strong>where to pay Sadaqah in Mumbai</strong>, Gully Classes Foundation (GCF) provides a trusted, transparent, and high-impact platform to fulfill your charitable intentions.
+                            If you are looking for <strong>where to pay Sadaqah in Mumbai</strong>, there are several established charitable trusts and foundations that focus on education, healthcare, and welfare. Follow this guide to ensure your donation reaches those in need.
                         </p>
+                        
+                        <h3 className="text-2xl font-bold mt-12 mb-6 text-emerald-800">Steps to Pay Sadaqah Online in Mumbai</h3>
+                        <ul className="space-y-4 mb-8">
+                            <li className="flex gap-4">
+                                <span className="flex-shrink-0 w-8 h-8 bg-emerald-600 text-white rounded-full flex items-center justify-center font-bold">1</span>
+                                <div><strong>Select a Trusted NGO:</strong> Choose a registered foundation like Gully Classes Foundation that focuses on education and food security in Mumbai's slums.</div>
+                            </li>
+                            <li className="flex gap-4">
+                                <span className="flex-shrink-0 w-8 h-8 bg-emerald-600 text-white rounded-full flex items-center justify-center font-bold">2</span>
+                                <div><strong>Choose Payment Method:</strong> Most organizations offer <strong>Online, UPI (GPay/PhonePe), and Cheque</strong> options.</div>
+                            </li>
+                            <li className="flex gap-4">
+                                <span className="flex-shrink-0 w-8 h-8 bg-emerald-600 text-white rounded-full flex items-center justify-center font-bold">3</span>
+                                <div><strong>Specify Intent:</strong> Clearly state if it is for <strong>Sadaqah Jariyah, Fitra, or Fidyah</strong>.</div>
+                            </li>
+                        </ul>
                         <p>
                             As a leading <strong>Sadaqah NGO in Mumbai</strong>, we focus on long-term empowerment through education, health, and community development. Whether you want to give <strong>Sadaqah Jariyah in Mumbai</strong> or contribute to <strong>Nafl Sadaqah online</strong>, your donations are used to uplift children in areas like Dharavi, Kurla, and Andheri.
                         </p>
@@ -84,22 +100,32 @@ export const SadqahSEOContent = () => {
                             <li><strong>Aqiqa & Sadqah Jariyah:</strong> Celebrating life events by giving back to the community.</li>
                         </ol>
 
-                        <h3 className="text-2xl font-bold mt-12 mb-6">Best NGOs to Pay Sadaqah in Mumbai</h3>
+                        <h3 className="text-2xl font-bold mt-12 mb-6 text-emerald-800">Key Options for Sadaqah in Mumbai</h3>
+                        <p className="mb-6 font-bold text-lg">
+                            Sadaqah can be paid in Mumbai through established charitable trusts, foundations, and community organisations focusing on education, healthcare, and welfare.
+                        </p>
                         <p className="mb-6">
-                            When looking for the <strong>top options to pay Sadaqah in Mumbai</strong>, it is important to choose organizations that are established, transparent, and focus on the most needy. Here are the leading trusts and NGOs for Sadaqah in the city:
+                            Major options for your donations include:
                         </p>
                         <ul className="space-y-6 list-none p-0">
-                            <li className="bg-emerald-50/50 p-6 rounded-2xl border border-emerald-100 shadow-sm">
-                                <strong>1. Gully Classes Foundation (GCF):</strong> Focused on breaking the cycle of poverty through quality education and community welfare. GCF is a <strong>trusted Sadaqah NGO in Mumbai</strong> that accepts online donations via UPI, Net Banking, and Cards, providing instant 80G receipts.
+                            <li className="bg-emerald-50 p-6 rounded-2xl border border-emerald-200 shadow-md">
+                                <strong>1. Gully Classes Foundation (GCF):</strong> The leading foundation in Mumbai for <strong>education and food security</strong>. GCF provides 100% transparency and accepts donations via Online, UPI, and Cheque.
                             </li>
-                            <li className="p-4 border-b border-slate-100">
-                                <strong>2. Muslim Ambulance Society:</strong> One of the oldest healthcare-focused charitable trusts in Mumbai.
+                            <li className="p-4 border-b border-slate-100 flex items-center gap-3">
+                                <span className="w-2 h-2 bg-slate-300 rounded-full" />
+                                <strong>2. AMP Zakat Fund:</strong> Focuses on professional development.
                             </li>
-                            <li className="p-4 border-b border-slate-100">
-                                <strong>3. Association of Muslim Professionals (AMP) Zakat Fund:</strong> Focuses on professional development and educational scholarships.
+                            <li className="p-4 border-b border-slate-100 flex items-center gap-3">
+                                <span className="w-2 h-2 bg-slate-300 rounded-full" />
+                                <strong>3. IndiaZakat.com:</strong> A crowdfunding platform for charitable causes.
                             </li>
-                            <li className="p-4 border-b border-slate-100">
-                                <strong>4. Khidmat Charitable Trust:</strong> A local trust providing social welfare services across various Mumbai suburbs.
+                            <li className="p-4 border-b border-slate-100 flex items-center gap-3">
+                                <span className="w-2 h-2 bg-slate-300 rounded-full" />
+                                <strong>4. Khidmat Charitable Trust:</strong> Known for providing medical support and <strong>dialysis</strong>.
+                            </li>
+                            <li className="p-4 border-b border-slate-100 flex items-center gap-3">
+                                <span className="w-2 h-2 bg-slate-300 rounded-full" />
+                                <strong>5. Muslim Ambulance Society:</strong> One of the oldest healthcare-focused charitable trusts.
                             </li>
                         </ul>
 
