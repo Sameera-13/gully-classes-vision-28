@@ -29,6 +29,7 @@ import {
 import sadaqahImage from "@/assets/sadaqah image.jpeg";
 import sadaqahImage1 from "@/assets/sadaqah image1.jpeg";
 import { IslamicPatternBackground } from "@/components/zakat/IslamicPatternBackground";
+import { SadqahSEOContent } from "@/components/zakat/SadqahSEOContent";
 
 const causes = [
   {
@@ -90,8 +91,59 @@ export default function Sadqah() {
   return (
     <div className="min-h-screen bg-slate-50 selection:bg-emerald-500/20 selection:text-emerald-900">
       <Helmet>
-        <title>Give Sadqah | Transform Lives | Gully Classes Foundation</title>
-        <meta name="description" content="Give Sadqah and change lives. Your contribution provides food, education, and medical support to those in need. 100% transparent impact." />
+        <title>Where to Pay Sadaqah in Mumbai | Gully Classes Foundation</title>
+        <meta name="description" content="Pay Sadaqah in Mumbai with Gully Classes Foundation. Trusted Sadaqah NGO providing food, education & medical support in Dharavi, Kurla & Mankhurd." />
+        <meta name="keywords" content="Sadaqah Mumbai, Pay Sadaqah Online Mumbai, Sadaqah Jariyah Mumbai, Fitra Mumbai, Fidyah Mumbai, Kaffarah Mumbai, Donate Sadaqah Mumbai, Gully Classes Foundation" />
+        <link rel="canonical" href="https://www.gcfindia.in/sadqah" />
+        <meta property="og:title" content="Where to Pay Sadaqah in Mumbai | Gully Classes Foundation" />
+        <meta property="og:description" content="Pay Sadaqah in Mumbai with Gully Classes Foundation. Trusted Sadaqah NGO providing food, education & medical support in Dharavi, Kurla & Mankhurd." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://www.gcfindia.in/sadqah" />
+        <meta property="og:image" content="https://www.gcfindia.in/authentic-share-v1.jpg" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Where to Pay Sadaqah in Mumbai | Gully Classes Foundation" />
+        <meta name="twitter:description" content="Pay Sadaqah in Mumbai with Gully Classes Foundation. Trusted Sadaqah NGO providing food, education & medical support in Dharavi, Kurla & Mankhurd." />
+        <meta name="twitter:image" content="https://www.gcfindia.in/authentic-share-v1.jpg" />
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "NGO",
+            "name": "Gully Classes Foundation",
+            "url": "https://www.gcfindia.in/sadqah",
+            "logo": "https://www.gcfindia.in/logo.png",
+            "description": "Trusted Sadaqah NGO in Mumbai providing education and community support in Dharavi, Kurla, and Mankhurd.",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Mumbai",
+              "addressRegion": "Maharashtra",
+              "addressCountry": "IN"
+            }
+          })}
+        </script>
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Where can I pay Sadaqah in Mumbai?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "You can pay Sadaqah at Gully Classes Foundation, a trusted NGO in Mumbai serving areas like Dharavi, Kurla, and Mankhurd. We ensure 100% transparency."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How is my Sadaqah used by Gully Classes Foundation?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Your Sadaqah is used for providing ration kits to hungry families, sponsoring education for underprivileged children, and medical support in Mumbai slums."
+                }
+              }
+            ]
+          })}
+        </script>
       </Helmet>
       
       <Layout>
@@ -511,6 +563,8 @@ export default function Sadqah() {
             </motion.div>
           </div>
         </section>
+        {/* 8. SEO CONTENT - HIDDEN FOR CRAWLERS */}
+        <SadqahSEOContent />
       </Layout>
     </div>
   );
