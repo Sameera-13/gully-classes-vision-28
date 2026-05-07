@@ -189,7 +189,7 @@ export default function Index() {
         <meta property="og:site_name" content="Gully Classes Foundation" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.gcfindia.in/" />
-        <meta property="og:image" content="https://www.gcfindia.in/education-share.jpg" />
+        <meta property="og:image" content="https://www.gcfindia.in/authentic-share-v1.jpg" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
 
@@ -197,7 +197,7 @@ export default function Index() {
         <meta name="twitter:site" content="@gullyclasses" />
         <meta name="twitter:title" content="Gully Classes Foundation | Safaiyatra 2026 Mumbai" />
         <meta name="twitter:description" content="Providing free quality education to underprivileged children in urban slums, empowering them with knowledge and skills for a better future. Join Safaiyatra 2026 Mumbai for a cleaner Mumbai." />
-        <meta name="twitter:image" content="https://www.gcfindia.in/education-share.jpg" />
+        <meta name="twitter:image" content="https://www.gcfindia.in/authentic-share-v1.jpg" />
         <script type="application/ld+json">
           {`
             {
