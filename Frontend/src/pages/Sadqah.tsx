@@ -130,7 +130,15 @@ export default function Sadqah() {
                 "name": "Where can I pay Sadaqah in Mumbai?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "You can pay Sadaqah at Gully Classes Foundation, a trusted NGO in Mumbai serving areas like Dharavi, Kurla, and Mankhurd. We ensure 100% transparency."
+                  "text": "You can pay Sadaqah at established charitable organizations in Mumbai like Gully Classes Foundation, Muslim Ambulance Society, and AMP. Gully Classes Foundation is a trusted NGO focusing on education and community welfare in Mumbai's underserved areas."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What are the top options for Sadaqah in Mumbai?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Top options for Sadaqah in Mumbai include Gully Classes Foundation for education, Muslim Ambulance Society for healthcare, and Association of Muslim Professionals (AMP) for scholarships. Donations are typically accepted online, via UPI, or through cheques."
                 }
               },
               {
@@ -138,7 +146,7 @@ export default function Sadqah() {
                 "name": "How is my Sadaqah used by Gully Classes Foundation?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Your Sadaqah is used for providing ration kits to hungry families, sponsoring education for underprivileged children, and medical support in Mumbai slums."
+                  "text": "Your Sadaqah is used primarily for providing food security (ration kits), education kits for children, and medical support for those living in Mumbai's slums like Dharavi and Kurla."
                 }
               }
             ]
