@@ -99,11 +99,11 @@ export default function Sadqah() {
         <meta property="og:description" content="Pay Sadaqah in Mumbai for Safaiyatra 2026. Trusted Sadaqah NGO serving Andheri, Bandra, Kurla & Dharavi. Fulfill your Sadaqah, Fitra & Fidyah online securely." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.gcfindia.in/sadqah" />
-        <meta property="og:image" content="https://www.gcfindia.in/authentic-share-v1.jpg" />
+        <meta property="og:image" content="https://www.gcfindia.in/authentic-share-v2.jpg" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Where to Pay Sadaqah in Mumbai | Gully Classes Foundation" />
         <meta name="twitter:description" content="Pay Sadaqah in Mumbai for Safaiyatra 2026. Trusted Sadaqah NGO serving Andheri, Bandra, Kurla & Dharavi. Fulfill your Sadaqah, Fitra & Fidyah online securely." />
-        <meta name="twitter:image" content="https://www.gcfindia.in/authentic-share-v1.jpg" />
+        <meta name="twitter:image" content="https://www.gcfindia.in/authentic-share-v2.jpg" />
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",

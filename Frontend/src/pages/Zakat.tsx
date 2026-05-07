@@ -86,11 +86,11 @@ const Zakat = () => {
                 <meta property="og:description" content="Pay Zakat in Mumbai with Gully Classes Foundation. Trusted Zakat NGO serving Andheri, Bandra, Kurla & Dharavi." />
                 <meta property="og:type" content="website" />
                 <meta property="og:url" content="https://www.gcfindia.in/zakat" />
-                <meta property="og:image" content="https://www.gcfindia.in/og-image.png" />
+                <meta property="og:image" content="https://www.gcfindia.in/authentic-share-v2.jpg" />
                 <meta name="twitter:card" content="summary_large_image" />
                 <meta name="twitter:title" content="Where to Pay Zakat in Mumbai | Gully Classes Foundation" />
                 <meta name="twitter:description" content="Pay Zakat in Mumbai with Gully Classes Foundation. Trusted Zakat NGO serving Andheri, Bandra, Kurla & Dharavi." />
-                <meta name="twitter:image" content="https://www.gcfindia.in/og-image.png" />
+                <meta name="twitter:image" content="https://www.gcfindia.in/authentic-share-v2.jpg" />
                 <script type="application/ld+json">
                     {JSON.stringify(jsonLd)}
                 </script>
