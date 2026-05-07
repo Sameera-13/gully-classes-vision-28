@@ -9,7 +9,7 @@ import {
 
 } from "lucide-react";
 
-import educationGroup from "@/assets/education-group.jpg";
+import educationGroup from "@/assets/education-class.jpg";
 import womenEmpowermentWork from "@/assets/women-empowerment-new.jpg";
 import animalWelfare from "@/assets/animal-welfare.jpg";
 import beachCleanup from "@/assets/beach-cleanup.jpg";

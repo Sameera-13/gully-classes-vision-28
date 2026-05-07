@@ -28,7 +28,7 @@ import rationGal2 from "@/assets/poverty-alleviation-new.jpg";
 import rationGal3 from "@/assets/community-program.jpg";
 
 import educationCover from "@/assets/education-class.jpg";
-import educationGal1 from "@/assets/education-group.jpg";
+import educationGal1 from "@/assets/classroom-teaching.jpg";
 
 import medicalGal1 from "@/assets/child-development-new.jpg";
 import medicalGal2 from "@/assets/menstrual-hygiene.jpg";

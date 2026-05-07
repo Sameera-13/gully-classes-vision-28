@@ -38,6 +38,7 @@ import sadaqahImage from "@/assets/sadaqah image.jpeg";
 
 // Restoring missing imports for other sections
 import aboutStudent from "@/assets/education-class.jpg";
+import classroomTeaching from "@/assets/classroom-teaching.jpg";
 import communityProgram from "@/assets/community-development-new.jpg";
 import childDevelopment from "@/assets/child-development-new.jpg";
 
@@ -66,10 +67,17 @@ const heroSlides = [
   },
   {
     id: 3,
-    image: educationGroup,
+    image: aboutStudent,
     title: "Empowering Minds",
     highlight: "Through Quality Education",
     description: "Providing free, quality education to underprivileged children, bridging the gap and opening doors to a world of opportunities."
+  },
+  {
+    id: 6,
+    image: classroomTeaching,
+    title: "Primary Education",
+    highlight: "Building Foundations",
+    description: "Focusing on fundamental skills and creating a love for learning in young minds across Mumbai's urban slums."
   },
   {
     id: 4,
@@ -181,7 +189,7 @@ export default function Index() {
         <meta property="og:site_name" content="Gully Classes Foundation" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.gcfindia.in/" />
-        <meta property="og:image" content="https://www.gcfindia.in/og-image.png" />
+        <meta property="og:image" content={`https://www.gcfindia.in${aboutStudent}`} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
 
@@ -189,7 +197,7 @@ export default function Index() {
         <meta name="twitter:site" content="@gullyclasses" />
         <meta name="twitter:title" content="Gully Classes Foundation | Safaiyatra 2026 Mumbai" />
         <meta name="twitter:description" content="Providing free quality education to underprivileged children in urban slums, empowering them with knowledge and skills for a better future. Join Safaiyatra 2026 Mumbai for a cleaner Mumbai." />
-        <meta name="twitter:image" content="https://www.gcfindia.in/og-image.png" />
+        <meta name="twitter:image" content={`https://www.gcfindia.in${aboutStudent}`} />
         <script type="application/ld+json">
           {`
             {
