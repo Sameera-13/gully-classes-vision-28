@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Eye, Download, FileText } from "lucide-react";
-import aboutTeam from "@/assets/about-team.jpg";
+import aboutTeam from "@/assets/core-team-new.jpg";
 
 import coiPreview from "@/assets/certificate-incorporation-preview.png";
 import cert12A from "@/assets/12A-certificate.png";

@@ -27,7 +27,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 
-import aboutTeam from "@/assets/about-team.jpg";
+import aboutTeam from "@/assets/core-team-new.jpg";
 
 const opportunities = [
   {

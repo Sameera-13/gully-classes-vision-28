@@ -77,7 +77,7 @@ import { toast } from "sonner";
 
 import educationProgram from "@/assets/education-class.jpg";
 import ramadanHeroFull from "@/assets/ramadan-main-hero.png";
-import aboutTeam from "@/assets/about-team.jpg"; // Using as placeholder for donors
+import aboutTeam from "@/assets/core-team-new.jpg"; // Using as placeholder for donors
 
 const donationAmounts = [
   { amount: 100, impact: "Contributes to daily school supplies" },

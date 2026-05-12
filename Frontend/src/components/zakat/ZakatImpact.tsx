@@ -25,7 +25,7 @@ import {
 import rationCover from "@/assets/poverty-alleviation-ration.jpg";
 import rationGal1 from "@/assets/poverty-alleviation.jpg";
 import rationGal2 from "@/assets/poverty-alleviation-new.jpg";
-import rationGal3 from "@/assets/community-program.jpg";
+import rationGal3 from "@/assets/community-development-new.jpg";
 
 import educationCover from "@/assets/education-class.jpg";
 import educationGal1 from "@/assets/children-group-joy.jpg";

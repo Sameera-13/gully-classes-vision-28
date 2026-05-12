@@ -6,13 +6,13 @@ import { X, Loader2 } from "lucide-react";
 import plasticfreeBeachCleanup from "@/assets/beach-cleanup-group.jpg";
 import { contentService } from "@/services/contentService";
 
-import gallery1 from "@/assets/gallery-1.jpg";
-import gallery3 from "@/assets/gallery-3.jpg";
-import gallery4 from "@/assets/gallery-4.jpg";
-import gallery5 from "@/assets/gallery-5.jpg";
-import gallery6 from "@/assets/gallery-6.jpg";
+import gallery1 from "@/assets/gallery-group.jpg";
+import gallery3 from "@/assets/children-group-joy.jpg";
+import gallery4 from "@/assets/classroom-teaching.jpg";
+import gallery5 from "@/assets/education-class.jpg";
+import gallery6 from "@/assets/education-group.jpg";
 
-import galleryChildren from "@/assets/gallery-children.png";
+// import galleryChildren from "@/assets/children-group-joy.jpg";
 import galleryGroup from "@/assets/gallery-group.jpg";
 import bookDistributionGroup from "@/assets/book-distribution-group.jpg";
 import bookDistributionDrive from "@/assets/book-distribution-drive.png";
@@ -23,7 +23,7 @@ import menstrualHygieneSession from "@/assets/menstrual-hygiene-session.jpg";
 import internsVisitNew from "@/assets/interns-visit-new.jpg";
 import digitalLearning from "@/assets/digital-learning.jpg";
 import communityVisitWalk from "@/assets/community-visit-walk.jpg";
-import womenEmpowerment from "@/assets/women-empowerment.png";
+import womenEmpowerment from "@/assets/women-empowerment-new.jpg";
 import animalWelfare from "@/assets/animal-welfare.jpg";
 import workshopSession from "@/assets/workshop-session.jpg";
 import diyaPainting from "@/assets/diya-painting-empowerment.jpg";

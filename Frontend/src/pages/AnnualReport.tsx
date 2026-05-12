@@ -14,7 +14,7 @@ import {
   Users
 } from "lucide-react";
 
-import aboutTeam from "@/assets/about-team.jpg";
+import aboutTeam from "@/assets/core-team-new.jpg";
 import annual2024_25 from "@/assets/Annual-Report-2024-25.png";
 import annual2023_24 from "@/assets/Annual-Report-2023-24.png";
 

@@ -1,6 +1,6 @@
 import { Layout } from "@/components/layout/Layout";
 import { PageHero } from "@/components/ui/PageHero";
-import aboutTeam from "@/assets/about-team.jpg";
+import aboutTeam from "@/assets/core-team-new.jpg";
 import { Award, Star, Trophy, BadgeCheck } from "lucide-react";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { motion } from "framer-motion";

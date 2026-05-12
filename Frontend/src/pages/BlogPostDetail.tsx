@@ -8,7 +8,7 @@ import { motion } from "framer-motion";
 import { Calendar, User, ArrowLeft, Share2, Tag, Clock } from "lucide-react";
 import { format } from "date-fns";
 import { Helmet } from "react-helmet-async";
-import aboutTeam from "@/assets/about-team.jpg";
+import aboutTeam from "@/assets/core-team-new.jpg";
 
 export default function BlogPostDetail() {
     const { slug } = useParams<{ slug: string }>();

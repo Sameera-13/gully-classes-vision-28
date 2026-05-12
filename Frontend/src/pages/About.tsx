@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 import { useRef, useState, useEffect, useCallback } from "react";
 
-import aboutTeam from "@/assets/about-team.jpg";
+import aboutTeam from "@/assets/core-team-new.jpg";
 import classroomTeaching from "@/assets/classroom-teaching.jpg";
 import founder from "@/assets/abdul-munaf.jpg";
 import majidKhan from "@/assets/majid-khan-cropped.png";

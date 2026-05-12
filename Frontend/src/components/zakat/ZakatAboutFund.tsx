@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { History, Users, ShieldCheck, HeartPulse } from "lucide-react";
-import zakatImpact from "@/assets/gallery-children.png";
+import zakatImpact from "@/assets/children-group-joy.jpg";
 
 export const ZakatAboutFund = () => {
     const features = [

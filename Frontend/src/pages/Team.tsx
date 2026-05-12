@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { teamService, TeamMember, getImageUrl } from "@/services/teamService";
 
-import aboutTeam from "@/assets/about-team.jpg";
+import aboutTeam from "@/assets/core-team-new.jpg";
 
 import vinodTilwani from "@/assets/vinod-tilwani-final-white.png";
 import abdulRabRehmani from "@/assets/abdul-rab-rehmani.png";
