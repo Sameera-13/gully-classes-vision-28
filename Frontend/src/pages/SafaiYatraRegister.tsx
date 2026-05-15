@@ -123,15 +123,15 @@ const SafaiYatraRegister = () => {
         }
     };
 
-    const handleLocationChange = (locationName: string) => {
-        const dayData = safaiJourneyData.find(
-            (d) => d.locationName === locationName
-        );
-        setFormData({
-            ...formData,
-            location: locationName,
-            day: dayData ? dayData.day : 0,
-        });
+    const handleDayChange = (dayNum: number) => {
+        const dayData = safaiJourneyData.find((d) => d.day === dayNum);
+        if (dayData) {
+            setFormData({
+                ...formData,
+                location: dayData.locationName,
+                day: dayData.day,
+            });
+        }
     };
 
     const handleSubmit = async (e: React.FormEvent) => {
@@ -232,7 +232,7 @@ const SafaiYatraRegister = () => {
 
     // Find day info for display
     const selectedDayInfo = safaiJourneyData.find(
-        (d) => d.locationName === formData.location
+        (d) => d.day === formData.day
     );
 
     return (
@@ -419,19 +419,19 @@ const SafaiYatraRegister = () => {
                                         <label className="block text-sm font-bold text-slate-700 mb-2">
                                             Cleanup Location <span className="text-red-500">*</span>
                                         </label>
-                                        <select
-                                            value={formData.location}
-                                            onChange={(e) => handleLocationChange(e.target.value)}
-                                            className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 font-medium focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all"
-                                            required
-                                        >
-                                            <option value="">Select a location</option>
-                                            {safaiJourneyData.map((day) => (
-                                                <option key={day.day} value={day.locationName}>
-                                                    Day {day.day} — {day.locationName} ({day.date})
-                                                </option>
-                                            ))}
-                                        </select>
+                                            <select
+                                                value={formData.day}
+                                                onChange={(e) => handleDayChange(parseInt(e.target.value))}
+                                                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 font-medium focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all"
+                                                required
+                                            >
+                                                <option value={0}>Select a location</option>
+                                                {safaiJourneyData.map((day) => (
+                                                    <option key={day.day} value={day.day}>
+                                                        Day {day.day} — {day.locationName} ({day.date})
+                                                    </option>
+                                                ))}
+                                            </select>
                                         {formData.location && (
                                             <p className="mt-2 text-sm text-emerald-600 font-bold flex items-center gap-1.5 animate-pulse">
                                                 <Users className="w-4 h-4" />

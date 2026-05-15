@@ -40,6 +40,31 @@ const HeroSection = () => {
                             transition={{ duration: 0.5 }}
                         />
 
+                        {/* UPCOMING CLEANUP ANNOUNCEMENT */}
+                        <motion.div
+                            initial={{ opacity: 0, scale: 0.9 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            transition={{ duration: 0.5, delay: 0.2 }}
+                            className="mb-6 px-4 py-2.5 sm:px-6 sm:py-4 bg-orange-500/20 backdrop-blur-lg border border-orange-500/30 rounded-full sm:rounded-3xl flex flex-row items-center justify-center gap-2 sm:gap-4 shadow-[0_8px_32px_rgba(249,115,22,0.15)] ring-1 ring-orange-500/10 max-w-full overflow-hidden"
+                        >
+                            <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+                                <div className="flex h-3 w-3 sm:h-4 sm:w-4 relative">
+                                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
+                                    <span className="relative inline-flex rounded-full h-3 w-3 sm:h-4 sm:w-4 bg-orange-500"></span>
+                                </div>
+                                <span className="text-orange-400 font-black text-[10px] min-[400px]:text-xs sm:text-lg md:text-2xl uppercase tracking-[0.02em] font-display whitespace-nowrap">
+                                    Next Cleanup: Tomorrow!
+                                </span>
+                            </div>
+                            <div className="h-4 sm:h-6 w-[2px] bg-orange-500/20 shrink-0" />
+                            <p className="text-orange-50 font-semibold text-[9px] min-[400px]:text-[11px] sm:text-base md:text-lg tracking-tight whitespace-nowrap">
+                                 Join us at <span className="text-orange-400 font-black">Wadala</span>. 
+                                 <Link to="/safai-yatra/day/23" className="ml-2 px-3 py-1 bg-orange-500 text-white rounded-full text-[10px] sm:text-xs font-black hover:bg-orange-600 transition-colors uppercase tracking-wider">
+                                    Register Now
+                                 </Link>
+                            </p>
+                        </motion.div>
+
                         {/* SUCCESS ANNOUNCEMENT BANNER */}
                         <motion.div
                             initial={{ opacity: 0, scale: 0.9 }}

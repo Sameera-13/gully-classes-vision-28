@@ -115,6 +115,7 @@ const adjustedCoordinates: Record<number, { x: number; y: number }> = {
     20: { x: 42.5, y: 56.5 }, // Dadar Beach — north of Mahim Bay
     21: { x: 46.5, y: 51.5 }, // Mahim / Dharavi area — Mahim Bay region
     22: { x: 41.5, y: 45.5 }, // Carter Road — Bandra West coastal promenade
+    23: { x: 55.5, y: 62.5 }, // Wadala — Next cleanup
 };
 
 // Category legend data

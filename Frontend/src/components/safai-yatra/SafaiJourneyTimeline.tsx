@@ -714,7 +714,7 @@ export const SafaiJourneyTimeline = () => {
     const row2 = safaiJourneyData.slice(5, 10).reverse();
     const row3 = safaiJourneyData.slice(10, 15);
     const row4 = safaiJourneyData.slice(15, 20).reverse();
-    const row5 = safaiJourneyData.slice(20, 22);
+    const row5 = safaiJourneyData.slice(20);
 
     // Mobile data (Rows of 2)
     const mobileRows: SafaiJourneyDay[][] = [];
