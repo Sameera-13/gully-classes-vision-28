@@ -87,8 +87,8 @@ export default function QRDonorRegistration() {
     <div className="container mx-auto py-10 px-4 md:px-0">
       <div className="max-w-2xl mx-auto">
         <div className="mb-8 text-center">
-          <h1 className="text-3xl font-bold text-gc-800 mb-2">Donor Registration</h1>
-          <p className="text-muted-foreground">Register your donation and get a unique QR Code.</p>
+          <h1 className="text-3xl font-bold text-gc-800 mb-2">Together, We Can Make a Difference</h1>
+          <p className="text-muted-foreground">Your support helps us bring education, hope, and opportunities to underserved communities.</p>
         </div>
 
         {qrData ? (
