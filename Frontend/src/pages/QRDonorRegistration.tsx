@@ -85,11 +85,11 @@ export default function QRDonorRegistration() {
 
   return (
     <div className="container mx-auto py-10 px-4 md:px-0">
+      <div className="mb-8 text-center max-w-4xl mx-auto">
+        <h1 className="text-3xl font-bold text-gc-800 mb-2">Together, We Can Make a Difference</h1>
+        <p className="text-muted-foreground sm:whitespace-nowrap">Your support helps us bring education, hope, and opportunities to underserved communities.</p>
+      </div>
       <div className="max-w-2xl mx-auto">
-        <div className="mb-8 text-center">
-          <h1 className="text-3xl font-bold text-gc-800 mb-2">Together, We Can Make a Difference</h1>
-          <p className="text-muted-foreground">Your support helps us bring education, hope, and opportunities to underserved communities.</p>
-        </div>
 
         {qrData ? (
           <Card className="text-center shadow-lg border-primary/20">
