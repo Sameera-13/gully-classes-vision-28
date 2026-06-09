@@ -3,7 +3,7 @@ import { ArrowRight, Download, Users, HeartHandshake, Mic } from "lucide-react";
 import { Link } from "react-router-dom";
 import heroImg from "@/assets/beach-cleanup-group.jpg";
 
-import safaiYatraLogo from "@/assets/safai-yatra-logo.jpg";
+import safaiYatraLogo from "@/assets/safai-yatra-logo - Copy.jpg";
 import { safaiJourneyData } from "@/data/safaiJourneyData";
 
 const HeroSection = () => {

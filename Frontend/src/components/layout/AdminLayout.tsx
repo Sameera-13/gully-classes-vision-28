@@ -14,7 +14,8 @@ import {
     Banknote,
     UserCircle,
     Newspaper,
-    Map
+    Map,
+    QrCode
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Toaster } from "sonner";
@@ -88,6 +89,7 @@ export default function AdminLayout() {
         { name: "Blog", path: "/admin/blog", icon: Newspaper },
         { name: "Messages", path: "/admin/messages", icon: MessageSquare },
         { name: "Internship Apps", path: "/admin/internships", icon: FileText },
+        { name: "QR Donors", path: "/admin/qr-donors", icon: QrCode },
     ];
 
     // Helper due to missing import in navItems

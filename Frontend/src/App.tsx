@@ -44,6 +44,9 @@ import BlogEditor from "./pages/admin/BlogEditor";
 import ManualDonations from "./pages/admin/ManualDonations";
 import SafaiYatraRegistrations from "./pages/admin/SafaiYatraRegistrations";
 import ScrollToTop from "./components/ScrollToTop";
+import QRDonorRegistration from "./pages/QRDonorRegistration";
+import QRDonorProfile from "./pages/QRDonorProfile";
+import QRDonorsManagement from "./pages/admin/QRDonorsManagement";
 
 const queryClient = new QueryClient();
 
@@ -80,6 +83,8 @@ const App = () => (
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogPostDetail />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/qr-registration" element={<QRDonorRegistration />} />
+            <Route path="/donor-profile/:id" element={<QRDonorProfile />} />
 
             {/* Admin Routes */}
             <Route path="/admin/login" element={<Login />} />
@@ -101,6 +106,7 @@ const App = () => (
               <Route path="blog/edit/:id" element={<BlogEditor />} />
               <Route path="messages" element={<Messages />} />
               <Route path="safai-yatra" element={<SafaiYatraRegistrations />} />
+              <Route path="qr-donors" element={<QRDonorsManagement />} />
             </Route>
 
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

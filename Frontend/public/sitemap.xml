@@ -331,4 +331,16 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://www.gcfindia.in/blog/safai-yatra-continues-at-wadala-16th-may-2026</loc>
+    <lastmod>2026-05-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.gcfindia.in/blog/safai-yatra-expands-beyond-mumbai-cleanup-drive-at-surats-tapi-river-beach</loc>
+    <lastmod>2026-05-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
