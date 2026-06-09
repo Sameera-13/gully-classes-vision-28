@@ -4,7 +4,7 @@ import { supabase } from "@/lib/supabase";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Loader2, ArrowLeft, User, Phone, MapPin, Briefcase, Calendar, Gift } from "lucide-react";
+import { Loader2, ArrowLeft, User, Phone, MapPin, Briefcase, Calendar, Gift, Mail } from "lucide-react";
 import { format } from "date-fns";
 
 export default function QRDonorProfile() {
@@ -30,6 +30,7 @@ export default function QRDonorProfile() {
         setDonor({
           id: data.id,
           full_name: data.donor_name,
+          email: data.donor_email,
           phone_number: data.donor_phone,
           address: data.donor_address,
           profession: data.notes?.profession,
@@ -90,8 +91,8 @@ export default function QRDonorProfile() {
             <CardTitle className="text-3xl text-gc-800">{donor.full_name}</CardTitle>
             <CardDescription className="text-lg">Donor Profile</CardDescription>
             <div className="mt-2">
-              <Badge variant={donor.donation_type === 'money' ? 'default' : 'secondary'} className="text-sm px-3 py-1">
-                Donated {donor.donation_type === 'money' ? 'Money' : 'Clothes'}
+              <Badge variant={(donor.donation_type === 'money' || donor.donation_type === 'monetary') ? 'default' : 'secondary'} className="text-sm px-3 py-1">
+                Donated {(donor.donation_type === 'money' || donor.donation_type === 'monetary') ? 'Monetary' : donor.donation_type.charAt(0).toUpperCase() + donor.donation_type.slice(1)}
               </Badge>
             </div>
           </CardHeader>
@@ -106,6 +107,14 @@ export default function QRDonorProfile() {
                 </div>
               </div>
               
+              <div className="flex items-start space-x-3">
+                <Mail className="h-5 w-5 text-muted-foreground mt-0.5" />
+                <div>
+                  <p className="text-sm text-muted-foreground font-medium">Email Address</p>
+                  <p className="font-medium">{donor.email || 'N/A'}</p>
+                </div>
+              </div>
+
               <div className="flex items-start space-x-3">
                 <MapPin className="h-5 w-5 text-muted-foreground mt-0.5" />
                 <div>
@@ -138,7 +147,7 @@ export default function QRDonorProfile() {
               </h3>
               
               <div className="bg-muted p-4 rounded-lg">
-                {donor.donation_type === 'clothes' ? (
+                {(donor.donation_type !== 'money' && donor.donation_type !== 'monetary') ? (
                   <div className="space-y-2">
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Quantity:</span>

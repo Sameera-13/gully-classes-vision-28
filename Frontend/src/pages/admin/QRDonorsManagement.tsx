@@ -146,9 +146,10 @@ export default function QRDonorsManagement() {
               <TableRow>
                 <TableHead>Date</TableHead>
                 <TableHead>Name</TableHead>
+                <TableHead>Email</TableHead>
                 <TableHead>Phone</TableHead>
                 <TableHead>Type</TableHead>
-                <TableHead>Clothes Donated</TableHead>
+                <TableHead>Items Donated</TableHead>
                 <TableHead>Money Donated</TableHead>
                 <TableHead className="text-right">Actions</TableHead>
               </TableRow>
@@ -156,7 +157,7 @@ export default function QRDonorsManagement() {
             <TableBody>
               {filteredDonors.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={7} className="text-center py-8 text-muted-foreground">
+                  <TableCell colSpan={8} className="text-center py-8 text-muted-foreground">
                     No donors found.
                   </TableCell>
                 </TableRow>
@@ -167,21 +168,22 @@ export default function QRDonorsManagement() {
                       {format(new Date(donor.created_at), "MMM d, yyyy")}
                     </TableCell>
                     <TableCell className="font-medium">{donor.donor_name}</TableCell>
+                    <TableCell>{donor.donor_email || '-'}</TableCell>
                     <TableCell>{donor.donor_phone}</TableCell>
                     <TableCell>
-                      <Badge variant={donor.notes?.donation_type === 'money' ? 'default' : 'secondary'}>
+                      <Badge className="capitalize" variant={(donor.notes?.donation_type === 'money' || donor.notes?.donation_type === 'monetary') ? 'default' : 'secondary'}>
                         {donor.notes?.donation_type || 'unknown'}
                       </Badge>
                     </TableCell>
                     <TableCell>
-                      {donor.notes?.donation_type === 'clothes' ? (
+                      {(donor.notes?.donation_type !== 'money' && donor.notes?.donation_type !== 'monetary') ? (
                         <span>{donor.notes?.clothes_quantity} items</span>
                       ) : (
                         <span className="text-muted-foreground">-</span>
                       )}
                     </TableCell>
                     <TableCell>
-                      {donor.notes?.donation_type === 'money' ? (
+                      {(donor.notes?.donation_type === 'money' || donor.notes?.donation_type === 'monetary') ? (
                         <span className="font-semibold text-green-600">₹{donor.amount}</span>
                       ) : (
                         <span className="text-muted-foreground">-</span>

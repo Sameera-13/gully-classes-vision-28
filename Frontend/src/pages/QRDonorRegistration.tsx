@@ -18,6 +18,7 @@ export default function QRDonorRegistration() {
   const [formData, setFormData] = useState({
     fullName: "",
     phoneNumber: "",
+    emailAddress: "",
     address: "",
     profession: "",
     donationType: "clothes",
@@ -40,12 +41,13 @@ export default function QRDonorRegistration() {
     setLoading(true);
 
     try {
-      const isMoney = formData.donationType === "money";
+      const isMoney = formData.donationType === "monetary" || formData.donationType === "money";
       const { data, error } = await supabase
         .from("donations")
         .insert([
           {
             donor_name: formData.fullName,
+            donor_email: formData.emailAddress,
             donor_phone: formData.phoneNumber,
             donor_address: formData.address,
             amount: isMoney ? parseFloat(formData.moneyAmount) || 0 : 0,
@@ -120,6 +122,10 @@ export default function QRDonorRegistration() {
                     <Label htmlFor="phoneNumber">Phone Number</Label>
                     <Input id="phoneNumber" name="phoneNumber" type="tel" value={formData.phoneNumber} onChange={handleChange} required />
                   </div>
+                  <div className="space-y-2 md:col-span-2">
+                    <Label htmlFor="emailAddress">Email Address</Label>
+                    <Input id="emailAddress" name="emailAddress" type="email" value={formData.emailAddress} onChange={handleChange} required />
+                  </div>
                 </div>
 
                 <div className="space-y-2">
@@ -134,32 +140,44 @@ export default function QRDonorRegistration() {
 
                 <div className="space-y-3">
                   <Label>Donation Type</Label>
-                  <RadioGroup value={formData.donationType} onValueChange={handleDonationTypeChange} className="flex space-x-4">
+                  <RadioGroup value={formData.donationType} onValueChange={handleDonationTypeChange} className="flex flex-wrap gap-4">
                     <div className="flex items-center space-x-2">
                       <RadioGroupItem value="clothes" id="type-clothes" />
                       <Label htmlFor="type-clothes">Clothes</Label>
                     </div>
                     <div className="flex items-center space-x-2">
-                      <RadioGroupItem value="money" id="type-money" />
-                      <Label htmlFor="type-money">Money</Label>
+                      <RadioGroupItem value="monetary" id="type-monetary" />
+                      <Label htmlFor="type-monetary">Monetary</Label>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <RadioGroupItem value="furniture" id="type-furniture" />
+                      <Label htmlFor="type-furniture">Furniture</Label>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <RadioGroupItem value="stationery" id="type-stationery" />
+                      <Label htmlFor="type-stationery">Stationery</Label>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <RadioGroupItem value="others" id="type-others" />
+                      <Label htmlFor="type-others">Others</Label>
                     </div>
                   </RadioGroup>
                 </div>
 
-                {formData.donationType === "clothes" && (
+                {formData.donationType !== "monetary" && formData.donationType !== "money" && (
                   <div className="space-y-4 animate-in fade-in slide-in-from-top-2">
                     <div className="space-y-2">
                       <Label htmlFor="clothesQuantity">Quantity (approximate number of items)</Label>
                       <Input id="clothesQuantity" name="clothesQuantity" type="number" min="1" value={formData.clothesQuantity} onChange={handleChange} required />
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="clothesDescription">Description (e.g., Men's shirts, kids wear)</Label>
+                      <Label htmlFor="clothesDescription">Description (e.g., Men's shirts, tables, pens)</Label>
                       <Textarea id="clothesDescription" name="clothesDescription" value={formData.clothesDescription} onChange={handleChange} required />
                     </div>
                   </div>
                 )}
 
-                {formData.donationType === "money" && (
+                {(formData.donationType === "monetary" || formData.donationType === "money") && (
                   <div className="space-y-2 animate-in fade-in slide-in-from-top-2">
                     <Label htmlFor="moneyAmount">Donation Amount (₹)</Label>
                     <Input id="moneyAmount" name="moneyAmount" type="number" min="1" value={formData.moneyAmount} onChange={handleChange} required />
