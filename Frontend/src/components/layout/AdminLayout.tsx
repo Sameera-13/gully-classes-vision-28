@@ -51,15 +51,17 @@ export default function AdminLayout() {
                 if (error || (profile?.role !== 'admin' && session.user.email !== 'sameera.chauhan.13@gmail.com')) {
                     console.log("Not an admin or error fetching profile:", error);
                     await supabase.auth.signOut();
-                    localStorage.removeItem("admin_session");
+                    localStorage.removeItem("admin_session"); // Clean up old if any
+                    sessionStorage.removeItem("admin_session");
                     navigate("/admin/login");
                 }
             } else {
-                const legacySession = localStorage.getItem("admin_session");
+                const legacySession = sessionStorage.getItem("admin_session") || localStorage.getItem("admin_session");
                 if (!legacySession) {
                     navigate("/admin/login");
                 } else {
                     localStorage.removeItem("admin_session");
+                    sessionStorage.removeItem("admin_session");
                     navigate("/admin/login");
                 }
             }
@@ -74,6 +76,7 @@ export default function AdminLayout() {
     const handleLogout = async () => {
         await supabase.auth.signOut();
         localStorage.removeItem("admin_session");
+        sessionStorage.removeItem("admin_session");
         navigate("/admin/login");
     };
 

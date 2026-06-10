@@ -58,7 +58,7 @@ export default function Login() {
                     }
 
                     if (profile?.role === 'admin' || data.user.email === 'sameera.chauhan.13@gmail.com') {
-                        localStorage.setItem("admin_session", "true");
+                        sessionStorage.setItem("admin_session", "true");
                         toast.success("Welcome back! Login successful.");
                         navigate("/admin/dashboard");
                     } else {
