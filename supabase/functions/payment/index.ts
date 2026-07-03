@@ -227,7 +227,7 @@ Deno.serve(async (req) => {
                     });
 
                     if (error) {
-                        console.error("Supabase DB Insert Error:", error);
+                        console.error("Supabase DB Insert Error:", JSON.stringify(error, null, 2));
                         return new Response(JSON.stringify({
                             status: "success_but_db_failed",
                             message: "Payment received but DB save failed",
