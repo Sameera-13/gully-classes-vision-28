@@ -376,9 +376,22 @@ export default function Donate() {
               body: verifyPayload
             });
 
-            if (verifyError || verifyData?.status !== 'success') throw new Error("Payment verification failed");
+            console.log('[Meta Pixel] Verify response:', { verifyData, verifyError });
+
+            // The edge function returns status "success" or "success_but_db_failed".
+            // Both mean the Razorpay signature was cryptographically verified.
+            const verifyStatus = typeof verifyData === 'string'
+              ? verifyData
+              : verifyData?.status;
+
+            const isVerified = !verifyError
+              && typeof verifyStatus === 'string'
+              && verifyStatus.startsWith('success');
+
+            if (!isVerified) throw new Error("Payment verification failed");
 
             // ── Meta Pixel: Purchase (only after backend confirms verification) ──
+            console.log('[Meta Pixel] Firing Purchase event');
             trackPurchase({
               value: parseInt(amount.toString()),
               currency: 'INR',
@@ -400,8 +413,10 @@ export default function Donate() {
             setSelectedAmount(null);
 
           } catch (err) {
-            console.error(err);
+            console.error('[Meta Pixel] Payment verification error:', err);
             toast.error("Payment verification failed, but payment may have been deducted. Please contact support.");
+          } finally {
+            setLoading(false);
           }
         },
         prefill: {
