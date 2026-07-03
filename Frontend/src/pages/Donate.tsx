@@ -72,8 +72,9 @@ const zakatAccordionData = [
     content: "Distributing food packs and essential rations to the most vulnerable families, ensuring no one goes to sleep hungry."
   }
 ];
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { toast } from "sonner";
+import { trackViewContent, trackInitiateCheckout, trackPurchase } from "@/lib/metaPixel";
 
 import educationProgram from "@/assets/education-class.jpg";
 import ramadanHeroFull from "@/assets/ramadan-main-hero.png";
@@ -157,6 +158,17 @@ export default function Donate() {
   );
   const isZakat = donationType === "Zakat";
   const isSadqah = donationType === "Sadqah";
+
+  // ── Meta Pixel: ViewContent (fires once per mount) ──
+  const viewContentFired = useRef(false);
+  useEffect(() => {
+    if (viewContentFired.current) return;
+    viewContentFired.current = true;
+    trackViewContent({
+      content_name: 'Donation Page',
+      content_category: rawType === 'zakat' ? 'Zakat' : rawType === 'sadqah' ? 'Sadqah' : 'General',
+    });
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const [selectedAmount, setSelectedAmount] = useState<number | null>(
     rawAmount ? parseInt(rawAmount) : 1000
@@ -242,6 +254,13 @@ export default function Donate() {
     }
 
     setLoading(true);
+
+    // ── Meta Pixel: InitiateCheckout ──
+    trackInitiateCheckout({
+      value: parseInt((customAmount || selectedAmount || 0).toString()),
+      currency: 'INR',
+      content_name: 'Education Fee Support Donation',
+    });
 
     if (!donorDetails.fullName || !donorDetails.email || !donorDetails.phone) {
       toast.error("Please fill in your basic details (Name, Email, Phone)");
@@ -358,6 +377,14 @@ export default function Donate() {
             });
 
             if (verifyError || verifyData?.status !== 'success') throw new Error("Payment verification failed");
+
+            // ── Meta Pixel: Purchase (only after backend confirms verification) ──
+            trackPurchase({
+              value: parseInt(amount.toString()),
+              currency: 'INR',
+              transaction_id: response.razorpay_payment_id,
+              content_name: 'Education Fee Support Donation',
+            });
 
             // Custom Success Message
             const successMsg = isZakat
