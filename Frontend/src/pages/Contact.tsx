@@ -63,7 +63,6 @@ export default function Contact() {
             <PageHero
                 title="Contact Us"
                 subtitle="We’re here to help—reach out for queries, support, or partnership opportunities."
-                backgroundImage="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&q=80"
             />
 
             <section className="py-20 bg-background">
