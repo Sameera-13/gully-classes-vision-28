@@ -264,6 +264,13 @@ export function Header() {
                             <HeartHandshake className="w-4 h-4" />
                             Zakat
                           </Link>
+                          <Link
+                            to="/sadqah"
+                            className="block px-4 py-2 text-sm text-gray-700 hover:bg-primary/5 hover:text-primary transition-colors flex items-center gap-2"
+                          >
+                            <Heart className="w-4 h-4" />
+                            Sadqah
+                          </Link>
                         </div>
                       </div>
                     </div>
@@ -448,6 +455,15 @@ export function Header() {
                                     }`}
                                 >
                                   Zakat
+                                </Link>
+                                <Link
+                                  to="/sadqah"
+                                  className={`block w-full text-center px-4 py-2 text-sm rounded-lg transition-colors ${location.pathname === "/sadqah"
+                                    ? "bg-white text-primary"
+                                    : "text-white/80 hover:bg-white/10"
+                                    }`}
+                                >
+                                  Sadqah
                                 </Link>
                             </div>
                           </motion.div>
