@@ -13,8 +13,6 @@ import {
   Eye,
   Users
 } from "lucide-react";
-
-import aboutTeam from "@/assets/core-team-new.jpg";
 import annual2024_25 from "@/assets/Annual-Report-2024-25.png";
 import annual2023_24 from "@/assets/Annual-Report-2023-24.png";
 
@@ -90,7 +88,6 @@ export default function AnnualReport() {
         title="Annual Reports"
         subtitle="Transparency & Accountability"
         description="We believe in complete transparency. Explore our annual reports to see how your contributions create impact."
-        backgroundImage={aboutTeam}
       />
 
       {/* Impact Metrics */}

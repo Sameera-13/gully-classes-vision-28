@@ -10,7 +10,6 @@ import audit2021_22 from "@/assets/Audited-report-2021-22.png";
 import audit2022_23 from "@/assets/Audited-report-2022-23.png";
 import audit2023_24 from "@/assets/Audited-report-2023-24.png";
 import audit2024_25 from "@/assets/Audited-report-2024-25.png";
-import aboutTeam from "@/assets/core-team-new.jpg";
 import { FinancialOverview } from "@/components/finance/FinancialOverview";
 import { YearlyFundChart } from "@/components/finance/YearlyFundChart";
 
@@ -57,7 +56,6 @@ export default function Finance() {
                 title="Financials"
                 subtitle="Financial Information"
                 description="Our financial reports and statements."
-                backgroundImage={aboutTeam}
             />
             <section className="py-12 bg-background">
                 <div className="container mx-auto px-4">

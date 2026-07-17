@@ -5,8 +5,6 @@ import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Eye, Download, FileText } from "lucide-react";
-import aboutTeam from "@/assets/core-team-new.jpg";
-
 import coiPreview from "@/assets/certificate-incorporation-preview.png";
 import cert12A from "@/assets/12A-certificate.png";
 import cert80G from "@/assets/80G-cerificate.png";
@@ -23,7 +21,6 @@ export default function Legal() {
                 title="Legal"
                 subtitle="Legal Compliance"
                 description="Our legal registration and compliance documents."
-                backgroundImage={aboutTeam}
             />
             <section className="py-20 bg-background">
                 <div className="container mx-auto px-4">

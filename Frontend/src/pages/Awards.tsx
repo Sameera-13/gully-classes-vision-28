@@ -1,6 +1,5 @@
 import { Layout } from "@/components/layout/Layout";
 import { PageHero } from "@/components/ui/PageHero";
-import aboutTeam from "@/assets/core-team-new.jpg";
 import { Award, Star, Trophy, BadgeCheck } from "lucide-react";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { motion } from "framer-motion";
@@ -12,7 +11,6 @@ export default function Awards() {
                 title="Awards & Recognitions"
                 subtitle="Our Achievements"
                 description="Celebrating our milestones and the recognition we've received for our impact."
-                backgroundImage={aboutTeam}
             />
 
             <section className="py-20 bg-background">

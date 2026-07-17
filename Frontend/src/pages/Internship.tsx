@@ -22,7 +22,6 @@ import {
     MapPin,
 } from "lucide-react";
 import { toast } from "sonner";
-import aboutTeam from "@/assets/core-team-new.jpg";
 
 const internshipRoles = [
     {
@@ -99,7 +98,6 @@ export default function Internship() {
                 title="Intern With Us"
                 subtitle="Jumpstart Your Career"
                 description="Gain real-world experience while making a tangible impact in the lives of underprivileged children."
-                backgroundImage={aboutTeam}
             />
 
             {/* Program Overview */}

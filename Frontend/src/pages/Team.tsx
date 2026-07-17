@@ -12,9 +12,6 @@ import {
     Heart
 } from "lucide-react";
 import { teamService, TeamMember, getImageUrl } from "@/services/teamService";
-
-import aboutTeam from "@/assets/core-team-new.jpg";
-
 import vinodTilwani from "@/assets/vinod-tilwani-final-white.png";
 import abdulRabRehmani from "@/assets/abdul-rab-rehmani.png";
 import founder from "@/assets/founder-aligned-final.png";
@@ -597,7 +594,6 @@ export default function Team() {
                 title="Meet Our Team"
                 subtitle="The People Behind the Mission"
                 description="Dedicated individuals working tirelessly to create lasting change in our communities."
-                backgroundImage={aboutTeam}
             />
 
             <div className="bg-background min-h-screen">
