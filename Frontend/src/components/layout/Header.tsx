@@ -118,12 +118,6 @@ export function Header() {
                 className="h-16 w-auto object-contain"
               />
             </Link>
-            <Link to="/sadqah">
-              <Button className="gap-2 py-2 px-6 h-auto text-sm shadow-md hover:shadow-lg transition-all duration-300 bg-emerald-700 hover:bg-emerald-800 text-white border-none">
-                <Heart className="w-4 h-4" />
-                Sadqah
-              </Button>
-            </Link>
             <Link to="/donate">
               <Button className="btn-secondary btn-hero gap-2 px-5 h-9 text-sm shadow-md hover:shadow-lg transition-all duration-300">
                 <Heart className="w-4 h-4 fill-current" />
@@ -486,12 +480,6 @@ export function Header() {
                   </Link>
                 )
               })}
-              <Link to="/sadqah" className="block pt-2">
-                <Button className="w-full gap-2 bg-emerald-700 hover:bg-emerald-800 text-white border-none shadow-md">
-                  <Heart className="w-4 h-4" />
-                  Sadqah
-                </Button>
-              </Link>
               <Link to="/donate" className="block pt-2">
                 <Button variant="secondary" className="w-full btn-secondary gap-2 bg-white text-primary hover:bg-white/90">
                   <Heart className="w-4 h-4 fill-current" />
