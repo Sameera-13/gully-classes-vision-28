@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { Handshake, Building, Users, Heart, ArrowRight, HeartHandshake } from "lucide-react";
 
-import aboutTeam from "@/assets/core-team-new.jpg";
 import connectForLogo from "@/assets/connect-for-logo.png";
 import chezubaLogo from "@/assets/chezuba-logo.jpg";
 import giveIndiaLogo from "@/assets/give-india-logo.jpg";
@@ -138,7 +137,6 @@ export default function Partners() {
         title="Our Partners"
         subtitle="Together We Achieve More"
         description="We are grateful to our partners who share our vision and help us create lasting change in children's lives."
-        backgroundImage={aboutTeam}
       />
 
       {/* Partner Categories */}

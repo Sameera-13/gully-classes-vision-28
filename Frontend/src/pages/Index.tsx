@@ -10,7 +10,6 @@ import { SectionTitle } from "@/components/ui/SectionTitle";
 import { InitiativeCard } from "@/components/ui/InitiativeCard";
 import { PartnerCarousel } from "@/components/ui/PartnerCarousel";
 import QRScannerComponent from "@/components/QRScanner";
-import QRCode from "react-qr-code";
 import { fetchTotalVolunteerCount } from "@/services/volunteerService";
 import {
   Heart,
@@ -354,47 +353,6 @@ export default function Index() {
             </div>
           </div>
         </section>
-
-        {/* QR Registration Section */}
-        <section className="section-padding bg-muted/50">
-          <div className="container-tight text-center">
-             <SectionTitle
-              subtitle="Quick Registration"
-              title="Scan to Register & Donate"
-              description="Scan the QR code below with your mobile phone to quickly open the registration form."
-            />
-            <div className="mt-8 flex flex-col md:flex-row justify-center items-center gap-12">
-              <div className="bg-white p-6 rounded-2xl shadow-lg border border-primary/20 flex flex-col items-center">
-                <QRCode value={`${window.location.origin}/qr-registration`} size={200} />
-                <p className="mt-4 text-sm font-medium text-muted-foreground">Point your camera here</p>
-              </div>
-              
-              <div className="flex flex-col items-center md:items-start text-left max-w-sm">
-                <h3 className="text-2xl font-bold mb-4">How it works:</h3>
-                <ol className="space-y-4">
-                  <li className="flex items-start gap-3">
-                    <span className="flex-shrink-0 w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold">1</span>
-                    <p className="text-muted-foreground mt-1">Scan the code to open the registration form on your phone.</p>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="flex-shrink-0 w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold">2</span>
-                    <p className="text-muted-foreground mt-1">Fill in your details and donation amount/items.</p>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="flex-shrink-0 w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold">3</span>
-                    <p className="text-muted-foreground mt-1">Get your unique Donor ID QR code instantly!</p>
-                  </li>
-                </ol>
-                <div className="mt-6 w-full">
-                  <Link to="/qr-registration">
-                    <Button className="w-full h-12 text-lg">Or Click Here to Register</Button>
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
         {/* About Section */}
         <section className="section-padding section-gradient">
           <div className="container-tight">
