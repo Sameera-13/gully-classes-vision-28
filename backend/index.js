@@ -14,6 +14,11 @@ const PORT = process.env.PORT || 5000;
 app.use(express.json());
 app.use(cors());
 
+// Health check (used to verify deployment, e.g. Coolify health checks)
+app.get(["/", "/health"], (req, res) => {
+    res.json({ status: "ok" });
+});
+
 // Check for required environment variables
 const keyId = process.env.VITE_RAZORPAY_KEY_ID || process.env.RAZORPAY_KEY_ID;
 const keySecret = process.env.RAZORPAY_KEY_SECRET;
