@@ -277,6 +277,31 @@ app.post("/api/safai-yatra-register", async (req, res) => {
     }
 });
 
+// Safai Yatra registration count (registrations table + volunteers fallback)
+app.get("/api/safai-yatra-stats", async (req, res) => {
+    try {
+        if (!supabase) {
+            return res.status(500).json({ error: "Database connection not initialized" });
+        }
+
+        const [primary, fallback] = await Promise.all([
+            supabase.from("safai_yatra_registrations").select("id", { count: "exact", head: true }),
+            supabase.from("volunteers").select("id", { count: "exact", head: true }).ilike("interest", "%Safai Yatra%"),
+        ]);
+
+        if (primary.error) throw primary.error;
+        if (fallback.error) throw fallback.error;
+
+        const pCount = primary.count || 0;
+        const fCount = fallback.count || 0;
+
+        res.json({ success: true, total: pCount + fCount, primary: pCount, fallback: fCount });
+    } catch (error) {
+        console.error("Error fetching Safai Yatra stats:", error);
+        res.status(500).json({ error: "Failed to fetch stats" });
+    }
+});
+
 app.post("/api/send-email", async (req, res) => {
     try {
         const nodemailer = await import("nodemailer");
