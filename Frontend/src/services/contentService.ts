@@ -1,5 +1,6 @@
 
 import { supabase } from "@/lib/supabase";
+import fallbackBlogPosts from "@/data/fallbackBlogPosts.json";
 
 export interface Event {
     id: string;
@@ -127,28 +128,48 @@ export const contentService = {
 
     // --- BLOGS ---
     async getBlogPosts(publishedOnly = true) {
-        let query = supabase
-            .from('blog_posts')
-            .select('*')
-            .order('created_at', { ascending: false });
+        try {
+            let query = supabase
+                .from('blog_posts')
+                .select('*')
+                .order('created_at', { ascending: false });
 
-        if (publishedOnly) {
-            query = query.eq('status', 'published');
+            if (publishedOnly) {
+                query = query.eq('status', 'published');
+            }
+
+            const { data, error } = await query;
+            if (error) throw error;
+            if (data && data.length > 0) {
+                return data as BlogPost[];
+            }
+            if (publishedOnly) {
+                return fallbackBlogPosts as BlogPost[];
+            }
+            return (data || []) as BlogPost[];
+        } catch (err) {
+            console.warn("Falling back to bundled blog posts:", err);
+            return publishedOnly ? (fallbackBlogPosts as BlogPost[]) : [];
         }
-
-        const { data, error } = await query;
-        if (error) throw error;
-        return data as BlogPost[];
     },
 
     async getBlogPostBySlug(slug: string) {
-        const { data, error } = await supabase
-            .from('blog_posts')
-            .select('*')
-            .eq('slug', slug)
-            .single();
-        if (error) throw error;
-        return data as BlogPost;
+        try {
+            const { data, error } = await supabase
+                .from('blog_posts')
+                .select('*')
+                .eq('slug', slug)
+                .single();
+            if (error) throw error;
+            return data as BlogPost;
+        } catch (err) {
+            const match = (fallbackBlogPosts as BlogPost[]).find((p) => p.slug === slug);
+            if (match) {
+                console.warn("Falling back to bundled blog post for slug:", slug);
+                return match;
+            }
+            throw err;
+        }
     },
 
     async addBlogPost(post: Omit<BlogPost, 'id' | 'created_at' | 'updated_at'>) {
