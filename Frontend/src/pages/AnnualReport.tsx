@@ -54,13 +54,6 @@ export default function AnnualReport() {
     },
   ];
 
-  const fundAllocation = [
-    { category: "Education Programs", percentage: 65, color: "bg-primary" },
-    { category: "Infrastructure", percentage: 15, color: "bg-secondary" },
-    { category: "Staff & Training", percentage: 12, color: "bg-accent" },
-    { category: "Administration", percentage: 8, color: "bg-muted" },
-  ];
-
   const impactMetrics = [
     {
       icon: Users,
@@ -201,59 +194,6 @@ export default function AnnualReport() {
         </div>
       </section>
 
-      {/* Fund Allocation */}
-      <section className="py-20 section-gradient">
-        <div className="container mx-auto px-4">
-          <SectionTitle
-            subtitle="Financial Transparency"
-            title="How We Use Your Funds"
-            description="A breakdown of how every rupee is utilized to maximize impact."
-          />
-
-          <div className="max-w-3xl mx-auto">
-            <div className="card-elevated p-8">
-              {/* Visual Bar */}
-              <div className="h-8 rounded-full overflow-hidden flex mb-8">
-                {fundAllocation.map((item) => (
-                  <div
-                    key={item.category}
-                    className={`${item.color} first:rounded-l-full last:rounded-r-full`}
-                    style={{ width: `${item.percentage}%` }}
-                  />
-                ))}
-              </div>
-
-              {/* Legend */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                {fundAllocation.map((item) => (
-                  <div key={item.category} className="flex items-center gap-2">
-                    <div className={`w-4 h-4 rounded ${item.color}`} />
-                    <div>
-                      <p className="text-sm font-semibold text-foreground">
-                        {item.percentage}%
-                      </p>
-                      <p className="text-xs text-muted-foreground">
-                        {item.category}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <motion.p
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              className="text-center text-muted-foreground mt-6"
-            >
-              <strong>92%</strong> of all funds go directly to programs and
-              beneficiaries
-            </motion.p>
-          </div>
-        </div>
-      </section>
-
       {/* Audit & Compliance */}
       <section className="py-20 section-gradient">
         <div className="container mx-auto px-4">
@@ -277,7 +217,7 @@ export default function AnnualReport() {
                   <span className="font-semibold text-primary">80G Certified</span>
                 </div>
                 <div className="px-4 py-2 bg-primary/10 rounded-lg">
-                  <span className="font-semibold text-primary">FCRA Registered</span>
+                  <span className="font-semibold text-primary">12A Registered</span>
                 </div>
                 <div className="px-4 py-2 bg-primary/10 rounded-lg">
                   <span className="font-semibold text-primary">CSR Compliant</span>
