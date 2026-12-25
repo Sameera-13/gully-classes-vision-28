@@ -1,30 +1,19 @@
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { Layout } from "@/components/layout/Layout";
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect } from "react";
 import { contentService, BlogPost } from "@/services/contentService";
 import { BlogCard } from "@/components/blog/BlogCard";
 import gullyChildrenGroup from "@/assets/gully-classes-children-group.jpg";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 
-const MONTH_NAMES = [
-    "January", "February", "March", "April", "May", "June",
-    "July", "August", "September", "October", "November", "December"
-];
-
-function getPostDate(post: BlogPost): Date | null {
-    const raw = post.publish_date || post.created_at;
-    if (!raw) return null;
-    const date = new Date(raw);
-    return isNaN(date.getTime()) ? null : date;
-}
-
 export default function Blog() {
     const [posts, setPosts] = useState<BlogPost[]>([]);
     const [loading, setLoading] = useState(true);
-    const [selectedYear, setSelectedYear] = useState<string>("All");
-    const [selectedMonth, setSelectedMonth] = useState<string>("All");
+    const [category, setCategory] = useState<string>("All");
+
+    const categories = ["All", "Zakat", "Ramadan", "Education", "Community Stories", "General", "Animal Welfare", "Environment", "Women Empowerment", "Celebrations"];
 
     const [currentPage, setCurrentPage] = useState(1);
     const postsPerPage = 6;
@@ -43,40 +32,9 @@ export default function Blog() {
         fetchPosts();
     }, []);
 
-    // Derive available years sorted newest first
-    const availableYears = useMemo(() => {
-        const yearSet = new Set<number>();
-        posts.forEach((post) => {
-            const d = getPostDate(post);
-            if (d) yearSet.add(d.getFullYear());
-        });
-        return ["All", ...Array.from(yearSet).sort((a, b) => b - a).map(String)];
-    }, [posts]);
-
-    // Derive available months for the selected year (chronological order)
-    const availableMonths = useMemo(() => {
-        if (selectedYear === "All") return [];
-        const yearNum = Number(selectedYear);
-        const monthSet = new Set<number>();
-        posts.forEach((post) => {
-            const d = getPostDate(post);
-            if (d && d.getFullYear() === yearNum) {
-                monthSet.add(d.getMonth());
-            }
-        });
-        return Array.from(monthSet).sort((a, b) => a - b);
-    }, [posts, selectedYear]);
-
-    const filteredPosts = useMemo(() => {
-        return posts.filter((post) => {
-            if (selectedYear === "All") return true;
-            const d = getPostDate(post);
-            if (!d) return false;
-            if (String(d.getFullYear()) !== selectedYear) return false;
-            if (selectedMonth !== "All" && d.getMonth() !== Number(selectedMonth)) return false;
-            return true;
-        });
-    }, [posts, selectedYear, selectedMonth]);
+    const filteredPosts = category === "All"
+        ? posts
+        : posts.filter(post => post.category === category);
 
     // Pagination logic
     const indexOfLastPost = currentPage * postsPerPage;
@@ -154,61 +112,22 @@ export default function Blog() {
 
             <section className="py-20 bg-background">
                 <div className="container mx-auto px-4">
-                    {/* Year Filter */}
-                    <div className="flex flex-wrap justify-center gap-2 mb-6">
-                        {availableYears.map((year) => (
+                    {/* Category Filter */}
+                    <div className="flex flex-wrap justify-center gap-2 mb-12">
+                        {categories.map((cat) => (
                             <Button
-                                key={year}
-                                variant={selectedYear === year ? "default" : "outline"}
+                                key={cat}
+                                variant={category === cat ? "default" : "outline"}
                                 onClick={() => {
-                                    setSelectedYear(year);
-                                    setSelectedMonth("All");
+                                    setCategory(cat);
                                     setCurrentPage(1);
                                 }}
-                                className={`rounded-full px-6 ${selectedYear === year ? 'bg-primary text-white' : 'hover:bg-primary/5 border-primary/20'}`}
+                                className={`rounded-full px-6 ${category === cat ? 'bg-primary text-white' : 'hover:bg-primary/5 border-primary/20'}`}
                             >
-                                {year}
+                                {cat}
                             </Button>
                         ))}
                     </div>
-
-                    {/* Month Filter (shown when a specific year is selected) */}
-                    {selectedYear !== "All" && availableMonths.length > 0 && (
-                        <div className="flex flex-wrap justify-center gap-2 mb-12">
-                            <Button
-                                size="sm"
-                                variant={selectedMonth === "All" ? "default" : "outline"}
-                                onClick={() => {
-                                    setSelectedMonth("All");
-                                    setCurrentPage(1);
-                                }}
-                                className={`rounded-full px-5 ${selectedMonth === "All" ? 'bg-secondary text-secondary-foreground hover:bg-secondary/90' : 'hover:bg-secondary/10 border-secondary/30'}`}
-                            >
-                                All Months
-                            </Button>
-                            {availableMonths.map((monthIndex) => {
-                                const monthKey = String(monthIndex);
-                                return (
-                                    <Button
-                                        key={monthKey}
-                                        size="sm"
-                                        variant={selectedMonth === monthKey ? "default" : "outline"}
-                                        onClick={() => {
-                                            setSelectedMonth(monthKey);
-                                            setCurrentPage(1);
-                                        }}
-                                        className={`rounded-full px-5 ${selectedMonth === monthKey ? 'bg-secondary text-secondary-foreground hover:bg-secondary/90' : 'hover:bg-secondary/10 border-secondary/30'}`}
-                                    >
-                                        {MONTH_NAMES[monthIndex]}
-                                    </Button>
-                                );
-                            })}
-                        </div>
-                    )}
-
-                    {(selectedYear === "All" || availableMonths.length === 0) && (
-                        <div className="mb-6" />
-                    )}
 
                     {loading ? (
                         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -256,14 +175,10 @@ export default function Blog() {
                         </>
                     ) : (
                         <div className="text-center py-20">
-                            <h3 className="text-2xl font-bold text-muted-foreground">No posts found for the selected period.</h3>
+                            <h3 className="text-2xl font-bold text-muted-foreground">No posts found in this category.</h3>
                             <Button
                                 variant="link"
-                                onClick={() => {
-                                    setSelectedYear("All");
-                                    setSelectedMonth("All");
-                                    setCurrentPage(1);
-                                }}
+                                onClick={() => setCategory("All")}
                                 className="text-primary mt-4"
                             >
                                 View all posts
