@@ -11,7 +11,6 @@ import audit2022_23 from "@/assets/Audited-report-2022-23.png";
 import audit2023_24 from "@/assets/Audited-report-2023-24.png";
 import audit2024_25 from "@/assets/Audited-report-2024-25.png";
 import { FinancialOverview } from "@/components/finance/FinancialOverview";
-import { YearlyFundChart } from "@/components/finance/YearlyFundChart";
 
 
 export default function Finance() {
@@ -60,7 +59,6 @@ export default function Finance() {
             <section className="py-12 bg-background">
                 <div className="container mx-auto px-4">
                     <FinancialOverview />
-                    <YearlyFundChart />
                     <div id="audit-reports" className="max-w-4xl mx-auto text-center mt-20">
                         <h2 className="text-3xl font-bold font-display mb-6">Financial Transparency</h2>
                         <p className="text-muted-foreground text-lg mb-12">
