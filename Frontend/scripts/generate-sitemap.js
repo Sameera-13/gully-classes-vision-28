@@ -42,14 +42,20 @@ async function generateSitemap() {
   
   try {
     // Fetch published blog posts
-    const { data: posts, error } = await supabase
-      .from('blog_posts')
-      .select('slug, updated_at')
-      .eq('status', 'published');
+    let posts = [];
+    try {
+      const { data, error } = await supabase
+        .from('blog_posts')
+        .select('slug, updated_at')
+        .eq('status', 'published');
 
-    if (error) {
-      console.error('Error fetching blog posts:', error);
-      throw error;
+      if (error) {
+        console.warn('Notice: Could not fetch blog posts from Supabase (continuing with static routes):', error.message);
+      } else {
+        posts = data || [];
+      }
+    } catch (err) {
+      console.warn('Notice: Error connecting to Supabase for blog posts:', err.message);
     }
 
     let xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;

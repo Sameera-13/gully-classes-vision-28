@@ -3,7 +3,9 @@
     "version": "1.0.0",
     "private": true,
     "scripts": {
-        "dev": "vercel dev",
+        "dev": "npm run dev --prefix Frontend",
+        "start": "npm run dev --prefix Frontend",
+        "dev:vercel": "vercel dev",
         "build": "cd Frontend && npm install && npm run build",
         "push": "powershell -ExecutionPolicy Bypass -File push.ps1"
     },

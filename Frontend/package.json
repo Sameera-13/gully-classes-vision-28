@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "start": "vite",
     "prebuild": "node scripts/generate-sitemap.js",
     "build": "vite build && node scripts/generate-meta-pages.js",
     "build:dev": "vite build --mode development",

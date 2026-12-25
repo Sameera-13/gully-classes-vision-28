@@ -21,11 +21,12 @@ import { Button } from "@/components/ui/button";
 import { Toaster } from "sonner";
 import logo from "@/assets/gully-classes-logo-new.jpg";
 import { supabase } from "@/lib/supabase";
+import { isAuthorizedAdmin } from "@/lib/adminAuth";
 
 export default function AdminLayout() {
+    const [sidebarOpen, setSidebarOpen] = useState(false);
     const navigate = useNavigate();
     const location = useLocation();
-    const [sidebarOpen, setSidebarOpen] = useState(true);
     const [mobileOpen, setMobileOpen] = useState(false);
     const [verifying, setVerifying] = useState(true);
     const [userEmail, setUserEmail] = useState("");
@@ -38,18 +39,24 @@ export default function AdminLayout() {
         try {
             const { data: { session } } = await supabase.auth.getSession();
 
-            if (session) {
+            if (session && session.user) {
                 setUserEmail(session.user.email || "");
 
-                // Verify Role
-                const { data: profile, error } = await supabase
-                    .from('profiles')
-                    .select('role')
-                    .eq('id', session.user.id)
-                    .single();
+                // Verify Role safely without failing on missing profiles table
+                let role = null;
+                try {
+                    const { data: profile } = await supabase
+                        .from('profiles')
+                        .select('role')
+                        .eq('id', session.user.id)
+                        .maybeSingle();
+                    role = profile?.role;
+                } catch (err) {
+                    console.warn("Could not check profiles table:", err);
+                }
 
-                if (error || (profile?.role !== 'admin' && session.user.email !== 'sameera.chauhan.13@gmail.com')) {
-                    console.log("Not an admin or error fetching profile:", error);
+                if (!isAuthorizedAdmin(session.user.email, role)) {
+                    console.log("Not an authorized admin:", session.user.email);
                     await supabase.auth.signOut();
                     localStorage.removeItem("admin_session"); // Clean up old if any
                     sessionStorage.removeItem("admin_session");
