@@ -11,8 +11,8 @@ const INDEX_HTML = path.join(DIST_DIR, 'index.html');
 const metaConfigs = [
     {
         route: '/',
-        title: 'Gully Classes Foundation | Safaiyatra 2026 Mumbai',
-        description: "Providing free quality education to underprivileged children in urban slums, empowering them with knowledge and skills for a better future. Join Safaiyatra 2026 Mumbai for a cleaner city.",
+        title: 'Gully Classes Foundation | Education & Community Empowerment in Mumbai',
+        description: "Providing free quality education to underprivileged children in urban slums, empowering them with knowledge and skills for a better future in Mumbai.",
         image: 'https://www.gcfindia.in/authentic-share-v2.jpg',
         url: 'https://www.gcfindia.in/'
     },

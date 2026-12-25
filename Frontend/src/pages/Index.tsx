@@ -32,7 +32,6 @@ import heroGroup from "@/assets/hero-group-photo.jpg";
 import heroRiver from "@/assets/hero-river-cleanup.jpg";
 import womenEmpowerment from "@/assets/women-empowerment-new.jpg";
 import educationGroup from "@/assets/education-group.jpg";
-import safaiYatraHome from "@/assets/safai-yatra banner.jpeg";
 import founder from "@/assets/founder-aligned-final.png";
 import majidKhan from "@/assets/majid-khan-cropped.png";
 import sadaqahImage from "@/assets/sadaqah image.jpeg";
@@ -45,17 +44,9 @@ import childDevelopment from "@/assets/child-development-new.jpg";
 
 const heroSlides = [
   {
-    id: 0,
-    image: safaiYatraHome,
-    title: "Safaiyatra 2026",
-    highlight: "Mumbai",
-    description: "Join our movement for a cleaner, greener Mumbai. Gully Classes Foundation is on a mission to restore our coastlines.",
-    isFullBanner: true
-  },
-  {
     id: 1,
     image: ramadanHeroFull,
-    title: "Ramadan 2026",
+    title: "Upcoming Ramadan 2027",
     highlight: "Maximize Your Impact",
     description: "Your Sadaqah can provide education and community support for children in Dharavi, Kurla, and across Mumbai."
   },
@@ -181,12 +172,12 @@ export default function Index() {
   return (
     <div className="min-h-screen">
       <Helmet>
-        <title>Gully Classes Foundation | Safaiyatra 2026 Mumbai</title>
-        <meta name="description" content="Providing free quality education to underprivileged children in urban slums, empowering them with knowledge and skills for a better future. Join Safaiyatra 2026 Mumbai for a cleaner Mumbai." />
-        <meta name="keywords" content="Safaiyatra 2026 Mumbai, Beach Clean Mumbai, Charity in Mumbai, NGO for Education Mumbai, Environmental NGO Mumbai, Gully Classes Foundation, Best Social Initiative Mumbai" />
+        <title>Gully Classes Foundation | Education & Community Empowerment in Mumbai</title>
+        <meta name="description" content="Providing free quality education to underprivileged children in urban slums, empowering them with knowledge and skills for a better future in Mumbai." />
+        <meta name="keywords" content="Upcoming Ramadan 2027, Charity in Mumbai, NGO for Education Mumbai, Sadaqah Mumbai, Gully Classes Foundation, Best Social Initiative Mumbai" />
         <link rel="canonical" href="https://www.gcfindia.in/" />
-        <meta property="og:title" content="Gully Classes Foundation | Safaiyatra 2026 Mumbai" />
-        <meta property="og:description" content="Providing free quality education to underprivileged children in urban slums, empowering them with knowledge and skills for a better future. Join Safaiyatra 2026 Mumbai for a cleaner Mumbai." />
+        <meta property="og:title" content="Gully Classes Foundation | Education & Community Empowerment in Mumbai" />
+        <meta property="og:description" content="Providing free quality education to underprivileged children in urban slums, empowering them with knowledge and skills for a better future in Mumbai." />
         <meta property="og:site_name" content="Gully Classes Foundation" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.gcfindia.in/" />
@@ -196,8 +187,8 @@ export default function Index() {
 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@gullyclasses" />
-        <meta name="twitter:title" content="Gully Classes Foundation | Safaiyatra 2026 Mumbai" />
-        <meta name="twitter:description" content="Providing free quality education to underprivileged children in urban slums, empowering them with knowledge and skills for a better future. Join Safaiyatra 2026 Mumbai for a cleaner Mumbai." />
+        <meta name="twitter:title" content="Gully Classes Foundation | Education & Community Empowerment in Mumbai" />
+        <meta name="twitter:description" content="Providing free quality education to underprivileged children in urban slums, empowering them with knowledge and skills for a better future in Mumbai." />
         <meta name="twitter:image" content="https://www.gcfindia.in/authentic-share-v2.jpg" />
         <script type="application/ld+json">
           {`
@@ -233,7 +224,7 @@ export default function Index() {
                    <img
                     src={heroSlides[currentSlide].image}
                     alt={heroSlides[currentSlide].title}
-                    className={`w-full h-full ${heroSlides[currentSlide].isFullBanner ? 'object-contain' : 'object-cover'} object-center transition-transform duration-700`}
+                    className="w-full h-full object-cover object-center transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-black/40 lg:bg-gradient-to-r lg:from-black/80 lg:via-black/40 lg:to-transparent" />
                 </div>
@@ -243,7 +234,7 @@ export default function Index() {
 
           {/* Content Container */}
           <div className="absolute inset-0 container-tight flex flex-col justify-center items-start z-20 pointer-events-none px-5 md:px-0 mt-20 lg:mt-0">
-            <div className={`max-w-full lg:max-w-3xl pointer-events-auto w-full text-left ${heroSlides[currentSlide].isFullBanner ? '' : 'bg-black/20 backdrop-blur-[2px] p-6 lg:p-0 rounded-2xl border border-white/5 lg:bg-transparent lg:backdrop-blur-none lg:border-none shadow-2xl lg:shadow-none'}`}>
+            <div className="max-w-full lg:max-w-3xl pointer-events-auto w-full text-left bg-black/20 backdrop-blur-[2px] p-6 lg:p-0 rounded-2xl border border-white/5 lg:bg-transparent lg:backdrop-blur-none lg:border-none shadow-2xl lg:shadow-none">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentSlide}
@@ -275,25 +266,14 @@ export default function Index() {
                         Donate Now
                       </Button>
                     </Link>
-                    {heroSlides[currentSlide].id === 0 ? (
-                      <Link to="/safai-yatra" className="w-full sm:w-auto">
-                        <Button
-                          className="w-full sm:w-auto btn-hero bg-[#F59E0B] text-white border-2 border-[#F59E0B] hover:bg-[#D97706] hover:border-[#D97706] transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-xl hover:shadow-2xl group text-base lg:text-lg px-6 py-3 min-h-[48px] h-auto"
-                        >
-                          Join the Yatra
-                          <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
-                        </Button>
-                      </Link>
-                    ) : (
-                      <Link to="/sadqah" className="w-full sm:w-auto">
-                        <Button
-                          className="w-full sm:w-auto btn-hero bg-emerald-600 text-white border-2 border-emerald-600 hover:bg-emerald-700 hover:border-emerald-700 transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-xl hover:shadow-2xl group text-base lg:text-lg px-6 py-3 min-h-[48px] h-auto"
-                        >
-                          Sadaqah
-                          <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
-                        </Button>
-                      </Link>
-                    )}
+                    <Link to="/sadqah" className="w-full sm:w-auto">
+                      <Button
+                        className="w-full sm:w-auto btn-hero bg-emerald-600 text-white border-2 border-emerald-600 hover:bg-emerald-700 hover:border-emerald-700 transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-xl hover:shadow-2xl group text-base lg:text-lg px-6 py-3 min-h-[48px] h-auto"
+                      >
+                        Sadaqah
+                        <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
+                      </Button>
+                    </Link>
                   </div>
                 </motion.div>
               </AnimatePresence>
