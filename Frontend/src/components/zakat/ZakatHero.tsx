@@ -29,15 +29,6 @@ export const ZakatHero = () => {
                     transition={{ duration: 0.8, ease: "easeOut" }}
                     className="max-w-4xl mx-auto"
                 >
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0.9 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ delay: 0.2, duration: 0.5 }}
-                        className="inline-flex items-center gap-2 px-6 py-2.5 mb-8 text-sm font-medium tracking-widest text-emerald-100 uppercase bg-emerald-900/30 rounded-full border border-emerald-500/30 backdrop-blur-md shadow-lg"
-                    >
-                        <span className="font-arabic text-xl leading-none pt-1 drop-shadow-md">بسم الله الرحمن الرحيم</span>
-                    </motion.div>
-
                     <h1 className="mb-8 text-4xl md:text-6xl font-bold tracking-tight text-white font-display leading-[1.1] drop-shadow-[0_10px_10px_rgba(0,0,0,0.5)]">
                         Team <span className="text-emerald-400">Mumbai</span> - <br />
                         <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-200 via-emerald-100 to-white relative inline-block filter drop-shadow-lg">
@@ -61,7 +52,7 @@ export const ZakatHero = () => {
                                 size="lg"
                                 className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white rounded-full px-8 md:px-10 py-6 md:py-7 text-base md:text-lg font-bold shadow-[0_0_40px_-5px_rgba(5,150,105,0.4)] hover:shadow-[0_0_60px_-10px_rgba(5,150,105,0.6)] border border-emerald-500/50 transition-all duration-300 transform hover:-translate-y-1"
                             >
-                                Donate زكاة <Heart className="w-5 h-5 ml-2 fill-white" />
+                                Donate Zakat <Heart className="w-5 h-5 ml-2 fill-white" />
                             </Button>
                         </Link>
                         <a href="#zakat-impact" className="w-full sm:w-auto">

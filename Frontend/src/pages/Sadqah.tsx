@@ -197,8 +197,7 @@ export default function Sadqah() {
                 transition={{ delay: 0.2, duration: 0.5 }}
                 className="inline-flex items-center gap-2 px-6 py-2.5 mb-8 text-sm font-bold tracking-widest text-emerald-100 uppercase bg-emerald-900/40 rounded-full border border-emerald-500/30 backdrop-blur-md shadow-lg"
               >
-                <span className="font-arabic text-xl leading-none pt-1">صدقة جارية</span>
-                <span className="ml-2 border-l border-emerald-500/30 pl-3">Sadaqah Jariyah</span>
+                <span>Sadaqah Jariyah</span>
               </motion.div>
 
               <h1 className="text-4xl md:text-7xl font-bold text-white mb-8 font-display leading-[1.1] drop-shadow-2xl">

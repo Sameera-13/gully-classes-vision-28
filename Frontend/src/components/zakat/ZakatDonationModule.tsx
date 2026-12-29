@@ -64,7 +64,7 @@ export const ZakatDonationModule = () => {
                 amount: order.amount,
                 currency: order.currency,
                 name: "Gully Classes Foundation",
-                description: "زكاة Donation",
+                description: "Zakat Donation",
                 image: "https://www.gcfindia.in/logo.png",
                 order_id: order.id,
                 handler: async function (response: any) {
@@ -90,7 +90,7 @@ export const ZakatDonationModule = () => {
                             throw new Error("Payment verification failed");
                         }
 
-                        toast.success(`زكاة Received! JazakAllah Khair.`, {
+                        toast.success(`Zakat Received! Thank you.`, {
                             description: `Payment ID: ${response.razorpay_payment_id}`
                         });
                         setAmount(2500);
@@ -126,10 +126,10 @@ export const ZakatDonationModule = () => {
                         <div className="p-8 md:p-12">
                             <div className="text-center mb-10">
                                 <h2 className="text-3xl font-bold font-display text-slate-900 mb-2">
-                                    Fulfill Your زكاة Obligation
+                                    Fulfill Your Zakat Obligation
                                 </h2>
                                 <p className="text-slate-500">
-                                    Calculate and donate your زكاة securely to reach those who need it most.
+                                    Calculate and donate your Zakat securely to reach those who need it most.
                                 </p>
                             </div>
 

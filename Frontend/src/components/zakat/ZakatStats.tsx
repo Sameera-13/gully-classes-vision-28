@@ -110,14 +110,6 @@ export const ZakatStats = () => {
                         <div className="absolute bottom-0 right-0 w-32 h-32 bg-amber-50 rounded-tl-full opacity-50 group-hover:scale-110 transition-transform duration-700"></div>
 
                         <div className="relative z-10">
-
-
-                            <h3 className="text-3xl md:text-5xl font-arabic text-slate-800 mb-6 leading-relaxed dir-rtl" style={{ direction: 'rtl' }}>
-                                خُذْ مِنْ أَمْوَالِهِمْ صَدَقَةً تُطَهِّرُهُمْ وَتُزَكِّيهِم بِهَا
-                            </h3>
-
-                            <div className="w-16 h-1 bg-gradient-to-r from-emerald-200 via-emerald-400 to-emerald-200 mx-auto rounded-full mb-6 opacity-60"></div>
-
                             <p className="text-lg md:text-xl text-slate-600 font-display italic leading-relaxed max-w-2xl mx-auto">
                                 "Take charity from their wealth to purify and cleanse them by it."
                             </p>
