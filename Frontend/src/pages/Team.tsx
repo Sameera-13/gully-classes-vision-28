@@ -17,6 +17,7 @@ import abdulRabRehmani from "@/assets/abdul-rab-rehmani.png";
 import founder from "@/assets/founder-aligned-final.png";
 // Placeholder for Majid Khan until the file is available
 import majidKhan from "@/assets/majid-khan-cropped.png";
+import neelamDirector from "@/assets/DSC_3264.jpg";
 import gurudattRao from "@/assets/gurudatt-rao.png";
 import razaNagori from "@/assets/raza-nagori.png";
 import sobanNagori from "@/assets/soban-nagori-final-v3.png";
@@ -191,6 +192,32 @@ export default function Team() {
         directors = directors.map(d => {
             if (d.name.includes('Majid')) {
                 return { ...d, photo_url: undefined, image_url: majidKhan, role: 'Director' };
+            }
+            return d;
+        });
+    }
+
+    // Manually add Neelam if not present (or override image/role if she is)
+    const neelamExists = directors.find(d => d.name.toLowerCase().includes('neelam'));
+    if (!neelamExists) {
+        directors.push({
+            id: 'neelam-manual',
+            name: 'Neelam',
+            role: 'Director',
+            category: 'director',
+            region: 'mumbai',
+            image_url: neelamDirector,
+            bio: 'Director at Gully Classes Foundation, dedicated to driving our mission forward with compassionate leadership.',
+            social_linkedin: '',
+            social_twitter: '',
+            social_instagram: '',
+            social_facebook: '',
+            display_order: 3 // After Abdul Munaf and Majid Khan
+        } as TeamMember);
+    } else {
+        directors = directors.map(d => {
+            if (d.name.toLowerCase().includes('neelam')) {
+                return { ...d, photo_url: undefined, image_url: neelamDirector, role: 'Director' };
             }
             return d;
         });
