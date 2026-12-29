@@ -68,6 +68,12 @@ const faqCategories: FAQCategory[] = [
         answer:
           "GCF organises quality education programmes, child development activities (including arts, sports, and mentorship), women empowerment and skill-development efforts, environmental clean-up drives (such as beach and river clean-ups), animal welfare initiatives, and poverty relief support including ration and community meal drives.",
       },
+      {
+        id: "q-80g",
+        question: "Is Gully Classes Foundation eligible for tax exemption under Section 80G?",
+        answer:
+          "Gully Classes Foundation's eligibility for Section 80G tax exemption depends on its applicable approval status. Please contact our team to confirm the current registration and tax exemption details.",
+      },
     ],
   },
   {
