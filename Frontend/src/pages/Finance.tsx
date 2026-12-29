@@ -6,7 +6,11 @@ import { Button } from "@/components/ui/button";
 import { Eye, Download, FileText } from "lucide-react";
 import { motion } from "framer-motion";
 import audit2020_21 from "@/assets/Audited-report-2020-21.png";
+import audit2021_22 from "@/assets/Audited-report-2021-22.png";
+import audit2022_23 from "@/assets/Audited-report-2022-23.png";
 import audit2023_24 from "@/assets/Audited-report-2023-24.png";
+import audit2024_25 from "@/assets/Audited-report-2024-25.png";
+import audit2025_26 from "@/assets/Audited-report-2025-26.png";
 import { FinancialOverview } from "@/components/finance/FinancialOverview";
 
 
@@ -15,10 +19,34 @@ export default function Finance() {
 
     const auditReports = [
         {
+            title: "Audit Report 2025-26",
+            type: "pdf",
+            url: "/legal/GCF_Audit_Report_2025-26.pdf",
+            previewImage: audit2025_26
+        },
+        {
+            title: "Audit Report 2024-25",
+            type: "pdf",
+            url: "/legal/GCF_Audit_Report_2024-25.pdf",
+            previewImage: audit2024_25
+        },
+        {
             title: "Audit Report 2023-24",
             type: "pdf",
             url: "/legal/GCF_Audit_Report_2023-24.pdf",
             previewImage: audit2023_24
+        },
+        {
+            title: "Audit Report 2022-23",
+            type: "pdf",
+            url: "/legal/GCF_Audit_Report_2022-23.pdf",
+            previewImage: audit2022_23
+        },
+        {
+            title: "Audit Report 2021-22",
+            type: "pdf",
+            url: "/legal/GCF_Audit_Report_2021-22.pdf",
+            previewImage: audit2021_22
         },
         {
             title: "Audit Report 2020-21",
