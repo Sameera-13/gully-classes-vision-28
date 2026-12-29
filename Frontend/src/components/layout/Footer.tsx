@@ -19,6 +19,7 @@ const quickLinks = [
   { name: "Our Work", href: "/our-work" },
   { name: "Gallery", href: "/gallery" },
   { name: "Annual Reports", href: "/annual-report" },
+  { name: "FAQ", href: "/faq" },
 ];
 
 const getInvolved = [

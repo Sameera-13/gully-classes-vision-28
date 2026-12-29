@@ -18,6 +18,7 @@ const navigation = [
   { name: "Media Coverage", href: "/media-coverage" },
   { name: "Blog", href: "/blog" },
   { name: "Gallery", href: "/gallery" },
+  { name: "FAQ", href: "/faq" },
   { name: "Get Involved", href: "/get-involved" },
 ];
 

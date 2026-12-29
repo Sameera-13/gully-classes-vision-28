@@ -21,6 +21,7 @@ import Legal from "./pages/Legal";
 import MediaCoverage from "./pages/MediaCoverage";
 import AnnualReport from "./pages/AnnualReport";
 import Awards from "./pages/Awards";
+import FAQ from "./pages/FAQ";
 import NotFound from "./pages/NotFound";
 import SafaiYatra from "./pages/SafaiYatra";
 import Sadqah from "./pages/Sadqah";
@@ -83,6 +84,7 @@ const App = () => (
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogPostDetail />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/faq" element={<FAQ />} />
             <Route path="/qr-registration" element={<QRDonorRegistration />} />
             <Route path="/donor-profile/:id" element={<QRDonorProfile />} />
 

@@ -64,6 +64,13 @@ const metaConfigs = [
         description: 'Meet the dedicated team, founders, and directors behind Gully Classes Foundation mission to empower underprivileged children in Mumbai.',
         image: 'https://www.gcfindia.in/authentic-share-v1.jpg',
         url: 'https://www.gcfindia.in/team'
+    },
+    {
+        route: '/faq',
+        title: 'Frequently Asked Questions (FAQ) | Gully Classes Foundation',
+        description: 'Find answers to common questions about Gully Classes Foundation, our educational programmes, volunteering, internships, and community initiatives.',
+        image: 'https://www.gcfindia.in/authentic-share-v2.jpg',
+        url: 'https://www.gcfindia.in/faq'
     }
 ];
 
