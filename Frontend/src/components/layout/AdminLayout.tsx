@@ -15,7 +15,8 @@ import {
     UserCircle,
     Newspaper,
     Map,
-    QrCode
+    QrCode,
+    HeartHandshake
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Toaster } from "sonner";
@@ -91,6 +92,7 @@ export default function AdminLayout() {
         { name: "Dashboard", path: "/admin/dashboard", icon: LayoutDashboard },
         { name: "Users", path: "/admin/users", icon: UserCircle },
         { name: "Donations", path: "/admin/donations", icon: Banknote },
+        { name: "Fundraiser", path: "/admin/fundraiser", icon: HeartHandshake },
         { name: "Manual Records", path: "/admin/manual-donations", icon: FileText },
         { name: "Volunteers", path: "/admin/volunteers", icon: Users },
         { name: "Safai Yatra", path: "/admin/safai-yatra", icon: Map },

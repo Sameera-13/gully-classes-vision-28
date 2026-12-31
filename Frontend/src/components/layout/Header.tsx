@@ -246,6 +246,13 @@ export function Header() {
                             Internship
                           </Link>
                           <Link
+                            to="/fundraiser"
+                            className="block px-4 py-2 text-sm text-gray-700 hover:bg-primary/5 hover:text-primary transition-colors flex items-center gap-2"
+                          >
+                            <HeartHandshake className="w-4 h-4" />
+                            Fundraiser &amp; Donors
+                          </Link>
+                          <Link
                             to="/contact"
                             className="block px-4 py-2 text-sm text-gray-700 hover:bg-primary/5 hover:text-primary transition-colors flex items-center gap-2"
                           >
@@ -432,6 +439,15 @@ export function Header() {
                                   }`}
                               >
                                 Internship
+                              </Link>
+                              <Link
+                                to="/fundraiser"
+                                className={`block w-full text-center px-4 py-2 text-sm rounded-lg transition-colors ${location.pathname === "/fundraiser"
+                                  ? "bg-white text-primary"
+                                  : "text-white/80 hover:bg-white/10"
+                                  }`}
+                              >
+                                Fundraiser &amp; Donors
                               </Link>
                               <Link
                                 to="/contact"

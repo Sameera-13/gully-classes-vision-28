@@ -22,6 +22,8 @@ import MediaCoverage from "./pages/MediaCoverage";
 import AnnualReport from "./pages/AnnualReport";
 import Awards from "./pages/Awards";
 import FAQ from "./pages/FAQ";
+import Fundraiser from "./pages/Fundraiser";
+import FundraiserManagement from "./pages/admin/FundraiserManagement";
 import NotFound from "./pages/NotFound";
 import SafaiYatra from "./pages/SafaiYatra";
 import Sadqah from "./pages/Sadqah";
@@ -85,6 +87,7 @@ const App = () => (
             <Route path="/blog/:slug" element={<BlogPostDetail />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/faq" element={<FAQ />} />
+            <Route path="/fundraiser" element={<Fundraiser />} />
             <Route path="/qr-registration" element={<QRDonorRegistration />} />
             <Route path="/donor-profile/:id" element={<QRDonorProfile />} />
 
@@ -95,6 +98,7 @@ const App = () => (
               <Route path="dashboard" element={<Dashboard />} />
               <Route path="users" element={<Users />} />
               <Route path="donations" element={<Donations />} />
+              <Route path="fundraiser" element={<FundraiserManagement />} />
               <Route path="manual-donations" element={<ManualDonations />} />
               <Route path="internships" element={<InternshipApplications />} />
               <Route path="team" element={<TeamManagement />} />

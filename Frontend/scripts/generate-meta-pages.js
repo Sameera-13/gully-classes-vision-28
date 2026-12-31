@@ -71,6 +71,13 @@ const metaConfigs = [
         description: 'Find answers to common questions about Gully Classes Foundation, our educational programmes, volunteering, internships, and community initiatives.',
         image: 'https://www.gcfindia.in/authentic-share-v2.jpg',
         url: 'https://www.gcfindia.in/faq'
+    },
+    {
+        route: '/fundraiser',
+        title: 'Fundraiser & Donor Transparency | Gully Classes Foundation',
+        description: 'Together, we can make a difference. Explore Gully Classes Foundation verified fundraiser progress, donor wall, active campaigns, and transparency reports.',
+        image: 'https://www.gcfindia.in/authentic-share-v2.jpg',
+        url: 'https://www.gcfindia.in/fundraiser'
     }
 ];
 
