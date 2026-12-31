@@ -33,6 +33,7 @@ import heroRiver from "@/assets/hero-river-cleanup.jpg";
 import womenEmpowerment from "@/assets/women-empowerment-new.jpg";
 import educationGroup from "@/assets/education-group.jpg";
 import founder from "@/assets/founder-aligned-final.png";
+import nilamGawli from "@/assets/DSC_3264.jpg";
 import majidKhan from "@/assets/majid-khan-cropped.png";
 import sadaqahImage from "@/assets/sadaqah image.jpeg";
 
@@ -419,7 +420,7 @@ export default function Index() {
               description="Guided by a shared mission to empower underprivileged children and build a better Mumbai."
             />
 
-            <div className="grid md:grid-cols-2 gap-12 mt-16 max-w-4xl mx-auto">
+            <div className="grid md:grid-cols-3 gap-8 lg:gap-10 mt-16 max-w-6xl mx-auto">
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -441,6 +442,23 @@ export default function Index() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.1 }}
+                className="group card-elevated p-8 text-center"
+              >
+                <div className="w-48 h-48 rounded-full overflow-hidden border-4 border-white shadow-xl mx-auto mb-6">
+                  <img src={nilamGawli} alt="Nilam Gawli" className="w-full h-full object-cover object-top hover:scale-110 transition-transform duration-500" />
+                </div>
+                <h3 className="text-2xl font-bold font-display text-foreground mb-1">Nilam Gawli</h3>
+                <p className="text-primary font-semibold mb-4 uppercase tracking-wider text-sm">Director</p>
+                <p className="text-muted-foreground text-sm italic">
+                  "Dedicated to driving our mission forward with compassionate leadership and lasting community impact."
+                </p>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.2 }}
                 className="group card-elevated p-8 text-center"
               >
                 <div className="w-48 h-48 rounded-full overflow-hidden border-4 border-white shadow-xl mx-auto mb-6">

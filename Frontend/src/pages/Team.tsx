@@ -170,6 +170,25 @@ export default function Team() {
         return d;
     });
 
+    // Manually add Abdul Munaf if not present in DB
+    const munafExists = directors.find(d => d.name.toLowerCase().includes('munaf'));
+    if (!munafExists) {
+        directors.unshift({
+            id: 'abdul-munaf-manual',
+            name: 'Abdul Munaf',
+            role: 'Founder & Director',
+            category: 'director',
+            region: 'mumbai',
+            image_url: founder,
+            bio: 'Every child carries dreams as big as the sky. Our job is simply to give them the tools to reach those dreams.',
+            social_linkedin: '',
+            social_twitter: '',
+            social_instagram: '',
+            social_facebook: '',
+            display_order: 1
+        } as TeamMember);
+    }
+
     // Manually add Majid Khan if not present (or override if he is)
     const majidExists = directors.find(d => d.name.includes('Majid'));
     if (!majidExists) {
@@ -197,12 +216,15 @@ export default function Team() {
         });
     }
 
-    // Manually add Neelam if not present (or override image/role if she is)
-    const neelamExists = directors.find(d => d.name.toLowerCase().includes('neelam'));
-    if (!neelamExists) {
+    // Manually add Nilam Gawli if not present (or override image/name/role if she is)
+    const nilamExists = directors.find(d => {
+        const lower = d.name.toLowerCase();
+        return lower.includes('nilam') || lower.includes('neelam');
+    });
+    if (!nilamExists) {
         directors.push({
-            id: 'neelam-manual',
-            name: 'Neelam',
+            id: 'nilam-gawli-manual',
+            name: 'Nilam Gawli',
             role: 'Director',
             category: 'director',
             region: 'mumbai',
@@ -212,23 +234,27 @@ export default function Team() {
             social_twitter: '',
             social_instagram: '',
             social_facebook: '',
-            display_order: 3 // After Abdul Munaf and Majid Khan
+            display_order: 2 // After Abdul Munaf, before Majid Khan
         } as TeamMember);
     } else {
         directors = directors.map(d => {
-            if (d.name.toLowerCase().includes('neelam')) {
-                return { ...d, photo_url: undefined, image_url: neelamDirector, role: 'Director' };
+            const lower = d.name.toLowerCase();
+            if (lower.includes('nilam') || lower.includes('neelam')) {
+                return { ...d, name: 'Nilam Gawli', photo_url: undefined, image_url: neelamDirector, role: 'Director' };
             }
             return d;
         });
     }
 
-    // Sort directors: Founder first
-    directors.sort((a, b) => {
-        if (a.name.includes('Munaf')) return -1;
-        if (b.name.includes('Munaf')) return 1;
-        return 0;
-    });
+    // Sort directors: Abdul Munaf -> Nilam Gawli -> Majid Khan
+    const getDirectorRank = (name: string) => {
+        const lower = name.toLowerCase();
+        if (lower.includes('munaf')) return 1;
+        if (lower.includes('nilam') || lower.includes('neelam')) return 2;
+        if (lower.includes('majid')) return 3;
+        return 4;
+    };
+    directors.sort((a, b) => getDirectorRank(a.name) - getDirectorRank(b.name));
 
     const mumbaiCore = mumbaiTeam.filter(m =>
         m.category === 'core' &&
