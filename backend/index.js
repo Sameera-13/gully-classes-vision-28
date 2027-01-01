@@ -2,6 +2,7 @@ import express from "express";
 import Razorpay from "razorpay";
 import cors from "cors";
 import dotenv from "dotenv";
+import crypto from "crypto";
 import nodemailer from "nodemailer";
 import { createClient } from "@supabase/supabase-js";
 
@@ -11,7 +12,11 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-app.use(express.json());
+app.use(express.json({
+    verify: (req, res, buf) => {
+        req.rawBody = buf;
+    }
+}));
 app.use(cors());
 
 // Health check (used to verify deployment, e.g. Coolify health checks)
@@ -198,6 +203,330 @@ app.post("/api/payment/verify", async (req, res) => {
     } catch (error) {
         console.error("Payment verification failed:", error);
         res.status(500).json({ status: "error", message: error.message });
+    }
+});
+
+// ============================================================================
+// BENEFICIARY-WISE FUNDRAISER PAYMENT ROUTES (Server-Validated + Webhook)
+// ============================================================================
+
+// Create Razorpay order bound strictly to a verified Beneficiary ID
+app.post("/api/fundraiser/order", async (req, res) => {
+    try {
+        const {
+            beneficiary_id,
+            amount,
+            donor_name,
+            donor_email,
+            donor_phone,
+            message,
+            is_anonymous,
+            show_name_publicly,
+            show_amount_publicly,
+        } = req.body;
+
+        const parsedAmount = Number(amount);
+        if (!beneficiary_id || typeof beneficiary_id !== "string") {
+            return res.status(400).json({ error: "A valid Beneficiary ID is required." });
+        }
+        if (!Number.isFinite(parsedAmount) || parsedAmount < 100 || parsedAmount > 10000000) {
+            return res.status(400).json({ error: "Please enter a valid donation amount (minimum ₹100)." });
+        }
+        if (!donor_name || !donor_name.trim()) {
+            return res.status(400).json({ error: "Donor name is required." });
+        }
+
+        // Verify beneficiary exists server-side (never trust arbitrary frontend IDs)
+        let beneficiaryTitle = "GCF Beneficiary";
+        if (supabase) {
+            const { data: campaign, error: campErr } = await supabase
+                .from("fundraiser_campaigns")
+                .select("id, title, status")
+                .eq("id", beneficiary_id)
+                .maybeSingle();
+
+            if (campErr) {
+                console.error("Beneficiary lookup error:", campErr);
+                return res.status(400).json({ error: "Invalid Beneficiary ID." });
+            }
+            if (!campaign) {
+                return res.status(404).json({ error: "Selected beneficiary fundraiser was not found." });
+            }
+            if (campaign.status !== "active") {
+                return res.status(400).json({ error: "This fundraiser is no longer accepting donations." });
+            }
+            beneficiaryTitle = campaign.title;
+        }
+
+        const amountPaise = Math.round(parsedAmount * 100);
+        const order = await razorpay.orders.create({
+            amount: amountPaise,
+            currency: "INR",
+            receipt: `gcf_ben_${Date.now()}`,
+            notes: {
+                beneficiary_id,
+                beneficiary_name: beneficiaryTitle.slice(0, 200),
+                donor_name: donor_name.trim().slice(0, 120),
+                is_anonymous: is_anonymous ? "true" : "false",
+                show_name_publicly: show_name_publicly === false ? "false" : "true",
+                show_amount_publicly: show_amount_publicly === false ? "false" : "true",
+                source: "fundraiser_beneficiary",
+            },
+        });
+
+        // Pre-record as PENDING so pending payments NEVER count toward totals
+        if (supabase) {
+            const { error: insertErr } = await supabase.from("fundraiser_donors").insert([{
+                donor_name: donor_name.trim(),
+                donor_email: donor_email?.trim() || null,
+                donor_phone: donor_phone?.trim() || null,
+                order_id: order.id,
+                amount: parsedAmount,
+                donation_date: new Date().toISOString().slice(0, 10),
+                category: "Beneficiary Support",
+                campaign_id: beneficiary_id,
+                message: message?.trim() || null,
+                is_anonymous: !!is_anonymous,
+                show_name_publicly: is_anonymous ? false : show_name_publicly !== false,
+                show_amount_publicly: show_amount_publicly !== false,
+                supporter_type: "one_time",
+                status: "pending",
+                payment_method: "razorpay",
+            }]);
+            if (insertErr) {
+                console.error("Failed to insert pending fundraiser donation:", insertErr);
+            }
+        }
+
+        res.json({
+            order_id: order.id,
+            amount: order.amount,
+            currency: order.currency,
+            key_id: keyId,
+            beneficiary_id,
+            beneficiary_name: beneficiaryTitle,
+        });
+    } catch (error) {
+        console.error("Error creating beneficiary order:", error);
+        res.status(500).json({
+            error: error.error?.description || error.message || "Failed to create donation order",
+        });
+    }
+});
+
+// Verify payment signature AND cross-check authoritative Razorpay order details
+app.post("/api/fundraiser/verify", async (req, res) => {
+    try {
+        const {
+            razorpay_order_id,
+            razorpay_payment_id,
+            razorpay_signature,
+        } = req.body;
+
+        if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
+            return res.status(400).json({ status: "failure", message: "Missing payment verification fields." });
+        }
+
+        // 1. Cryptographic signature check
+        const expectedSignature = crypto
+            .createHmac("sha256", keySecret)
+            .update(`${razorpay_order_id}|${razorpay_payment_id}`)
+            .digest("hex");
+
+        if (expectedSignature !== razorpay_signature) {
+            return res.status(400).json({ status: "failure", message: "Invalid payment signature." });
+        }
+
+        // 2. Fetch authoritative order & payment from Razorpay (never trust frontend amount or beneficiary_id)
+        const [rzpOrder, rzpPayment] = await Promise.all([
+            razorpay.orders.fetch(razorpay_order_id),
+            razorpay.payments.fetch(razorpay_payment_id),
+        ]);
+
+        if (rzpPayment.order_id !== razorpay_order_id) {
+            return res.status(400).json({ status: "failure", message: "Order/Payment mismatch." });
+        }
+
+        if (rzpPayment.status !== "captured" && rzpPayment.status !== "authorized") {
+            return res.status(400).json({ status: "failure", message: `Payment status is ${rzpPayment.status}.` });
+        }
+
+        const verifiedAmountINR = Number(rzpPayment.amount) / 100;
+        const verifiedBeneficiaryId = rzpOrder.notes?.beneficiary_id;
+
+        if (!verifiedBeneficiaryId) {
+            return res.status(400).json({ status: "failure", message: "Missing beneficiary metadata on order." });
+        }
+
+        if (!supabase) {
+            return res.status(500).json({ status: "error", message: "Database not configured on server." });
+        }
+
+        // 3. Idempotent update / prevent duplicate transaction_id records
+        const { data: existingByTxn } = await supabase
+            .from("fundraiser_donors")
+            .select("id, status")
+            .eq("transaction_id", razorpay_payment_id)
+            .maybeSingle();
+
+        if (existingByTxn && existingByTxn.status === "verified") {
+            return res.json({
+                status: "success",
+                duplicate: true,
+                beneficiary_id: verifiedBeneficiaryId,
+                amount: verifiedAmountINR,
+            });
+        }
+
+        const { data: pendingByOrder } = await supabase
+            .from("fundraiser_donors")
+            .select("id")
+            .eq("order_id", razorpay_order_id)
+            .maybeSingle();
+
+        if (pendingByOrder) {
+            const { error: updateErr } = await supabase
+                .from("fundraiser_donors")
+                .update({
+                    transaction_id: razorpay_payment_id,
+                    amount: verifiedAmountINR,
+                    campaign_id: verifiedBeneficiaryId,
+                    status: "verified",
+                    verified_at: new Date().toISOString(),
+                    verified_by: "razorpay_verify",
+                })
+                .eq("id", pendingByOrder.id);
+
+            if (updateErr) throw updateErr;
+        } else {
+            const notes = rzpOrder.notes || {};
+            const isAnon = notes.is_anonymous === "true";
+            const { error: insertErr } = await supabase
+                .from("fundraiser_donors")
+                .insert([{
+                    donor_name: notes.donor_name || "Supporter",
+                    donor_email: rzpPayment.email || null,
+                    donor_phone: rzpPayment.contact || null,
+                    order_id: razorpay_order_id,
+                    transaction_id: razorpay_payment_id,
+                    amount: verifiedAmountINR,
+                    donation_date: new Date().toISOString().slice(0, 10),
+                    category: "Beneficiary Support",
+                    campaign_id: verifiedBeneficiaryId,
+                    is_anonymous: isAnon,
+                    show_name_publicly: isAnon ? false : notes.show_name_publicly !== "false",
+                    show_amount_publicly: notes.show_amount_publicly !== "false",
+                    supporter_type: "one_time",
+                    status: "verified",
+                    payment_method: rzpPayment.method || "razorpay",
+                    verified_at: new Date().toISOString(),
+                    verified_by: "razorpay_verify",
+                }]);
+
+            if (insertErr && insertErr.code !== "23505") throw insertErr;
+        }
+
+        res.json({
+            status: "success",
+            beneficiary_id: verifiedBeneficiaryId,
+            amount: verifiedAmountINR,
+            transaction_id: razorpay_payment_id,
+        });
+    } catch (error) {
+        console.error("Fundraiser verification failed:", error);
+        res.status(500).json({ status: "error", message: error.message });
+    }
+});
+
+// Razorpay Webhook — authoritative server-to-server confirmation
+app.post("/api/fundraiser/webhook", async (req, res) => {
+    try {
+        const webhookSecret = process.env.RAZORPAY_WEBHOOK_SECRET;
+        if (!webhookSecret) {
+            console.warn("RAZORPAY_WEBHOOK_SECRET not configured.");
+            return res.status(503).json({ error: "Webhook secret not configured." });
+        }
+
+        const signature = req.headers["x-razorpay-signature"];
+        const rawBody = req.rawBody ? req.rawBody.toString("utf8") : JSON.stringify(req.body);
+        const expected = crypto
+            .createHmac("sha256", webhookSecret)
+            .update(rawBody)
+            .digest("hex");
+
+        if (!signature || signature !== expected) {
+            return res.status(400).json({ error: "Invalid webhook signature." });
+        }
+
+        const event = req.body?.event;
+        const paymentEntity = req.body?.payload?.payment?.entity;
+        if (!paymentEntity || !supabase) {
+            return res.json({ received: true });
+        }
+
+        const orderId = paymentEntity.order_id;
+        const paymentId = paymentEntity.id;
+        const amountINR = Number(paymentEntity.amount || 0) / 100;
+        const notes = paymentEntity.notes || {};
+
+        if (event === "payment.captured" || event === "order.paid") {
+            if (orderId) {
+                const { data: existing } = await supabase
+                    .from("fundraiser_donors")
+                    .select("id")
+                    .eq("order_id", orderId)
+                    .maybeSingle();
+
+                if (existing) {
+                    await supabase
+                        .from("fundraiser_donors")
+                        .update({
+                            transaction_id: paymentId,
+                            amount: amountINR,
+                            status: "verified",
+                            verified_at: new Date().toISOString(),
+                            verified_by: "razorpay_webhook",
+                        })
+                        .eq("id", existing.id);
+                } else if (notes.beneficiary_id) {
+                    const isAnon = notes.is_anonymous === "true";
+                    await supabase.from("fundraiser_donors").insert([{
+                        donor_name: notes.donor_name || "Supporter",
+                        donor_email: paymentEntity.email || null,
+                        donor_phone: paymentEntity.contact || null,
+                        order_id: orderId,
+                        transaction_id: paymentId,
+                        amount: amountINR,
+                        donation_date: new Date().toISOString().slice(0, 10),
+                        category: "Beneficiary Support",
+                        campaign_id: notes.beneficiary_id,
+                        is_anonymous: isAnon,
+                        show_name_publicly: isAnon ? false : notes.show_name_publicly !== "false",
+                        show_amount_publicly: notes.show_amount_publicly !== "false",
+                        supporter_type: "one_time",
+                        status: "verified",
+                        payment_method: paymentEntity.method || "razorpay",
+                        verified_at: new Date().toISOString(),
+                        verified_by: "razorpay_webhook",
+                    }]);
+                }
+            }
+        } else if (event === "payment.failed" && orderId) {
+            await supabase
+                .from("fundraiser_donors")
+                .update({
+                    transaction_id: paymentId || null,
+                    status: "rejected",
+                    verified_by: "razorpay_webhook_failed",
+                })
+                .eq("order_id", orderId)
+                .eq("status", "pending");
+        }
+
+        res.json({ received: true });
+    } catch (error) {
+        console.error("Fundraiser webhook error:", error);
+        res.status(500).json({ error: error.message });
     }
 });
 

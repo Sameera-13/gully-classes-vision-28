@@ -63,6 +63,7 @@ import {
   FundraiserDonor,
   FundraiserCampaign,
   FundraiserSettings,
+  DonationAuditEntry,
   DEFAULT_SETTINGS,
   DONATION_CATEGORIES,
   SupporterType,
@@ -114,6 +115,7 @@ export default function FundraiserManagement() {
 
   const [campaigns, setCampaigns] = useState<FundraiserCampaign[]>([]);
   const [donors, setDonors] = useState<FundraiserDonor[]>([]);
+  const [auditLogs, setAuditLogs] = useState<DonationAuditEntry[]>([]);
 
   // Filters
   const [searchTerm, setSearchTerm] = useState("");
@@ -158,12 +160,14 @@ export default function FundraiserManagement() {
         description: settingsRes.data.description,
       });
 
-      const [cData, dData] = await Promise.all([
+      const [cData, dData, aData] = await Promise.all([
         fundraiserService.getAdminCampaigns(),
         fundraiserService.getAdminDonors(),
+        fundraiserService.getDonationAuditLog(),
       ]);
       setCampaigns(cData);
       setDonors(dData);
+      setAuditLogs(aData);
     } catch (err) {
       if (isMissingTableError(err)) {
         setMissingTable(true);
@@ -194,6 +198,29 @@ export default function FundraiserManagement() {
     () => new Map(campaigns.map((c) => [c.id, c.title])),
     [campaigns]
   );
+
+  // Separate verified totals strictly per Beneficiary ID
+  const beneficiaryTotals = useMemo(() => {
+    const totals = new Map<string, { raised: number; donors: number; pending: number }>();
+    for (const d of donors) {
+      if (!d.campaign_id) continue;
+      const entry = totals.get(d.campaign_id) || { raised: 0, donors: 0, pending: 0 };
+      if (d.status === "verified") {
+        entry.raised += Number(d.amount || 0);
+        entry.donors += 1;
+      } else if (d.status === "pending") {
+        entry.pending += 1;
+      }
+      totals.set(d.campaign_id, entry);
+    }
+    return campaigns.map((c) => {
+      const t = totals.get(c.id) || { raised: 0, donors: 0, pending: 0 };
+      const target = Math.max(0, Number(c.target_amount || 0));
+      const remaining = target > 0 ? Math.max(0, target - t.raised) : 0;
+      const percent = target > 0 ? Math.min(100, Math.round((t.raised / target) * 100)) : 0;
+      return { campaign: c, ...t, target, remaining, percent };
+    });
+  }, [campaigns, donors]);
 
   // Filtered donors
   const filteredDonors = useMemo(() => {
@@ -568,20 +595,161 @@ export default function FundraiserManagement() {
       </div>
 
       <Tabs defaultValue="donors" className="space-y-6">
-        <TabsList>
+        <TabsList className="flex-wrap h-auto">
           <TabsTrigger value="donors" className="gap-2">
             <Users className="w-4 h-4" />
             Donors ({donors.length})
           </TabsTrigger>
+          <TabsTrigger value="beneficiaries" className="gap-2">
+            <IndianRupee className="w-4 h-4" />
+            Beneficiary Totals ({beneficiaryTotals.length})
+          </TabsTrigger>
           <TabsTrigger value="campaigns" className="gap-2">
             <Megaphone className="w-4 h-4" />
             Campaigns ({campaigns.length})
+          </TabsTrigger>
+          <TabsTrigger value="audit" className="gap-2">
+            <TrendingUp className="w-4 h-4" />
+            Audit History ({auditLogs.length})
           </TabsTrigger>
           <TabsTrigger value="settings" className="gap-2">
             <Settings className="w-4 h-4" />
             Overview Settings
           </TabsTrigger>
         </TabsList>
+
+        {/* TAB: BENEFICIARY-WISE TOTALS */}
+        <TabsContent value="beneficiaries">
+          <Card>
+            <CardHeader>
+              <CardTitle>Beneficiary-Wise Verified Collection Summary</CardTitle>
+              <CardDescription>
+                Totals count ONLY verified donations linked to each beneficiary&rsquo;s unique ID.
+                Pending or rejected transactions are excluded.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="overflow-x-auto">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Beneficiary</TableHead>
+                    <TableHead>Beneficiary ID</TableHead>
+                    <TableHead className="text-right">Verified Raised</TableHead>
+                    <TableHead className="text-right">Target</TableHead>
+                    <TableHead className="text-right">Remaining</TableHead>
+                    <TableHead className="w-40">Progress</TableHead>
+                    <TableHead className="text-center">Verified Donors</TableHead>
+                    <TableHead className="text-center">Pending</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {beneficiaryTotals.length > 0 ? (
+                    beneficiaryTotals.map((row) => (
+                      <TableRow key={row.campaign.id}>
+                        <TableCell className="font-semibold">{row.campaign.title}</TableCell>
+                        <TableCell className="font-mono text-xs text-muted-foreground">
+                          {row.campaign.id.slice(0, 12)}…
+                        </TableCell>
+                        <TableCell className="text-right font-bold text-emerald-700">
+                          {formatINR(row.raised)}
+                        </TableCell>
+                        <TableCell className="text-right">
+                          {row.target > 0 ? formatINR(row.target) : "Open"}
+                        </TableCell>
+                        <TableCell className="text-right">
+                          {row.target > 0 ? formatINR(row.remaining) : "—"}
+                        </TableCell>
+                        <TableCell>
+                          <div className="space-y-1">
+                            <Progress value={row.percent} className="h-2" />
+                            <span className="text-[11px] text-muted-foreground">
+                              {row.target > 0 ? `${row.percent}%` : "Open"}
+                            </span>
+                          </div>
+                        </TableCell>
+                        <TableCell className="text-center font-semibold">{row.donors}</TableCell>
+                        <TableCell className="text-center">
+                          {row.pending > 0 ? (
+                            <Badge variant="outline" className="text-amber-700 border-amber-300 bg-amber-50">
+                              {row.pending}
+                            </Badge>
+                          ) : (
+                            <span className="text-muted-foreground text-xs">0</span>
+                          )}
+                        </TableCell>
+                      </TableRow>
+                    ))
+                  ) : (
+                    <TableRow>
+                      <TableCell colSpan={8} className="text-center py-8 text-muted-foreground">
+                        No beneficiary campaigns added yet.
+                      </TableCell>
+                    </TableRow>
+                  )}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        {/* TAB: AUDIT HISTORY */}
+        <TabsContent value="audit">
+          <Card>
+            <CardHeader>
+              <CardTitle>Donation Verification &amp; Audit History</CardTitle>
+              <CardDescription>
+                Automatic log of donations created, verified, updated, or flagged by webhooks or admins.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="overflow-x-auto">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Timestamp</TableHead>
+                    <TableHead>Beneficiary</TableHead>
+                    <TableHead>Action</TableHead>
+                    <TableHead>Status Change</TableHead>
+                    <TableHead>Actor</TableHead>
+                    <TableHead>Details</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {auditLogs.length > 0 ? (
+                    auditLogs.map((log) => (
+                      <TableRow key={log.id}>
+                        <TableCell className="text-xs whitespace-nowrap">
+                          {new Date(log.created_at).toLocaleString()}
+                        </TableCell>
+                        <TableCell className="text-xs font-medium">
+                          {log.campaign_id ? campaignMap.get(log.campaign_id) || log.campaign_id.slice(0, 8) : "General"}
+                        </TableCell>
+                        <TableCell>
+                          <Badge variant="outline" className="capitalize text-xs">
+                            {log.action}
+                          </Badge>
+                        </TableCell>
+                        <TableCell className="text-xs">
+                          {log.previous_status ? `${log.previous_status} → ` : ""}
+                          <span className="font-semibold">{log.new_status || "—"}</span>
+                        </TableCell>
+                        <TableCell className="text-xs text-muted-foreground">{log.actor}</TableCell>
+                        <TableCell className="text-[11px] font-mono text-muted-foreground max-w-xs truncate">
+                          {JSON.stringify(log.details || {})}
+                        </TableCell>
+                      </TableRow>
+                    ))
+                  ) : (
+                    <TableRow>
+                      <TableCell colSpan={6} className="text-center py-8 text-muted-foreground">
+                        No audit events recorded yet. Run the updated <code>fundraiser_setup.sql</code> to enable automatic audit logging.
+                      </TableCell>
+                    </TableRow>
+                  )}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+        </TabsContent>
 
         {/* TAB 1: DONORS */}
         <TabsContent value="donors" className="space-y-4">

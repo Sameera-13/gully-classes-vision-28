@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useCallback } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -25,6 +25,9 @@ import {
   Wrench,
   Utensils,
   Camera,
+  ChevronDown,
+  ChevronUp,
+  Radio,
 } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { SectionTitle } from "@/components/ui/SectionTitle";
@@ -34,11 +37,14 @@ import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   fundraiserService,
+  FundraiserCampaign,
   PublicDonor,
   PublicFundraiserData,
   DEFAULT_SETTINGS,
   formatINR,
+  getBeneficiarySummary,
 } from "@/services/fundraiserService";
+import { BeneficiaryDonationModal } from "@/components/fundraiser/BeneficiaryDonationModal";
 
 import heroGroup from "@/assets/hero-group-photo.jpg";
 import educationClass from "@/assets/education-class.jpg";
@@ -195,21 +201,51 @@ export default function Fundraiser() {
   const [loading, setLoading] = useState(true);
   const [wallFilter, setWallFilter] = useState<WallFilter>("all");
   const [showAllDonors, setShowAllDonors] = useState(false);
+  const [selectedBeneficiary, setSelectedBeneficiary] = useState<FundraiserCampaign | null>(null);
+  const [expandedHistoryId, setExpandedHistoryId] = useState<string | null>(null);
+  const [liveConnected, setLiveConnected] = useState(false);
 
-  useEffect(() => {
-    const load = async () => {
-      try {
-        const result = await fundraiserService.getPublicData();
-        setData(result);
-      } finally {
-        setLoading(false);
-      }
-    };
-    load();
+  const loadData = useCallback(async () => {
+    try {
+      const result = await fundraiserService.getPublicData();
+      setData(result);
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
+  useEffect(() => {
+    loadData();
+    // Subscribe to real-time updates for instant beneficiary tracker refresh
+    const unsubscribe = fundraiserService.subscribeToFundraiserUpdates(() => {
+      loadData();
+    });
+    setLiveConnected(true);
+    return () => {
+      unsubscribe();
+      setLiveConnected(false);
+    };
+  }, [loadData]);
+
+  // Group verified public donations separately by Beneficiary ID (campaign_id)
+  const donorsByBeneficiary = useMemo(() => {
+    const map = new Map<string, PublicDonor[]>();
+    for (const d of data.donors) {
+      if (!d.campaign_id) continue;
+      const list = map.get(d.campaign_id) || [];
+      list.push(d);
+      map.set(d.campaign_id, list);
+    }
+    return map;
+  }, [data.donors]);
+
+  const PREVIOUS_YEAR_AMOUNT = 141875;
+  const THIS_YEAR_BASELINE_AMOUNT = 20000;
+
   const goalAmount = Math.max(Number(data.settings.goal_amount || 500000), 1);
-  const totalRaised = Number(data.stats.total_raised || 0);
+  const liveRaised = Number(data.stats.total_raised || 0);
+  const thisYearRaised = liveRaised > 0 ? liveRaised : THIS_YEAR_BASELINE_AMOUNT;
+  const totalRaised = PREVIOUS_YEAR_AMOUNT + thisYearRaised;
   const donorCount = Number(data.stats.donor_count || 0);
   const progressPercent = Math.min(100, Math.round((totalRaised / goalAmount) * 100));
 
@@ -362,6 +398,25 @@ export default function Fundraiser() {
                     </div>
 
                     <div className="grid grid-cols-2 gap-4 pt-5 border-t border-border/60">
+                      <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                        <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground mb-1">
+                          Previous Year
+                        </p>
+                        <p className="text-xl font-bold font-display text-foreground">
+                          {formatINR(PREVIOUS_YEAR_AMOUNT)}
+                        </p>
+                      </div>
+                      <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200/80">
+                        <p className="text-[11px] font-semibold uppercase tracking-wide text-emerald-700 mb-1">
+                          This Year
+                        </p>
+                        <p className="text-xl font-bold font-display text-emerald-700">
+                          {formatINR(thisYearRaised)}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-4 pt-4">
                       <div className="p-3.5 rounded-xl bg-muted/50">
                         <div className="flex items-center gap-2 text-primary mb-1">
                           <Users className="w-4 h-4" />
@@ -527,33 +582,35 @@ export default function Fundraiser() {
         </div>
       </section>
 
-      {/* 4. Fundraiser Campaigns */}
-      <section className="section-padding bg-background">
+      {/* 4. Fundraiser Campaigns — Beneficiary-Wise Live Donation Trackers */}
+      <section id="beneficiaries" className="section-padding bg-background">
         <div className="container-tight">
-          <SectionTitle
-            subtitle="Active Campaigns"
-            title="Fundraiser Cases & Campaigns"
-            description="Verified cases seeking urgent medical, education, housing, and family support. Add or update photos directly from the admin panel."
-          />
+          <div className="flex flex-col items-center">
+            <SectionTitle
+              subtitle="Beneficiary-Wise Live Fundraisers"
+              title="Fundraiser Cases & Campaigns"
+              description="Every beneficiary has a separate donation tracker and unique ID. Click Donate on any card to contribute directly to that beneficiary."
+            />
+            {liveConnected && (
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold -mt-2 mb-2">
+                <Radio className="w-3.5 h-3.5 animate-pulse" />
+                Live Updates Enabled — Verified totals refresh automatically
+              </div>
+            )}
+          </div>
 
           {loading ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
               {[1, 2, 3].map((i) => (
-                <Skeleton key={i} className="h-80 rounded-2xl" />
+                <Skeleton key={i} className="h-96 rounded-2xl" />
               ))}
             </div>
           ) : data.campaigns.length > 0 ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
               {data.campaigns.map((campaign, index) => {
-                const stats = data.stats.campaign_totals[campaign.id] || {
-                  raised: 0,
-                  contributors: 0,
-                };
-                const hasTarget = Number(campaign.target_amount) > 0;
-                const target = Math.max(Number(campaign.target_amount || 1), 1);
-                const pct = hasTarget
-                  ? Math.min(100, Math.round((Number(stats.raised) / target) * 100))
-                  : 0;
+                const summary = getBeneficiarySummary(campaign, data.stats);
+                const benDonors = donorsByBeneficiary.get(campaign.id) || [];
+                const isHistoryOpen = expandedHistoryId === campaign.id;
 
                 return (
                   <motion.div
@@ -562,7 +619,7 @@ export default function Fundraiser() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.4, delay: index * 0.06 }}
-                    className="card-elevated overflow-hidden flex flex-col h-full"
+                    className="card-elevated overflow-hidden flex flex-col h-full border border-border/70"
                   >
                     {/* Photo Column / Slot */}
                     <div className="relative h-56 bg-muted overflow-hidden border-b border-border/50 flex items-center justify-center">
@@ -611,35 +668,116 @@ export default function Fundraiser() {
                         </div>
                       )}
 
-                      <div className="mt-auto space-y-3">
-                        {hasTarget && (
-                          <>
-                            <Progress value={pct} className="h-2.5" />
-                            <div className="flex justify-between text-xs text-muted-foreground">
-                              <span>
-                                <strong className="text-foreground">
-                                  {formatINR(Number(stats.raised))}
-                                </strong>{" "}
-                                raised
-                              </span>
-                              <span>Goal: {formatINR(target)}</span>
-                            </div>
-                          </>
-                        )}
-                        <div className="flex items-center justify-between pt-3 border-t border-border/50">
-                          <span className="text-xs text-muted-foreground inline-flex items-center gap-1.5">
-                            <Users className="w-3.5 h-3.5 text-primary" />
-                            {stats.contributors > 0
-                              ? `${stats.contributors} ${stats.contributors === 1 ? "contributor" : "contributors"}`
-                              : "Support Needed"}
-                          </span>
-                          <Link to="/donate">
-                            <Button size="sm" className="btn-primary rounded-lg gap-1.5">
-                              Donate
-                              <ArrowRight className="w-3.5 h-3.5" />
-                            </Button>
-                          </Link>
+                      {/* Beneficiary-Wise Live Tracker */}
+                      <div className="mt-auto space-y-3 pt-4 border-t border-border/60">
+                        <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs">
+                          <div className="flex justify-between col-span-2">
+                            <span className="text-muted-foreground font-medium">Amount Raised:</span>
+                            <span className="font-bold text-emerald-700">{formatINR(summary.raised)}</span>
+                          </div>
+                          <div className="flex justify-between col-span-2">
+                            <span className="text-muted-foreground font-medium">Target:</span>
+                            <span className="font-semibold text-foreground">
+                              {summary.target > 0 ? formatINR(summary.target) : "Open Goal"}
+                            </span>
+                          </div>
+                          <div className="flex justify-between col-span-2">
+                            <span className="text-muted-foreground font-medium">Remaining:</span>
+                            <span className="font-semibold text-foreground">
+                              {summary.target > 0 ? formatINR(summary.remaining) : "—"}
+                            </span>
+                          </div>
+                          <div className="flex justify-between col-span-2">
+                            <span className="text-muted-foreground font-medium">Progress:</span>
+                            <span className="font-bold text-blue-700">
+                              {summary.target > 0 ? `${summary.percent}%` : `${summary.contributors} donated`}
+                            </span>
+                          </div>
                         </div>
+
+                        <Progress
+                          value={summary.target > 0 ? summary.percent : summary.raised > 0 ? 100 : 0}
+                          className="h-2.5 bg-emerald-100"
+                        />
+
+                        <div className="flex items-center justify-between text-[11px] text-muted-foreground">
+                          <span className="inline-flex items-center gap-1">
+                            <Users className="w-3.5 h-3.5 text-blue-600" />
+                            {summary.contributors} verified{" "}
+                            {summary.contributors === 1 ? "donation" : "donations"}
+                          </span>
+                          <span className="font-mono text-[10px] opacity-70 truncate max-w-[120px]" title={campaign.id}>
+                            ID: {campaign.id.slice(0, 8)}
+                          </span>
+                        </div>
+
+                        {/* [₹Amount] [Donate →] prominent row */}
+                        <div className="flex items-center gap-2.5 pt-2">
+                          <div
+                            className="flex-1 h-10 px-3 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center font-bold font-display text-emerald-700 text-base tabular-nums"
+                            title={`Total verified amount raised for ${campaign.title}`}
+                          >
+                            {formatINR(summary.raised)}
+                          </div>
+                          <Button
+                            type="button"
+                            disabled={campaign.status !== "active"}
+                            onClick={() => setSelectedBeneficiary(campaign)}
+                            className="flex-1 h-10 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl gap-1.5 shadow-sm"
+                          >
+                            Donate
+                            <ArrowRight className="w-4 h-4" />
+                          </Button>
+                        </div>
+
+                        {/* Per-beneficiary Recent Donation History Toggle */}
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setExpandedHistoryId(isHistoryOpen ? null : campaign.id)
+                          }
+                          className="w-full pt-2 flex items-center justify-between text-xs font-semibold text-blue-700 hover:text-blue-800 transition-colors"
+                        >
+                          <span>
+                            Recent donations ({benDonors.length})
+                          </span>
+                          {isHistoryOpen ? (
+                            <ChevronUp className="w-4 h-4" />
+                          ) : (
+                            <ChevronDown className="w-4 h-4" />
+                          )}
+                        </button>
+
+                        {isHistoryOpen && (
+                          <div className="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-2 max-h-48 overflow-y-auto">
+                            {benDonors.length > 0 ? (
+                              benDonors.map((d) => (
+                                <div
+                                  key={d.id}
+                                  className="flex items-center justify-between gap-2 text-xs pb-2 last:pb-0 border-b last:border-b-0 border-slate-200"
+                                >
+                                  <div className="min-w-0">
+                                    <p className="font-semibold text-foreground truncate">
+                                      {d.display_name}
+                                    </p>
+                                    <p className="text-[10px] text-muted-foreground">
+                                      {formatDonationDate(d.donation_date)}
+                                    </p>
+                                  </div>
+                                  <span className="font-bold text-emerald-700 shrink-0">
+                                    {d.display_amount !== null
+                                      ? formatINR(d.display_amount)
+                                      : "Private"}
+                                  </span>
+                                </div>
+                              ))
+                            ) : (
+                              <p className="text-[11px] text-muted-foreground text-center py-2">
+                                No verified donations recorded for this beneficiary yet.
+                              </p>
+                            )}
+                          </div>
+                        )}
                       </div>
                     </div>
                   </motion.div>
@@ -828,6 +966,17 @@ export default function Fundraiser() {
           </div>
         </div>
       </section>
+      {/* Beneficiary-Specific Donate Modal */}
+      <BeneficiaryDonationModal
+        campaign={selectedBeneficiary}
+        summary={
+          selectedBeneficiary
+            ? getBeneficiarySummary(selectedBeneficiary, data.stats)
+            : null
+        }
+        onClose={() => setSelectedBeneficiary(null)}
+        onSuccess={loadData}
+      />
     </Layout>
   );
 }

@@ -373,7 +373,7 @@ export default function Team() {
         } as TeamMember,
         {
             id: 'junaid-idrisi-manual',
-            name: 'Junaid Idrisi',
+            name: 'Juned Idrisi',
             role: 'Core Team Member',
             category: 'core',
             image_url: junaidIdrisi,

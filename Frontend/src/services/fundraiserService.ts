@@ -1,4 +1,5 @@
 import { supabase } from "@/lib/supabase";
+import { getApiUrl } from "@/lib/api";
 
 export type SupporterType = "one_time" | "monthly" | "corporate";
 export type DonationStatus = "verified" | "pending" | "rejected";
@@ -47,6 +48,7 @@ export interface FundraiserDonor {
   donor_email?: string | null;
   donor_phone?: string | null;
   transaction_id?: string | null;
+  order_id?: string | null;
   amount: number;
   donation_date: string;
   category: string;
@@ -57,8 +59,44 @@ export interface FundraiserDonor {
   show_amount_publicly: boolean;
   supporter_type: SupporterType;
   status: DonationStatus;
+  payment_method?: string | null;
+  verified_at?: string | null;
+  verified_by?: string | null;
   created_at?: string;
   updated_at?: string;
+}
+
+export interface DonationAuditEntry {
+  id: string;
+  created_at: string;
+  donation_id?: string | null;
+  campaign_id?: string | null;
+  action: string;
+  previous_status?: string | null;
+  new_status?: string | null;
+  actor: string;
+  details?: Record<string, unknown>;
+}
+
+export interface BeneficiarySummary {
+  raised: number;
+  target: number;
+  remaining: number;
+  percent: number;
+  contributors: number;
+}
+
+export function getBeneficiarySummary(
+  campaign: FundraiserCampaign,
+  stats: FundraiserStats
+): BeneficiarySummary {
+  const entry = stats.campaign_totals[campaign.id] || { raised: 0, contributors: 0 };
+  const raised = Math.max(0, Number(entry.raised || 0));
+  const target = Math.max(0, Number(campaign.target_amount || 0));
+  const remaining = target > 0 ? Math.max(0, target - raised) : 0;
+  const percent = target > 0 ? Math.min(100, Math.round((raised / target) * 100)) : 0;
+  const contributors = Number(entry.contributors || 0);
+  return { raised, target, remaining, percent, contributors };
 }
 
 export interface FundraiserStats {
@@ -359,6 +397,95 @@ export const fundraiserService = {
   async deleteDonor(id: string) {
     const { error } = await supabase.from("fundraiser_donors").delete().eq("id", id);
     if (error) throw error;
+  },
+
+  async getDonationAuditLog(): Promise<DonationAuditEntry[]> {
+    const { data, error } = await supabase
+      .from("fundraiser_donation_audit")
+      .select("*")
+      .order("created_at", { ascending: false })
+      .limit(100);
+    if (error) {
+      if (isMissingTableError(error)) return [];
+      throw error;
+    }
+    return (data || []) as DonationAuditEntry[];
+  },
+
+  /** Live Supabase Realtime subscription for automatic beneficiary tracker updates */
+  subscribeToFundraiserUpdates(onUpdate: () => void): () => void {
+    const channel = supabase
+      .channel("gcf-fundraiser-live")
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "fundraiser_donors" },
+        () => onUpdate()
+      )
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "fundraiser_campaigns" },
+        () => onUpdate()
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  },
+
+  /** Create a server-validated Razorpay order bound strictly to a Beneficiary ID */
+  async createBeneficiaryOrder(payload: {
+    beneficiary_id: string;
+    amount: number;
+    donor_name: string;
+    donor_email?: string;
+    donor_phone?: string;
+    message?: string;
+    is_anonymous: boolean;
+    show_name_publicly: boolean;
+    show_amount_publicly: boolean;
+  }) {
+    const res = await fetch(getApiUrl("/api/fundraiser/order"), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(data.error || "Unable to create payment order.");
+    }
+    return data as {
+      order_id: string;
+      amount: number;
+      currency: string;
+      key_id: string;
+      beneficiary_id: string;
+      beneficiary_name: string;
+    };
+  },
+
+  /** Server-side signature verification & authoritative order reconciliation */
+  async verifyBeneficiaryPayment(payload: {
+    razorpay_order_id: string;
+    razorpay_payment_id: string;
+    razorpay_signature: string;
+  }) {
+    const res = await fetch(getApiUrl("/api/fundraiser/verify"), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || data.status !== "success") {
+      throw new Error(data.message || data.error || "Payment verification failed.");
+    }
+    return data as {
+      status: "success";
+      beneficiary_id: string;
+      amount: number;
+      transaction_id?: string;
+      duplicate?: boolean;
+    };
   },
 };
 
